@@ -213,7 +213,7 @@
     loadJson("./data/creator-colors.json"),
     loadJson("./data/games.json"),
     loadJson("./creator-metrics.json"),
-    loadJson("./data.json")
+    loadJson("./data-resumen.json")
   ]).then(([rosterData, colorData, gamesData, metricData, activityData]) => {
     const heroes = list(rosterData.heroes);
     const games = list(gamesData.juegos);

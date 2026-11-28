@@ -6,34 +6,39 @@ function activityFixture(live = false) {
   const channels = Object.fromEntries(logins.map(login => [login, {
     login,
     display_name: login === 'ther0d3r1k' ? 'TheR0D3R1K' : 'LosMoriartys',
+    profile_image_url: '',
     twitch_url: 'https://twitch.tv/' + login,
+    followers_total: 0,
+    followers_captured_at: now,
+    followers_status: 'fresh',
     live: live && login === 'ther0d3r1k',
     current_viewers: live && login === 'ther0d3r1k' ? 31 : null,
     current_game: live && login === 'ther0d3r1k' ? 'BarFender' : null,
     current_title: live && login === 'ther0d3r1k' ? 'Probando el canal' : null,
     stream_started_at: live && login === 'ther0d3r1k' ? now : null,
     last_status_at: now,
-    window: { samples_total: 0, live_samples: 0, streams_observed: 0, average_viewers_sampled: null, peak_viewers_sampled: null, observed_live_hours: null, game_breakdown: [] },
-    snapshots: []
+    updated_at: now,
+    schedule: { status: 'not_published', captured_at: now, segments: [] }
   }]));
   return {
-    schema_version: 2,
+    schema_version: 1,
     source: 'Playwright fixture',
     updated_at: now,
     sampling_interval_minutes: 15,
-    window_days: 30,
     active_channels: logins,
     collection: {
-      expected_channels: 2, resolved_channels: 2, sampled_channels: logins,
-      skipped_channels: [], complete: true, status_complete: true,
-      sampling_complete: true, coverage_complete: true
+      expected_channels: 2,
+      resolved_channels: 2,
+      status_complete: true,
+      coverage_complete: true,
+      sampled_channels: logins,
+      skipped_channels: []
     },
     channels
   };
 }
-
 async function openLiveChapter(page, live = false) {
-  await page.route('**/data.json*', route => route.fulfill({
+  await page.route('**/data-resumen.json*', route => route.fulfill({
     status: 200,
     contentType: 'application/json',
     body: JSON.stringify(activityFixture(live))

@@ -124,7 +124,9 @@ class ConversionNavigationContractTests(unittest.TestCase):
 
     def test_background_data_refresh_runs_only_on_relevant_chapters(self):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
-        self.assertIn("querySelector('#chapter-0.active, #chapter-2.active, #chapter-3.active, #chapter-10.active')", app)
+        self.assertIn("querySelector('#chapter-0.active, #chapter-10.active')", app)
+        self.assertIn("else if (document.querySelector('#chapter-2.active, #chapter-3.active')) loadInstituteStats();", app)
+        self.assertIn("loadHomeTwitchSummary()", app)
         self.assertIn("60 * 1000", app)
         self.assertIn("document.getElementById('chapter-2')?.classList.contains('active')", app)
 

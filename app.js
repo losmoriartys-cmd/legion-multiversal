@@ -948,8 +948,7 @@ async function openLiveDrawer(){
  wrap.hidden=false;wrap.classList.add('is-open');document.body.classList.add('live-drawer-open');
  if(message)message.textContent='Consultando el último estado público de los canales…';
  if(player)player.innerHTML='';
- await loadInstituteStats();
- const data=instituteStatsData||{};
+ const data=await loadHomeTwitchSummary()||{};
  const channels=(data.active_channels||Object.keys(data.channels||{})).map(login=>data.channels?.[login]).filter(Boolean);
  const updated=data.updated_at?new Date(data.updated_at):null,interval=Number(data.sampling_interval_minutes)||55;
  const age=updated?(Date.now()-updated.getTime())/60000:Infinity;
@@ -1199,6 +1198,47 @@ document.addEventListener('change',event=>{
  if(instituteStatsSnapshot)statsRenderChannelDirectory(instituteStatsSnapshot.channels,instituteStatsSnapshot.isFresh);
 });
 
+
+let homeTwitchSummary = null;
+let homeTwitchSummaryPromise = null;
+async function loadHomeTwitchSummary() {
+ if(homeTwitchSummaryPromise)return homeTwitchSummaryPromise;
+ homeTwitchSummaryPromise=(async()=>{
+  try{
+   const shared=window.LegionCreatorProfiles&&window.LegionCreatorProfiles.sharedJson;
+   let data;
+   if(shared)data=await shared('./data-resumen.json');
+   else{const response=await fetch('./data-resumen.json',{cache:'no-store'});if(!response.ok)throw new Error('No se pudo leer data-resumen.json ('+response.status+').');data=await response.json();}
+   if(!data||data.schema_version!==1||!Array.isArray(data.active_channels)||!data.channels)throw new Error('El resumen Twitch no cumple el contrato.');
+   homeTwitchSummary=data;
+   instituteStatsData=data;
+   const channels=data.active_channels.map(login=>data.channels[login]).filter(Boolean);
+   const updated=data.updated_at?new Date(data.updated_at):null,interval=Number(data.sampling_interval_minutes)||55;
+   const age=updated?(Date.now()-updated.getTime())/60000:Infinity;
+   const fresh=Boolean(updated&&!Number.isNaN(updated.getTime())&&age>=-5&&age<=Math.max(interval*2.5,120));
+   const live=channels.filter(channel=>channel.live);
+   const status=document.getElementById('home-live-status');
+   const stamp=document.getElementById('home-live-updated');
+   if(status)status.textContent=!fresh?'Estado temporalmente demorado':live.length?'En directo: '+live.map(channel=>channel.display_name||channel.login).join(', '):'No se detectan canales en directo en la última captura.';
+   if(stamp)stamp.textContent='Última captura: '+(updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString('es-AR'):'fecha no disponible')+' · '+channels.length+' canales Twitch consultados · cadencia objetivo '+interval+' min. No es una conexión en tiempo real.';
+   const follow=document.getElementById('home-follow-link');if(follow)follow.hidden=fresh&&live.length>0;
+   const liveNav=document.querySelector('.nav-btn-live[data-chapter="10"]');
+   if(liveNav){liveNav.classList.toggle('is-live',fresh&&live.length>0);liveNav.innerHTML='EN VIVO <span aria-hidden="true">'+(fresh&&live.length?'● '+live.length:'●')+'</span>';liveNav.setAttribute('aria-label',fresh&&live.length?live.length+' canal(es) detectado(s) en directo en la última captura':'Consultar estado de transmisiones; '+(fresh?'sin canales en directo en la última captura':'última captura demorada'));}
+   document.querySelectorAll('[data-act-live]').forEach(badge=>{
+    const nextSlot=!fresh&&window.LMSchedule?channels.map(channel=>window.LMSchedule.next(channel)).filter(Boolean).sort((a,b)=>a.date-b.date)[0]:null;
+    const label=fresh&&live.length?'● EN VIVO · '+live.length:(nextSlot&&nextSlot.date?'PRÓXIMO · '+window.LMSchedule.format(nextSlot.date):'');
+    badge.textContent=label;badge.hidden=!label;
+   });
+   return data;
+  }catch(error){
+   const status=document.getElementById('home-live-status');
+   if(status)status.textContent='No se pudo confirmar el estado de los canales. Los datos no se presentan como actuales.';
+   console.warn('Twitch summary unavailable:',error);
+   return null;
+  }finally{homeTwitchSummaryPromise=null;}
+ })();
+ return homeTwitchSummaryPromise;
+}
 
 async function loadInstituteStats(){
  const body=document.getElementById('stats-table-body'); if(!body)return;
@@ -2796,8 +2836,8 @@ function printHeroDossier(){
             const jobs = [];
             const add = (key, loader) => jobs.push(loadResourceOnce(key, loader));
 
-            // Inicio y central EN VIVO: solo necesitan el estado público resumido.
-            if ([0, 10].includes(Number(chapterNum))) add('institute-stats', loadInstituteStats);
+            // Inicio y central EN VIVO consumen el feed ligero; el historial se reserva para Estadísticas.
+            if ([0, 10].includes(Number(chapterNum))) add('twitch-summary', loadHomeTwitchSummary);
 
             // Roster, estadísticas y mapa comparten las fuentes de perfiles y métricas.
             if ([2, 3, 13].includes(Number(chapterNum))) {
@@ -2988,7 +3028,8 @@ function printHeroDossier(){
             if (hash.startsWith('#roster') || hash.startsWith('#expediente-')) loadChapterResources(2);
             if (initialChapter) recordLegionProgress('chapter', String(initialNumber));
             window.setInterval(() => {
-                if (document.querySelector('#chapter-0.active, #chapter-2.active, #chapter-3.active, #chapter-10.active')) loadInstituteStats();
+                if (document.querySelector('#chapter-0.active, #chapter-10.active')) loadHomeTwitchSummary();
+                else if (document.querySelector('#chapter-2.active, #chapter-3.active')) loadInstituteStats();
             }, 60 * 1000);
             window.setInterval(() => {
                 if (document.getElementById('chapter-3')?.classList.contains('active') || document.getElementById('chapter-2')?.classList.contains('active')) loadPlatformStatsData();

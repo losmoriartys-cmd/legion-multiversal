@@ -16,7 +16,8 @@ class CollaborationsRegistryContractTests(unittest.TestCase):
         self.assertIn("getJson('./data/games.json')", SCRIPT)
         self.assertIn("./styles.css?v=20261126-ficha-tabs-1", HTML)
         self.assertIn("getJson('./data/roster.json')", SCRIPT)
-        self.assertIn("getJson('./data.json')", SCRIPT)
+        self.assertIn("getJson('./data-resumen.json')", SCRIPT)
+        self.assertNotIn("getJson('./data.json')", SCRIPT)
         # Descarga compartida: una sola petición por archivo, con respaldo a fetch directo.
         self.assertIn("LegionCreatorProfiles.sharedJson", SCRIPT)
         self.assertIn("fetch(path, { cache: 'no-store' })", SCRIPT)
