@@ -245,11 +245,15 @@
       return found && typeof found.value === "number" ? found.value : null;
     };
     const fmt = (value, digits) => value === null ? "—" : value.toLocaleString("es-AR", { maximumFractionDigits: digits });
+    // Rol editorial indicado por Demian para quien no es canal de Twitch (pendiente de moverlo a data/roster.json).
+    const creatorLabels = { "pato-oratoris": "PROGRAMACIÓN Y FILOSOFÍA" };
     const badgesOf = (hero) => {
       const out = [];
       const login = String((list(hero.accounts)[0] || {}).login || hero.twitch || "").replace(/^.*\//, "").toLowerCase();
       const channel = Object.values(activityData.channels || {}).find((c) => String(c.login || "").toLowerCase() === login);
       if (channel && channel.broadcaster_type === "partner") out.push("TWITCH PARTNER");
+      else if (channel && channel.broadcaster_type === "affiliate") out.push("TWITCH AFILIADO");
+      if (creatorLabels[hero.id]) out.push(creatorLabels[hero.id]);
       const record = ((recordsData.channels || {})[hero.id] || {});
       const titles = list(record.collaborations).map((c) => String(c.title || ""));
       if (titles.some((t) => /lurkit/i.test(t))) out.push("LURKIT");
