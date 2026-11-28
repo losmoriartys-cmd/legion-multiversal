@@ -9,6 +9,8 @@ on:
       - 'scripts/build_twitch_summary.py'
       - 'schemas/twitch-summary.schema.json'
       - 'data-resumen.json'
+      - 'scripts/validate_data_contracts.py'
+      - 'tests/test_twitch_summary.py'
       - 'update_platform_stats.py'
       - 'update_clips.py'
       - 'scripts/build_creator_metrics.py'
@@ -67,6 +69,8 @@ jobs:
 
       - name: Generar resumen Twitch para portada
         run: python scripts/build_twitch_summary.py
+      - name: Validar resumen Twitch y su esquema
+        run: python -c "import json; from pathlib import Path; from jsonschema import Draft202012Validator, FormatChecker; d=json.loads(Path('data-resumen.json').read_text(encoding='utf-8')); s=json.loads(Path('schemas/twitch-summary.schema.json').read_text(encoding='utf-8')); Draft202012Validator(s, format_checker=FormatChecker()).validate(d); print('OK: data-resumen.json cumple el esquema.')"
 
       - name: Verificar muestras Twitch completas
         run: |
