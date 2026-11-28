@@ -241,7 +241,15 @@ async function compareElement(mainPage, candidatePage, testInfo, viewportName, s
       minSharedCaptureTop,
       'Baseline y candidato no comparten una coordenada de viewport que mantenga toda la superficie visible: ' + JSON.stringify(captureRanges)
     ).toBeLessThanOrEqual(maxSharedCaptureTop);
-    captureTop = Math.max(minSharedCaptureTop, Math.min(64, maxSharedCaptureTop));
+    const preferredCaptureTop = Math.max(minSharedCaptureTop, Math.min(64, maxSharedCaptureTop));
+    // Chromium expone scrollTop cuantizado a píxeles CSS enteros. Si el origen
+    // documental termina en una fracción (p. ej. .515625), pedir top=64 es
+    // inalcanzable: el elemento queda en 63.515625 aunque ambas páginas sean
+    // geométricamente idénticas. Conservamos la fase fraccionaria del baseline
+    // y elegimos el píxel entero de scroll más cercano; el candidato debe quedar
+    // dentro de la tolerancia geométrica existente, sin relajarla.
+    captureTop = captureRanges[0].documentTop -
+      Math.round(captureRanges[0].documentTop - preferredCaptureTop);
     await Promise.all([mainElement, candidateElement].map((element, index) =>
       element.evaluate((node, target) => {
         const scroller = document.scrollingElement || document.documentElement;
