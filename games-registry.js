@@ -300,7 +300,7 @@
       const results = await Promise.all([
         getJson('./data/games.json'),
         getJson('./data/roster.json'),
-        getJson('./data.json').catch(function () { return null; })
+        getJson('./data-resumen.json').catch(function () { return null; })
       ]);
       const registry = results[0];
       const roster = results[1];
