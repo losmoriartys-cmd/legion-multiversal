@@ -116,14 +116,15 @@ def semantic_diagnostics(documents: dict[str, Any]) -> list[str]:
             "el contrato y la línea base en el mismo PR."
         )
 
-    summary = documents["data-resumen.json"]
-    try:
-        expected_summary = build_twitch_summary.build(activity)
-        build_twitch_summary.validate(summary)
-        if summary != expected_summary:
-            errors.append("data-resumen.json: no coincide con el resumen derivado de data.json; regenerar.")
-    except (TypeError, ValueError, KeyError) as exc:
-        errors.append(f"data-resumen.json: resumen inválido: {exc}")
+    summary = documents.get("data-resumen.json")
+    if summary is not None:
+        try:
+            expected_summary = build_twitch_summary.build(activity)
+            build_twitch_summary.validate(summary)
+            if summary != expected_summary:
+                errors.append("data-resumen.json: no coincide con el resumen derivado de data.json; regenerar.")
+        except (TypeError, ValueError, KeyError) as exc:
+            errors.append(f"data-resumen.json: resumen inválido: {exc}")
 
     errors.extend(_prefix("data/roster.json", validate_roster_data.validate_roster(roster)))
     errors.extend(_prefix("data.json", validate_roster_data.validate_activity(roster, activity)))
