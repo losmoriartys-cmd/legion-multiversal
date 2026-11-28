@@ -48,6 +48,37 @@ function jsonMetricDelta(after, before, name) {
   };
 }
 
+function canonicalJson(value) {
+  if (Array.isArray(value)) return '[' + value.map(canonicalJson).join(',') + ']';
+  if (value && typeof value === 'object') {
+    return '{' + Object.keys(value).sort().map(key =>
+      JSON.stringify(key) + ':' + canonicalJson(value[key])
+    ).join(',') + '}';
+  }
+  return JSON.stringify(value);
+}
+
+function missingBaselineEntries(baselineData, candidateData, field) {
+  const missing = [];
+  for (const [channelName, baselineChannel] of Object.entries(baselineData.channels || {})) {
+    const candidateChannel = (candidateData.channels || {})[channelName];
+    const baselineEntries = Array.isArray(baselineChannel[field]) ? baselineChannel[field] : [];
+    const candidateEntries = Array.isArray(candidateChannel?.[field]) ? candidateChannel[field] : [];
+    const available = new Map();
+    for (const entry of candidateEntries) {
+      const signature = canonicalJson(entry);
+      available.set(signature, (available.get(signature) || 0) + 1);
+    }
+    for (const entry of baselineEntries) {
+      const signature = canonicalJson(entry);
+      const count = available.get(signature) || 0;
+      if (count === 0) missing.push({ channel: channelName, entry });
+      else available.set(signature, count - 1);
+    }
+  }
+  return missing;
+}
+
 async function openPage(browser, viewport, url, isCandidate) {
   const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4173', viewport, reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -175,7 +206,10 @@ for (const viewport of viewports) {
     expect(result.stats.candidate.snapshots).toBeGreaterThan(0);
     expect(result.stats.candidate.followerHistory).toBeGreaterThan(0);
     expect(result.stats.candidate.channels).toBe(result.stats.baseline.channels);
-    expect(result.stats.candidate.snapshots).toBe(result.stats.baseline.snapshots);
+    const missingSnapshots = missingBaselineEntries(baseline.initialBody, candidate.initialBody, 'snapshots');
+    expect(missingSnapshots, 'Todos los snapshots del baseline deben seguir presentes; se permiten snapshots nuevos').toEqual([]);
     expect(result.stats.candidate.followerHistory).toBe(result.stats.baseline.followerHistory);
+    const missingFollowerHistory = missingBaselineEntries(baseline.initialBody, candidate.initialBody, 'followers_history');
+    expect(missingFollowerHistory, 'El historial de seguidores del baseline debe conservarse íntegro').toEqual([]);
   });
 }
