@@ -1211,6 +1211,7 @@ async function loadHomeTwitchSummary() {
    else{const response=await fetch('./data-resumen.json',{cache:'no-store'});if(!response.ok)throw new Error('No se pudo leer data-resumen.json ('+response.status+').');data=await response.json();}
    if(!data||data.schema_version!==1||!Array.isArray(data.active_channels)||!data.channels)throw new Error('El resumen Twitch no cumple el contrato.');
    homeTwitchSummary=data;
+   instituteStatsData=data;
    const channels=data.active_channels.map(login=>data.channels[login]).filter(Boolean);
    const updated=data.updated_at?new Date(data.updated_at):null,interval=Number(data.sampling_interval_minutes)||55;
    const age=updated?(Date.now()-updated.getTime())/60000:Infinity;
