@@ -38,7 +38,6 @@ SCHEMA_MAP = {
     "twitchmetrics-data.json": ["twitchmetrics-data.schema.json"],
     "clips-data.json": ["clips-data.schema.json"],
     "data.json": ["twitch-activity.schema.json"],
-    "data-resumen.json": ["twitch-summary.schema.json"],
     "platform-stats.json": ["platform-stats.schema.json"],
     "creator-metrics.json": ["creator-metrics.schema.json"],
 }
