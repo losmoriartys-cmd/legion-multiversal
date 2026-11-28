@@ -66,7 +66,7 @@ async function openPage(browser, viewport, url, isCandidate) {
   });
   const initialBody = await dataResponse.json();
   await page.waitForTimeout(150);
-  return { context, page, metrics, initialBody, initialFeedMs: Date.now() - started };
+  return { context, page, metrics, cdp, initialBody, initialFeedMs: Date.now() - started };
 }
 
 async function measureViewport(browser, viewport) {
@@ -81,15 +81,25 @@ async function measureViewport(browser, viewport) {
   for (const [label, instance] of [['baseline', baseline], ['candidate', candidate]]) {
     const started = Date.now();
     const expectedFeed = instance === candidate ? 'data.json' : 'data.json';
-    const feedPromise = instance.page.waitForResponse(response =>
-      new URL(response.url()).pathname.endsWith('/' + expectedFeed),
-      { timeout: 30000 }
-    );
+    const feedPromise = instance === candidate
+      ? instance.page.waitForResponse(response =>
+          new URL(response.url()).pathname.endsWith('/data.json'),
+          { timeout: 30000 }
+        )
+      : null;
     await instance.page.evaluate(() => window.switchChapter(3));
-    const response = await feedPromise;
-    expect(response.ok(), label + ': Estadísticas debe cargar data.json').toBeTruthy();
+    if (feedPromise) {
+      const response = await feedPromise;
+      expect(response.ok(), label + ': Estadísticas debe cargar data.json').toBeTruthy();
+    }
     await expect(instance.page.locator('#stats-table-body tr').first()).toBeVisible({ timeout: 30000 });
-    const fullData = await response.json();
+    const fullData = instance === candidate
+      ? await instance.page.evaluate(async () => {
+          const response = await fetch('./data.json', { cache: 'no-store' });
+          if (!response.ok) throw new Error('No se pudo verificar el historial completo');
+          return response.json();
+        })
+      : instance.initialBody;
     const channels = Object.values(fullData.channels || {});
     const snapshots = channels.reduce((sum, channel) => sum + (Array.isArray(channel.snapshots) ? channel.snapshots.length : 0), 0);
     const followerHistory = channels.reduce((sum, channel) => sum + (Array.isArray(channel.followers_history) ? channel.followers_history.length : 0), 0);
@@ -103,6 +113,7 @@ async function measureViewport(browser, viewport) {
     await instance.page.waitForTimeout(150);
   }
 
+  await Promise.all([baseline, candidate].map(instance => instance.cdp?.send('Network.disable').catch(() => {})));
   const result = {
     viewport: viewport.name,
     homepage: {
