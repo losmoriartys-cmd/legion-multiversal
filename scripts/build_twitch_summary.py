@@ -84,7 +84,7 @@ def main() -> None:
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     summary = build(data)
     validate(summary)
-    TARGET.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    TARGET.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     source_bytes = SOURCE.stat().st_size
     target_bytes = TARGET.stat().st_size
     print(f"OK: resumen Twitch generado; {target_bytes} bytes vs {source_bytes} bytes históricos ({target_bytes/source_bytes:.1%}).")
