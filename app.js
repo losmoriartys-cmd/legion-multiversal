@@ -948,8 +948,7 @@ async function openLiveDrawer(){
  wrap.hidden=false;wrap.classList.add('is-open');document.body.classList.add('live-drawer-open');
  if(message)message.textContent='Consultando el último estado público de los canales…';
  if(player)player.innerHTML='';
- await loadInstituteStats();
- const data=instituteStatsData||{};
+ const data=await loadHomeTwitchSummary()||{};
  const channels=(data.active_channels||Object.keys(data.channels||{})).map(login=>data.channels?.[login]).filter(Boolean);
  const updated=data.updated_at?new Date(data.updated_at):null,interval=Number(data.sampling_interval_minutes)||55;
  const age=updated?(Date.now()-updated.getTime())/60000:Infinity;
@@ -1207,7 +1206,9 @@ async function loadHomeTwitchSummary() {
  homeTwitchSummaryPromise=(async()=>{
   try{
    const shared=window.LegionCreatorProfiles&&window.LegionCreatorProfiles.sharedJson;
-   const data=shared?await shared('./data-resumen.json'):(await fetch('./data-resumen.json',{cache:'no-store'})).json();
+   let data;
+   if(shared)data=await shared('./data-resumen.json');
+   else{const response=await fetch('./data-resumen.json',{cache:'no-store'});if(!response.ok)throw new Error('No se pudo leer data-resumen.json ('+response.status+').');data=await response.json();}
    if(!data||data.schema_version!==1||!Array.isArray(data.active_channels)||!data.channels)throw new Error('El resumen Twitch no cumple el contrato.');
    homeTwitchSummary=data;
    const channels=data.active_channels.map(login=>data.channels[login]).filter(Boolean);
