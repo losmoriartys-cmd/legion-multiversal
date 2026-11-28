@@ -28,6 +28,26 @@ async function instrument(page, context) {
   return { metrics, cdp };
 }
 
+function snapshotJsonMetrics(metrics) {
+  return Object.fromEntries(Object.entries(metrics.json).map(([name, value]) => [name, { ...value }]));
+}
+
+function jsonTotals(snapshot) {
+  return Object.values(snapshot).reduce((total, entry) => ({
+    requests: total.requests + entry.count,
+    encodedBytes: total.encodedBytes + entry.encodedBytes
+  }), { requests: 0, encodedBytes: 0 });
+}
+
+function jsonMetricDelta(after, before, name) {
+  const current = after[name] || { count: 0, encodedBytes: 0 };
+  const previous = before[name] || { count: 0, encodedBytes: 0 };
+  return {
+    requests: current.count - previous.count,
+    encodedBytes: current.encodedBytes - previous.encodedBytes
+  };
+}
+
 async function openPage(browser, viewport, url, isCandidate) {
   const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4173', viewport, reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -55,20 +75,23 @@ async function openPage(browser, viewport, url, isCandidate) {
   });
   const initialBody = await dataResponse.json();
   await page.waitForTimeout(150);
-  return { context, page, metrics, cdp, initialBody, initialFeedMs: Date.now() - started };
+  // Congelar la fase de carga inicial antes de abrir Estadísticas.
+  const homepageJson = snapshotJsonMetrics(metrics);
+  return { context, page, metrics, cdp, initialBody, homepageJson, initialFeedMs: Date.now() - started };
 }
 
 async function measureViewport(browser, viewport) {
   const baseline = await openPage(browser, viewport, baselineUrl, false);
   const candidate = await openPage(browser, viewport, '/', true);
 
-  expect(baseline.metrics.json['data.json']?.count || 0, 'El baseline debe solicitar el feed histórico en Portada').toBeGreaterThan(0);
-  expect(candidate.metrics.json['data.json']?.count || 0, 'Portada candidata no debe solicitar data.json').toBe(0);
-  expect(candidate.metrics.json['data-resumen.json']?.count || 0, 'Portada candidata debe solicitar data-resumen.json').toBeGreaterThan(0);
+  expect(baseline.homepageJson['data.json']?.count || 0, 'El baseline debe solicitar el feed histórico en Portada').toBeGreaterThan(0);
+  expect(candidate.homepageJson['data.json']?.count || 0, 'Portada candidata no debe solicitar data.json durante la carga fría').toBe(0);
+  expect(candidate.homepageJson['data-resumen.json']?.count || 0, 'Portada candidata debe solicitar data-resumen.json').toBeGreaterThan(0);
 
   const statsResults = {};
   for (const [label, instance] of [['baseline', baseline], ['candidate', candidate]]) {
     const started = Date.now();
+    const jsonBeforeStats = snapshotJsonMetrics(instance.metrics);
     const feedPromise = instance === candidate
       ? instance.page.waitForResponse(response =>
           new URL(response.url()).pathname.endsWith('/data.json'),
@@ -101,6 +124,13 @@ async function measureViewport(browser, viewport) {
       followerHistory
     };
     await instance.page.waitForTimeout(150);
+    const jsonAfterStats = snapshotJsonMetrics(instance.metrics);
+    const statsFeed = jsonMetricDelta(jsonAfterStats, jsonBeforeStats, 'data.json');
+    statsResults[label] = {
+      ...statsResults[label],
+      dataJsonRequests: statsFeed.requests,
+      dataJsonBytesEncoded: statsFeed.encodedBytes
+    };
   }
 
   await Promise.all([baseline, candidate].map(instance => instance.cdp?.send('Network.disable').catch(() => {})));
@@ -109,16 +139,20 @@ async function measureViewport(browser, viewport) {
     homepage: {
       baseline: {
         feed: 'data.json',
-        feedBytesEncoded: baseline.metrics.json['data.json']?.encodedBytes || 0,
-        feedRequests: baseline.metrics.json['data.json']?.count || 0,
+        feedBytesEncoded: baseline.homepageJson['data.json']?.encodedBytes || 0,
+        feedRequests: baseline.homepageJson['data.json']?.count || 0,
+        jsonRequests: jsonTotals(baseline.homepageJson).requests,
+        jsonBytesEncoded: jsonTotals(baseline.homepageJson).encodedBytes,
         initialFeedMs: baseline.initialFeedMs,
         ...baseline.metrics.navigation
       },
       candidate: {
         feed: 'data-resumen.json',
-        feedBytesEncoded: candidate.metrics.json['data-resumen.json']?.encodedBytes || 0,
-        feedRequests: candidate.metrics.json['data-resumen.json']?.count || 0,
-        forbiddenFullFeedRequests: candidate.metrics.json['data.json']?.count || 0,
+        feedBytesEncoded: candidate.homepageJson['data-resumen.json']?.encodedBytes || 0,
+        feedRequests: candidate.homepageJson['data-resumen.json']?.count || 0,
+        jsonRequests: jsonTotals(candidate.homepageJson).requests,
+        jsonBytesEncoded: jsonTotals(candidate.homepageJson).encodedBytes,
+        forbiddenFullFeedRequests: candidate.homepageJson['data.json']?.count || 0,
         initialFeedMs: candidate.initialFeedMs,
         ...candidate.metrics.navigation
       }
@@ -136,7 +170,12 @@ for (const viewport of viewports) {
     expect(baselineUrl, 'CI debe proporcionar MAIN_BASELINE_URL').toBeTruthy();
     const result = await measureViewport(browser, viewport);
     expect(result.homepage.candidate.forbiddenFullFeedRequests).toBe(0);
+    expect(result.stats.candidate.dataJsonRequests, 'Estadísticas debe solicitar el feed histórico al abrirse').toBeGreaterThan(0);
+    expect(result.stats.candidate.dataJsonBytesEncoded, 'La transferencia del historial debe medirse en Estadísticas').toBeGreaterThan(0);
     expect(result.stats.candidate.snapshots).toBeGreaterThan(0);
     expect(result.stats.candidate.followerHistory).toBeGreaterThan(0);
+    expect(result.stats.candidate.channels).toBe(result.stats.baseline.channels);
+    expect(result.stats.candidate.snapshots).toBe(result.stats.baseline.snapshots);
+    expect(result.stats.candidate.followerHistory).toBe(result.stats.baseline.followerHistory);
   });
 }
