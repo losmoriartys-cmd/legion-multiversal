@@ -189,7 +189,11 @@ async function measureViewport(browser, viewport) {
         ...candidate.metrics.navigation
       }
     },
-    stats: statsResults
+    stats: statsResults,
+    historyIntegrity: {
+      missingSnapshots: missingBaselineEntries(baseline.fullData, candidate.fullData, 'snapshots'),
+      missingFollowerHistory: missingBaselineEntries(baseline.fullData, candidate.fullData, 'followers_history')
+    }
   };
   console.log('STAGE_1_PERFORMANCE ' + JSON.stringify(result));
   await baseline.context.close();
@@ -207,10 +211,8 @@ for (const viewport of viewports) {
     expect(result.stats.candidate.snapshots).toBeGreaterThan(0);
     expect(result.stats.candidate.followerHistory).toBeGreaterThan(0);
     expect(result.stats.candidate.channels).toBe(result.stats.baseline.channels);
-    const missingSnapshots = missingBaselineEntries(baseline.fullData, candidate.fullData, 'snapshots');
-    expect(missingSnapshots, 'Todos los snapshots del baseline deben seguir presentes; se permiten snapshots nuevos').toEqual([]);
+    expect(result.historyIntegrity.missingSnapshots, 'Todos los snapshots del baseline deben seguir presentes; se permiten snapshots nuevos').toEqual([]);
     expect(result.stats.candidate.followerHistory).toBe(result.stats.baseline.followerHistory);
-    const missingFollowerHistory = missingBaselineEntries(baseline.fullData, candidate.fullData, 'followers_history');
-    expect(missingFollowerHistory, 'El historial de seguidores del baseline debe conservarse íntegro').toEqual([]);
+    expect(result.historyIntegrity.missingFollowerHistory, 'El historial de seguidores del baseline debe conservarse íntegro').toEqual([]);
   });
 }
