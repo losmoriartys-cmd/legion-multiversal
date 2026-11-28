@@ -119,6 +119,28 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(page.locator('.lm-act-two')).toBeVisible();
     await expect(page.locator('.lm-act-three')).toBeVisible();
     await expect(page.locator('#lm-roster-rail .lm-roster-card')).toHaveCount(8);
+    const rosterCards = page.locator('#lm-roster-rail .lm-roster-card');
+    const preservedCardFields = await rosterCards.evaluateAll(cards => cards.map(card => ({
+      id: card.dataset.creatorId || '',
+      identity: card.querySelector('.lm-roster-card-copy > small:nth-of-type(1)')?.textContent?.trim() || '',
+      platforms: card.querySelector('.lm-roster-card-copy > small:nth-of-type(2)')?.textContent?.trim() || ''
+    })));
+    expect(preservedCardFields).toHaveLength(8);
+    expect(preservedCardFields.every(card => card.id && card.identity && card.platforms)).toBe(true);
+
+    const twitchCard = page.locator('#lm-roster-rail .lm-roster-card[data-creator-id="moriartys"]');
+    await expect(twitchCard.locator('.lm-roster-card-copy > small').nth(0)).toHaveText('PROYECTO COMPARTIDO');
+    await expect(twitchCard.locator('.lm-roster-card-copy > small').nth(1)).toHaveText('TWITCH');
+    await expect(twitchCard.locator('.lm-roster-data')).toContainText('SEGUIDORES');
+    await expect(twitchCard.locator('.lm-roster-data')).toContainText('PROM. MUEST.');
+    expect(await twitchCard.evaluate(node => getComputedStyle(node).getPropertyValue('--creator-color').trim())).toBe('#4da3ff');
+
+    const youtubeCard = page.locator('#lm-roster-rail .lm-roster-card[data-creator-id="pato-oratoris"]');
+    await expect(youtubeCard.locator('.lm-roster-card-copy > small').nth(0)).toHaveText('EXPEDIENTE INDIVIDUAL');
+    await expect(youtubeCard.locator('.lm-roster-card-copy > small').nth(1)).toHaveText('YOUTUBE');
+    await expect(youtubeCard.locator('.lm-roster-data')).toContainText('SUSCRIPTORES');
+    await expect(youtubeCard.locator('.lm-roster-data')).toContainText('VISTAS');
+    await expect(youtubeCard.locator('.lm-roster-data')).not.toContainText('SEGUIDORES');
     await expect(page.locator('#lm-session-log .lm-log-card')).toHaveCount(3);
 
     const portraitRail = page.locator('#lm-roster-rail');
