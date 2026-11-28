@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const baselineUrl = process.env.MAIN_BASELINE_URL;
+const baselineUrl = process.env.PERFORMANCE_BASELINE_URL;
 const viewports = [
   { name: 'desktop', width: 1280, height: 900 },
   { name: 'mobile', width: 390, height: 844 }
