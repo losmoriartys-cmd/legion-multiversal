@@ -15,6 +15,7 @@ from jsonschema import Draft202012Validator, FormatChecker  # noqa: E402
 
 import validate_clips_data  # noqa: E402
 import validate_creator_metrics  # noqa: E402
+import build_twitch_summary  # noqa: E402
 import validate_creator_records  # noqa: E402
 import validate_games_registry  # noqa: E402
 import validate_roster_data  # noqa: E402
@@ -37,6 +38,7 @@ SCHEMA_MAP = {
     "twitchmetrics-data.json": ["twitchmetrics-data.schema.json"],
     "clips-data.json": ["clips-data.schema.json"],
     "data.json": ["twitch-activity.schema.json"],
+    "data-resumen.json": ["twitch-summary.schema.json"],
     "platform-stats.json": ["platform-stats.schema.json"],
     "creator-metrics.json": ["creator-metrics.schema.json"],
 }
@@ -114,6 +116,15 @@ def semantic_diagnostics(documents: dict[str, Any]) -> list[str]:
             f"faltan={missing}, nuevos={extra}. Una modificación de roster exige revisar "
             "el contrato y la línea base en el mismo PR."
         )
+
+    summary = documents["data-resumen.json"]
+    try:
+        expected_summary = build_twitch_summary.build(activity)
+        build_twitch_summary.validate(summary)
+        if summary != expected_summary:
+            errors.append("data-resumen.json: no coincide con el resumen derivado de data.json; regenerar.")
+    except (TypeError, ValueError, KeyError) as exc:
+        errors.append(f"data-resumen.json: resumen inválido: {exc}")
 
     errors.extend(_prefix("data/roster.json", validate_roster_data.validate_roster(roster)))
     errors.extend(_prefix("data.json", validate_roster_data.validate_activity(roster, activity)))
