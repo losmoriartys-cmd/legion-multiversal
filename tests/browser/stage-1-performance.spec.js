@@ -60,17 +60,26 @@ function canonicalJson(value) {
 
 function missingBaselineEntries(baselineData, candidateData, field) {
   const missing = [];
+  const signatureOf = (entry) => {
+    // followers_history stores one daily value; captured_at is refresh metadata
+    // and may change when the same day's sample is collected again.
+    if (field === 'followers_history' && entry && typeof entry === 'object') {
+      const { captured_at, ...dailyValue } = entry;
+      return canonicalJson(dailyValue);
+    }
+    return canonicalJson(entry);
+  };
   for (const [channelName, baselineChannel] of Object.entries(baselineData.channels || {})) {
     const candidateChannel = (candidateData.channels || {})[channelName];
     const baselineEntries = Array.isArray(baselineChannel[field]) ? baselineChannel[field] : [];
     const candidateEntries = Array.isArray(candidateChannel?.[field]) ? candidateChannel[field] : [];
     const available = new Map();
     for (const entry of candidateEntries) {
-      const signature = canonicalJson(entry);
+      const signature = signatureOf(entry);
       available.set(signature, (available.get(signature) || 0) + 1);
     }
     for (const entry of baselineEntries) {
-      const signature = canonicalJson(entry);
+      const signature = signatureOf(entry);
       const count = available.get(signature) || 0;
       if (count === 0) missing.push({ channel: channelName, entry });
       else available.set(signature, count - 1);
