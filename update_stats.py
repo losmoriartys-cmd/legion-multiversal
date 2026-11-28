@@ -416,6 +416,7 @@ def main():
             "display_name": user.get("display_name", login),
             "description": user.get("description", ""),
             "profile_image_url": user.get("profile_image_url"),
+            "broadcaster_type": user.get("broadcaster_type") or "",
             "twitch_url": "https://twitch.tv/" + login,
             "followers_total": followers_total,
             "followers_captured_at": followers_captured_at,

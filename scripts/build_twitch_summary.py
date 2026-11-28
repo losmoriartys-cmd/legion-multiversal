@@ -22,6 +22,7 @@ def build(data: dict) -> dict:
             "login": channel.get("login"),
             "display_name": channel.get("display_name"),
             "profile_image_url": channel.get("profile_image_url"),
+            "broadcaster_type": channel.get("broadcaster_type") or "",
             "twitch_url": channel.get("twitch_url"),
             "followers_total": channel.get("followers_total"),
             "followers_captured_at": channel.get("followers_captured_at"),

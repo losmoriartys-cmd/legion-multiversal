@@ -61,7 +61,7 @@
     "#chapter-0 .lm-subheading p{color:#96aabd;font-size:.76rem}",
     "#chapter-0 .lm-roster-rail{display:grid;grid-auto-columns:minmax(112px,1fr);grid-auto-flow:column;gap:9px;overflow-x:auto;padding:3px 2px 12px;scroll-snap-type:x mandatory;scrollbar-color:#597b9b #ffffff0d}",
     "#chapter-0 .lm-roster-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;scroll-snap-align:start;border:1px solid color-mix(in srgb,var(--creator-color,#6bd4e8) 55%,transparent);border-bottom:4px solid var(--creator-color,#6bd4e8);background:linear-gradient(160deg,#182539,#090e1a);color:#f4f7fb;text-decoration:none}",
-    "#chapter-0 .lm-roster-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 24%;background:#0b1321}",
+    "#chapter-0 .lm-roster-media{position:relative;display:block}#chapter-0 .lm-roster-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 24%;background:#0b1321;filter:grayscale(1) contrast(1.05);transition:filter .25s ease}#chapter-0 .lm-roster-card:hover img,#chapter-0 .lm-roster-card:focus-visible img,#chapter-0 .lm-roster-card:active img{filter:none}#chapter-0 .lm-roster-badges{position:absolute;z-index:1;top:6px;left:6px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}#chapter-0 .lm-roster-badge{padding:2px 6px;background:#080d18e6;border:1px solid #7C8DA8;color:#dfe6f2;font:700 .5rem Special Elite,monospace;letter-spacing:.08em}#chapter-0 .lm-roster-data{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid #7C8DA84d;padding-top:6px}#chapter-0 .lm-roster-data small{display:block;color:#8e9bb0;font-size:.48rem;letter-spacing:.08em}#chapter-0 .lm-roster-data b{color:#fff;font:700 .95rem Roboto Condensed,Arial,sans-serif}@media (prefers-reduced-motion:reduce){#chapter-0 .lm-roster-card img{transition:none}}",
     "#chapter-0 .lm-roster-card-copy{display:grid;gap:4px;padding:9px 8px 10px}",
     "#chapter-0 .lm-roster-card strong{color:#f6f7fb;font:1.02rem Bangers,cursive;letter-spacing:.03em;line-height:1.1}",
     "#chapter-0 .lm-roster-card small{color:#aebed1;font-size:.6rem;font-weight:800;letter-spacing:.06em;line-height:1.3}",
@@ -213,8 +213,9 @@
     loadJson("./data/creator-colors.json"),
     loadJson("./data/games.json"),
     loadJson("./creator-metrics.json"),
-    loadJson("./data-resumen.json")
-  ]).then(([rosterData, colorData, gamesData, metricData, activityData]) => {
+    loadJson("./data-resumen.json"),
+    loadJson("./data/creator-records.json").catch(() => ({ channels: {} }))
+  ]).then(([rosterData, colorData, gamesData, metricData, activityData, recordsData]) => {
     const heroes = list(rosterData.heroes);
     const games = list(gamesData.juegos);
     const sessions = games.flatMap((game) => list(game.sesiones).map((session) => ({ game, session })));
@@ -238,18 +239,36 @@
 
     const colorMap = colorData.creators || {};
     const rail = $("#lm-roster-rail", editorial);
+    const metricOf = (id, suffix) => {
+      const creator = (metricData.creators || {})[id] || {};
+      const found = list(creator.metrics).find((m) => String(m.metric_id || "").endsWith(":" + suffix));
+      return found && typeof found.value === "number" ? found.value : null;
+    };
+    const fmt = (value, digits) => value === null ? "—" : value.toLocaleString("es-AR", { maximumFractionDigits: digits });
+    const badgesOf = (hero) => {
+      const out = [];
+      const login = String((list(hero.accounts)[0] || {}).login || hero.twitch || "").replace(/^.*\//, "").toLowerCase();
+      const channel = Object.values(activityData.channels || {}).find((c) => String(c.login || "").toLowerCase() === login);
+      if (channel && channel.broadcaster_type === "partner") out.push("TWITCH PARTNER");
+      const record = ((recordsData.channels || {})[hero.id] || {});
+      const titles = list(record.collaborations).map((c) => String(c.title || ""));
+      if (titles.some((t) => /lurkit/i.test(t))) out.push("LURKIT");
+      if (titles.some((t) => /keymailer/i.test(t))) out.push("KEYMAILER");
+      return out;
+    };
     const cards = heroes.map((hero) => {
-      const identity = hero.identity_scope === "shared_project" ? "PROYECTO COMPARTIDO" : "EXPEDIENTE INDIVIDUAL";
-      const platforms = list(hero.platforms).map((platform) => platform.toUpperCase()).join(" · ") || "PLATAFORMA NO REGISTRADA";
       const color = colorMap[hero.id] || {};
       const slug = hero.slug || hero.id;
+      const name = esc(hero.display_name || hero.name);
+      const badges = badgesOf(hero).map((label) => '<span class="lm-roster-badge">' + label + '</span>').join("");
       return '<a class="lm-roster-card" href="#roster/' + encodeURIComponent(slug) +
         '" style="--creator-color:' + esc(color.color || "#6bd4e8") +
-        '" aria-label="Abrir expediente de ' + esc(hero.display_name || hero.name) + '">' +
-        '<img src="' + esc(hero.portrait) + '" alt="Retrato oficial de ' + esc(hero.display_name || hero.name) +
-        '" loading="lazy" decoding="async"><span class="lm-roster-card-copy"><strong>' +
-        esc(hero.display_name || hero.name) + '</strong><small>' + identity + '</small><small>' +
-        esc(platforms) + '</small></span></a>';
+        '" aria-label="Abrir expediente de ' + name + '">' +
+        '<span class="lm-roster-media"><span class="lm-roster-badges">' + badges + '</span>' + '<img src="' + esc(hero.portrait) + '" alt="Retrato oficial de ' + name +
+        '" loading="lazy" decoding="async"></span><span class="lm-roster-card-copy"><strong>' + name +
+        '</strong><span class="lm-roster-data"><span><small>SEGUIDORES</small><b>' + fmt(metricOf(hero.id, "followers_total"), 0) +
+        '</b></span><span><small>PROMEDIO</small><b>' + fmt(metricOf(hero.id, "average_viewers_sampled"), 1) +
+        '</b></span></span></span></a>';
     });
     rail.innerHTML = cards.join("");
 
