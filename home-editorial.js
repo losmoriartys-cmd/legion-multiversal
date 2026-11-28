@@ -233,7 +233,13 @@
     $('[data-indicator-updated]', editorial).textContent = latest
       ? "Última actualización de fuentes: " + latest.toLocaleString("es-AR", {
           day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",
-          t    const metricOf = (id, suffix) => {
+          timeZone:"America/Argentina/Buenos_Aires"
+        }) + " · Métricas públicas y catálogo; no equivale a analítica privada."
+      : "Actualización de fuentes: no disponible en esta captura.";
+
+    const colorMap = colorData.creators || {};
+    const rail = $("#lm-roster-rail", editorial);
+    const metricOf = (id, suffix) => {
       const creator = (metricData.creators || {})[id] || {};
       const found = list(creator.metrics).find((m) => String(m.metric_id || "").endsWith(":" + suffix));
       return found && typeof found.value === "number" ? found.value : null;
@@ -282,10 +288,6 @@
         '" loading="lazy" decoding="async"></span><span class="lm-roster-card-copy"><strong>' + name +
         '</strong><small>' + identity + '</small><small>' + esc(platforms) + '</small>' +
         (metricMarkup ? '<span class="lm-roster-data">' + metricMarkup + '</span>' : '') + '</span></a>';
-    });
-    '</strong><span class="lm-roster-data"><span><small>SEGUIDORES</small><b>' + fmt(metricOf(hero.id, "followers_total"), 0) +
-        '</b></span><span><small>PROMEDIO</small><b>' + fmt(metricOf(hero.id, "average_viewers_sampled"), 1) +
-        '</b></span></span></span></a>';
     });
     rail.innerHTML = cards.join("");
 
