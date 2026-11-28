@@ -52,12 +52,11 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - name: Preparar baseline visual exacto desde main
-        id: main-preview
-        if: github.event_name == 'pull_request'
+      - name: Preparar baseline histórico inmutable anterior a Etapa 1
         run: |
-          MAIN_SHA="$(git rev-parse origin/main)"
-          git worktree add --detach /tmp/main-baseline "$MAIN_SHA"
+          BASELINE_SHA="f9ac2ab999b6427bb5d14704d6ad3199a380765f"
+          git cat-file -e "${BASELINE_SHA}^{commit}"
+          git worktree add --detach /tmp/main-baseline "$BASELINE_SHA"
           nohup python -m http.server 4174 --bind 127.0.0.1 --directory /tmp/main-baseline > /tmp/main-baseline.log 2>&1 &
           for attempt in $(seq 1 30); do
             if curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then
@@ -66,8 +65,7 @@ jobs:
             sleep 1
           done
           curl --fail --silent http://127.0.0.1:4174/ > /dev/null
-          echo "url=http://127.0.0.1:4174/" >> "$GITHUB_OUTPUT"
-          echo "Baseline visual exacto de main: $MAIN_SHA"
+          echo "Baseline de rendimiento fijado al SHA anterior a Etapa 1: $BASELINE_SHA"
       - name: Comprobar sintaxis JavaScript
         run: |
           node --check app.js
@@ -210,7 +208,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Probar expedientes, Bitácora, cuatro pestañas, responsive e historial
         env:
-          MAIN_BASELINE_URL: ${{ steps.main-preview.outputs.url || 'http://127.0.0.1:4173/' }}
+          MAIN_BASELINE_URL: http://127.0.0.1:4174/
         run: npm run test:e2e
       - name: Publicar capturas de revisión visual de Playwright
         if: always()
