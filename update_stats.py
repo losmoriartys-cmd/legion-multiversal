@@ -49,7 +49,21 @@ def request_json(url, headers=None, data=None):
             with urllib.request.urlopen(req, timeout=30) as response:
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            if exc.code in {400, 401, 403} or exc.code not in retryable or attempt == 2:
+            if exc.code == 403:
+                endpoint = urllib.parse.urlsplit(req.full_url)
+                try:
+                    detail = exc.read(512).decode("utf-8", errors="replace").strip()
+                except Exception:
+                    detail = ""
+                detail = " ".join(detail.split())[:240]
+                raise RuntimeError(
+                    "Twitch respondió HTTP 403 en {}{}{}".format(
+                        endpoint.netloc,
+                        endpoint.path,
+                        ": " + detail if detail else ""
+                    )
+                ) from exc
+            if exc.code in {400, 401} or exc.code not in retryable or attempt == 2:
                 raise
             retry_after = exc.headers.get("Retry-After")
             delay = delays[attempt]

@@ -36,6 +36,14 @@ class HttpRetryContractTests(unittest.TestCase):
         call.assert_called_once()
         sleep.assert_not_called()
 
+    def test_twitch_403_reports_endpoint_without_retrying(self):
+        with patch.object(update_stats.urllib.request, "urlopen", side_effect=http_error(403)) as call:
+            with patch.object(update_stats.time, "sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, r"HTTP 403 en example\.test/api"):
+                    update_stats.request_json("https://example.test/api")
+        call.assert_called_once()
+        sleep.assert_not_called()
+
     def test_retry_after_is_capped_at_thirty_seconds(self):
         headers = Message()
         headers["Retry-After"] = "120"
