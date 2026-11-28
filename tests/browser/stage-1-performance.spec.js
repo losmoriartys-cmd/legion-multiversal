@@ -76,13 +76,20 @@ async function measureViewport(browser, viewport) {
         )
       : null;
     await instance.page.evaluate(() => window.switchChapter(3));
+    const chapter = instance.page.locator('#chapter-3');
+    await expect(chapter).toHaveClass(/active/);
+    await expect(chapter.locator('#stats-twitch-comparison .stats-comparison-row').first()).toBeVisible({ timeout: 30000 });
+    await expect(chapter.locator('#stats-game-performance .game-performance-table tbody tr').first()).toBeVisible({ timeout: 30000 });
     let fullData = instance.initialBody;
     if (feedPromise) {
       const response = await feedPromise;
       expect(response.ok(), label + ': Estadísticas debe cargar data.json').toBeTruthy();
       fullData = await response.json();
     }
-    await expect(instance.page.locator('#stats-table-body tr').first()).toBeVisible({ timeout: 30000 });
+    const technicalDetails = chapter.locator('details.stats-methodology').filter({ hasText: 'Ver detalle técnico por canal' });
+    await expect(technicalDetails).toHaveCount(1);
+    await technicalDetails.evaluate(element => { element.open = true; });
+    await expect(chapter.locator('#stats-table-body tr').first()).toBeVisible({ timeout: 15000 });
     const channels = Object.values(fullData.channels || {});
     const snapshots = channels.reduce((sum, channel) => sum + (Array.isArray(channel.snapshots) ? channel.snapshots.length : 0), 0);
     const followerHistory = channels.reduce((sum, channel) => sum + (Array.isArray(channel.followers_history) ? channel.followers_history.length : 0), 0);
