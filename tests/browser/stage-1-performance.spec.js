@@ -31,7 +31,7 @@ async function instrument(page, context) {
 async function openPage(browser, viewport, url, isCandidate) {
   const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4173', viewport, reducedMotion: 'reduce' });
   const page = await context.newPage();
-  const { metrics } = await instrument(page, context);
+  const { metrics, cdp } = await instrument(page, context);
 
   const started = Date.now();
   const responsePromise = page.waitForResponse(response =>
