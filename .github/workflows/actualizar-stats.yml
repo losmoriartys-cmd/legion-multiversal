@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - 'update_stats.py'
+      - 'scripts/build_twitch_summary.py'
+      - 'schemas/twitch-summary.schema.json'
+      - 'data-resumen.json'
       - 'update_platform_stats.py'
       - 'update_clips.py'
       - 'scripts/build_creator_metrics.py'
@@ -62,6 +65,9 @@ jobs:
           TWITCH_FOLLOWERS_TOKEN_KEY: ${{ secrets.TWITCH_FOLLOWERS_TOKEN_KEY }}
         run: python update_stats.py
 
+      - name: Generar resumen Twitch para portada
+        run: python scripts/build_twitch_summary.py
+
       - name: Verificar muestras Twitch completas
         run: |
           python -c "import json; from pathlib import Path; d=json.loads(Path('data.json').read_text(encoding='utf-8')); e=set(d.get('active_channels', [])); c=d.get('collection', {}); covered=set(c.get('sampled_channels', [])) | set(c.get('skipped_channels', [])); missing=[x for x in e if x not in d.get('channels', {}) or not d['channels'][x].get('last_status_at') or not d['channels'][x].get('updated_at')]; assert c.get('status_complete') and c.get('coverage_complete') and covered == e and not missing and d.get('updated_at'), 'Consulta Twitch incompleta o sin estado válido: ' + ', '.join(missing); assert c.get('complete') == c.get('sampling_complete'), 'Estado complete inconsistente'; print('Verificación OK: {} estados Helix; {} snapshots nuevos; {} canales omitidos por ventana de 45 minutos.'.format(len(e), len(c.get('sampled_channels', [])), len(c.get('skipped_channels', []))))"
@@ -102,6 +108,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json platform-stats.json clips-data.json creator-metrics.json
+          git add data-resumen.json
           if [ -f twitch-followers-refresh-token.enc ]; then
             git add twitch-followers-refresh-token.enc
           fi
