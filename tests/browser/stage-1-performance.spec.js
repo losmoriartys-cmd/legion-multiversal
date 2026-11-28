@@ -80,7 +80,6 @@ async function measureViewport(browser, viewport) {
   const statsResults = {};
   for (const [label, instance] of [['baseline', baseline], ['candidate', candidate]]) {
     const started = Date.now();
-    const expectedFeed = instance === candidate ? 'data.json' : 'data.json';
     const feedPromise = instance === candidate
       ? instance.page.waitForResponse(response =>
           new URL(response.url()).pathname.endsWith('/data.json'),
@@ -88,18 +87,13 @@ async function measureViewport(browser, viewport) {
         )
       : null;
     await instance.page.evaluate(() => window.switchChapter(3));
+    let fullData = instance.initialBody;
     if (feedPromise) {
       const response = await feedPromise;
       expect(response.ok(), label + ': Estadísticas debe cargar data.json').toBeTruthy();
+      fullData = await response.json();
     }
     await expect(instance.page.locator('#stats-table-body tr').first()).toBeVisible({ timeout: 30000 });
-    const fullData = instance === candidate
-      ? await instance.page.evaluate(async () => {
-          const response = await fetch('./data.json', { cache: 'no-store' });
-          if (!response.ok) throw new Error('No se pudo verificar el historial completo');
-          return response.json();
-        })
-      : instance.initialBody;
     const channels = Object.values(fullData.channels || {});
     const snapshots = channels.reduce((sum, channel) => sum + (Array.isArray(channel.snapshots) ? channel.snapshots.length : 0), 0);
     const followerHistory = channels.reduce((sum, channel) => sum + (Array.isArray(channel.followers_history) ? channel.followers_history.length : 0), 0);
