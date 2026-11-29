@@ -2192,3 +2192,216 @@ table tbody tr:hover { background:rgba(102,223,243,.055); }
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+
+/* BASE44 · ajuste final basado en capturas Playwright.
+   Se eliminan los restos de navy y dorado heredados en componentes reales,
+   sin tocar los ocho acentos canónicos ni los colores de datos por creador. */
+
+/* ROSTER · superficies del selector y ficha en negro editorial. */
+#chapter-2 .roster-selector-panel,
+#chapter-2 .roster-selector-comparator,
+#chapter-2 .roster-selector-surprise {
+  background:#101010!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.16)!important;
+  box-shadow:none!important;
+}
+#chapter-2 .roster-selector-progress-track,
+#chapter-2 .roster-selector-comparator {
+  background-color:#191919!important;
+}
+#chapter-2 .roster-selector-tile {
+  background:#101010!important;
+  color:#f4f4f4!important;
+}
+
+/* ESTADÍSTICAS · las tablas, semanas y carriles dejan de heredar navy. */
+#chapter-3 .impact-live-board,
+#chapter-3 .impact-highlights,
+#chapter-3 .impact-highlight-copy,
+#chapter-3 .impact-game-list,
+#chapter-3 .stats-comparison-section,
+#chapter-3 .stats-twitch-comparison,
+#chapter-3 .stats-games-section,
+#chapter-3 .stats-evolution-section,
+#chapter-3 .stats-week-section,
+#chapter-3 .stats-game-performance,
+#chapter-3 .stats-week-grid {
+  background:#101010!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-3 .stats-week-cell,
+#chapter-3 .stats-game-performance .stats-table tr,
+#chapter-3 .stats-table th,
+#chapter-3 .stats-table td {
+  background:#171717!important;
+  color:#dbe1e6!important;
+  border-color:rgba(255,255,255,.13)!important;
+}
+#chapter-3 .stats-week-cell.is-declared {
+  background:rgba(102,223,243,.12)!important;
+  border-color:rgba(102,223,243,.48)!important;
+}
+#chapter-3 .stats-week-cell.is-variable {
+  background:rgba(168,191,255,.10)!important;
+  border-color:rgba(168,191,255,.38)!important;
+}
+#chapter-3 .stats-comparison-track {
+  background:#242424!important;
+}
+
+/* COMUNIDAD · quitar tintes violeta/azules de los bloques de lectura. */
+#chapter-9 .belonging-growth,
+#chapter-9 .belonging-path-featured,
+#chapter-9 .belonging-principles-grid article,
+#chapter-9 .belonging-community-principles,
+#chapter-9 .belonging-community-archive,
+#chapter-9 .belonging-bottom {
+  background:#101010!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-9 .belonging-hero-copy h2 span {
+  background:none!important;
+  background-image:none!important;
+  color:#66dff3!important;
+  -webkit-text-fill-color:#66dff3!important;
+}
+
+/* ALIANZAS · negro neutro para las fichas, sin tocar acentos de creador. */
+#chapter-8 .alliance-intro,
+#chapter-8 .alliance-section,
+#chapter-8 .alliance-paths,
+#chapter-8 .alliance-models,
+#chapter-8 .alliance-transparency {
+  background:#101010!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.15)!important;
+}
+#chapter-8 .alliance-path-card,
+#chapter-8 .alliance-credential,
+#chapter-8 .alliance-person-card,
+#chapter-8 .alliance-platform-card,
+#chapter-8 .alliance-market-benchmark,
+#chapter-8 .alliance-market-stat,
+#chapter-8 .alliance-format-card,
+#chapter-8 .alliance-model-card,
+#chapter-8 .alliance-case-card {
+  background:#111!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+/* EN VIVO · la interfaz del reproductor y la cola comparten el lienzo negro. */
+#chapter-10 .lp-status,
+#chapter-10 .lp-screen.is-empty,
+#chapter-10 .lp-queue,
+#chapter-10 .lp-q,
+#chapter-10 .lp-q.is-current,
+#chapter-10 .lp-card.is-dark,
+#chapter-10 .lp-when,
+#chapter-10 .lp-btn.is-ghost {
+  color:#eef2f5!important;
+  background:#101010!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.17)!important;
+  box-shadow:none!important;
+}
+#chapter-10 .lp-q.is-current {
+  border-color:#66dff3!important;
+  box-shadow:inset 3px 0 #66dff3!important;
+}
+#chapter-10 .lp-screen-shade { background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 40%,rgba(0,0,0,.92))!important; }
+
+/* EXPEDIENTES + ARSENAL · chips y botones heredados de oro pasan a cian. */
+#chapter-12 .collab-principles article,
+#chapter-12 .collab-next,
+#chapter-12 .collab-contact,
+#chapter-12 .collab-registry,
+#chapter-12 .collab-log-section,
+#chapter-12 .collab-catalog,
+#chapter-12 .arsenal-registry,
+#chapter-12 .arsenal-play-guide,
+#chapter-12 .arsenal-checklist {
+  background:#101010!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-12 .collab-session-card,
+#chapter-12 .collab-log-card,
+#chapter-12 .arsenal-registry-card,
+#chapter-12 .arsenal-card,
+#chapter-12 .arsenal-registry-summary article,
+#chapter-12 .collab-registry-summary article,
+#chapter-12 .collab-poster {
+  background:#111!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-12 .collab-poster-top .collab-bit-id,
+#chapter-12 .collab-game-cover>span,
+#chapter-12 .arsenal-registry-cover>span,
+#chapter-12 .collab-ficha>summary,
+#chapter-12 .collab-session-actions a,
+#chapter-12 .collab-contact a,
+#chapter-12 .arsenal-registry-links a,
+#chapter-12 .arsenal-store-link,
+#chapter-12 .arsenal-bit-link,
+#chapter-12 .arsenal-player-source,
+#chapter-12 .arsenal-roulette-panel>button,
+#chapter-12 .arsenal-roulette-result button,
+#chapter-12 .arsenal-quick-picks button[aria-pressed="true"],
+#chapter-12 .collab-registry-empty button,
+#chapter-12 .collab-tablist [role="tab"][aria-selected="true"] {
+  color:#071014!important;
+  background:#66dff3!important;
+  background-image:none!important;
+  border-color:#66dff3!important;
+  box-shadow:none!important;
+}
+#chapter-12 .collab-poster-top .collab-session-date,
+#chapter-12 .collab-game-meta-item,
+#chapter-12 .collab-participant,
+#chapter-12 .collab-category-chip,
+#chapter-12 .arsenal-category-chip,
+#chapter-12 .arsenal-registry-toolbar button {
+  color:#dbe2e7!important;
+  background:#191919!important;
+  border-color:rgba(255,255,255,.15)!important;
+}
+#chapter-12 .collab-bit-id,
+#chapter-12 .collab-kicker,
+#chapter-12 .arsenal-registry-card .premium-kicker {
+  color:#66dff3!important;
+}
+#chapter-12 .collab-contact a:hover,
+#chapter-12 .collab-session-actions a:hover,
+#chapter-12 .arsenal-registry-links a:hover {
+  color:#071014!important;
+  background:#a5efff!important;
+  border-color:#a5efff!important;
+}
+
+/* MAPA MULTIVERSAL · nodos y misiones sin fondos azul marino. */
+#chapter-13 .multiverse-map-canvas,
+#chapter-13 .multiverse-node,
+#chapter-13 .multiverse-core,
+#chapter-13 .community-missions,
+#chapter-13 .community-achievements,
+#chapter-13 .community-progress-note {
+  background:#101010!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-13 .multiverse-node:focus-visible,
+#chapter-13 .multiverse-node.is-active {
+  border-color:#66dff3!important;
+  box-shadow:0 0 0 1px #66dff3!important;
+}
