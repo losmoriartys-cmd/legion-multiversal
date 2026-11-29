@@ -221,7 +221,7 @@
 
     home.replaceChildren();
     const hero = document.createElement("section");
-    hero.className = "lm-home-hero";
+    hero.className = "lm-home-hero executive-hero";
     hero.innerHTML =
       '<div class="lm-home-copy executive-hero-copy">' +
         '<span class="lm-eyebrow">MEDIA KIT 2026 · GAMING · CULTURA POP</span>' +
@@ -270,7 +270,7 @@
       '<section class="lm-home-act-overview">' +
         '<div class="lm-section-head"><div><small>02 / EL RECORRIDO</small><h3>UNA LEGIÓN. TRES ACTOS.</h3></div><p>Una historia compartida, experiencias documentadas y oportunidades para crear algo en conjunto.</p></div>' +
         '<div class="lm-home-acts-grid">' +
-          '<article class="lm-home-act lm-act-one"><small>ACTO I · LA LEGIÓN</small><h4>Quiénes somos</h4><p>De dónde venimos, qué nos une y quiénes forman parte del equipo.</p><nav aria-label="Identidad"><button type="button" data-go="1">ORIGEN ↗</button><button type="button" data-go="11">VALORES ↗</button><button type="button" data-go="2">ROSTER ↗</button></nav></article>' +
+          '<article class="lm-home-act lm-act-one"><small>ACTO I · LA LEGIÓN</small><h4>Quiénes somos</h4><p>De dónde venimos, qué nos une y quiénes forman parte del equipo.</p><nav aria-label="Identidad"><button type="button" data-go="1">ORIGEN ↗</button><button type="button" data-go="11">VALORES ↗</button><button type="button" data-go="2" data-open-chapter="2">ROSTER ↗</button></nav></article>' +
           '<article class="lm-home-act lm-act-two"><small>ACTO II · LA EVIDENCIA</small><h4>Lo que hacemos</h4><p>Actividad pública, directos, sesiones, juegos y POV con fuente y fecha.</p><nav aria-label="Evidencia"><button type="button" data-go="3">MÉTRICAS ↗</button><button type="button" data-go="12" data-target="collab-games-registry">BITÁCORA ↗</button><button type="button" data-go="10">EN VIVO ↗</button><button type="button" data-go="9">COMUNIDAD ↗</button></nav></article>' +
           '<article class="lm-home-act lm-act-three"><small>ACTO III · EL FUTURO</small><h4>Trabajemos juntos</h4><p>Credenciales, propuestas comerciales y nuevas incorporaciones conversadas con cada creador.</p><nav aria-label="Servicios"><button type="button" data-go="8">ALIANZAS ↗</button><button type="button" data-brand="true">CONTACTO ↗</button><button type="button" data-go="6" data-mode="creator">RECLUTAMIENTO ↗</button><button type="button" data-go="13">MAPA ↗</button></nav></article>' +
         '</div>' +
