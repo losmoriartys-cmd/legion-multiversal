@@ -359,7 +359,7 @@
           esc(row.name) + ': ' + (empty ? "sin métrica comparable de Twitch" : esc(fmt(value,selectedMetric === "average" ? 1 : 0))) + '">' +
           '<b class="lm-audience-value">' + (empty ? "—" : esc(fmt(value,selectedMetric === "average" ? 1 : 0))) + '</b>' +
           '<span class="lm-audience-track"><i class="lm-audience-bar" style="height:' + height + '%"></i></span>' +
-          '<small>' + esc(row.name.replace(/\\s+/g," ").split(" ")[0]) + '</small></div>';
+          '<small>' + esc(row.name.replace(/\s+/g," ").split(" ")[0]) + '</small></div>';
       }).join("");
       plot.setAttribute("aria-label","Comparación de " + metricLabel[selectedMetric] + " por canal Twitch");
       $(".lm-chart-switches button",chart).forEach(button => {
