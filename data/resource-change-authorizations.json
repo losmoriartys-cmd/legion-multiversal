@@ -153,6 +153,24 @@
       "to_sha256": "b18ed8b2e8c85197e180c57d31ec8efe1a4c60929074a4f422b1c2792922eb13",
       "reason": "Autorizar una transición completa y exacta del CSS crítico de Portada para igualarlo con el estado de styles.css diferido: (1) sincronizar .executive-hero-copy con width:100%, max-width:none, padding, borde, fondo y sombra; (2) incorporar padding móvil 16px 13px hasta 640px; (3) añadir line-height:1.68 a .executive-proofline; y (4) sincronizar .executive-kicker con line-height:1.68. El cuarto ajuste corrige la diferencia restante identificada por Playwright: la regla main .chapter-panel :where(p, li) lleva el kicker de 1.5 a 1.68 al cargar styles.css. No autoriza cambios de contenido, márgenes, otras fuentes o tipografías, anchuras adicionales, enlaces, métricas, CTAs, recursos ni archivos distintos de index.html.",
       "reference": "Fase A complementaria tras PR #156 integrada y PR #157 bloqueada por Playwright (2.078125 px escritorio / 4.15625 px móvil); diagnóstico instrumentado del kicker · 2026-11-28"
+    },
+    {
+      "id": "base44-editorial-system-css-2026-11-29",
+      "path": "shared-design-system.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "010e7f4ba1057bfc34e81f12df40cdfcc83ed9ea4dc99c18a428cacd99fbf620",
+      "reason": "Añadir el sistema visual compartido alineado a las referencias Base44: superficies negras, tipografía editorial sans, acento global cian/hielo y tratamiento monocromático/a color del Roster y expedientes. Los ocho colores de creador siguen consumiéndose desde data/creator-colors.json; no se alteran datos ni imágenes.",
+      "reference": "PR #163 / redefinición visual Base44 · Fase A · 2026-11-29"
+    },
+    {
+      "id": "base44-editorial-system-index-html-2026-11-29",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "b18ed8b2e8c85197e180c57d31ec8efe1a4c60929074a4f422b1c2792922eb13",
+      "to_sha256": "03c48e3d089b274c78180da24d984ae085239cc07207e4498187790efce33eb8",
+      "reason": "Cargar shared-design-system.css desde la portada con una referencia versionada para activar la capa editorial compartida; no modificar textos, métricas, imágenes, navegación ni lógica de capítulos.",
+      "reference": "PR #163 / redefinición visual Base44 · Fase A · 2026-11-29"
     }
   ]
 }
