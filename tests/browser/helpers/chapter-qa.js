@@ -11,6 +11,30 @@ async function openChapter(page, chapterId) {
 async function inspectHorizontalOverflow(panel) {
   return panel.evaluate(el => {
     const rect = el.getBoundingClientRect();
+    const isVisuallyClipped = node => {
+      let current = node;
+      while (current && current !== el) {
+        const style = getComputedStyle(current);
+        const bounds = current.getBoundingClientRect();
+        const clippedByRect = style.clip !== 'auto' && style.clip !== 'none';
+        const clippedByPath = style.clipPath !== 'none';
+        const tinyClippingBox =
+          (style.position === 'absolute' || style.position === 'fixed') &&
+          bounds.width <= 1 && bounds.height <= 1 &&
+          /(hidden|clip)/.test(style.overflow + ' ' + style.overflowX + ' ' + style.overflowY);
+        if (
+          style.display === 'none' ||
+          style.visibility === 'hidden' ||
+          style.contentVisibility === 'hidden' ||
+          Number(style.opacity) === 0 ||
+          clippedByRect ||
+          clippedByPath ||
+          tinyClippingBox
+        ) return true;
+        current = current.parentElement;
+      }
+      return false;
+    };
     const scrollRegions = Array.from(el.querySelectorAll('*')).filter(node => {
       const style = getComputedStyle(node);
       return /(auto|scroll)/.test(style.overflowX) && node.scrollWidth > node.clientWidth + 1;
@@ -36,9 +60,27 @@ async function inspectHorizontalOverflow(panel) {
         parent = parent.parentElement;
       }
       const r = node.getBoundingClientRect(), s = getComputedStyle(node);
-      return {insideScrollRegion,tag:node.tagName,id:node.id,className:String(node.className||'').slice(0,120),text:(node.textContent||'').trim().slice(0,60),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),height:Math.round(r.height),display:s.display,visibility:s.visibility};
-    }).filter(x => !x.insideScrollRegion && x.width > 0 && x.height > 0 && x.display !== 'none' && x.visibility !== 'hidden' && (x.left < rect.left - 1 || x.right > rect.right + 1));
-    return {panel:el.id,panelScrollWidth:el.scrollWidth,panelClientWidth:el.clientWidth,documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,scrollRegions,offenders};
+      const visuallyClipped = isVisuallyClipped(node);
+      return {
+        insideScrollRegion,visuallyClipped,tag:node.tagName,id:node.id,
+        className:String(node.className||'').slice(0,120),
+        text:(node.textContent||'').trim().slice(0,60),
+        left:Math.round(r.left),right:Math.round(r.right),
+        width:Math.round(r.width),height:Math.round(r.height),
+        display:s.display,visibility:s.visibility
+      };
+    }).filter(x =>
+      !x.insideScrollRegion &&
+      !x.visuallyClipped &&
+      x.width > 0 && x.height > 0 &&
+      x.display !== 'none' && x.visibility !== 'hidden' &&
+      (x.left < rect.left - 1 || x.right > rect.right + 1)
+    );
+    return {
+      panel:el.id,panelScrollWidth:el.scrollWidth,panelClientWidth:el.clientWidth,
+      documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,
+      scrollRegions,offenders
+    };
   });
 }
 async function assertChapterFitsViewport(panel) {

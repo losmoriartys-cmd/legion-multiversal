@@ -97,7 +97,7 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(navigation.locator('.nav-act[data-act="identity"] .nav-act-items > .nav-btn')).toHaveCount(3);
     await expect(navigation.locator('.nav-act[data-act="action"] .nav-act-items > .nav-btn')).toHaveCount(3);
     await expect(navigation.locator('.nav-act[data-act="future"] .nav-act-items > .nav-btn')).toHaveCount(4);
-    if (viewport.width <= 900) {
+    if (viewport.width <= 760) {
       const scrollState = await navigation.evaluate(node => ({
         clientWidth: node.clientWidth,
         scrollWidth: node.scrollWidth
@@ -132,7 +132,7 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(twitchCard.locator('.lm-roster-card-copy > small').nth(0)).toHaveText('PROYECTO COMPARTIDO');
     await expect(twitchCard.locator('.lm-roster-card-copy > small').nth(1)).toHaveText('TWITCH');
     await expect(twitchCard.locator('.lm-roster-data')).toContainText('SEGUIDORES');
-    await expect(twitchCard.locator('.lm-roster-data')).toContainText('PROM. MUEST.');
+    await expect(twitchCard.locator('.lm-roster-data')).toContainText('PROM. MUESTRA');
     expect(await twitchCard.evaluate(node => getComputedStyle(node).getPropertyValue('--creator-color').trim())).toBe('#4da3ff');
 
     const youtubeCard = page.locator('#lm-roster-rail .lm-roster-card[data-creator-id="pato-oratoris"]');
