@@ -180,6 +180,24 @@
       "to_sha256": "8aed1035556e8926aaab7406feb4ddcec67c2d4fa4adde8b10790e652d893667",
       "reason": "Reemplazo de la ficha institucional /marcas/ por el media kit: fondo negro, acento #7C8DA8, tabla de canales, servicios, contacto y pie de transparencia.",
       "reference": "Pedido de Demian · media kit /marcas/"
+    },
+    {
+      "id": "base44-global-index-link-2026-11-29",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "b18ed8b2e8c85197e180c57d31ec8efe1a4c60929074a4f422b1c2792922eb13",
+      "to_sha256": "90fa15008598c31459118169df758aef0fdf897f5d19beae385949790e023527",
+      "reason": "Cargar shared-design-system.css como última capa global con referencia versionada; no cambia contenido, estructura de capítulos, datos ni destinos de navegación.",
+      "reference": "PR implementación #166 · fase A hash-specific · 2026-11-29"
+    },
+    {
+      "id": "base44-global-shared-css-final-2026-11-29",
+      "path": "shared-design-system.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "63f8c570c81f8a49d0617b8f5a571028cb524be7a4d21b3e514356dfa145bed5",
+      "reason": "Autorizar la versión final de shared-design-system.css que implementa el sistema visual Base44 completo y corrige el desplazamiento horizontal interno de Estadísticas en móvil; los datos, imágenes y lógica se mantienen intactos.",
+      "reference": "PR #166 · hash observado por el validador SHA-256 · revisión Playwright · 2026-11-29"
     }
   ]
 }
