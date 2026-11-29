@@ -1991,3 +1991,204 @@ table tbody tr:hover { background:rgba(102,223,243,.055); }
   outline:2px solid #a5efff!important;
   outline-offset:3px;
 }
+
+
+/* BASE44 · cierre de la migración visual del resto de capítulos.
+   Todos los CTA globales usan cian/hielo; las ocho identidades permanecen intactas. */
+#chapter-0 .chapter-cta,#chapter-1 .chapter-cta,#chapter-2 .chapter-cta,
+#chapter-3 .chapter-cta,#chapter-6 .chapter-cta,#chapter-8 .chapter-cta,
+#chapter-9 .chapter-cta,#chapter-10 .chapter-cta,#chapter-11 .chapter-cta,
+#chapter-12 .chapter-cta,#chapter-13 .chapter-cta,
+#chapter-0 .chapter-cta-secondary,#chapter-1 .chapter-cta-secondary,
+#chapter-6 .comic-submit-btn,#chapter-11 .manifesto-offer a {
+  color:#071014!important;
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+#chapter-0 .chapter-cta:hover,#chapter-1 .chapter-cta:hover,
+#chapter-6 .chapter-cta:hover,#chapter-8 .chapter-cta:hover,
+#chapter-9 .chapter-cta:hover,#chapter-11 .chapter-cta:hover,
+#chapter-12 .chapter-cta:hover {
+  background:#a5efff!important;
+  border-color:#a5efff!important;
+  color:#071014!important;
+}
+
+/* ORIGEN · paneles y botones con contraste editorial, arte histórico intacto. */
+#chapter-1 :is(.origin-editorial-hero,.origin-editorial-founders,
+  .origin-editorial-chapter,.origin-editorial-evolution,
+  .origin-editorial-current,.origin-editorial-step) {
+  background:#101010!important;
+  color:#edf1f4!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-1 :is(.origin-editorial-current h2,.origin-editorial-current h3,
+  .origin-editorial-current strong) { color:#f4f4f4!important; }
+#chapter-1 :is(.origin-editorial-current p,.origin-editorial-step p,
+  .origin-editorial-lead) { color:#b8c1c9!important; }
+#chapter-1 :is(.origin-editorial-kicker,.origin-editorial-number,
+  .origin-editorial-stepno,.origin-editorial-label) { color:#66dff3!important; }
+#chapter-1 .origin-editorial-cta {
+  color:#071014!important;background:#66dff3!important;
+  border-color:#66dff3!important;box-shadow:none!important;
+}
+
+/* COMUNIDAD · tarjetas oscuras, sin botones amarillos ni violetas heredados. */
+#chapter-9 :is(.belonging-community-principles,.belonging-path-card,
+  .belonging-community-archive,.belonging-path-grid,
+  .belonging-principles-grid) {
+  color:#e9edf0!important;
+}
+#chapter-9 :is(.belonging-path-card,.belonging-community-principles,
+  .belonging-community-archive,.belonging-principles-grid article,
+  .belonging-path-grid article) {
+  background:#101010!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-9 :is(.belonging-path-card h3,.belonging-path-card h4,
+  .belonging-community-principles h3,.belonging-community-archive h3) {
+  color:#f4f4f4!important;
+}
+#chapter-9 :is(.belonging-index,.belonging-kicker,
+  .belonging-principles-heading span,.belonging-path-card .eyebrow) {
+  color:#66dff3!important;
+}
+#chapter-9 :is(.belonging-path-card p,.belonging-community-principles p,
+  .belonging-community-archive p) { color:#b8c1c9!important; }
+#chapter-9 .belonging-hero-copy h2 span { color:#66dff3!important; }
+#chapter-9 .belonging-hero-copy { color:#fff!important; }
+#chapter-9 .belonging-hero-shade {
+  background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.28))!important;
+}
+
+/* VALORES · manifesto y onboarding; únicamente las tarjetas de creadores
+   conservan sus ocho acentos oficiales. */
+#chapter-11 :is(.manifesto-hero,.manifesto-clarity-is,
+  .manifesto-clarity-isnt,.manifesto-people,.manifesto-values,
+  .manifesto-practice,.manifesto-offer,.manifesto-faq,
+  .manifesto-history,.manifesto-phase-panel,.manifesto-invitation) {
+  background:#101010!important;
+  color:#edf1f4!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-11 :is(.manifesto-clarity-grid article,.manifesto-values-grid article,
+  .manifesto-onboarding-grid article,.manifesto-faq-list details,
+  .manifesto-history-line,.manifesto-practice article) {
+  background:#151515!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-11 :is(.manifesto-hero h2 span,.manifesto-origin,
+  .manifesto-kicker,.manifesto-section-heading span,
+  .manifesto-stepno,.manifesto-history-link) {
+  color:#66dff3!important;
+}
+#chapter-11 :is(.manifesto-hero h2,.manifesto-clarity h3,
+  .manifesto-values h3,.manifesto-practice h3,.manifesto-offer h3,
+  .manifesto-faq h3) { color:#f4f4f4!important; }
+#chapter-11 :is(.manifesto-history-line strong,.manifesto-values-grid h4,
+  .manifesto-onboarding-grid h4,.manifesto-practice h4) {
+  color:#e9edf0!important;
+}
+#chapter-11 :is(.manifesto-hero p,.manifesto-clarity p,
+  .manifesto-values-grid p,.manifesto-onboarding-grid p,
+  .manifesto-practice p,.manifesto-faq-list p) { color:#b9c3cb!important; }
+#chapter-11 .manifesto-phase-tabs button[aria-selected="true"] {
+  color:#071014!important;background:#66dff3!important;border-color:#66dff3!important;
+}
+
+/* RECLUTAMIENTO · formularios negros, campos legibles y foco visible. */
+#chapter-6 :is(.recruitment-contact-form,.comic-form,.recruitment-form-section,
+  .brand-proposal-section,.premium-panel,.recruitment-fields-grid) {
+  background:#101010!important;
+  color:#edf1f4!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-6 :is(.recruitment-form-heading h3,.recruitment-form-heading h4,
+  .recruitment-contact-form h3,.brand-proposal-section h3) {
+  color:#f4f4f4!important;
+}
+#chapter-6 :is(.recruitment-form-heading .premium-kicker,
+  .recruitment-path-number,.recruitment-form-heading span) { color:#66dff3!important; }
+#chapter-6 :is(.recruitment-contact-form label,.recruitment-fields-grid label,
+  .form-group label,.contact-privacy-note) { color:#d3dae0!important; }
+#chapter-6 :is(.recruitment-contact-form input,.recruitment-contact-form select,
+  .recruitment-contact-form textarea,.comic-form input,.comic-form select,
+  .comic-form textarea) {
+  color:#f4f4f4!important;
+  background:#080808!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:none!important;
+}
+#chapter-6 :is(input,select,textarea):focus-visible {
+  outline:2px solid #66dff3!important;outline-offset:2px;
+}
+#chapter-6 .comic-submit-btn {
+  color:#071014!important;background:#66dff3!important;
+  border-color:#66dff3!important;box-shadow:none!important;
+}
+#chapter-6 :is(.contact-form-status,.contact-privacy-note) {
+  background:#151515!important;border-color:rgba(102,223,243,.3)!important;
+}
+
+/* EN VIVO · conserva detección, selección y reproducción; solo migra paneles. */
+#chapter-10 :is(.campaign-vods,.campaign-clips,.campaign-summary-copy,
+  .campaign-roster,.campaign-feature,.campaign-feature-head,
+  .campaign-subhead,.barfender-game-profile,.barfender-reading,
+  .barfender-reading-body,.barfender-summary-grid,
+  .campaign-value-grid,.campaign-brand-value,.campaign-transparency,
+  .clip-feature-card,.vod-grid> a,.campaign-agent,
+  .live-player-wrap,.live-player-drawer,.live-player-heading,
+  .live-player-message) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-10 :is(.vod-grid>a,.campaign-agent,.clip-feature-card) {
+  border-top:2px solid rgba(102,223,243,.45)!important;
+}
+#chapter-10 :is(.vod-grid>a strong,.vod-grid>a span,
+  .campaign-summary-copy h4,.campaign-subhead h4,
+  .barfender-game-profile h4,.barfender-reading h4,
+  .campaign-agent strong,.clip-feature-card h5) {
+  color:#f4f4f4!important;
+}
+#chapter-10 :is(.campaign-credit,.campaign-transparency,
+  .barfender-game-profile p,.barfender-game-profile dd,
+  .clip-context,.vod-total span,.campaign-agent small) {
+  color:#b8c1c9!important;
+}
+#chapter-10 :is(.campaign-vods .collab-kicker,.campaign-clips .collab-kicker,
+  .campaign-subhead span,.clip-card-channel,.vod-total strong) {
+  color:#66dff3!important;
+}
+#chapter-10 .vod-grid>a {
+  background:#121212!important;
+  border-color:rgba(102,223,243,.25)!important;
+  color:#f4f4f4!important;
+}
+#chapter-10 .clip-preview-play {
+  color:#071014!important;background:#66dff3!important;border-color:#66dff3!important;
+}
+#chapter-10 :is(.campaign-summary-copy,.campaign-roster,.barfender-reading,
+  .barfender-game-profile,.barfender-summary-grid>div) {
+  border-color:rgba(255,255,255,.14)!important;
+}
+#chapter-10 .live-program :is(.lp-stage,.lp-screen,.lp-queue,.lp-status) {
+  background:#101010!important;border-color:rgba(255,255,255,.16)!important;
+}
+@media(max-width:760px) {
+  #chapter-10 .clip-channel-grid,
+  #chapter-10 .vod-grid,
+  #chapter-10 .barfender-summary-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
