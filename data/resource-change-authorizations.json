@@ -173,15 +173,6 @@
       "reference": "PR #163 / redefinición visual Base44 · Fase A · 2026-11-29"
     },
     {
-      "id": "base44-global-shared-css-2026-11-29",
-      "path": "shared-design-system.css",
-      "action": "add",
-      "from_sha256": null,
-      "to_sha256": "d76e0bcdc99746f07456747999f975664d17615ba563692d14cac2e089ea4a23",
-      "reason": "Incorporar el sistema visual Base44 completo con cartografía vigente de capítulos, estilos editoriales específicos, estados accesibles y adaptación móvil; no modifica datos, lógica, imágenes ni colores canónicos de creadores.",
-      "reference": "PR implementación #166 · fase A hash-specific · 2026-11-29"
-    },
-    {
       "id": "base44-global-index-link-2026-11-29",
       "path": "index.html",
       "action": "update",
@@ -191,13 +182,13 @@
       "reference": "PR implementación #166 · fase A hash-specific · 2026-11-29"
     },
     {
-      "id": "base44-global-shared-css-mobile-table-fix-2026-11-29",
+      "id": "base44-global-shared-css-final-2026-11-29",
       "path": "shared-design-system.css",
       "action": "add",
       "from_sha256": null,
-      "to_sha256": "00b968457702e261a554ac531e59c88f10c7a4b2d4832bdafe91b590c282f815",
-      "reason": "Autorizar la versión corregida de la hoja global Base44 antes de su publicación: el contenedor .stats-table-wrap mantiene el único scroll horizontal de Estadísticas y la tabla interior deja de crear una segunda zona de desplazamiento en móvil.",
-      "reference": "PR #166 · revisión Playwright móvil · fase A complementaria · 2026-11-29"
+      "to_sha256": "c8c844e564ffe9af28bc3580cf372b411b0da8fe862fee075bc6553c7f0d0582",
+      "reason": "Autorizar la versión final de shared-design-system.css que implementa el sistema visual Base44 completo y corrige el desplazamiento horizontal interno de Estadísticas en móvil; los datos, imágenes y lógica se mantienen intactos.",
+      "reference": "PR #166 · hash observado por el validador SHA-256 · revisión Playwright · 2026-11-29"
     }
   ]
 }
