@@ -1,0 +1,131 @@
+/* LEGIÓN MULTIVERSAL · sistema visual compartido · fase 01
+   Tokens semánticos y compatibilidad con los nombres históricos.
+   Las variantes de capítulo pueden sobrescribir los tokens localmente. */
+:root {
+  color-scheme: dark;
+
+  /* Paleta semántica */
+  --lm-color-canvas: #080d18;
+  --lm-color-surface: #101a2a;
+  --lm-color-surface-raised: #15243a;
+  --lm-color-surface-soft: #1a202c;
+  --lm-color-text: #f0f4f8;
+  --lm-color-text-muted: #aebed0;
+  --lm-color-text-subtle: #8292a8;
+  --lm-color-border: rgba(153,190,220,.24);
+  --lm-color-border-strong: rgba(153,190,220,.42);
+  --lm-color-accent-primary: #62d9e8;
+  --lm-color-accent-secondary: #a99bff;
+  --lm-color-accent-editorial: #ffde00;
+  --lm-color-accent-alert: #ff5264;
+  --lm-color-success: #67d69b;
+  --lm-color-warning: #ffdf4d;
+  --lm-color-danger: #ff6677;
+  --lm-color-focus: #8beaff;
+
+  /* Tipografía y ritmo */
+  --lm-font-display: 'Bangers', cursive;
+  --lm-font-body: 'Roboto Condensed', sans-serif;
+  --lm-font-editorial: 'Special Elite', cursive;
+  --lm-type-body: clamp(.98rem,.94rem + .16vw,1.06rem);
+  --lm-leading-body: 1.68;
+  --lm-leading-heading: 1.08;
+  --lm-space-1: 4px;
+  --lm-space-2: 8px;
+  --lm-space-3: 12px;
+  --lm-space-4: 16px;
+  --lm-space-5: 24px;
+  --lm-space-6: 32px;
+  --lm-space-section: clamp(28px,4vw,48px);
+  --lm-radius-sm: 6px;
+  --lm-radius-md: 10px;
+  --lm-radius-lg: 16px;
+  --lm-shadow-card: 0 8px 24px rgba(0,0,0,.22);
+  --lm-shadow-raised: 0 14px 36px rgba(0,0,0,.3);
+
+  /* Aliases de compatibilidad: no retirar hasta migrar consumidores. */
+  --bg-color: var(--lm-color-canvas);
+  --panel-bg: var(--lm-color-surface);
+  --card-bg: var(--lm-color-surface-soft);
+  --text-color: var(--lm-color-text);
+  --yellow-accent: var(--lm-color-accent-editorial);
+  --red-accent: var(--lm-color-accent-alert);
+  --blue-accent: var(--lm-color-accent-primary);
+  --border-color: #000;
+  --bg: var(--lm-color-canvas);
+  --panel: var(--lm-color-surface);
+  --panel2: var(--lm-color-surface-raised);
+  --line: var(--lm-color-border);
+  --cyan: var(--lm-color-accent-primary);
+  --gold: var(--lm-color-accent-editorial);
+  --ink: var(--lm-color-text);
+  --muted: var(--lm-color-text-muted);
+  --lm-night: var(--lm-color-canvas);
+  --lm-panel: var(--lm-color-surface);
+  --lm-panel-raised: var(--lm-color-surface-raised);
+  --lm-ice: #c8e5f5;
+  --lm-cyan: var(--lm-color-accent-primary);
+  --lm-violet: var(--lm-color-accent-secondary);
+  --lm-magenta: #d18acb;
+  --lm-muted: var(--lm-color-text-muted);
+  --lm-line: var(--lm-color-border);
+  --type-body-size: var(--lm-type-body);
+  --type-body-leading: var(--lm-leading-body);
+  --space-section: var(--lm-space-section);
+  --space-content: clamp(14px,2vw,22px);
+  --link-focus-ring: var(--lm-color-focus);
+}
+
+/* Base común para las páginas editoriales independientes.
+   Los capítulos principales conservan sus composiciones y acentos propios. */
+.subpage-shell {
+  color: var(--lm-color-text);
+  font-family: var(--lm-font-body);
+  line-height: var(--lm-leading-body);
+}
+.subpage-top,
+.subpage-foot {
+  border-color: var(--lm-color-border);
+}
+.subpage-brand,
+.subpage-card h2,
+.subpage-card h3,
+.media-kit .media-stat {
+  color: var(--lm-color-accent-editorial);
+}
+.subpage-kicker,
+.subpage-card>header span,
+.channel-kit-card>header span {
+  color: var(--lm-color-accent-primary);
+}
+.subpage-card {
+  border-color: var(--lm-color-border);
+  border-left-color: var(--lm-color-accent-primary);
+  border-radius: var(--lm-radius-md);
+  box-shadow: var(--lm-shadow-card);
+}
+.subpage-button {
+  border-radius: var(--lm-radius-sm);
+  border-color: var(--lm-color-accent-editorial);
+  transition: transform .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.subpage-button:hover {
+  transform: translateY(-1px);
+}
+.subpage-button:focus-visible,
+.subpage-nav a:focus-visible,
+.subpage-top a:focus-visible,
+.subpage-foot a:focus-visible {
+  outline: 3px solid var(--lm-color-focus);
+  outline-offset: 3px;
+}
+.subpage-note,
+.channel-kit-disclaimer {
+  border-left-color: var(--lm-color-accent-editorial);
+}
+@media (prefers-reduced-motion: reduce) {
+  .subpage-button { transition: none; }
+  .subpage-button:hover { transform: none; }
+}
+
+/* El modo impresión de editorial-subpages.css mantiene su propia paleta clara. */
