@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-28T23:59:25Z",
+  "generated_at": "2026-11-29T00:00:14Z",
   "source_files": {
     "identity": "data/roster.json",
     "twitch": "data.json",
@@ -10,10 +10,10 @@
   },
   "source_snapshot": {
     "data.json": {
-      "updated_at": "2026-11-28T23:59:22Z"
+      "updated_at": "2026-11-29T00:00:10Z"
     },
     "platform-stats.json": {
-      "updated_at": "2026-11-28T23:59:25Z"
+      "updated_at": "2026-11-29T00:00:13Z"
     }
   },
   "methodology": [
@@ -61,7 +61,7 @@
           "label": "Estado de transmisión",
           "value": "offline",
           "unit": "status",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -82,7 +82,7 @@
           "label": "Espectadores en la última captura",
           "value": null,
           "unit": "viewers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -103,11 +103,11 @@
           "label": "Seguidores totales",
           "value": 1183,
           "unit": "followers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "point_in_time",
-            "from": "2026-11-28T23:59:22Z",
-            "to": "2026-11-28T23:59:22Z"
+            "from": "2026-11-29T00:00:10Z",
+            "to": "2026-11-29T00:00:10Z"
           },
           "source": "Twitch Helix · total público",
           "method": "public_helix_follower_total_only",
@@ -266,15 +266,15 @@
       ],
       "growth": {
         "schema_version": 1,
-        "generated_at": "2026-11-28T23:59:25Z",
+        "generated_at": "2026-11-29T00:00:14Z",
         "platform": "twitch",
         "history_days_required": 180,
         "windows": {
           "7d": {
             "days": 7,
             "period": {
-              "from": "2026-11-21T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-11-22T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 7,
@@ -300,13 +300,13 @@
                 "value_end": 1183.0,
                 "change": 10.0,
                 "change_pct": 0.85,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 1183,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
@@ -334,8 +334,8 @@
                 }
               },
               "previous_period": {
-                "from": "2026-11-14T23:59:25Z",
-                "to": "2026-11-21T23:59:25Z"
+                "from": "2026-11-15T00:00:14Z",
+                "to": "2026-11-22T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 7,
@@ -350,8 +350,8 @@
           "30d": {
             "days": 30,
             "period": {
-              "from": "2026-10-29T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-10-30T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -377,21 +377,21 @@
                 "value_end": 1183.0,
                 "change": 10.0,
                 "change_pct": 0.85,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 1183,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-09-29T23:59:25Z",
-                "to": "2026-10-29T23:59:25Z"
+                "from": "2026-09-30T00:00:14Z",
+                "to": "2026-10-30T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -406,8 +406,8 @@
           "90d": {
             "days": 90,
             "period": {
-              "from": "2026-08-30T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-08-31T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -433,21 +433,21 @@
                 "value_end": 1183.0,
                 "change": 10.0,
                 "change_pct": 0.85,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 1183,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-06-01T23:59:25Z",
-                "to": "2026-08-30T23:59:25Z"
+                "from": "2026-06-02T00:00:14Z",
+                "to": "2026-08-31T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -791,7 +791,7 @@
           "label": "Estado de transmisión",
           "value": "live",
           "unit": "status",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -812,7 +812,7 @@
           "label": "Espectadores en la última captura",
           "value": 3,
           "unit": "viewers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -833,11 +833,11 @@
           "label": "Seguidores totales",
           "value": 5228,
           "unit": "followers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "point_in_time",
-            "from": "2026-11-28T23:59:22Z",
-            "to": "2026-11-28T23:59:22Z"
+            "from": "2026-11-29T00:00:10Z",
+            "to": "2026-11-29T00:00:10Z"
           },
           "source": "Twitch Helix · total público",
           "method": "public_helix_follower_total_only",
@@ -996,15 +996,15 @@
       ],
       "growth": {
         "schema_version": 1,
-        "generated_at": "2026-11-28T23:59:25Z",
+        "generated_at": "2026-11-29T00:00:14Z",
         "platform": "twitch",
         "history_days_required": 180,
         "windows": {
           "7d": {
             "days": 7,
             "period": {
-              "from": "2026-11-21T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-11-22T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 7,
@@ -1030,13 +1030,13 @@
                 "value_end": 5228.0,
                 "change": 12.0,
                 "change_pct": 0.23,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 5228,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
@@ -1064,8 +1064,8 @@
                 }
               },
               "previous_period": {
-                "from": "2026-11-14T23:59:25Z",
-                "to": "2026-11-21T23:59:25Z"
+                "from": "2026-11-15T00:00:14Z",
+                "to": "2026-11-22T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 7,
@@ -1080,8 +1080,8 @@
           "30d": {
             "days": 30,
             "period": {
-              "from": "2026-10-29T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-10-30T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -1107,21 +1107,21 @@
                 "value_end": 5228.0,
                 "change": 12.0,
                 "change_pct": 0.23,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 5228,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-09-29T23:59:25Z",
-                "to": "2026-10-29T23:59:25Z"
+                "from": "2026-09-30T00:00:14Z",
+                "to": "2026-10-30T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -1136,8 +1136,8 @@
           "90d": {
             "days": 90,
             "period": {
-              "from": "2026-08-30T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-08-31T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -1163,21 +1163,21 @@
                 "value_end": 5228.0,
                 "change": 12.0,
                 "change_pct": 0.23,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 5228,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-06-01T23:59:25Z",
-                "to": "2026-08-30T23:59:25Z"
+                "from": "2026-06-02T00:00:14Z",
+                "to": "2026-08-31T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -1565,7 +1565,7 @@
           "label": "Estado de transmisión",
           "value": "offline",
           "unit": "status",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -1586,7 +1586,7 @@
           "label": "Espectadores en la última captura",
           "value": null,
           "unit": "viewers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -1607,11 +1607,11 @@
           "label": "Seguidores totales",
           "value": 210,
           "unit": "followers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "point_in_time",
-            "from": "2026-11-28T23:59:22Z",
-            "to": "2026-11-28T23:59:22Z"
+            "from": "2026-11-29T00:00:10Z",
+            "to": "2026-11-29T00:00:10Z"
           },
           "source": "Twitch Helix · total público",
           "method": "public_helix_follower_total_only",
@@ -1770,15 +1770,15 @@
       ],
       "growth": {
         "schema_version": 1,
-        "generated_at": "2026-11-28T23:59:25Z",
+        "generated_at": "2026-11-29T00:00:14Z",
         "platform": "twitch",
         "history_days_required": 180,
         "windows": {
           "7d": {
             "days": 7,
             "period": {
-              "from": "2026-11-21T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-11-22T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 7,
@@ -1804,13 +1804,13 @@
                 "value_end": 210.0,
                 "change": 5.0,
                 "change_pct": 2.44,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 210,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
@@ -1838,8 +1838,8 @@
                 }
               },
               "previous_period": {
-                "from": "2026-11-14T23:59:25Z",
-                "to": "2026-11-21T23:59:25Z"
+                "from": "2026-11-15T00:00:14Z",
+                "to": "2026-11-22T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 7,
@@ -1854,8 +1854,8 @@
           "30d": {
             "days": 30,
             "period": {
-              "from": "2026-10-29T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-10-30T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -1881,21 +1881,21 @@
                 "value_end": 210.0,
                 "change": 5.0,
                 "change_pct": 2.44,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 210,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-09-29T23:59:25Z",
-                "to": "2026-10-29T23:59:25Z"
+                "from": "2026-09-30T00:00:14Z",
+                "to": "2026-10-30T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -1910,8 +1910,8 @@
           "90d": {
             "days": 90,
             "period": {
-              "from": "2026-08-30T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-08-31T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -1937,21 +1937,21 @@
                 "value_end": 210.0,
                 "change": 5.0,
                 "change_pct": 2.44,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 210,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-06-01T23:59:25Z",
-                "to": "2026-08-30T23:59:25Z"
+                "from": "2026-06-02T00:00:14Z",
+                "to": "2026-08-31T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -2287,7 +2287,7 @@
           "label": "Estado de transmisión",
           "value": "offline",
           "unit": "status",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -2308,7 +2308,7 @@
           "label": "Espectadores en la última captura",
           "value": null,
           "unit": "viewers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -2329,11 +2329,11 @@
           "label": "Seguidores totales",
           "value": 458,
           "unit": "followers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "point_in_time",
-            "from": "2026-11-28T23:59:22Z",
-            "to": "2026-11-28T23:59:22Z"
+            "from": "2026-11-29T00:00:10Z",
+            "to": "2026-11-29T00:00:10Z"
           },
           "source": "Twitch Helix · total público",
           "method": "public_helix_follower_total_only",
@@ -2492,15 +2492,15 @@
       ],
       "growth": {
         "schema_version": 1,
-        "generated_at": "2026-11-28T23:59:25Z",
+        "generated_at": "2026-11-29T00:00:14Z",
         "platform": "twitch",
         "history_days_required": 180,
         "windows": {
           "7d": {
             "days": 7,
             "period": {
-              "from": "2026-11-21T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-11-22T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 7,
@@ -2526,13 +2526,13 @@
                 "value_end": 458.0,
                 "change": -1.0,
                 "change_pct": -0.22,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 458,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
@@ -2560,8 +2560,8 @@
                 }
               },
               "previous_period": {
-                "from": "2026-11-14T23:59:25Z",
-                "to": "2026-11-21T23:59:25Z"
+                "from": "2026-11-15T00:00:14Z",
+                "to": "2026-11-22T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 7,
@@ -2576,8 +2576,8 @@
           "30d": {
             "days": 30,
             "period": {
-              "from": "2026-10-29T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-10-30T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -2603,21 +2603,21 @@
                 "value_end": 458.0,
                 "change": -1.0,
                 "change_pct": -0.22,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 458,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-09-29T23:59:25Z",
-                "to": "2026-10-29T23:59:25Z"
+                "from": "2026-09-30T00:00:14Z",
+                "to": "2026-10-30T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -2632,8 +2632,8 @@
           "90d": {
             "days": 90,
             "period": {
-              "from": "2026-08-30T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-08-31T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -2659,21 +2659,21 @@
                 "value_end": 458.0,
                 "change": -1.0,
                 "change_pct": -0.22,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 458,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-06-01T23:59:25Z",
-                "to": "2026-08-30T23:59:25Z"
+                "from": "2026-06-02T00:00:14Z",
+                "to": "2026-08-31T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -2966,7 +2966,7 @@
           "label": "Estado de transmisión",
           "value": "offline",
           "unit": "status",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -2987,7 +2987,7 @@
           "label": "Espectadores en la última captura",
           "value": null,
           "unit": "viewers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -3008,11 +3008,11 @@
           "label": "Seguidores totales",
           "value": 233,
           "unit": "followers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "point_in_time",
-            "from": "2026-11-28T23:59:22Z",
-            "to": "2026-11-28T23:59:22Z"
+            "from": "2026-11-29T00:00:10Z",
+            "to": "2026-11-29T00:00:10Z"
           },
           "source": "Twitch Helix · total público",
           "method": "public_helix_follower_total_only",
@@ -3171,15 +3171,15 @@
       ],
       "growth": {
         "schema_version": 1,
-        "generated_at": "2026-11-28T23:59:25Z",
+        "generated_at": "2026-11-29T00:00:14Z",
         "platform": "twitch",
         "history_days_required": 180,
         "windows": {
           "7d": {
             "days": 7,
             "period": {
-              "from": "2026-11-21T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-11-22T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 7,
@@ -3205,13 +3205,13 @@
                 "value_end": 233.0,
                 "change": 64.0,
                 "change_pct": 37.87,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 233,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
@@ -3239,8 +3239,8 @@
                 }
               },
               "previous_period": {
-                "from": "2026-11-14T23:59:25Z",
-                "to": "2026-11-21T23:59:25Z"
+                "from": "2026-11-15T00:00:14Z",
+                "to": "2026-11-22T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 7,
@@ -3255,8 +3255,8 @@
           "30d": {
             "days": 30,
             "period": {
-              "from": "2026-10-29T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-10-30T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -3282,21 +3282,21 @@
                 "value_end": 233.0,
                 "change": 64.0,
                 "change_pct": 37.87,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 233,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-09-29T23:59:25Z",
-                "to": "2026-10-29T23:59:25Z"
+                "from": "2026-09-30T00:00:14Z",
+                "to": "2026-10-30T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -3311,8 +3311,8 @@
           "90d": {
             "days": 90,
             "period": {
-              "from": "2026-08-30T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-08-31T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -3338,21 +3338,21 @@
                 "value_end": 233.0,
                 "change": 64.0,
                 "change_pct": 37.87,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 233,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-06-01T23:59:25Z",
-                "to": "2026-08-30T23:59:25Z"
+                "from": "2026-06-02T00:00:14Z",
+                "to": "2026-08-31T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -3702,7 +3702,7 @@
           "label": "Estado de transmisión",
           "value": "offline",
           "unit": "status",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -3723,7 +3723,7 @@
           "label": "Espectadores en la última captura",
           "value": null,
           "unit": "viewers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -3744,11 +3744,11 @@
           "label": "Seguidores totales",
           "value": 49,
           "unit": "followers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "point_in_time",
-            "from": "2026-11-28T23:59:22Z",
-            "to": "2026-11-28T23:59:22Z"
+            "from": "2026-11-29T00:00:10Z",
+            "to": "2026-11-29T00:00:10Z"
           },
           "source": "Twitch Helix · total público",
           "method": "public_helix_follower_total_only",
@@ -3907,15 +3907,15 @@
       ],
       "growth": {
         "schema_version": 1,
-        "generated_at": "2026-11-28T23:59:25Z",
+        "generated_at": "2026-11-29T00:00:14Z",
         "platform": "twitch",
         "history_days_required": 180,
         "windows": {
           "7d": {
             "days": 7,
             "period": {
-              "from": "2026-11-21T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-11-22T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 7,
@@ -3941,13 +3941,13 @@
                 "value_end": 49.0,
                 "change": 0.0,
                 "change_pct": 0.0,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 49,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
@@ -3975,8 +3975,8 @@
                 }
               },
               "previous_period": {
-                "from": "2026-11-14T23:59:25Z",
-                "to": "2026-11-21T23:59:25Z"
+                "from": "2026-11-15T00:00:14Z",
+                "to": "2026-11-22T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 7,
@@ -3991,8 +3991,8 @@
           "30d": {
             "days": 30,
             "period": {
-              "from": "2026-10-29T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-10-30T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -4018,21 +4018,21 @@
                 "value_end": 49.0,
                 "change": 0.0,
                 "change_pct": 0.0,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 49,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-09-29T23:59:25Z",
-                "to": "2026-10-29T23:59:25Z"
+                "from": "2026-09-30T00:00:14Z",
+                "to": "2026-10-30T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -4047,8 +4047,8 @@
           "90d": {
             "days": 90,
             "period": {
-              "from": "2026-08-30T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-08-31T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -4074,21 +4074,21 @@
                 "value_end": 49.0,
                 "change": 0.0,
                 "change_pct": 0.0,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 49,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-06-01T23:59:25Z",
-                "to": "2026-08-30T23:59:25Z"
+                "from": "2026-06-02T00:00:14Z",
+                "to": "2026-08-31T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -4179,11 +4179,11 @@
           "label": "Suscriptores públicos",
           "value": 56,
           "unit": "subscribers",
-          "captured_at": "2026-11-28T23:59:25Z",
+          "captured_at": "2026-11-29T00:00:13Z",
           "period": {
             "kind": "cumulative",
             "from": null,
-            "to": "2026-11-28T23:59:25Z"
+            "to": "2026-11-29T00:00:13Z"
           },
           "source": "YouTube Data API v3",
           "method": "youtube_data_api_public",
@@ -4200,11 +4200,11 @@
           "label": "Visualizaciones acumuladas",
           "value": 431,
           "unit": "views",
-          "captured_at": "2026-11-28T23:59:25Z",
+          "captured_at": "2026-11-29T00:00:13Z",
           "period": {
             "kind": "cumulative",
             "from": null,
-            "to": "2026-11-28T23:59:25Z"
+            "to": "2026-11-29T00:00:13Z"
           },
           "source": "YouTube Data API v3",
           "method": "youtube_data_api_public",
@@ -4221,11 +4221,11 @@
           "label": "Videos publicados",
           "value": 6,
           "unit": "videos",
-          "captured_at": "2026-11-28T23:59:25Z",
+          "captured_at": "2026-11-29T00:00:13Z",
           "period": {
             "kind": "cumulative",
             "from": null,
-            "to": "2026-11-28T23:59:25Z"
+            "to": "2026-11-29T00:00:13Z"
           },
           "source": "YouTube Data API v3",
           "method": "youtube_data_api_public",
@@ -4237,15 +4237,15 @@
       ],
       "growth": {
         "schema_version": 1,
-        "generated_at": "2026-11-28T23:59:25Z",
+        "generated_at": "2026-11-29T00:00:14Z",
         "platform": "youtube",
         "history_days_required": 180,
         "windows": {
           "7d": {
             "days": 7,
             "period": {
-              "from": "2026-11-21T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-11-22T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 1,
@@ -4254,7 +4254,7 @@
               "status": "partial",
               "minimum_for_comparison_pct": 65.0,
               "capture_count": 1,
-              "last_observed_at": "2026-11-28T23:59:25Z"
+              "last_observed_at": "2026-11-29T00:00:13Z"
             },
             "metrics": {
               "subscribers_gained": {
@@ -4266,7 +4266,7 @@
                 "captures": 1,
                 "basis": "insufficient_captures",
                 "start_captured_at": null,
-                "end_captured_at": "2026-11-28T23:59:25Z"
+                "end_captured_at": "2026-11-29T00:00:13Z"
               },
               "views_gained": {
                 "status": "baseline_pending",
@@ -4277,7 +4277,7 @@
                 "captures": 1,
                 "basis": "insufficient_captures",
                 "start_captured_at": null,
-                "end_captured_at": "2026-11-28T23:59:25Z"
+                "end_captured_at": "2026-11-29T00:00:13Z"
               },
               "videos_published": {
                 "status": "baseline_pending",
@@ -4288,15 +4288,15 @@
                 "captures": 1,
                 "basis": "insufficient_captures",
                 "start_captured_at": null,
-                "end_captured_at": "2026-11-28T23:59:25Z"
+                "end_captured_at": "2026-11-29T00:00:13Z"
               }
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-11-14T23:59:25Z",
-                "to": "2026-11-21T23:59:25Z"
+                "from": "2026-11-15T00:00:14Z",
+                "to": "2026-11-22T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -4312,8 +4312,8 @@
           "30d": {
             "days": 30,
             "period": {
-              "from": "2026-10-29T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-10-30T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 1,
@@ -4322,7 +4322,7 @@
               "status": "partial",
               "minimum_for_comparison_pct": 65.0,
               "capture_count": 1,
-              "last_observed_at": "2026-11-28T23:59:25Z"
+              "last_observed_at": "2026-11-29T00:00:13Z"
             },
             "metrics": {
               "subscribers_gained": {
@@ -4334,7 +4334,7 @@
                 "captures": 1,
                 "basis": "insufficient_captures",
                 "start_captured_at": null,
-                "end_captured_at": "2026-11-28T23:59:25Z"
+                "end_captured_at": "2026-11-29T00:00:13Z"
               },
               "views_gained": {
                 "status": "baseline_pending",
@@ -4345,7 +4345,7 @@
                 "captures": 1,
                 "basis": "insufficient_captures",
                 "start_captured_at": null,
-                "end_captured_at": "2026-11-28T23:59:25Z"
+                "end_captured_at": "2026-11-29T00:00:13Z"
               },
               "videos_published": {
                 "status": "baseline_pending",
@@ -4356,15 +4356,15 @@
                 "captures": 1,
                 "basis": "insufficient_captures",
                 "start_captured_at": null,
-                "end_captured_at": "2026-11-28T23:59:25Z"
+                "end_captured_at": "2026-11-29T00:00:13Z"
               }
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-09-29T23:59:25Z",
-                "to": "2026-10-29T23:59:25Z"
+                "from": "2026-09-30T00:00:14Z",
+                "to": "2026-10-30T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -4380,8 +4380,8 @@
           "90d": {
             "days": 90,
             "period": {
-              "from": "2026-08-30T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-08-31T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 1,
@@ -4390,7 +4390,7 @@
               "status": "partial",
               "minimum_for_comparison_pct": 65.0,
               "capture_count": 1,
-              "last_observed_at": "2026-11-28T23:59:25Z"
+              "last_observed_at": "2026-11-29T00:00:13Z"
             },
             "metrics": {
               "subscribers_gained": {
@@ -4402,7 +4402,7 @@
                 "captures": 1,
                 "basis": "insufficient_captures",
                 "start_captured_at": null,
-                "end_captured_at": "2026-11-28T23:59:25Z"
+                "end_captured_at": "2026-11-29T00:00:13Z"
               },
               "views_gained": {
                 "status": "baseline_pending",
@@ -4413,7 +4413,7 @@
                 "captures": 1,
                 "basis": "insufficient_captures",
                 "start_captured_at": null,
-                "end_captured_at": "2026-11-28T23:59:25Z"
+                "end_captured_at": "2026-11-29T00:00:13Z"
               },
               "videos_published": {
                 "status": "baseline_pending",
@@ -4424,15 +4424,15 @@
                 "captures": 1,
                 "basis": "insufficient_captures",
                 "start_captured_at": null,
-                "end_captured_at": "2026-11-28T23:59:25Z"
+                "end_captured_at": "2026-11-29T00:00:13Z"
               }
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-06-01T23:59:25Z",
-                "to": "2026-08-30T23:59:25Z"
+                "from": "2026-06-02T00:00:14Z",
+                "to": "2026-08-31T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -4448,7 +4448,7 @@
         },
         "content_performance": {
           "status": "verified_public",
-          "captured_at": "2026-11-28T23:59:25Z",
+          "captured_at": "2026-11-29T00:00:13Z",
           "source": "YouTube Data API v3",
           "methodology": "Hasta 10 videos recientes. La tasa pública de interacción se calcula como (me gusta + comentarios) / visualizaciones; no equivale al engagement privado de YouTube Studio. Las variaciones comienzan en la primera captura diaria propia.",
           "top_clips": [],
@@ -4469,10 +4469,10 @@
                   "value_end": 157.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 7,
+                  "captures": 8,
                   "basis": "period_boundary",
                   "start_captured_at": "2026-11-21T23:38:53Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "30d": {
                   "status": "available",
@@ -4480,10 +4480,10 @@
                   "value_end": 157.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "90d": {
                   "status": "available",
@@ -4491,13 +4491,13 @@
                   "value_end": 157.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 }
               },
-              "captured_at": "2026-11-28T23:59:25Z",
+              "captured_at": "2026-11-29T00:00:13Z",
               "source": "YouTube Data API v3"
             },
             {
@@ -4516,10 +4516,10 @@
                   "value_end": 75.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 7,
+                  "captures": 8,
                   "basis": "period_boundary",
                   "start_captured_at": "2026-11-21T23:38:53Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "30d": {
                   "status": "available",
@@ -4527,10 +4527,10 @@
                   "value_end": 75.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "90d": {
                   "status": "available",
@@ -4538,13 +4538,13 @@
                   "value_end": 75.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 }
               },
-              "captured_at": "2026-11-28T23:59:25Z",
+              "captured_at": "2026-11-29T00:00:13Z",
               "source": "YouTube Data API v3"
             },
             {
@@ -4563,10 +4563,10 @@
                   "value_end": 58.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 7,
+                  "captures": 8,
                   "basis": "period_boundary",
                   "start_captured_at": "2026-11-21T23:38:53Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "30d": {
                   "status": "available",
@@ -4574,10 +4574,10 @@
                   "value_end": 58.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "90d": {
                   "status": "available",
@@ -4585,13 +4585,13 @@
                   "value_end": 58.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 }
               },
-              "captured_at": "2026-11-28T23:59:25Z",
+              "captured_at": "2026-11-29T00:00:13Z",
               "source": "YouTube Data API v3"
             },
             {
@@ -4610,10 +4610,10 @@
                   "value_end": 50.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 7,
+                  "captures": 8,
                   "basis": "period_boundary",
                   "start_captured_at": "2026-11-21T23:38:53Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "30d": {
                   "status": "available",
@@ -4621,10 +4621,10 @@
                   "value_end": 50.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "90d": {
                   "status": "available",
@@ -4632,13 +4632,13 @@
                   "value_end": 50.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 }
               },
-              "captured_at": "2026-11-28T23:59:25Z",
+              "captured_at": "2026-11-29T00:00:13Z",
               "source": "YouTube Data API v3"
             },
             {
@@ -4657,10 +4657,10 @@
                   "value_end": 48.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 7,
+                  "captures": 8,
                   "basis": "period_boundary",
                   "start_captured_at": "2026-11-21T23:38:53Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "30d": {
                   "status": "available",
@@ -4668,10 +4668,10 @@
                   "value_end": 48.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 },
                 "90d": {
                   "status": "available",
@@ -4679,13 +4679,13 @@
                   "value_end": 48.0,
                   "change": 0.0,
                   "change_pct": 0.0,
-                  "captures": 9,
+                  "captures": 10,
                   "basis": "since_first_capture",
                   "start_captured_at": "2026-11-20T23:21:59Z",
-                  "end_captured_at": "2026-11-28T23:59:25Z"
+                  "end_captured_at": "2026-11-29T00:00:13Z"
                 }
               },
-              "captured_at": "2026-11-28T23:59:25Z",
+              "captured_at": "2026-11-29T00:00:13Z",
               "source": "YouTube Data API v3"
             }
           ]
@@ -4741,7 +4741,7 @@
           "label": "Estado de transmisión",
           "value": "live",
           "unit": "status",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -4762,7 +4762,7 @@
           "label": "Espectadores en la última captura",
           "value": 2,
           "unit": "viewers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "sampled_window",
             "from": "2026-11-03T17:47:50Z",
@@ -4783,11 +4783,11 @@
           "label": "Seguidores totales",
           "value": 183,
           "unit": "followers",
-          "captured_at": "2026-11-28T23:59:22Z",
+          "captured_at": "2026-11-29T00:00:10Z",
           "period": {
             "kind": "point_in_time",
-            "from": "2026-11-28T23:59:22Z",
-            "to": "2026-11-28T23:59:22Z"
+            "from": "2026-11-29T00:00:10Z",
+            "to": "2026-11-29T00:00:10Z"
           },
           "source": "Twitch Helix · total público",
           "method": "public_helix_follower_total_only",
@@ -4946,15 +4946,15 @@
       ],
       "growth": {
         "schema_version": 1,
-        "generated_at": "2026-11-28T23:59:25Z",
+        "generated_at": "2026-11-29T00:00:14Z",
         "platform": "twitch",
         "history_days_required": 180,
         "windows": {
           "7d": {
             "days": 7,
             "period": {
-              "from": "2026-11-21T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-11-22T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 7,
@@ -4980,13 +4980,13 @@
                 "value_end": 183.0,
                 "change": 0.0,
                 "change_pct": 0.0,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 183,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
@@ -5014,8 +5014,8 @@
                 }
               },
               "previous_period": {
-                "from": "2026-11-14T23:59:25Z",
-                "to": "2026-11-21T23:59:25Z"
+                "from": "2026-11-15T00:00:14Z",
+                "to": "2026-11-22T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 7,
@@ -5030,8 +5030,8 @@
           "30d": {
             "days": 30,
             "period": {
-              "from": "2026-10-29T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-10-30T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -5057,21 +5057,21 @@
                 "value_end": 183.0,
                 "change": 0.0,
                 "change_pct": 0.0,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 183,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-09-29T23:59:25Z",
-                "to": "2026-10-29T23:59:25Z"
+                "from": "2026-09-30T00:00:14Z",
+                "to": "2026-10-30T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
@@ -5086,8 +5086,8 @@
           "90d": {
             "days": 90,
             "period": {
-              "from": "2026-08-30T23:59:25Z",
-              "to": "2026-11-28T23:59:25Z"
+              "from": "2026-08-31T00:00:14Z",
+              "to": "2026-11-29T00:00:14Z"
             },
             "coverage": {
               "sampled_days": 26,
@@ -5113,21 +5113,21 @@
                 "value_end": 183.0,
                 "change": 0.0,
                 "change_pct": 0.0,
-                "captures": 6,
+                "captures": 7,
                 "basis": "since_first_capture",
                 "start_captured_at": "2026-11-23T06:54:18Z",
-                "end_captured_at": "2026-11-28T23:59:22Z"
+                "end_captured_at": "2026-11-29T00:00:10Z"
               },
               "followers_total": 183,
-              "followers_captured_at": "2026-11-28T23:59:22Z",
+              "followers_captured_at": "2026-11-29T00:00:10Z",
               "followers_status": "fresh"
             },
             "comparison": {
               "status": "insufficient_coverage",
               "metrics": {},
               "previous_period": {
-                "from": "2026-06-01T23:59:25Z",
-                "to": "2026-08-30T23:59:25Z"
+                "from": "2026-06-02T00:00:14Z",
+                "to": "2026-08-31T00:00:14Z"
               },
               "previous_coverage": {
                 "sampled_days": 0,
