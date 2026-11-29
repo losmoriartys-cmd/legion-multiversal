@@ -171,6 +171,24 @@
       "to_sha256": "03c48e3d089b274c78180da24d984ae085239cc07207e4498187790efce33eb8",
       "reason": "Cargar shared-design-system.css desde la portada con una referencia versionada para activar la capa editorial compartida; no modificar textos, métricas, imágenes, navegación ni lógica de capítulos.",
       "reference": "PR #163 / redefinición visual Base44 · Fase A · 2026-11-29"
+    },
+    {
+      "id": "base44-global-shared-css-2026-11-29",
+      "path": "shared-design-system.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "d76e0bcdc99746f07456747999f975664d17615ba563692d14cac2e089ea4a23",
+      "reason": "Incorporar el sistema visual Base44 completo con cartografía vigente de capítulos, estilos editoriales específicos, estados accesibles y adaptación móvil; no modifica datos, lógica, imágenes ni colores canónicos de creadores.",
+      "reference": "PR implementación #166 · fase A hash-specific · 2026-11-29"
+    },
+    {
+      "id": "base44-global-index-link-2026-11-29",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "b18ed8b2e8c85197e180c57d31ec8efe1a4c60929074a4f422b1c2792922eb13",
+      "to_sha256": "90fa15008598c31459118169df758aef0fdf897f5d19beae385949790e023527",
+      "reason": "Cargar shared-design-system.css como última capa global con referencia versionada; no cambia contenido, estructura de capítulos, datos ni destinos de navegación.",
+      "reference": "PR implementación #166 · fase A hash-specific · 2026-11-29"
     }
   ]
 }
