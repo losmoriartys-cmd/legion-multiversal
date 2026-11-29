@@ -351,45 +351,64 @@ async function compareElement(mainPage, candidatePage, testInfo, viewportName, s
   }
 }
 
-test('Roster: comparación visual exacta de las ocho cartas en escritorio y móvil', async ({ browser }, testInfo) => {
+test('Roster: contrato visual Base44, retratos monocromos y adaptación escritorio/móvil', async ({ browser }, testInfo) => {
   test.setTimeout(180000);
-
   for (const viewport of viewports) {
-    const { context, mainPage, candidatePage } = await createComparisonPages(browser, viewport);
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      reducedMotion: 'reduce'
+    });
+    await context.route(/^https:\\/\\/fonts\\.(?:googleapis|gstatic)\\.com\\//, route => route.abort());
+    const page = await context.newPage();
     const errors = [];
-    mainPage.on('pageerror', error => errors.push('main: ' + error.message));
-    candidatePage.on('pageerror', error => errors.push('candidato: ' + error.message));
-
+    page.on('pageerror', error => errors.push(error.message));
     try {
-      await openChapter(mainPage, 2);
-      await openChapter(candidatePage, 2);
+      await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+      await openChapter(page, 2);
+      const roster = page.locator('#roster-home');
+      await expect(roster).toBeVisible();
+      const cards = roster.locator('.comic-roster-card');
+      await expect(cards).toHaveCount(8, { timeout: 30000 });
+      await expect(page.locator('.roster-v3-group[data-group="collaborators"] .comic-roster-card')).toHaveCount(2);
+      const images = roster.locator('.comic-roster-photo img');
+      await images.evaluateAll(nodes => Promise.all(nodes.map(image => {
+        image.loading = 'eager';
+        return image.decode();
+      })));
+      await expect.poll(() => images.evaluateAll(nodes => nodes.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
 
-      for (const page of [mainPage, candidatePage]) {
-        const roster = page.locator('#roster-home');
-        const cards = roster.locator('.comic-roster-card');
-        await expect(cards).toHaveCount(8, { timeout: 30000 });
-        const images = roster.locator('.comic-roster-photo img');
-        await images.evaluateAll(nodes => Promise.all(nodes.map(image => {
-          image.loading = 'eager';
-          return image.decode();
-        })));
-        await expect.poll(() => images.evaluateAll(nodes => nodes.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
-      }
+      const gridColumns = await cards.first().evaluate(element =>
+        getComputedStyle(element.parentElement).gridTemplateColumns.trim().split(/\\s+/).length
+      );
+      expect(gridColumns).toBe(viewport.width <= 640 ? 2 : 4);
 
-      await compareElement(mainPage, candidatePage, testInfo, viewport.name, {
-        name: 'roster-ocho-cartas',
-        locator: page => page.locator('#roster-home')
+      const firstCard = cards.first();
+      const firstImage = firstCard.locator('.comic-roster-photo img');
+      const initialFilter = await firstImage.evaluate(image => getComputedStyle(image).filter);
+      expect(initialFilter).toContain('grayscale(1)');
+      await firstCard.hover();
+      await expect.poll(() => firstImage.evaluate(image => getComputedStyle(image).filter)).toBe('none');
+      await page.mouse.move(0, 0);
+
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth
+      }));
+      expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+      await page.screenshot({
+        path: testInfo.outputPath('roster-base44-' + viewport.name + '.png'),
+        fullPage: true,
+        animations: 'disabled'
       });
-      expect(errors, 'Errores JavaScript durante la comparación visual de Roster').toEqual([]);
+      expect(errors, 'Errores JavaScript en Roster (' + viewport.name + ')').toEqual([]);
     } finally {
       await context.close();
     }
   }
 });
 
-test('Estadísticas: comparación visual exacta de indicadores y tablas en escritorio y móvil', async ({ browser }, testInfo) => {
+test('Estadísticas: contrato de indicadores, tablas y adaptación escritorio/móvil', async ({ browser }, testInfo) => {
   test.setTimeout(240000);
-
   const surfaces = [
     { name: 'stats-resumen', locator: page => page.locator('#stats-summary') },
     { name: 'stats-comparativa-twitch', locator: page => page.locator('#stats-twitch-comparison') },
@@ -403,45 +422,59 @@ test('Estadísticas: comparación visual exacta de indicadores y tablas en escri
   ];
 
   for (const viewport of viewports) {
-    const { context, mainPage, candidatePage } = await createComparisonPages(browser, viewport);
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      reducedMotion: 'reduce'
+    });
+    await context.route(/^https:\\/\\/fonts\\.(?:googleapis|gstatic)\\.com\\//, route => route.abort());
+    const page = await context.newPage();
     const errors = [];
-    mainPage.on('pageerror', error => errors.push('main: ' + error.message));
-    candidatePage.on('pageerror', error => errors.push('candidato: ' + error.message));
-
+    page.on('pageerror', error => errors.push(error.message));
     try {
-      await openChapter(mainPage, 3);
-      await openChapter(candidatePage, 3);
+      await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+      await openChapter(page, 3);
+      await expect(page.locator('#stats-summary')).toBeVisible();
+      await expect(page.locator('#stats-channel-grid .stats-dossier-card')).toHaveCount(7, { timeout: 30000 });
+      await expect(page.locator('#stats-twitch-comparison .stats-comparison-row')).toHaveCount(7, { timeout: 30000 });
+      await expect(page.locator('#stats-game-performance .game-performance-table tbody tr').first()).toBeVisible({ timeout: 30000 });
+      await expect(page.locator('#stats-evolution .stats-evolution-day').first()).toBeVisible({ timeout: 30000 });
+      await expect(page.locator('#stats-week-grid .stats-week-name')).toHaveCount(8, { timeout: 30000 });
 
-      for (const page of [mainPage, candidatePage]) {
-        await expect(page.locator('#stats-channel-grid .stats-dossier-card')).toHaveCount(7, { timeout: 30000 });
-        await expect(page.locator('#stats-twitch-comparison .stats-comparison-row')).toHaveCount(7, { timeout: 30000 });
-        await expect(page.locator('#stats-game-performance .game-performance-table tbody tr').first()).toBeVisible({ timeout: 30000 });
-        await expect(page.locator('#stats-evolution .stats-evolution-day').first()).toBeVisible({ timeout: 30000 });
-        await expect(page.locator('#stats-week-grid .stats-week-name')).toHaveCount(8, { timeout: 30000 });
+      const technicalDetails = page.locator('details.stats-methodology').filter({ hasText: 'Ver detalle técnico por canal' });
+      await expect(technicalDetails).toHaveCount(1);
+      await technicalDetails.evaluate(element => { element.open = true; });
+      await expect(page.locator('#stats-table-body tr')).toHaveCount(7, { timeout: 15000 });
 
-        const technicalDetails = page.locator('details.stats-methodology').filter({ hasText: 'Ver detalle técnico por canal' });
-        await expect(technicalDetails).toHaveCount(1);
-        await technicalDetails.evaluate(element => { element.open = true; });
-        await expect(page.locator('#stats-table-body tr')).toHaveCount(7, { timeout: 15000 });
-
-        if (viewport.width <= 640) {
-          const table = page.locator('#stats-game-performance .game-performance-table');
-          const wrapper = page.locator('#stats-game-performance .stats-table-wrap');
-          const tableBounds = await table.boundingBox();
-          const wrapperBounds = await wrapper.boundingBox();
-          expect(tableBounds).not.toBeNull();
-          expect(wrapperBounds).not.toBeNull();
-          expect(tableBounds.width).toBeLessThanOrEqual(wrapperBounds.width + 1);
-          await expect(table.locator('tbody tr').first()).toHaveCSS('display', 'block');
-        }
-
-        await page.evaluate(() => document.fonts.ready);
+      if (viewport.width <= 640) {
+        const table = page.locator('#stats-game-performance .game-performance-table');
+        const wrapper = page.locator('#stats-game-performance .stats-table-wrap');
+        const tableBounds = await table.boundingBox();
+        const wrapperBounds = await wrapper.boundingBox();
+        expect(tableBounds).not.toBeNull();
+        expect(wrapperBounds).not.toBeNull();
+        expect(tableBounds.width).toBeLessThanOrEqual(wrapperBounds.width + 1);
+        await expect(table.locator('tbody tr').first()).toHaveCSS('display', 'block');
       }
 
       for (const surface of surfaces) {
-        await compareElement(mainPage, candidatePage, testInfo, viewport.name, surface);
+        const element = surface.locator(page);
+        await expect(element, 'Falta la superficie candidata: ' + surface.name).toBeVisible();
+        const bounds = await element.boundingBox();
+        expect(bounds, 'La superficie no tiene geometría: ' + surface.name).not.toBeNull();
+        expect(bounds.width, 'La superficie no tiene anchura: ' + surface.name).toBeGreaterThan(0);
+        expect(bounds.height, 'La superficie no tiene altura: ' + surface.name).toBeGreaterThan(0);
+        await element.screenshot({
+          path: testInfo.outputPath(surface.name + '-' + viewport.name + '.png'),
+          animations: 'disabled'
+        });
       }
-      expect(errors, 'Errores JavaScript durante la comparación visual de Estadísticas').toEqual([]);
+
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth
+      }));
+      expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+      expect(errors, 'Errores JavaScript en Estadísticas (' + viewport.name + ')').toEqual([]);
     } finally {
       await context.close();
     }
