@@ -180,6 +180,33 @@
       "to_sha256": "8aed1035556e8926aaab7406feb4ddcec67c2d4fa4adde8b10790e652d893667",
       "reason": "Reemplazo de la ficha institucional /marcas/ por el media kit: fondo negro, acento #7C8DA8, tabla de canales, servicios, contacto y pie de transparencia.",
       "reference": "Pedido de Demian · media kit /marcas/"
+    },
+    {
+      "id": "base44-global-index-link-2026-11-29",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "b18ed8b2e8c85197e180c57d31ec8efe1a4c60929074a4f422b1c2792922eb13",
+      "to_sha256": "90fa15008598c31459118169df758aef0fdf897f5d19beae385949790e023527",
+      "reason": "Cargar shared-design-system.css como última capa global con referencia versionada; no cambia contenido, estructura de capítulos, datos ni destinos de navegación.",
+      "reference": "PR implementación #166 · fase A hash-specific · 2026-11-29"
+    },
+    {
+      "id": "base44-global-shared-css-final-2026-11-29",
+      "path": "shared-design-system.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "462e5ecd96ea903b8225e6f37681855aa42c8d0f170caef7e309223ac78d6648",
+      "reason": "Autorizar la versión final de shared-design-system.css después de la revisión visual Playwright; unifica superficies heredadas navy/oro en Estadísticas, Comunidad, Alianzas, EN VIVO, Expedientes, Arsenal y Mapa Multiversal. No modifica datos, imágenes ni colores canónicos de creadores.",
+      "reference": "PR #166 · hardening visual posterior a capturas Playwright · 2026-11-29"
+    },
+    {
+      "id": "marcas-media-kit-index-html-v2-2026-11-29",
+      "path": "marcas/index.html",
+      "action": "update",
+      "from_sha256": "1cf85ee04abfcc3b93456f27ff20ea8c02e446e6cd7d053e38347162edecf423",
+      "to_sha256": "b33e75caafad5b274d9f4651c511054ea3e4d3a54e48bd49cfca2f1070fd41c8",
+      "reason": "Reemplazo de la ficha /marcas/ por el media kit con estructura tipo Base44: hero con imagen, tabla de canales, roster en gris con color al pasar, bitácora de experiencias, servicios, contacto y pie de transparencia; acento #7C8DA8.",
+      "reference": "Pedido de Demian · media kit /marcas/ v2 (reemplaza el hash de #167, nunca aplicado)"
     }
   ]
 }
