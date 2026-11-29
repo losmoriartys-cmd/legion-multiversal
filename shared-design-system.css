@@ -1,0 +1,973 @@
+/* LEGIÓN MULTIVERSAL · sistema visual compartido · dirección editorial Base44
+   Base negro + blanco/grises + acento frío. Los colores de creador siguen viniendo
+   exclusivamente de data/creator-colors.json y no se redefinen en esta hoja. */
+:root {
+  color-scheme: dark;
+
+  /* Superficies: negro editorial, sin dominante azul ni acentos lima. */
+  --lm-color-canvas: #080808;
+  --lm-color-surface: #101010;
+  --lm-color-surface-raised: #171717;
+  --lm-color-surface-soft: #1d1d1d;
+  --lm-color-text: #f4f4f4;
+  --lm-color-text-muted: #a7adb5;
+  --lm-color-text-subtle: #737a83;
+  --lm-color-border: rgba(255,255,255,.14);
+  --lm-color-border-strong: rgba(255,255,255,.25);
+
+  /* Acento global hielo/cian; nunca sustituye el color propio de cada creador. */
+  --lm-color-accent-primary: #66dff3;
+  --lm-color-accent-secondary: #a8bfff;
+  --lm-color-accent-editorial: #d8e3eb;
+  --lm-color-accent-alert: #ff5264;
+  --lm-color-success: #67d69b;
+  --lm-color-warning: #e8bd69;
+  --lm-color-danger: #ff6677;
+  --lm-color-focus: #8beaff;
+
+  /* Tipografía y ritmo editorial. */
+  --lm-font-display: 'Roboto Condensed', Arial, sans-serif;
+  --lm-font-body: 'Roboto Condensed', Arial, sans-serif;
+  --lm-font-editorial: 'Roboto Condensed', Arial, sans-serif;
+  --lm-type-body: clamp(.96rem,.93rem + .16vw,1.04rem);
+  --lm-leading-body: 1.58;
+  --lm-leading-heading: .98;
+  --lm-space-1: 4px;
+  --lm-space-2: 8px;
+  --lm-space-3: 12px;
+  --lm-space-4: 16px;
+  --lm-space-5: 24px;
+  --lm-space-6: 32px;
+  --lm-space-section: clamp(28px,4vw,48px);
+  --lm-radius-sm: 2px;
+  --lm-radius-md: 4px;
+  --lm-radius-lg: 8px;
+  --lm-shadow-card: 0 8px 24px rgba(0,0,0,.24);
+  --lm-shadow-raised: 0 14px 36px rgba(0,0,0,.32);
+
+  /* Aliases históricos: el antiguo amarillo global pasa al acento frío. */
+  --bg-color: var(--lm-color-canvas);
+  --panel-bg: var(--lm-color-surface);
+  --card-bg: var(--lm-color-surface-raised);
+  --text-color: var(--lm-color-text);
+  --yellow-accent: var(--lm-color-accent-primary);
+  --red-accent: var(--lm-color-accent-alert);
+  --blue-accent: var(--lm-color-accent-primary);
+  --border-color: var(--lm-color-border);
+  --bg: var(--lm-color-canvas);
+  --panel: var(--lm-color-surface);
+  --panel2: var(--lm-color-surface-raised);
+  --line: var(--lm-color-border);
+  --cyan: var(--lm-color-accent-primary);
+  --gold: var(--lm-color-accent-primary);
+  --ink: var(--lm-color-text);
+  --muted: var(--lm-color-text-muted);
+  --lm-night: var(--lm-color-canvas);
+  --lm-panel: var(--lm-color-surface);
+  --lm-panel-raised: var(--lm-color-surface-raised);
+  --lm-ice: #d8e3eb;
+  --lm-cyan: var(--lm-color-accent-primary);
+  --lm-violet: var(--lm-color-accent-secondary);
+  --lm-magenta: #d18acb;
+  --lm-muted: var(--lm-color-text-muted);
+  --lm-line: var(--lm-color-border);
+  --type-body-size: var(--lm-type-body);
+  --type-body-leading: var(--lm-leading-body);
+  --space-section: var(--lm-space-section);
+  --space-content: clamp(14px,2vw,22px);
+  --link-focus-ring: var(--lm-color-focus);
+}
+
+/* Base compartida. Se conserva la textura, pero la superficie deja de ser azul. */
+body {
+  background-color: var(--lm-color-canvas);
+  color: var(--lm-color-text);
+  font-family: var(--lm-font-body);
+  font-size: var(--lm-type-body);
+}
+body > header {
+  background: rgba(8,8,8,.97);
+  border-bottom: 1px solid var(--lm-color-border);
+  box-shadow: none;
+}
+body > header .title-group h1 {
+  color: var(--lm-color-text);
+  font-family: var(--lm-font-display);
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-shadow: none;
+}
+body > header .title-group p { color: var(--lm-color-text-subtle); letter-spacing: .18em; }
+body > header .header-brand-emblem { filter: none; }
+body > header .sound-toggle {
+  background: #111;
+  color: var(--lm-color-accent-primary);
+  border: 1px solid var(--lm-color-border);
+  box-shadow: none;
+}
+body > header .primary-navigation .nav-btn {
+  background: transparent;
+  color: #9da3aa;
+  border: 1px solid transparent;
+  box-shadow: none;
+  font-family: var(--lm-font-body);
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+}
+body > header .primary-navigation .nav-btn:hover,
+body > header .primary-navigation .nav-btn:focus-visible {
+  color: var(--lm-color-accent-primary);
+  border-color: var(--lm-color-border);
+  background: rgba(255,255,255,.035);
+}
+body > header .primary-navigation .nav-btn[aria-current="page"],
+body > header .primary-navigation .nav-btn.is-active {
+  color: var(--lm-color-text);
+  border-bottom-color: var(--lm-color-accent-primary);
+}
+.executive-home { background: #080808; }
+#chapter-0 .executive-hero {
+  border: 1px solid var(--lm-color-border);
+  background-color: #080808;
+}
+#chapter-0 .executive-hero-art img { filter: saturate(.72) contrast(1.04); }
+#chapter-0 .executive-hero:after {
+  background: linear-gradient(90deg,rgba(5,5,5,.96),rgba(5,5,5,.72) 58%,rgba(5,5,5,.25)),
+              linear-gradient(0deg,rgba(5,5,5,.5),transparent 60%);
+}
+#chapter-0 .executive-hero-copy {
+  border: 0;
+  background: linear-gradient(145deg,rgba(8,8,8,.84),rgba(8,8,8,.56));
+  box-shadow: none;
+}
+#chapter-0 .executive-kicker,
+#chapter-0 .executive-hero h2 span { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-hero h2 {
+  color: var(--lm-color-text);
+  font-family: var(--lm-font-display);
+  font-weight: 900;
+  letter-spacing: -.035em;
+  text-shadow: none;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-lead { color: #c3c8ce; }
+#chapter-0 .executive-proofline { color: var(--lm-color-text-muted); }
+#chapter-0 .executive-proofline span {
+  border-color: var(--lm-color-border);
+  background: rgba(255,255,255,.035);
+  color: var(--lm-color-text-muted);
+}
+#chapter-0 .executive-button {
+  border: 1px solid var(--lm-color-border-strong);
+  background: transparent;
+  color: var(--lm-color-text);
+  box-shadow: none;
+  font-family: var(--lm-font-body);
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-button-primary {
+  border-color: var(--lm-color-accent-primary);
+  background: var(--lm-color-accent-primary);
+  color: #071014;
+}
+#chapter-0 .executive-button:hover { border-color: var(--lm-color-accent-primary); }
+
+/* Primitivas editoriales para las páginas independientes. */
+.subpage-shell {
+  color: var(--lm-color-text);
+  background: var(--lm-color-canvas);
+  font-family: var(--lm-font-body);
+  line-height: var(--lm-leading-body);
+}
+.subpage-top, .subpage-foot { border-color: var(--lm-color-border); background: #080808; }
+.subpage-brand, .subpage-card h2, .subpage-card h3, .media-kit .media-stat {
+  color: var(--lm-color-text);
+}
+.subpage-kicker, .subpage-card>header span, .channel-kit-card>header span {
+  color: var(--lm-color-accent-primary);
+}
+.subpage-card {
+  border: 1px solid var(--lm-color-border);
+  border-radius: var(--lm-radius-md);
+  background: var(--lm-color-surface);
+  box-shadow: var(--lm-shadow-card);
+}
+.subpage-button {
+  border: 1px solid var(--lm-color-border-strong);
+  border-radius: var(--lm-radius-sm);
+  background: transparent;
+  color: var(--lm-color-text);
+  transition: transform .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.subpage-button:hover { border-color: var(--lm-color-accent-primary); transform: translateY(-1px); }
+.subpage-button:focus-visible, .subpage-nav a:focus-visible,
+.subpage-top a:focus-visible, .subpage-foot a:focus-visible {
+  outline: 2px solid var(--lm-color-focus);
+  outline-offset: 3px;
+}
+.subpage-note, .channel-kit-disclaimer { border-left-color: var(--lm-color-accent-primary); }
+
+/* ROSTER · estructura editorial de ocho perfiles. */
+#chapter-2 .comic-roster-heading { color: var(--lm-color-text); margin-bottom: 22px; }
+#chapter-2 .comic-roster-heading > span {
+  color: var(--lm-color-accent-primary);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+#chapter-2 .comic-roster-heading h2 {
+  color: var(--lm-color-text);
+  font: 900 clamp(2.5rem,5vw,4.4rem)/.94 var(--lm-font-display);
+  letter-spacing: -.035em;
+  text-shadow: none;
+  text-transform: uppercase;
+}
+#chapter-2 .comic-roster-heading p { color: var(--lm-color-text-muted); }
+#chapter-2 .comic-roster-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: clamp(12px,1.25vw,18px);
+}
+#chapter-2 .comic-roster-card {
+  position: relative;
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #101010;
+  color: var(--lm-color-text);
+  box-shadow: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+#chapter-2 .comic-roster-card[style*="--creator-color"] {
+  border-color: #303030;
+  box-shadow: none;
+}
+#chapter-2 .comic-roster-card::before {
+  height: 2px;
+  background: #3a3a3a;
+  border: 0;
+}
+#chapter-2 .comic-roster-card[style*="--creator-color"]:is(:hover,:focus,:focus-visible,:active)::before {
+  background: var(--creator-color);
+}
+#chapter-2 .comic-roster-photo {
+  height: clamp(260px,29vw,390px);
+  background: #111;
+}
+#chapter-2 .comic-roster-photo img {
+  filter: grayscale(1) saturate(0) brightness(.78) contrast(1.04);
+  transition: filter .28s ease, transform .32s ease;
+}
+#chapter-2 .comic-roster-card:hover .comic-roster-photo img,
+#chapter-2 .comic-roster-card:focus .comic-roster-photo img,
+#chapter-2 .comic-roster-card:focus-visible .comic-roster-photo img,
+#chapter-2 .comic-roster-card:active .comic-roster-photo img {
+  filter: grayscale(0) saturate(1) brightness(1) contrast(1.02);
+  transform: scale(1.035);
+}
+#chapter-2 .comic-roster-card[style*="--creator-color"]:is(:hover,:focus,:focus-visible,:active) {
+  border-color: var(--creator-color);
+  box-shadow: 0 0 0 1px var(--creator-color), 0 12px 28px rgba(0,0,0,.4);
+  transform: translateY(-2px);
+}
+#chapter-2 .comic-roster-photo-shade {
+  background: linear-gradient(transparent 28%,rgba(0,0,0,.9));
+}
+#chapter-2 .comic-roster-photo-copy small { color: var(--creator-color, var(--lm-color-accent-primary)); }
+#chapter-2 .comic-roster-photo-copy strong {
+  color: #fff;
+  font: 900 clamp(1.3rem,2vw,2rem)/.98 var(--lm-font-display);
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 8px #000;
+  -webkit-text-stroke: 0;
+}
+#chapter-2 .comic-roster-card-data,
+#chapter-2 .comic-roster-card[style*="--creator-color"] .comic-roster-card-data {
+  background: #101010;
+  color: var(--lm-color-text);
+  border-top: 1px solid var(--lm-color-border);
+}
+#chapter-2 .comic-roster-badges b {
+  border: 1px solid #3a3a3a;
+  background: #181818;
+  color: #c4c9ce;
+}
+#chapter-2 .comic-roster-frequency,
+#chapter-2 .comic-roster-activity {
+  background: #171717;
+  color: #d1d5d9;
+}
+#chapter-2 .comic-roster-last-live {
+  border: 1px solid var(--lm-color-border);
+  background: #171717;
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-roster-stat {
+  border-bottom-color: var(--lm-color-border);
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-roster-stat b { color: var(--lm-color-text); }
+#chapter-2 .comic-roster-stat-purple { color: var(--lm-color-text-muted); }
+#chapter-2 .comic-roster-games i {
+  border: 1px solid var(--lm-color-border);
+  background: #171717;
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-roster-card-footer { border-top: 1px solid var(--lm-color-border); }
+#chapter-2 .comic-roster-card-footer small { color: var(--lm-color-text-subtle); }
+#chapter-2 .comic-roster-card-footer strong {
+  border: 1px solid var(--lm-color-border-strong);
+  background: transparent;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-roster-card[style*="--creator-color"] .roster-v3-metric.has-data {
+  border-left: 2px solid var(--creator-color);
+}
+#chapter-2 .roster-v3-metric,
+#chapter-2 .roster-v3-metric-value,
+#chapter-2 .roster-v3-metric-detail { color: var(--lm-color-text); }
+#chapter-2 .roster-v3-metric-label { color: var(--lm-color-text-subtle); }
+#chapter-2 .roster-v3-metrics {
+  border-color: var(--lm-color-border);
+  background: #101010;
+}
+#chapter-2 .roster-v3-metric {
+  border-bottom-color: var(--lm-color-border);
+  background: #101010;
+}
+#chapter-2 .roster-v3-day-strip i { border-color: #343434; background: #1c1c1c; }
+#chapter-2 .roster-v3-day-strip i.is-active {
+  border-color: var(--creator-color, var(--lm-color-accent-primary));
+  background: var(--creator-color, var(--lm-color-accent-primary));
+}
+#chapter-2 .roster-v3-next {
+  border: 1px solid var(--lm-color-border);
+  background: color-mix(in srgb,var(--creator-color,var(--lm-color-accent-primary)) 12%,#101010);
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-roster-card:focus-visible,
+#chapter-2 .roster-selector button:focus-visible {
+  outline: 2px solid var(--creator-color, var(--lm-color-focus));
+  outline-offset: 3px;
+}
+
+/* La franja de selección conserva los mismos retratos: solo cambia el tratamiento. */
+#chapter-2 .roster-selector-tile {
+  border: 1px solid #333;
+  border-radius: 0;
+  background: #101010;
+  box-shadow: none;
+}
+#chapter-2 .roster-selector-tile img {
+  filter: grayscale(1) saturate(0) brightness(.78);
+  transition: filter .28s ease, transform .28s ease;
+}
+#chapter-2 .roster-selector-tile:hover img,
+#chapter-2 .roster-selector-tile:focus img,
+#chapter-2 .roster-selector-tile.is-selected img {
+  filter: grayscale(0) saturate(1) brightness(1);
+}
+#chapter-2 .roster-selector-tile:hover,
+#chapter-2 .roster-selector-tile.is-selected {
+  border-color: var(--creator-color, var(--lm-color-accent-primary));
+  box-shadow: 0 0 0 1px var(--creator-color, var(--lm-color-accent-primary));
+}
+#chapter-2 .roster-selector-tile-name { color: #fff; font-family: var(--lm-font-display); font-weight: 900; }
+#chapter-2 .roster-selector-tile-role { color: #a7adb5; }
+
+/* EXPEDIENTE INDIVIDUAL · retrato protagonista + ficha oscura a dos columnas. */
+#chapter-2 .hero-profile-reference-layout.comic-profile-layout {
+  grid-template-columns: minmax(280px,36%) minmax(0,64%);
+  border: 1px solid #343434;
+  border-radius: 0;
+  background: #0a0a0a;
+  color: var(--lm-color-text);
+  box-shadow: none;
+}
+#chapter-2 .comic-profile-sidebar {
+  padding: 14px;
+  border-right: 1px solid var(--lm-color-border);
+  background: #0a0a0a;
+}
+#chapter-2 .hero-profile-id-card {
+  border: 1px solid #333;
+  border-radius: 0;
+  background: #101010;
+}
+#chapter-2 .hero-profile-id-image { min-height: 460px; }
+#chapter-2 .hero-profile-id-image > img {
+  height: 460px;
+  object-fit: cover;
+  object-position: center 18%;
+}
+#chapter-2 .hero-profile-id-name {
+  background: linear-gradient(transparent,rgba(0,0,0,.96));
+}
+#chapter-2 .hero-profile-id-name small,
+#chapter-2 .comic-profile-breadcrumb { color: var(--hero-accent, var(--lm-color-accent-primary)); }
+#chapter-2 .hero-profile-id-name strong {
+  color: #fff;
+  font: 900 clamp(2rem,3vw,3.2rem)/.92 var(--lm-font-display);
+  letter-spacing: -.025em;
+  text-shadow: 0 2px 10px #000;
+  -webkit-text-stroke: 0;
+}
+#chapter-2 .hero-profile-id-name span { color: #c2c7cc; }
+#chapter-2 .hero-profile-live {
+  border: 1px solid #ff5264;
+  border-radius: 0;
+  background: #241012;
+  color: #ff9da7;
+}
+#chapter-2 .hero-profile-live:not(.is-live) {
+  border-color: var(--lm-color-border);
+  background: #151515;
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-profile-quote {
+  border: 1px solid var(--lm-color-border);
+  border-radius: 0;
+  background: #111;
+  color: var(--lm-color-text);
+  box-shadow: none;
+}
+#chapter-2 .comic-profile-quote small { color: var(--hero-accent, var(--lm-color-accent-primary)); }
+#chapter-2 .comic-profile-quote blockquote {
+  color: #f2f2f2;
+  font: 700 1.08rem/1.35 var(--lm-font-body);
+}
+#chapter-2 .comic-profile-quote p { color: var(--lm-color-text-subtle); }
+#chapter-2 .comic-profile-socials > small { color: var(--lm-color-text-muted); font: 800 .72rem var(--lm-font-body); letter-spacing: .16em; }
+#chapter-2 .comic-profile-socials a {
+  border: 1px solid var(--lm-color-border);
+  border-radius: 0;
+  background: #171717;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-socials a:hover { border-color: var(--hero-accent, var(--lm-color-accent-primary)); }
+#chapter-2 .comic-profile-back {
+  border: 1px solid var(--lm-color-border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-main { padding: clamp(16px,2vw,26px); background: #090909; color: var(--lm-color-text); }
+#chapter-2 .comic-profile-head { border-bottom: 1px solid var(--lm-color-border); }
+#chapter-2 .comic-profile-head-right { align-items:center; }
+#chapter-2 .comic-profile-rhythm {
+  border: 1px solid var(--lm-color-border);
+  background: #141414;
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-profile-main .hero-profile-tabs {
+  gap: 8px;
+  border-bottom: 1px solid var(--lm-color-border);
+}
+#chapter-2 .comic-profile-main .hero-profile-tab {
+  border: 1px solid transparent;
+  border-radius: 0;
+  border-bottom: 0;
+  background: transparent;
+  color: #9da3aa;
+  font: 800 .72rem var(--lm-font-body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#chapter-2 .comic-profile-main .hero-profile-tab.is-active,
+#chapter-2 .comic-profile-main .hero-profile-tab[aria-selected="true"] {
+  border-color: var(--hero-accent, var(--lm-color-accent-primary));
+  background: color-mix(in srgb,var(--hero-accent,var(--lm-color-accent-primary)) 12%,#101010);
+  color: #fff;
+}
+#chapter-2 .comic-profile-main .hero-profile-tab-panel { color: #d8dce0; }
+#chapter-2 .comic-profile-main .hero-profile-tab-panel h4 { color: #fff; font: 900 1.1rem var(--lm-font-display); }
+#chapter-2 .comic-profile-main .hero-profile-quote,
+#chapter-2 .comic-profile-main .hero-profile-metric,
+#chapter-2 .comic-profile-main .hero-profile-game-grid article,
+#chapter-2 .comic-profile-main .hero-profile-clip {
+  border: 1px solid var(--lm-color-border);
+  border-radius: 0;
+  background: #111;
+  color: var(--lm-color-text);
+  box-shadow: none;
+}
+#chapter-2 .comic-profile-main .hero-profile-quote blockquote { color: #f2f2f2; font-family: var(--lm-font-body); }
+#chapter-2 .comic-profile-main .hero-profile-quote small,
+#chapter-2 .comic-profile-main .hero-profile-metric strong { color: var(--hero-accent, var(--lm-color-accent-primary)); }
+#chapter-2 .comic-profile-main .hero-profile-bio { color: #c8cdd2; }
+#chapter-2 .comic-profile-main .hero-profile-status-grid article {
+  border: 1px solid var(--lm-color-border);
+  background: #151515;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-main .hero-profile-status-grid article:nth-child(2),
+#chapter-2 .comic-profile-main .hero-profile-status-grid article:nth-child(3) {
+  background: #151515;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-main .hero-profile-status-grid small { color: var(--lm-color-text-subtle); }
+#chapter-2 .comic-profile-main .hero-profile-method { color: var(--lm-color-text-subtle); }
+#chapter-2 .comic-profile-main .hero-profile-pager { border-color: var(--lm-color-border); }
+#chapter-2 .comic-profile-main .hero-profile-pager button,
+#chapter-2 .comic-profile-main .hero-profile-pager a {
+  border: 1px solid var(--lm-color-border);
+  background: #151515;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-main .hero-profile-pager button:hover,
+#chapter-2 .comic-profile-main .hero-profile-pager a:hover {
+  border-color: var(--hero-accent, var(--lm-color-accent-primary));
+}
+#chapter-2 .comic-profile-channel-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--hero-accent, var(--lm-color-accent-primary));
+  background: transparent;
+  color: #f4f4f4;
+  text-decoration: none;
+  font: 800 .7rem var(--lm-font-body);
+  letter-spacing: .11em;
+}
+
+/* Tabla del comparador del Roster: líneas finas y lectura de datos. */
+#chapter-2 .roster-selector-comparator {
+  border: 1px solid var(--lm-color-border);
+  border-radius: 0;
+  background: #101010;
+}
+#chapter-2 .roster-selector-comparator summary,
+#chapter-2 .roster-selector-table-wrap thead th { color: var(--lm-color-accent-primary); }
+#chapter-2 .roster-selector-table-wrap th,
+#chapter-2 .roster-selector-table-wrap td { border-bottom: 1px solid var(--lm-color-border); }
+#chapter-2 .roster-selector-table-wrap td { color: var(--lm-color-text-muted); }
+#chapter-2 .roster-selector-table-wrap td:first-child { color: var(--lm-color-text); }
+
+/* Movimiento discreto, sin tilt ni animación invasiva en el tratamiento nuevo. */
+@media (max-width: 1050px) {
+  #chapter-2 .comic-roster-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 820px) {
+  #chapter-2 .hero-profile-reference-layout.comic-profile-layout { grid-template-columns: 1fr; }
+  #chapter-2 .comic-profile-sidebar {
+    position: relative;
+    top: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--lm-color-border);
+  }
+  #chapter-2 .hero-profile-id-image { min-height: 0; }
+  #chapter-2 .hero-profile-id-image > img { height: auto; max-height: 560px; aspect-ratio: 4/5; }
+  #chapter-2 .comic-profile-main .hero-profile-status-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  #chapter-2 .comic-roster-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  #chapter-2 .comic-roster-photo { height: clamp(190px,48vw,280px); }
+}
+@media (max-width: 420px) {
+  #chapter-2 .comic-roster-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  #chapter-2 .comic-roster-photo { height: clamp(170px,48vw,190px); }
+}
+@media (max-width: 600px) {
+  #chapter-2 .comic-profile-main { padding: 14px; }
+  #chapter-2 .comic-profile-head { grid-template-columns: 1fr; }
+  #chapter-2 .comic-profile-head-right { justify-content:flex-start; }
+  #chapter-2 .comic-profile-main .hero-profile-status-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #chapter-2 .comic-roster-card,
+  #chapter-2 .comic-roster-photo img,
+  #chapter-2 .roster-selector-tile img { transition:none !important; transform:none !important; }
+  #chapter-2 .comic-roster-card:hover { transform:none; }
+  body > header .primary-navigation .nav-btn { transition:none; }
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --lm-color-canvas: #fff;
+    --lm-color-surface: #fff;
+    --lm-color-surface-raised: #fff;
+    --lm-color-surface-soft: #fff;
+    --lm-color-text: #101820;
+    --lm-color-text-muted: #303d49;
+    --lm-color-text-subtle: #44515e;
+    --lm-color-border: #aab3bd;
+    --lm-color-border-strong: #7d8995;
+    --lm-color-accent-primary: #125b70;
+    --lm-color-accent-secondary: #344c68;
+  }
+  .subpage-card { box-shadow:none; }
+}
+
+
+/* Correcciones de cascada confirmadas en la captura Playwright 2026-11-29.
+   Algunas reglas antiguas del capítulo llevan !important o mayor especificidad. */
+body {
+  background-color: #080808 !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px) !important;
+  background-size: 72px 72px !important;
+}
+#chapter-2.comic-page {
+  border: 1px solid rgba(255,255,255,.14) !important;
+  background: #080808 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#chapter-2 .roster-v3-group > h3 {
+  color: #f4f4f4 !important;
+  font: 900 clamp(1.35rem,2vw,1.8rem)/1 var(--lm-font-display) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase;
+}
+#chapter-2 .roster-v3-group > p,
+#chapter-2 .roster-v3-group-count { color: #8b929a !important; }
+#chapter-2 .comic-roster-photo img {
+  filter: grayscale(1) saturate(0) brightness(.78) contrast(1.04) !important;
+}
+#chapter-2 .comic-roster-card:hover .comic-roster-photo img,
+#chapter-2 .comic-roster-card:focus .comic-roster-photo img,
+#chapter-2 .comic-roster-card:focus-visible .comic-roster-photo img,
+#chapter-2 .comic-roster-card:active .comic-roster-photo img {
+  filter: grayscale(0) saturate(1) brightness(1) contrast(1.02) !important;
+}
+#chapter-2 .roster-selector-tile:not(.is-selected) img {
+  filter: grayscale(1) saturate(0) brightness(.78) !important;
+}
+#chapter-2 .roster-selector-tile:hover img,
+#chapter-2 .roster-selector-tile:focus img,
+#chapter-2 .roster-selector-tile.is-selected img {
+  filter: grayscale(0) saturate(1) brightness(1) !important;
+}
+
+
+/* PORTADA · superficies y bloques editoriales alineados con Base44. */
+#chapter-0 .executive-credential-strip {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  border: 1px solid var(--lm-color-border);
+  background: #0b0b0b;
+  box-shadow: none;
+}
+#chapter-0 .executive-credential-strip article {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-right: 1px solid var(--lm-color-border);
+  background: transparent;
+}
+#chapter-0 .executive-credential-strip article:last-child { border-right: 0; }
+#chapter-0 .executive-credential-strip strong {
+  color: var(--lm-color-text);
+  font: 800 .7rem/1.25 var(--lm-font-body);
+  letter-spacing: .13em;
+}
+#chapter-0 .executive-credential-strip article span {
+  color: var(--lm-color-text-subtle);
+  font-size: .8rem;
+}
+#chapter-0 .home-live-strip {
+  border: 1px solid var(--lm-color-border);
+  border-left: 2px solid var(--lm-color-accent-primary);
+  background: #101010;
+  box-shadow: none;
+}
+#chapter-0 .home-live-copy strong { color: var(--lm-color-text); }
+#chapter-0 .home-live-copy small,
+#chapter-0 #home-live-status { color: var(--lm-color-text-muted); }
+#chapter-0 .executive-directory,
+#chapter-0 .executive-offers,
+#chapter-0 .executive-community,
+#chapter-0 .executive-featured-case {
+  border-color: var(--lm-color-border);
+  background: transparent;
+  box-shadow: none;
+}
+#chapter-0 .executive-section-heading h3,
+#chapter-0 .executive-featured-copy h3,
+#chapter-0 .executive-community h3,
+#chapter-0 .executive-contact h3 {
+  color: var(--lm-color-text);
+  font: 900 clamp(1.9rem,3.7vw,3rem)/.98 var(--lm-font-display);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-featured-copy h3 { font-size: clamp(2.8rem,5vw,4.5rem); }
+#chapter-0 .executive-kicker,
+#chapter-0 .executive-section-heading > span,
+#chapter-0 .executive-directory-index,
+#chapter-0 .executive-offer-grid article > span { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-section-heading p,
+#chapter-0 .executive-featured-copy > p,
+#chapter-0 .executive-community > p,
+#chapter-0 .executive-origin p,
+#chapter-0 .executive-contact p { color: var(--lm-color-text-muted); }
+#chapter-0 .executive-directory-grid { gap: 10px; }
+#chapter-0 .executive-directory-card {
+  border: 1px solid var(--lm-color-border);
+  border-top: 2px solid #343a40;
+  background: #101010;
+  box-shadow: none;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+#chapter-0 .executive-directory-card:hover {
+  border-top-color: var(--lm-color-accent-primary);
+  border-color: var(--lm-color-border-strong);
+  background: #151515;
+  transform: translateY(-2px);
+}
+#chapter-0 .executive-directory-card h4,
+#chapter-0 .executive-offer-grid h4 {
+  color: var(--lm-color-text);
+  font: 800 1.1rem/1.08 var(--lm-font-body);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-directory-card p,
+#chapter-0 .executive-offer-grid p { color: var(--lm-color-text-muted); }
+#chapter-0 .executive-directory-card > button {
+  border: 1px solid var(--lm-color-border-strong);
+  background: transparent;
+  color: var(--lm-color-text);
+  font: 800 .68rem var(--lm-font-body);
+  letter-spacing: .12em;
+}
+#chapter-0 .executive-directory-card > button:hover {
+  border-color: var(--lm-color-accent-primary);
+  color: var(--lm-color-accent-primary);
+}
+#chapter-0 .executive-case-art {
+  padding: 8px;
+  border: 1px solid var(--lm-color-border);
+  background: #101010;
+  box-shadow: none;
+}
+#chapter-0 .executive-case-summary {
+  border-color: var(--lm-color-border);
+  background: #101010;
+  color: var(--lm-color-text);
+}
+#chapter-0 .executive-case-summary strong { color: var(--lm-color-text); }
+#chapter-0 .executive-case-summary b { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-offer-grid { gap: 10px; }
+#chapter-0 .executive-offer-grid article {
+  min-height: 155px;
+  border: 1px solid var(--lm-color-border);
+  border-top: 2px solid #343a40;
+  background: #101010;
+}
+#chapter-0 .executive-offer-grid article:hover { border-top-color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-audience-link {
+  border: 1px solid var(--lm-color-border);
+  background: #101010;
+  color: var(--lm-color-text);
+  box-shadow: none;
+}
+#chapter-0 .executive-audience-link:hover {
+  border-color: var(--lm-color-accent-primary);
+  background: #151515;
+  transform: translateY(-2px);
+}
+#chapter-0 .executive-audience-link span { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-audience-link strong { color: var(--lm-color-text); font: 800 1.05rem/1.15 var(--lm-font-body); }
+#chapter-0 .executive-text-link { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-contact {
+  border: 1px solid var(--lm-color-border);
+  background: #101010;
+  box-shadow: none;
+}
+#chapter-0 .executive-contact-link {
+  border: 1px solid var(--lm-color-accent-primary);
+  background: var(--lm-color-accent-primary);
+  color: #071014;
+  box-shadow: none;
+  font: 800 .72rem var(--lm-font-body);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-contact-link:hover { background: #8ae9f7; }
+@media (max-width: 900px) {
+  #chapter-0 .executive-credential-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #chapter-0 .executive-credential-strip article:nth-child(2) { border-right:0; }
+  #chapter-0 .executive-credential-strip article:nth-child(-n+2) { border-bottom:1px solid var(--lm-color-border); }
+}
+@media (max-width: 640px) {
+  #chapter-0 .executive-credential-strip article { padding: 10px; }
+  #chapter-0 .executive-directory-card { padding: 14px; }
+  #chapter-0 .executive-offer-grid { grid-template-columns: 1fr; }
+  #chapter-0 .executive-audience-link { min-height: 90px; }
+}
+
+
+/* HOME EDITORIAL DINÁMICO · prevalecer sobre los estilos inyectados por home-editorial.js. */
+#chapter-0 .lm-indicator-strip {
+  border:1px solid var(--lm-color-border)!important;
+  border-left:2px solid var(--lm-color-accent-primary)!important;
+  background:#101010!important;
+}
+#chapter-0 .lm-indicator { border-right:1px solid var(--lm-color-border)!important; }
+#chapter-0 .lm-indicator strong {
+  color:var(--lm-color-text)!important;
+  font:900 clamp(1.8rem,3vw,2.6rem)/.95 var(--lm-font-display)!important;
+}
+#chapter-0 .lm-indicator span,
+#chapter-0 .lm-indicator-update { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-act {
+  border:1px solid var(--lm-color-border)!important;
+  background:#0b0b0b!important;
+  box-shadow:none!important;
+}
+#chapter-0 .lm-act-banner {
+  border-bottom:1px solid var(--lm-color-border)!important;
+}
+#chapter-0 .lm-act-banner:before {
+  opacity:.42!important;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)!important;
+  background-size:48px 48px!important;
+  background-color:#080808!important;
+}
+#chapter-0 .lm-act-banner:after {
+  background:linear-gradient(90deg,rgba(5,5,5,.96),rgba(5,5,5,.82) 65%,rgba(5,5,5,.58))!important;
+}
+#chapter-0 .lm-act-kicker,
+#chapter-0 .lm-act-two .lm-act-kicker,
+#chapter-0 .lm-act-three .lm-act-kicker {
+  color:var(--lm-color-accent-primary)!important;
+}
+#chapter-0 .lm-act-banner h3,
+#chapter-0 .lm-act-two .lm-act-banner h3 {
+  color:var(--lm-color-text)!important;
+  font:900 clamp(2.2rem,5vw,3.5rem)/.95 var(--lm-font-display)!important;
+  letter-spacing:-.025em!important;
+  text-shadow:none!important;
+  text-transform:uppercase;
+}
+#chapter-0 .lm-act-banner p { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-act-one .lm-act-banner:before,
+#chapter-0 .lm-act-two .lm-act-banner:before,
+#chapter-0 .lm-act-three .lm-act-banner:before {
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)!important;
+  background-size:48px 48px!important;
+  background-color:#080808!important;
+}
+#chapter-0 .lm-act-two .lm-act-banner svg * {
+  stroke:var(--lm-color-accent-primary)!important;
+}
+#chapter-0 .lm-act-links { background:transparent!important; }
+#chapter-0 .lm-act-link,
+#chapter-0 .lm-act-two .lm-act-link,
+#chapter-0 .lm-act-three .lm-act-link {
+  --act-color:var(--lm-color-accent-primary)!important;
+  border:1px solid var(--lm-color-border)!important;
+  border-top:2px solid #3a3a3a!important;
+  background:#101010!important;
+  color:var(--lm-color-text)!important;
+  box-shadow:none!important;
+}
+#chapter-0 .lm-act-link:hover,
+#chapter-0 .lm-act-link:focus-visible {
+  border-color:var(--lm-color-border-strong)!important;
+  border-top-color:var(--lm-color-accent-primary)!important;
+  background:#151515!important;
+}
+#chapter-0 .lm-act-link span { color:var(--lm-color-accent-primary)!important; }
+#chapter-0 .lm-act-link strong {
+  color:var(--lm-color-text)!important;
+  font:800 1.1rem/1.12 var(--lm-font-body)!important;
+  letter-spacing:.02em!important;
+}
+#chapter-0 .lm-act-link small { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-act-live { background:var(--lm-color-accent-primary)!important; color:#071014!important; }
+#chapter-0 .lm-subheading h4 {
+  color:var(--lm-color-text)!important;
+  font:800 1.12rem var(--lm-font-body)!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase;
+}
+#chapter-0 .lm-subheading p { color:var(--lm-color-text-subtle)!important; }
+#chapter-0 .lm-roster-rail { scrollbar-color:#555 #171717!important; }
+#chapter-0 .lm-roster-card {
+  border:1px solid var(--lm-color-border)!important;
+  border-bottom:2px solid var(--creator-color)!important;
+  background:#101010!important;
+  color:var(--lm-color-text)!important;
+}
+#chapter-0 .lm-roster-card:hover,
+#chapter-0 .lm-roster-card:focus-visible {
+  border-color:var(--creator-color)!important;
+  box-shadow:0 0 0 1px var(--creator-color)!important;
+}
+#chapter-0 .lm-roster-card img {
+  filter:grayscale(1) saturate(0) brightness(.78) contrast(1.04)!important;
+}
+#chapter-0 .lm-roster-card:hover img,
+#chapter-0 .lm-roster-card:focus-visible img,
+#chapter-0 .lm-roster-card:active img {
+  filter:grayscale(0) saturate(1) brightness(1)!important;
+}
+#chapter-0 .lm-roster-badge {
+  background:#080808eF!important;
+  border-color:color-mix(in srgb,var(--creator-color) 65%,transparent)!important;
+  color:var(--creator-color)!important;
+}
+#chapter-0 .lm-roster-card-copy { background:#101010!important; }
+#chapter-0 .lm-roster-card strong {
+  color:var(--lm-color-text)!important;
+  font:900 1rem var(--lm-font-body)!important;
+  letter-spacing:.02em!important;
+}
+#chapter-0 .lm-roster-card small { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-roster-data { border-top-color:var(--lm-color-border)!important; }
+#chapter-0 .lm-roster-card .lm-roster-data small { color:var(--lm-color-text-subtle)!important; }
+#chapter-0 .lm-roster-data b { color:var(--creator-color)!important; }
+#chapter-0 .lm-log-card {
+  border:1px solid var(--lm-color-border)!important;
+  background:#101010!important;
+}
+#chapter-0 .lm-log-code { color:var(--lm-color-accent-primary)!important; }
+#chapter-0 .lm-log-card h4 {
+  color:var(--lm-color-text)!important;
+  font:800 1.05rem var(--lm-font-body)!important;
+  text-transform:uppercase;
+}
+#chapter-0 .lm-log-card p { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-log-card footer {
+  border-top-color:var(--lm-color-border)!important;
+  color:var(--lm-color-text-subtle)!important;
+}
+#chapter-0 .lm-log-action {
+  border:1px solid var(--lm-color-border-strong)!important;
+  background:transparent!important;
+  color:var(--lm-color-text)!important;
+  font:800 .7rem var(--lm-font-body)!important;
+  letter-spacing:.1em;
+}
+#chapter-0 .lm-log-action:hover { border-color:var(--lm-color-accent-primary)!important; color:var(--lm-color-accent-primary)!important; }
+#chapter-0 .lm-recruitment-note { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-recruitment-art { filter:grayscale(.7) drop-shadow(0 12px 15px #0006)!important; }
+#chapter-0 .lm-act-annex {
+  border:1px dashed var(--lm-color-border-strong)!important;
+  color:var(--lm-color-text-muted)!important;
+}
+#chapter-0 .lm-act-annex a { color:var(--lm-color-accent-primary)!important; }
+#chapter-0 .lm-nav-brand-primary {
+  border:1px solid var(--lm-color-accent-primary)!important;
+  background:var(--lm-color-accent-primary)!important;
+  color:#071014!important;
+  box-shadow:none!important;
+}
+header .primary-navigation .nav-act.is-active-act .nav-act-label {
+  color:var(--lm-color-accent-primary)!important;
+}
+@media(max-width:640px) {
+  #chapter-0 .lm-indicator-strip { background:#101010!important; }
+  #chapter-0 .lm-act-links { background:transparent!important; }
+  #chapter-0 .lm-act-link { background:#101010!important; }
+}

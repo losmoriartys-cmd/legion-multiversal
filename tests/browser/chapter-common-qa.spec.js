@@ -54,3 +54,71 @@ test('QA común: índice y recorrido de capítulos',async({page})=>{
   await expect(panel).toBeVisible();
  }
 });
+
+
+test('Base44: retratos monocromáticos, color propio al interactuar y expediente responsive',async({page},testInfo)=>{
+ test.setTimeout(60000);
+ await page.route('**/api/contact',route=>route.fulfill({
+  status:200,contentType:'application/json',
+  body:JSON.stringify({configured:false,turnstileSiteKey:null})
+ }));
+ await page.setViewportSize({width:1440,height:1000});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/');
+ await page.evaluate(()=>switchChapter(2));
+ await expect(page.locator('#chapter-2')).toHaveClass(/active/);
+ await page.locator('#chapter-transition').evaluate(el=>el.classList.remove('play'));
+
+ const palette=await page.evaluate(async()=>{
+  const response=await fetch('./data/creator-colors.json');
+  return (await response.json()).creators;
+ });
+ const ids=['moriartys','rod3r1k','lady-moriarty','ardipii','akuma','dave-nexus','pato-oratoris','habitos'];
+ const cards=page.locator('#chapter-2 .comic-roster-card');
+ await expect(cards).toHaveCount(8);
+
+ for(const id of ids){
+  const card=page.locator('#chapter-2 .comic-roster-card[data-creator-id="'+id+'"]');
+  const image=card.locator('.comic-roster-photo img');
+  await expect.poll(()=>image.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+  const expected=palette[id]?.color;
+  expect(expected,'Debe existir el color canónico de '+id).toMatch(/^#[0-9a-f]{6}$/i);
+  expect((await card.evaluate(el=>el.style.getPropertyValue('--creator-color'))).toLowerCase()).toBe(expected.toLowerCase());
+  await expect.poll(()=>image.evaluate(img=>getComputedStyle(img).filter)).toContain('grayscale(1)');
+  await card.hover();
+  await expect.poll(()=>image.evaluate(img=>getComputedStyle(img).filter)).toContain('grayscale(0)');
+  await page.mouse.move(0,0);
+  await expect.poll(()=>image.evaluate(img=>getComputedStyle(img).filter)).toContain('grayscale(1)');
+ }
+ await page.screenshot({path:testInfo.outputPath('base44-roster-desktop.png'),fullPage:true,animations:'disabled'});
+ const first=page.locator('#chapter-2 .comic-roster-card[data-creator-id="moriartys"]');
+ await first.hover();
+ await first.screenshot({path:testInfo.outputPath('base44-roster-hover.png'),animations:'disabled'});
+ await first.click();
+
+ const dossier=page.locator('#hero-profile-page');
+ await expect(dossier).toBeVisible();
+ const accent=await dossier.evaluate(el=>getComputedStyle(el).getPropertyValue('--hero-accent').trim());
+ expect(accent.toLowerCase()).toBe(palette.moriartys.color.toLowerCase());
+ const dossierBackground=await dossier.locator('.hero-profile-reference-layout').evaluate(el=>getComputedStyle(el).backgroundColor);
+ expect(dossierBackground).toBe('rgb(10, 10, 10)');
+ const detailsBackground=await dossier.locator('.comic-profile-main').evaluate(el=>getComputedStyle(el).backgroundColor);
+ expect(detailsBackground).toBe('rgb(9, 9, 9)');
+ await page.screenshot({path:testInfo.outputPath('base44-dossier-desktop.png'),fullPage:true,animations:'disabled'});
+
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth)).toBe(false);
+ const profileColumns=await dossier.locator('.hero-profile-reference-layout').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+ expect(profileColumns).toBe(1);
+ await page.screenshot({path:testInfo.outputPath('base44-dossier-mobile.png'),fullPage:true,animations:'disabled'});
+ await dossier.locator('.comic-profile-back').click();
+ await expect(page.locator('#roster-home')).toBeVisible();
+ const gridColumns=await page.locator('#chapter-2 .roster-v3-group[data-group="formation"] .roster-v3-group-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+ expect(gridColumns).toBe(2);
+ const mobileCard=page.locator('#chapter-2 .comic-roster-card[data-creator-id="lady-moriarty"]');
+ const mobileImage=mobileCard.locator('.comic-roster-photo img');
+ await mobileCard.focus();
+ await expect.poll(()=>mobileImage.evaluate(img=>getComputedStyle(img).filter)).toContain('grayscale(0)');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth)).toBe(false);
+ await page.screenshot({path:testInfo.outputPath('base44-roster-mobile.png'),fullPage:true,animations:'disabled'});
+});
