@@ -1816,3 +1816,178 @@ table tbody tr:hover { background:rgba(102,223,243,.055); }
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+
+/* BASE44 · corrección de cascada real para los componentes legacy de alianzas/archivo.
+   Reglas !important acotadas a las clases efectivamente renderizadas en index.html. */
+#chapter-8 :is(.alliance-person-card,.alliance-person-main,.alliance-credential,
+  .alliance-credential-body,.alliance-credential-top,.alliance-model-card,
+  .alliance-models,.alliance-market-benchmark,.alliance-market-stat,
+  .alliance-case-card,.alliance-case-art,.alliance-case-copy,
+  .epic-code-record) {
+  background:#101010!important;
+  color:#edf1f4!important;
+  box-shadow:none!important;
+  border-color:rgba(255,255,255,.16)!important;
+}
+#chapter-8 .alliance-person-card {
+  border-left:3px solid #f0545a!important;
+}
+#chapter-8 .epic-code-record {
+  border-left:4px solid #4da3ff!important;
+}
+#chapter-8 :is(.epic-code-state,.alliance-index,.alliance-eyebrow,
+  .alliance-benchmark-label,.alliance-market-label,.alliance-format-number,
+  .alliance-model-index,.alliance-case-index,.alliance-stamp) {
+  color:#66dff3!important;
+}
+#chapter-8 .epic-code-value,
+#chapter-8 :is(.alliance-person-heading h4,.alliance-credential h4,
+  .alliance-model-card h4,.alliance-case-copy h4) {
+  color:#f4f4f4!important;
+}
+#chapter-8 :is(.epic-code-copy,.epic-code-actions a,
+  .alliance-person-links a,.alliance-credential a,.alliance-contact-link,
+  .alliance-case-copy .chapter-cta,.alliance-model-card a) {
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  color:#071014!important;
+  box-shadow:none!important;
+}
+#chapter-8 .alliance-status-confirmed {
+  color:#a9efc8!important;
+  background:rgba(103,214,155,.08)!important;
+  border-color:rgba(103,214,155,.3)!important;
+}
+#chapter-8 :is(.alliance-game-tags span,.alliance-platform-symbol,
+  .alliance-model-tabs button,.alliance-info-link) {
+  color:#b5f2ff!important;
+  background:#161616!important;
+  border-color:rgba(102,223,243,.28)!important;
+}
+#chapter-8 .epic-code-owner,
+#chapter-8 .epic-code-evidence,
+#chapter-8 .epic-code-unavailable,
+#chapter-8 :is(.alliance-person-main p,.alliance-credential-copy,
+  .alliance-case-copy p,.alliance-model-note,.alliance-market-reading) {
+  color:#b9c3cb!important;
+}
+
+/* ARSENAL · su componente real usa .arsenal-chapter; unificar tarjetas,
+   portadas sin imagen, metadatos y botones sin alterar las portadas originales. */
+#chapter-12.arsenal-chapter {
+  --accent-gold:#66dff3;
+  --selector-gold:#66dff3;
+  --arsenal-accent:#66dff3;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-card,.arsenal-registry-card-body,
+  .arsenal-card,.arsenal-roulette-panel,.arsenal-roulette-result,
+  .arsenal-checklist,.arsenal-legend,.arsenal-registry-toolbar,
+  .arsenal-registry-summary,.arsenal-registry-evidence) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-12.arsenal-chapter .arsenal-registry-cover {
+  background:#090909!important;
+  border-bottom-color:rgba(102,223,243,.28)!important;
+}
+#chapter-12.arsenal-chapter .arsenal-registry-cover-fallback {
+  background:linear-gradient(140deg,#151515,#080808)!important;
+}
+#chapter-12.arsenal-chapter .arsenal-registry-cover>span {
+  color:#071014!important;
+  background:#66dff3!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-card h3,
+  .arsenal-registry-cover-fallback strong,.arsenal-roulette-panel h4) {
+  color:#f4f4f4!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-card-body>.premium-kicker,
+  .arsenal-roulette-kicker,.arsenal-registry-evidence span,
+  .arsenal-registry-summary strong) {
+  color:#66dff3!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-description,
+  .arsenal-registry-meta li,.arsenal-registry-cover-fallback small,
+  .arsenal-roulette-panel p,.arsenal-registry-evidence) {
+  color:#adb7c0!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-categories .arsenal-category-chip,
+  .arsenal-legend,.arsenal-registry-toolbar button) {
+  color:#c4d0d7!important;
+  background:#171717!important;
+  border-color:rgba(255,255,255,.16)!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-store-link,.arsenal-player-source,
+  .arsenal-bit-link,.arsenal-registry-links a) {
+  color:#061116!important;
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  box-shadow:none!important;
+}
+#chapter-12.arsenal-chapter .arsenal-roulette-panel>button,
+#chapter-12.arsenal-chapter .arsenal-filter-bar button.is-active {
+  color:#071014!important;
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  box-shadow:none!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-filter-bar,.arsenal-registry-controls,
+  .arsenal-registry-toolbar) {
+  background:#0b0b0b!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+
+/* EXPEDIENTES / BITÁCORA · panels y tablists de la ficha audiovisual. */
+#chapter-12.collaboration-chapter :is(.collab-principles article,
+  .collab-how-steps article,.collab-ficha,.collab-ficha-close,
+  .collab-session-card,.collab-session-content,.collab-session-art,
+  .collab-log-section,.collab-log-card,.collab-catalog,
+  .collab-catalog-head,.collab-timeline,.collab-doors,
+  .collab-contact,.collab-next,.collab-principles,
+  .campaign-feature,.campaign-vods,.campaign-clips,
+  .campaign-brand-value,.campaign-transparency,.clip-feature-card,
+  .clip-preview-card,.vod-grid) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-12.collaboration-chapter :is(.collab-principles article strong,
+  .collab-kicker,.collab-cover-stamp,.collab-registry-stamp,
+  .collab-bit-id,.collab-panel-title,.collab-next-stamp,
+  .campaign-edition,.campaign-case-index,.clip-card-channel,
+  .vod-total) {
+  color:#66dff3!important;
+}
+#chapter-12.collaboration-chapter :is(.collab-cover-copy h2,
+  .collab-intro h3,.collab-registry-heading h3,
+  .collab-session-content h3,.collab-log-card h4,
+  .campaign-subhead h3,.campaign-feature h3) {
+  color:#f4f4f4!important;
+}
+#chapter-12.collaboration-chapter :is(.collab-principles article p,
+  .collab-intro p,.collab-registry-heading p,.collab-session-note,
+  .collab-participant-copy,.collab-log-status,.campaign-transparency,
+  .campaign-credit,.clip-context) {
+  color:#b7c0c8!important;
+}
+#chapter-12.collaboration-chapter .collab-tablist [role="tab"][aria-selected="true"] {
+  color:#071014!important;
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+}
+#chapter-12.collaboration-chapter :is(.collab-bitacora-link,
+  .collab-session-actions a,.collab-store-link,.campaign-vods a,
+  .campaign-clips a,.clip-card-source,.collab-ficha-close) {
+  color:#061116!important;
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+  box-shadow:none!important;
+}
+#chapter-12 :is(.arsenal-chapter,.collaboration-chapter) :is(a,button):focus-visible {
+  outline:2px solid #a5efff!important;
+  outline-offset:3px;
+}
