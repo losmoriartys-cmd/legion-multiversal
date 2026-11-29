@@ -113,7 +113,7 @@ test('Base44: retratos monocromáticos, color propio al interactuar y expediente
  await page.screenshot({path:testInfo.outputPath('base44-dossier-mobile.png'),fullPage:true,animations:'disabled'});
  await dossier.locator('.comic-profile-back').click();
  await expect(page.locator('#roster-home')).toBeVisible();
- const gridColumns=await page.locator('#chapter-2 .comic-roster-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+ const gridColumns=await page.locator('#chapter-2 .roster-v3-group[data-group="formation"] .roster-v3-group-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
  expect(gridColumns).toBe(2);
  const mobileCard=page.locator('#chapter-2 .comic-roster-card[data-creator-id="lady-moriarty"]');
  const mobileImage=mobileCard.locator('.comic-roster-photo img');
