@@ -413,7 +413,7 @@
           '<small>' + esc(row.name.replace(/\s+/g," ").split(" ")[0]) + '</small></div>';
       }).join("");
       plot.setAttribute("aria-label","Comparación de " + metricLabel[selectedMetric] + " por canal Twitch");
-      $(".lm-chart-switches button",chart).forEach(button => {
+      $$(".lm-chart-switches button",chart).forEach(button => {
         const active = button.dataset.statMetric === selectedMetric;
         button.setAttribute("aria-pressed",String(active));
       });
