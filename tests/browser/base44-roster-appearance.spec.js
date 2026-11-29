@@ -36,7 +36,6 @@ test('Base44 · retratos monocromáticos, acento propio al interactuar y expedie
   });
 
   for (const creatorId of CREATOR_IDS) {
-    const card = cards.filter({ has: page.locator('[data-creator-id="' + creatorId + '"]') }).first();
     const target = page.locator('#chapter-2 .comic-roster-card[data-creator-id="' + creatorId + '"]');
     await expect(target).toHaveCount(1);
     const image = target.locator('.comic-roster-photo img');
