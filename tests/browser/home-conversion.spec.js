@@ -150,12 +150,20 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
       const images = Array.from(document.querySelectorAll('#lm-roster-rail img'));
       return images.length === 8 && images.every(image => image.complete && image.naturalWidth > 0);
     }, null, { timeout: 20000 });
-    const portraitDimensions = await portraitRail.locator('img').evaluateAll(images =>
-      images.map(image => ({ width: image.naturalWidth, height: image.naturalHeight }))
+    // naturalWidth confirma descarga, pero no garantiza que el bitmap ya esté decodificado
+    // y listo para pintarse en una captura. Esperar decode() de los ocho retratos y dos frames.
+    await portraitRail.locator('img').evaluateAll(images =>
+      Promise.all(images.map(image => image.decode()))
     );
-    expect(portraitDimensions.every(image => image.width > 0 && image.height > 0)).toBe(true);
+    await page.evaluate(() => new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve))
+    ));
+    const portraitDimensions = await portraitRail.locator('img').evaluateAll(images =>
+      images.map(image => ({ width: image.naturalWidth, height: image.naturalHeight, complete: image.complete }))
+    );
+    expect(portraitDimensions.every(image => image.complete && image.width > 0 && image.height > 0)).toBe(true);
 
-    // Evidencia visual: capturar la fila solo después de verificar las ocho imágenes.
+    // Evidencia visual: capturar la fila solo después de confirmar descarga, decodificación y pintura.
     if (viewport.width === 1440) {
       await portraitRail.screenshot({ path: 'test-results/home-roster-desktop.png' });
     }
