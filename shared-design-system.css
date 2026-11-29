@@ -129,3 +129,23 @@
 }
 
 /* El modo impresión de editorial-subpages.css mantiene su propia paleta clara. */
+
+@media print {
+  :root {
+    color-scheme: light;
+    --lm-color-canvas: #fff;
+    --lm-color-surface: #fff;
+    --lm-color-surface-raised: #fff;
+    --lm-color-surface-soft: #fff;
+    --lm-color-text: #101820;
+    --lm-color-text-muted: #303d49;
+    --lm-color-text-subtle: #44515e;
+    --lm-color-border: #aab3bd;
+    --lm-color-border-strong: #7d8995;
+    --lm-color-accent-primary: #125b70;
+    --lm-color-accent-secondary: #344c68;
+    --lm-color-accent-editorial: #192d42;
+    --lm-color-focus: #125b70;
+  }
+  .subpage-card { box-shadow: none; }
+}
