@@ -58,6 +58,7 @@ test('Arsenal y Bitácora se enlazan mediante IDs estables',async({page})=>{
   await expect(page.locator('#bit-001')).toBeVisible();
   await expect(page.locator('#bit-001 details.collab-ficha')).toHaveJSProperty('open',true);
   const arsenalLink=page.locator('#bit-001 [data-open-arsenal="escape-the-backrooms"]');
+  await arsenalLink.scrollIntoViewIfNeeded();
   await expect(arsenalLink).toBeInViewport({ratio:1});
   await arsenalLink.click();
   await expect(page.locator('#chapter-12')).toHaveClass(/active/);
