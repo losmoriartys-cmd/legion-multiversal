@@ -1,322 +1,425 @@
+/* LEGIÓN MULTIVERSAL · reconstrucción de experiencia Base44
+ * Implementa la arquitectura visual y mecánica de las referencias adjuntas.
+ * Las fuentes canónicas, los motores de datos y los expedientes existentes se conservan.
+ */
 (() => {
   "use strict";
+
   const home = document.getElementById("chapter-0");
-  if (!home || document.getElementById("home-editorial-acts")) return;
+  const header = document.querySelector("body > header");
+  const footer = document.querySelector(".site-technical-footer");
+  if (!home || !header || document.getElementById("lm-product-experience")) return;
+
   const $ = (selector, scope = document) => scope.querySelector(selector);
-  const list = (value) => Array.isArray(value) ? value : [];
-  const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-  const dateLabel = (value) => {
-    const date = new Date(value || "");
-    return Number.isNaN(date.getTime()) ? "Fecha no disponible" : date.toLocaleDateString("es-AR", {
-      day:"2-digit",month:"short",year:"numeric",timeZone:"America/Argentina/Buenos_Aires"
-    });
+  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const list = value => Array.isArray(value) ? value : [];
+  const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[ch]);
+  const fmt = (value, digits = 0) => Number.isFinite(Number(value))
+    ? Number(value).toLocaleString("es-AR", { maximumFractionDigits: digits })
+    : "—";
+  const metricValue = (metrics, key) => {
+    const found = list(metrics).find(item => item && (
+      item.key === key || String(item.metric_id || "").endsWith(":" + key)
+    ));
+    return found && typeof found.value === "number" ? found.value : null;
   };
-  const style = document.createElement("style");
-  style.id = "home-editorial-responsive-styles";
-  style.textContent = [
-    "#chapter-0 .executive-hero-actions{min-width:0}",
-    "header .primary-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 0;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;align-items:start;gap:clamp(3px,.5vw,7px)}",
-    "header .primary-navigation .nav-act{display:flex;width:100%;max-width:100%;box-sizing:border-box;min-width:0;overflow:hidden;flex-direction:column;gap:4px;padding:0 clamp(4px,.55vw,8px);border-left:1px solid rgba(255,255,255,.18)}",
-    "header .primary-navigation .nav-act:first-child{padding-left:0;border-left:0}",
-    "header .primary-navigation .nav-act-label{display:block;color:#a9bacd;font:700 .6rem Special Elite,monospace;letter-spacing:.13em;white-space:nowrap}",
-    "header .primary-navigation .nav-act.is-active-act .nav-act-label{color:#e5c578}",
-    "header .primary-navigation .nav-act-items{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(3px,.4vw,6px);min-width:0}",
-    "header .primary-navigation .nav-act .nav-btn{min-width:0;max-width:100%;padding:7px clamp(4px,.55vw,8px);font-size:clamp(.66rem,.78vw,.82rem);white-space:nowrap}",
-    "@media(max-width:1100px) and (min-width:901px){header .primary-navigation{gap:2px}header .primary-navigation .nav-act{padding:0 4px}header .primary-navigation .nav-act-items{gap:3px}header .primary-navigation .nav-act .nav-btn{padding:6px 5px;font-size:.64rem}}",
-    "@media(max-width:900px){header .primary-navigation{display:flex;flex:0 1 100%;max-width:100%;box-sizing:border-box;flex-wrap:nowrap;width:100%;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:7px}header .primary-navigation .nav-act{flex:0 0 min(86vw,340px);width:min(86vw,340px);max-width:min(86vw,340px);padding:0 7px;scroll-snap-align:start}header .primary-navigation .nav-act-items{flex-wrap:wrap;width:auto;min-width:0}header .primary-navigation .nav-act .nav-btn{flex:0 1 auto;width:auto!important;max-width:100%;padding:7px 9px;font-size:.72rem}}",
-    "#chapter-0 .lm-editorial-acts{display:grid;gap:clamp(22px,3.5vw,40px);margin:clamp(24px,4vw,46px) 0}",
-    "#chapter-0 .lm-indicator-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:clamp(12px,2vw,18px);border:1px solid rgba(107,206,232,.3);border-left:4px solid #63d9e8;background:linear-gradient(120deg,#0c1e2ef2,#101424f2)}",
-    "#chapter-0 .lm-indicator{min-width:0;padding:8px 10px;border-right:1px solid rgba(153,190,220,.18)}",
-    "#chapter-0 .lm-indicator:last-of-type{border:0}",
-    "#chapter-0 .lm-indicator strong{display:block;color:#f8f8fb;font:clamp(1.8rem,3vw,2.6rem)/.95 Bangers,cursive}",
-    "#chapter-0 .lm-indicator span{display:block;margin-top:6px;color:#a9c7d8;font-size:.72rem;font-weight:800;letter-spacing:.07em;line-height:1.3;text-transform:uppercase}",
-    "#chapter-0 .lm-indicator-update{grid-column:1/-1;color:#8fa7ba;font-size:.7rem;line-height:1.4}",
-    "#chapter-0 .lm-act{min-width:0;overflow:hidden;border:1px solid rgba(143,178,213,.23);background:linear-gradient(145deg,#0f1827,#080d18);box-shadow:6px 7px 0 #0006}",
-    "#chapter-0 .lm-act-banner{position:relative;isolation:isolate;display:flex;min-height:154px;flex-direction:column;justify-content:center;overflow:hidden;padding:clamp(20px,4vw,34px);border-bottom:1px solid #ffffff20}",
-    "#chapter-0 .lm-act-banner:before{position:absolute;z-index:-2;inset:0;content:\"\";opacity:.85}",
-    "#chapter-0 .lm-act-banner:after{position:absolute;z-index:-1;inset:0;content:\"\";background:linear-gradient(90deg,#060b15f2,#060b15a8 62%,#060b1540)}",
-    "#chapter-0 .lm-act-kicker{color:#b3e8f0;font:.72rem Special Elite,cursive;letter-spacing:.16em}",
-    "#chapter-0 .lm-act-banner h3{margin:7px 0 5px;color:#fff;font:clamp(2.2rem,5vw,3.5rem)/.95 Bangers,cursive;text-shadow:3px 3px 0 #05080e}",
-    "#chapter-0 .lm-act-banner p{max-width:66ch;color:#d4dfeb;font-size:.94rem;line-height:1.5}",
-    "#chapter-0 .lm-act-one .lm-act-banner:before{background:radial-gradient(circle at 84% 50%,transparent 0 56px,#60d9e8bb 57px 59px,transparent 60px),radial-gradient(circle at 84% 50%,transparent 0 88px,#a99bff70 89px 91px,transparent 92px),radial-gradient(#74cde74d .8px,transparent .9px);background-size:auto,auto,16px 16px}",
-    "#chapter-0 .lm-act-two .lm-act-banner{min-height:174px}",
-    "#chapter-0 .lm-act-two .lm-act-banner:before{background:repeating-linear-gradient(0deg,transparent 0 24px,#ebc47826 25px 27px),linear-gradient(110deg,#251e20,#443622 52%,#161d2c)}",
-    "#chapter-0 .lm-act-two .lm-act-kicker{color:#f3d8a6}#chapter-0 .lm-act-two .lm-act-banner h3{color:#f6e8ca}#chapter-0 .lm-act-two .lm-act-banner svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.76}#chapter-0 .lm-act-two .lm-act-banner>*:not(svg){position:relative;z-index:1}",
-    "#chapter-0 .lm-act-three .lm-act-banner:before{background:radial-gradient(circle at 80% 50%,#644b9c47,transparent 40%),linear-gradient(135deg,#121a31,#151323 60%,#0c1820)}",
-    "#chapter-0 .lm-act-three .lm-act-kicker{color:#d1c2ff}",
-    "#chapter-0 .lm-act-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:clamp(12px,2vw,18px)}",
-    "#chapter-0 .lm-act-link{display:flex;min-width:0;min-height:100px;flex-direction:column;justify-content:space-between;gap:10px;padding:13px;border:1px solid #7fbada40;border-top:3px solid var(--act-color,#63d9e8);background:#131f31b8;color:#f2f6fa;text-align:left;text-decoration:none;transition:transform .18s ease,border-color .18s ease}",
-    "#chapter-0 .lm-act-link:hover{transform:translateY(-2px);border-color:#65d5e9}",
-    "#chapter-0 .lm-act-link:focus-visible,#chapter-0 .lm-roster-card:focus-visible,#chapter-0 .lm-log-action:focus-visible{outline:3px solid #fff;outline-offset:3px}",
-    "#chapter-0 .lm-act-live{display:inline-block;margin-left:6px;padding:1px 7px;background:#fff;color:#0a111f;font:700 .6rem Roboto Condensed,Arial,sans-serif;letter-spacing:.08em;vertical-align:middle}#chapter-0 .lm-act-live[hidden]{display:none}",
-    "#chapter-0 .lm-act-link span{color:#83cddc;font:.66rem Special Elite,cursive;letter-spacing:.1em}",
-    "#chapter-0 .lm-act-link strong{color:#f3f5f9;font:1.2rem Bangers,cursive;letter-spacing:.03em}",
-    "#chapter-0 .lm-act-link small{color:#a8b8ca;font-size:.76rem;line-height:1.4}",
-    "#chapter-0 .lm-act-two .lm-act-link{--act-color:#d9b879}#chapter-0 .lm-act-three .lm-act-link{--act-color:#a99bff}",
-    "#chapter-0 .lm-portrait-area,#chapter-0 .lm-log-area{padding:0 clamp(12px,2vw,18px) 18px}",
-    "#chapter-0 .lm-subheading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:0 0 12px}",
-    "#chapter-0 .lm-subheading h4{color:#eff6fb;font:1.42rem Bangers,cursive;letter-spacing:.05em}",
-    "#chapter-0 .lm-subheading p{color:#96aabd;font-size:.76rem}",
-    "#chapter-0 .lm-roster-rail{display:grid;grid-auto-columns:minmax(112px,1fr);grid-auto-flow:column;gap:9px;overflow-x:auto;padding:3px 2px 12px;scroll-snap-type:x mandatory;scrollbar-color:#597b9b #ffffff0d}",
-    "#chapter-0 .lm-roster-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;scroll-snap-align:start;border:1px solid color-mix(in srgb,var(--creator-color,#6bd4e8) 55%,transparent);border-bottom:4px solid var(--creator-color,#6bd4e8);background:linear-gradient(160deg,#182539,#090e1a);color:#f4f7fb;text-decoration:none}",
-    "#chapter-0 .lm-roster-media{position:relative;display:block}#chapter-0 .lm-roster-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 24%;background:#0b1321;filter:grayscale(1) contrast(1.05);transition:filter .25s ease}#chapter-0 .lm-roster-card:hover img,#chapter-0 .lm-roster-card:focus-visible img,#chapter-0 .lm-roster-card:active img{filter:none}#chapter-0 .lm-roster-badges{position:absolute;z-index:1;top:6px;left:6px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}#chapter-0 .lm-roster-badge{padding:2px 6px;background:#080d18e6;border:1px solid color-mix(in srgb,var(--creator-color,#6bd4e8) 72%,transparent);color:color-mix(in srgb,var(--creator-color,#6bd4e8) 78%,#ffffff);font:700 .5rem Special Elite,monospace;letter-spacing:.08em}#chapter-0 .lm-roster-data{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;border-top:1px solid color-mix(in srgb,var(--creator-color,#6bd4e8) 35%,transparent);padding-top:6px}#chapter-0 .lm-roster-data>span{min-width:0}#chapter-0 .lm-roster-card .lm-roster-data small{display:block;color:#aebed1;font-size:.36rem;letter-spacing:0;line-height:1.1;white-space:nowrap;overflow-wrap:normal}#chapter-0 .lm-roster-data b{color:var(--creator-color,#6bd4e8);font:700 .9rem Roboto Condensed,Arial,sans-serif}@media (prefers-reduced-motion:reduce){#chapter-0 .lm-roster-card img{transition:none}}",
-    "#chapter-0 .lm-roster-card-copy{display:grid;gap:4px;padding:9px 8px 10px}",
-    "#chapter-0 .lm-roster-card strong{color:#f6f7fb;font:1.02rem Bangers,cursive;letter-spacing:.03em;line-height:1.1}",
-    "#chapter-0 .lm-roster-card small{color:#aebed1;font-size:.6rem;font-weight:800;letter-spacing:.06em;line-height:1.3}",
-    "#chapter-0 .lm-log-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}",
-    "#chapter-0 .lm-log-card{display:flex;min-width:0;flex-direction:column;gap:8px;padding:13px;border:1px solid #dfbe7e47;background:linear-gradient(145deg,#30261f73,#0e131ee6)}",
-    "#chapter-0 .lm-log-code{color:#e7c88d;font:.68rem Special Elite,cursive;letter-spacing:.1em}",
-    "#chapter-0 .lm-log-card h4{color:#f7eddb;font:1.2rem Bangers,cursive}",
-    "#chapter-0 .lm-log-card p{color:#b8c4d1;font-size:.8rem;line-height:1.45}",
-    "#chapter-0 .lm-log-card footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid #dfbe7e29;color:#d4c09b;font-size:.68rem}",
-    "#chapter-0 .lm-log-action{width:max-content;max-width:100%;padding:7px 10px;border:1px solid #e1c28966;background:#251f1acc;color:#f4dfb7;font:.8rem Bangers,cursive;text-decoration:none}",
-    "#chapter-0 .lm-recruitment-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.48fr);gap:18px;align-items:center;padding:0 18px 20px}",
-    "#chapter-0 .lm-recruitment-note{color:#c5cfdd;font-size:.88rem;line-height:1.6}",
-    "#chapter-0 .lm-recruitment-art{width:100%;max-width:330px;justify-self:end;filter:drop-shadow(0 12px 15px #0006)}",
-    "#chapter-0 .lm-act-annex{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 18px 18px;padding:12px 14px;border:1px dashed #a99bff60;color:#b9c7d8;font-size:.8rem}",
-    "#chapter-0 .lm-act-annex a{color:#cbbfff;font-weight:800;text-underline-offset:4px}",
-    "#chapter-0 .lm-nav-brand-primary{border-color:#e5c477!important;background:linear-gradient(135deg,#f5dfaa,#d5ae61)!important;color:#1c2130!important;box-shadow:3px 3px 0 #000,0 0 14px #dcb66930!important}",
-    "@media(max-width:900px){#chapter-0 .lm-indicator-strip{grid-template-columns:repeat(2,minmax(0,1fr))}#chapter-0 .lm-indicator:nth-of-type(2){border:0}#chapter-0 .lm-act-links,#chapter-0 .lm-log-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-    "@media(max-width:640px){#chapter-0 .executive-hero{min-height:0!important;padding:6px 12px 8px!important}#chapter-0 .executive-hero-copy{width:100%;max-width:none;min-width:0;min-height:0!important;justify-content:flex-start!important;gap:0!important}#chapter-0 .executive-hero h2{max-width:16ch;margin:0 0 3px!important;font-size:clamp(1.72rem,8vw,2.3rem)!important;line-height:.96!important}#chapter-0 .executive-lead{max-width:100%;margin:0 0 3px!important;font-size:.82rem!important;line-height:1.25!important}#chapter-0 .executive-hero-actions{display:flex!important;width:100%;flex-direction:column!important;align-items:stretch!important;gap:4px!important;margin-top:0!important}#chapter-0 .executive-hero-actions .executive-button{display:flex;width:100%!important;min-width:0!important;min-height:38px;justify-content:center;padding:5px 8px!important;white-space:normal!important;text-align:center;line-height:1.08;font-size:.82rem!important}#chapter-0 .executive-hero-actions .executive-button span{flex:0 0 auto}#chapter-0 .lm-indicator-strip{gap:6px;padding:9px}#chapter-0 .lm-indicator{padding:6px}#chapter-0 .lm-indicator strong{font-size:1.9rem}#chapter-0 .lm-indicator span{font-size:.64rem}#chapter-0 .lm-act-banner{min-height:148px;padding:20px 16px}#chapter-0 .lm-act-banner p{font-size:.86rem}#chapter-0 .lm-act-links,#chapter-0 .lm-log-grid{grid-template-columns:1fr;gap:8px;padding:12px}#chapter-0 .lm-act-link{min-height:76px}#chapter-0 .lm-roster-rail{grid-auto-columns:116px}#chapter-0 .lm-recruitment-scene{grid-template-columns:1fr}#chapter-0 .lm-recruitment-art{width:min(100%,280px);justify-self:center}#chapter-0 .lm-act-annex{align-items:flex-start;flex-direction:column}}",
-    "@media(prefers-reduced-motion:reduce){#chapter-0 .lm-act-link{transition:none!important}#chapter-0 .lm-act-link:hover{transform:none}}",
-    "@media print{#chapter-0 .lm-act-link{break-inside:avoid}}"
-  ].join("");
-  document.head.appendChild(style);
-
-  const actTwoSvg = '<svg aria-hidden="true" viewBox="0 0 230 146" preserveAspectRatio="xMaxYMid meet"><g fill="none" stroke="#e6c27e" stroke-width="2" opacity=".55"><rect x="12" y="10" width="56" height="56"/><rect x="82" y="10" width="56" height="56"/><rect x="152" y="10" width="56" height="56"/><rect x="12" y="80" width="56" height="56"/><rect x="82" y="80" width="56" height="56" fill="#e6c27e" fill-opacity=".35"/><rect x="152" y="80" width="56" height="56"/></g></svg>';
-  const actThreeSvg = '<svg class="lm-recruitment-art" aria-hidden="true" viewBox="0 0 360 190"><g fill="none" stroke="#a99bff" stroke-width="2" opacity=".48"><path d="M48 18 72 4h28l24 14v28l-24 14H72L48 46zM128 18l24-14h28l24 14v28l-24 14h-28l-24-14zM208 18l24-14h28l24 14v28l-24 14h-28l-24-14zM288 18l24-14h28v56h-28l-24-14z"/></g><g fill="#6e67a4" stroke="#d0c7ff" stroke-width="2" opacity=".82"><circle cx="78" cy="91" r="16"/><path d="M45 154q2-35 33-35t34 35v11H45z"/><circle cx="158" cy="91" r="16"/><path d="M125 154q2-35 33-35t34 35v11h-67z"/><circle cx="238" cy="91" r="16"/><path d="M205 154q2-35 33-35t34 35v11h-67z"/><circle cx="318" cy="91" r="16"/><path d="M285 154q2-35 33-35t34 35v11h-67z"/></g></svg>';
-
-  const markup = [
-    '<section class="lm-editorial-acts" id="home-editorial-acts" aria-label="Recorrido editorial de Legión Multiversal">',
-    '<section class="lm-indicator-strip" id="lm-home-indicators" aria-label="Indicadores del proyecto">',
-    '<div class="lm-indicator"><strong data-indicator="profiles">—</strong><span>Expedientes del roster</span></div>',
-    '<div class="lm-indicator"><strong data-indicator="sessions">—</strong><span>Sesiones en Bitácora</span></div>',
-    '<div class="lm-indicator"><strong data-indicator="games">—</strong><span>Juegos catalogados</span></div>',
-    '<div class="lm-indicator"><strong data-indicator="pov">—</strong><span>POV documentados</span></div>',
-    '<p class="lm-indicator-update" data-indicator-updated role="status" aria-live="polite">Los indicadores se completan desde los registros canónicos del proyecto.</p></section>',
-    '<section class="lm-act lm-act-one" aria-labelledby="lm-act-one-title"><div class="lm-act-banner">',
-    '<span class="lm-act-kicker">ACTO I · IDENTIDAD</span><h3 id="lm-act-one-title">QUIÉNES SOMOS</h3>',
-    '<p>Una historia compartida, ocho identidades y una misma decisión: conservar lo que nos hace distintos mientras construimos algo en común.</p></div>',
-    '<div class="lm-act-links">',
-    '<a class="lm-act-link" href="#origen" data-open-chapter="1"><span>01 · EL COMIENZO</span><strong>ORIGEN</strong><small>De las primeras partidas a la idea de una Legión.</small></a>',
-    '<a class="lm-act-link" href="#quienes-somos" data-open-chapter="11"><span>02 · LO QUE NOS UNE</span><strong>VALORES</strong><small>La forma de jugar, crear y convivir que elegimos sostener.</small></a>',
-    '<a class="lm-act-link" href="#roster" data-open-chapter="2"><span>03 · LAS IDENTIDADES</span><strong>ROSTER</strong><small>Conocé a cada integrante y abrí su expediente individual.</small></a></div>',
-    '<div class="lm-portrait-area"><div class="lm-subheading"><h4>LOS OCHO EXPEDIENTES</h4><p>Retratos oficiales · color de identidad · acceso directo al perfil</p></div>',
-    '<div class="lm-roster-rail" id="lm-roster-rail" aria-label="Retratos de los ocho perfiles">Cargando identidades desde el registro oficial…</div></div></section>',
-    '<section class="lm-act lm-act-two" aria-labelledby="lm-act-two-title"><div class="lm-act-banner">',
-    '<span class="lm-act-kicker">ACTO II · EN ACCIÓN</span><h3 id="lm-act-two-title">LO QUE HACEMOS</h3>',
-    '<p>La actividad toma forma en directos, partidas compartidas, registros audiovisuales y datos con fecha y fuente. El motivo gráfico es una cuadrícula neutra: no representa crecimiento ni ranking.</p>',
-    actTwoSvg + '</div><div class="lm-act-links">',
-    '<a class="lm-act-link" href="#estadisticas" data-open-chapter="3"><span>04 · DATOS Y CONTEXTO</span><strong>ESTADÍSTICAS</strong><small>Indicadores por canal, plataforma, fuente y período.</small></a>',
-    '<a class="lm-act-link" href="#en-vivo" data-open-chapter="10"><span>05 · ENCUENTRO EN DIRECTO</span><strong>EN VIVO <b class="lm-act-live" data-act-live hidden role="status"></b></strong><small>Consultá el estado de transmisión capturado por el colector.</small></a>',
-    '<a class="lm-act-link" href="#colaboraciones" data-open-chapter="12"><span>06 · ARCHIVO COMPARTIDO</span><strong>COLABORACIONES Y BITÁCORA</strong><small>Juegos, sesiones, POV y experiencias documentadas.</small></a></div>',
-    '<div class="lm-log-area"><div class="lm-subheading"><h4>ÚLTIMAS ENTRADAS DE BITÁCORA</h4><p>Sesiones registradas · enlaces originales por canal</p></div>',
-    '<div class="lm-log-grid" id="lm-session-log">Consultando el registro maestro de sesiones…</div></div></section>',
-    '<section class="lm-act lm-act-three" aria-labelledby="lm-act-three-title"><div class="lm-act-banner">',
-    '<span class="lm-act-kicker">ACTO III · FUTURO Y COMUNIDAD</span><h3 id="lm-act-three-title">LO QUE PODEMOS CONSTRUIR</h3>',
-    '<p>La Legión crece cuando aparecen nuevas ideas, vínculos y personas. Las siluetas representan posibilidades abiertas; no indican cupos ni vacantes predeterminadas.</p></div>',
-    '<div class="lm-act-links">',
-    '<a class="lm-act-link" href="#comunidad" data-open-chapter="9"><span>07 · PARTICIPAR</span><strong>COMUNIDAD</strong><small>Actividades, encuentros y propuestas para quienes nos acompañan.</small></a>',
-    '<a class="lm-act-link" href="#alianzas" data-open-chapter="8"><span>08 · CONECTAR</span><strong>ALIANZAS</strong><small>Credenciales, vínculos confirmados y oportunidades por conversar.</small></a>',
-    '<a class="lm-act-link" href="#reclutamiento" data-open-chapter="6"><span>09 · SUMAR UNA VOZ</span><strong>RECLUTAMIENTO</strong><small>Conocé el proceso y presentá una propuesta de incorporación.</small></a></div>',
-    '<div class="lm-recruitment-scene"><p class="lm-recruitment-note">No buscamos personajes intercambiables ni completar una cantidad fija. Cada incorporación se conversa desde la identidad, la afinidad y el aporte que puede hacer a la comunidad.</p>',
-    actThreeSvg + '</div><div class="lm-act-annex"><span>ARCHIVO COMPLEMENTARIO · MAPA DE CONEXIONES</span><a href="#mapa" data-open-chapter="13">EXPLORAR EL MAPA MULTIVERSAL →</a></div></section>',
-    '</section>'
-  ].join("");
-
-  const wrapper = document.createElement("div");
-  wrapper.innerHTML = markup;
-  const editorial = wrapper.firstElementChild;
-  const anchor = $(".home-live-strip", home) || $(".executive-hero", home) || home.firstElementChild;
-  anchor.insertAdjacentElement("afterend", editorial);
-
-  [".executive-directory", ".executive-community", ".executive-offers"].forEach((selector) => {
-    const section = $(selector, home);
-    if (section) section.hidden = true;
-  });
-
-  const primaryNavigation = $("header .primary-navigation");
-  if (primaryNavigation && !primaryNavigation.querySelector(".nav-act")) {
-    const chapterButton = (number) => primaryNavigation.querySelector('[data-chapter="' + number + '"]');
-    const brandButton = primaryNavigation.querySelector('a[href="./marcas/"], a[href="marcas/"]');
-    const acts = [
-      { key:"identity", label:"I · IDENTIDAD", aria:"Acto I: Identidad", controls:[chapterButton("1"),chapterButton("11"),chapterButton("2")] },
-      { key:"action", label:"II · EN ACCIÓN", aria:"Acto II: En acción", controls:[chapterButton("3"),chapterButton("12"),chapterButton("10")] },
-      { key:"future", label:"III · FUTURO Y COMUNIDAD", aria:"Acto III: Futuro y comunidad", controls:[chapterButton("9"),chapterButton("8"),brandButton,chapterButton("6")] }
-    ];
-    acts.forEach((act) => {
-      const group = document.createElement("div");
-      group.className = "nav-act nav-act-" + act.key;
-      group.dataset.act = act.key;
-      group.setAttribute("role","group");
-      group.setAttribute("aria-label",act.aria);
-      const label = document.createElement("span");
-      label.className = "nav-act-label";
-      label.textContent = act.label;
-      const items = document.createElement("div");
-      items.className = "nav-act-items";
-      act.controls.filter(Boolean).forEach((control) => items.appendChild(control));
-      group.append(label,items);
-      primaryNavigation.appendChild(group);
-    });
-    const syncActiveAct = () => {
-      let activeAct = null;
-      primaryNavigation.querySelectorAll(".nav-act").forEach((group) => {
-        const isActive = Boolean(group.querySelector(".nav-btn.active"));
-        group.classList.toggle("is-active-act",isActive);
-        if (isActive) activeAct = group;
-      });
-      let targetLeft = 0;
-      if (activeAct && window.innerWidth <= 900) {
-        const navBounds = primaryNavigation.getBoundingClientRect();
-        const actBounds = activeAct.getBoundingClientRect();
-        targetLeft = Math.max(0, primaryNavigation.scrollLeft + actBounds.left - navBounds.left);
-      }
-      primaryNavigation.scrollLeft = targetLeft;
-    };
-    primaryNavigation.querySelectorAll(".nav-btn").forEach((button) => {
-      const observer = new MutationObserver(syncActiveAct);
-      observer.observe(button,{attributes:true,attributeFilter:["class"]});
-    });
-    primaryNavigation.addEventListener("click",syncActiveAct);
-    window.addEventListener("resize",syncActiveAct,{passive:true});
-    syncActiveAct();
-  }
-
-  const brandLink = $('header .primary-navigation a[href="./marcas/"], header .primary-navigation a[href="marcas/"]');
-  if (brandLink) brandLink.classList.add("lm-nav-brand-primary");
-
-  document.addEventListener("click", (event) => {
-    const trigger = event.target.closest("[data-open-chapter]");
-    if (!trigger) return;
-    const chapter = Number(trigger.getAttribute("data-open-chapter"));
-    const switcher = window.switchChapter || window.openChapter;
-    if (Number.isInteger(chapter) && typeof switcher === "function") {
-      event.preventDefault();
-      switcher(chapter);
-    }
-  });
-
-  const loadJson = (path) => {
+  const loadJson = path => {
     const shared = window.LegionCreatorProfiles && window.LegionCreatorProfiles.sharedJson;
     if (shared) return shared(path);
-    return fetch(path, { cache:"no-store" }).then((response) => {
-      if (!response.ok) throw new Error("No se pudo cargar " + path);
+    return fetch(path, { cache:"no-store" }).then(response => {
+      if (!response.ok) throw new Error("No se pudo cargar " + path + " (" + response.status + ").");
       return response.json();
     });
   };
 
-  Promise.all([
-    loadJson("./data/roster.json"),
-    loadJson("./data/creator-colors.json"),
-    loadJson("./data/games.json"),
-    loadJson("./creator-metrics.json"),
-    loadJson("./data-resumen.json"),
-    loadJson("./data/creator-records.json").catch(() => ({ channels: {} }))
-  ]).then(([rosterData, colorData, gamesData, metricData, activityData, recordsData]) => {
-    const heroes = list(rosterData.heroes);
-    const games = list(gamesData.juegos);
-    const sessions = games.flatMap((game) => list(game.sesiones).map((session) => ({ game, session })));
-    const bits = new Set(sessions.map((entry) => entry.session.bit).filter(Boolean));
-    const povCount = sessions.reduce((count, entry) => count + list(entry.session.pov).length, 0);
+  const style = document.createElement("style");
+  style.id = "lm-product-experience";
+  style.textContent = "\n:root{color-scheme:dark;--lm-bg:#08090b;--lm-surface:#101216;--lm-border:rgba(235,242,247,.14);--lm-text:#f3f5f7;--lm-muted:#a3abb4;--lm-accent:#69d9ed;--lm-content:1440px}\nhtml{scroll-behavior:smooth;background:var(--lm-bg)}body{background:#08090b!important;background-image:none!important;color:var(--lm-text)!important;font-family:Inter,\"Roboto Condensed\",Arial,sans-serif!important;font-size:15px!important;line-height:1.55!important;-webkit-font-smoothing:antialiased}body:before{display:none!important}\nbody>header{position:sticky!important;top:0!important;z-index:1000!important;display:block!important;width:100%!important;padding:0 28px!important;background:rgba(8,9,11,.98)!important;border:0!important;border-bottom:1px solid var(--lm-border)!important;box-shadow:none!important;backdrop-filter:none!important;filter:none!important}\nbody>header .header-top{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:26px!important;min-height:68px!important;width:100%!important;max-width:var(--lm-content);margin:0 auto!important}\nbody>header .logo-container{display:flex!important;align-items:center!important;gap:11px!important;min-width:160px!important;cursor:pointer;user-select:none}\nbody>header .header-brand-emblem{width:34px!important;height:34px!important;flex:0 0 34px!important;filter:none!important;object-fit:contain!important}\nbody>header .title-group h1{color:#f4f6f8!important;font:800 13px/1.05 Inter,Arial,sans-serif!important;letter-spacing:.17em!important;text-shadow:none!important}\nbody>header .title-group p{margin-top:4px!important;color:#707983!important;font:700 8px/1.1 Inter,Arial,sans-serif!important;letter-spacing:.3em!important}\nbody>header .sound-toggle{display:none!important}\nbody>header .primary-navigation{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:clamp(14px,2.25vw,34px)!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important}\nbody>header .primary-navigation .nav-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-height:68px!important;padding:0 1px!important;color:#929aa3!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;transform:none!important;text-shadow:none!important;font:800 9px/1 Inter,Arial,sans-serif!important;letter-spacing:.19em!important;text-transform:uppercase!important;white-space:nowrap!important}\nbody>header .primary-navigation .nav-btn:hover,body>header .primary-navigation .nav-btn:focus-visible,body>header .primary-navigation .nav-btn.active,body>header .primary-navigation .nav-btn[aria-current=page]{color:#f5f7f8!important;background:transparent!important;border-bottom-color:var(--lm-accent)!important}\nbody>header .lm-brand-cta{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:130px;min-height:38px;padding:0 17px!important;color:#061014!important;background:var(--lm-accent)!important;border:1px solid var(--lm-accent)!important;border-radius:0!important;font:800 9px/1 Inter,Arial,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer}\nbody>header .lm-brand-cta:hover{background:#a8edf7!important;border-color:#a8edf7!important}body>header #mission-progress-trigger{display:none!important}\nbody>header .primary-navigation .nav-btn:focus-visible,body>header .lm-brand-cta:focus-visible,body>header .logo-container:focus-visible{outline:2px solid var(--lm-accent)!important;outline-offset:4px!important}\n#main-content{max-width:none!important;margin:0!important;padding:0!important}\n.chapter-panel{display:none;width:min(100%,var(--lm-content))!important;max-width:var(--lm-content)!important;margin:0 auto!important;padding:clamp(30px,4vw,58px) clamp(18px,3.4vw,50px)!important;color:var(--lm-text)!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;scroll-margin-top:84px!important}\n.chapter-panel.active{display:block}.chapter-panel>.chapter-tag{position:static!important;display:block!important;width:max-content!important;margin:0 0 15px!important;padding:0!important;color:var(--lm-accent)!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;font:800 9px/1.4 Inter,Arial,sans-serif!important;letter-spacing:.25em!important}\n.chapter-panel h2.comic-title,.chapter-panel h2,.chapter-panel h3,.chapter-panel h4{color:var(--lm-text);text-shadow:none!important}.chapter-panel .comic-title{font:850 clamp(32px,5vw,64px)/.98 Inter,Arial,sans-serif!important;letter-spacing:-.055em!important;text-transform:uppercase}.chapter-panel p{color:#b7bec6}.chapter-panel a{text-underline-offset:4px}\n.chapter-panel button:focus-visible,.chapter-panel a:focus-visible,.chapter-panel input:focus-visible,.chapter-panel textarea:focus-visible,.chapter-panel select:focus-visible{outline:2px solid var(--lm-accent)!important;outline-offset:3px!important}\n#chapter-0{width:100%!important;max-width:none!important;min-height:0!important;padding:0!important;margin:0!important;background:#08090b!important}#chapter-0 .chapter-tag{display:none!important}\n.lm-home-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:center;width:100%;min-height:clamp(510px,49vw,660px);overflow:hidden;padding:clamp(52px,7vw,108px) max(5vw,calc((100vw - var(--lm-content))/2));isolation:isolate;border-bottom:1px solid var(--lm-border);background:linear-gradient(90deg,#08090b 0%,rgba(8,9,11,.98) 35%,rgba(8,9,11,.72) 58%,rgba(8,9,11,.28) 100%),radial-gradient(ellipse at 82% 38%,rgba(72,139,164,.13),transparent 38%),#08090b}\n.lm-home-hero:after{content:\"\";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.26;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:52px 52px}\n.lm-home-copy{position:relative;z-index:2;width:min(100%,700px)}.lm-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:28px;color:var(--lm-accent);font:800 9px/1.4 Inter,Arial,sans-serif;letter-spacing:.25em}.lm-eyebrow:before{content:\"\";width:6px;height:6px;border-radius:50%;background:var(--lm-accent);box-shadow:0 0 12px rgba(105,217,237,.6)}\n.lm-home-title{max-width:820px;margin:0 0 28px!important;color:#f6f7f8!important;font:900 clamp(52px,7.2vw,104px)/.88 Inter,Arial,sans-serif!important;letter-spacing:-.075em!important;text-transform:uppercase}.lm-home-title span{display:block;color:var(--lm-accent)!important}\n.lm-home-lead{max-width:570px;margin:0 0 31px!important;color:#c0c6cc!important;font:400 clamp(15px,1.2vw,18px)/1.72 Inter,Arial,sans-serif!important}.lm-home-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}\n.lm-action-primary,.lm-action-secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 21px;border:1px solid rgba(235,242,247,.24);border-radius:0;color:#eef2f5;background:transparent;text-decoration:none;font:800 9px/1 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}\n.lm-action-primary{color:#061014;background:var(--lm-accent);border-color:var(--lm-accent)}.lm-action-primary:hover{background:#a8edf7;border-color:#a8edf7}.lm-action-secondary:hover{color:var(--lm-accent);border-color:var(--lm-accent)}\n.lm-home-art{position:absolute;z-index:0;inset:0 0 0 38%;display:flex;justify-content:flex-end;align-items:stretch;pointer-events:none;overflow:hidden}.lm-home-art img{display:block;width:min(100%,1000px);height:100%;object-fit:cover;object-position:center 26%;opacity:.6;filter:saturate(.68) contrast(1.06);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 18%,#000 56%)}\n.lm-home-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:var(--lm-content);margin:0 auto;border-bottom:1px solid var(--lm-border)}.lm-home-kpi{min-width:0;padding:26px clamp(14px,2vw,30px) 28px;border-right:1px solid var(--lm-border)}.lm-home-kpi:last-child{border-right:0}\n.lm-home-kpi small{display:block;margin-bottom:12px;color:#747d86;font:800 8px/1.4 Inter,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}.lm-home-kpi strong{display:block;color:#f4f6f8;font:850 clamp(25px,3vw,38px)/1 Inter,Arial,sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums}.lm-home-kpi em{display:block;margin-top:8px;color:#77818b;font:400 10px/1.45 Inter,Arial,sans-serif;font-style:normal}\n.lm-home-ticker{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 22px;padding:15px max(5vw,calc((100vw - var(--lm-content))/2));border-bottom:1px solid var(--lm-border);background:#0b0d10}.lm-home-ticker span{display:inline-flex;align-items:center;gap:9px;color:#8d98a2;font:800 8px/1.4 Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}.lm-home-ticker span:before{content:\"\";width:4px;height:4px;background:var(--lm-accent);border-radius:50%}\n.lm-home-live{max-width:var(--lm-content);margin:26px auto 0!important;padding:0 clamp(18px,3.4vw,50px)}.lm-home-live .home-live-strip{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;padding:18px 20px!important;border:1px solid var(--lm-border)!important;border-left:2px solid var(--lm-accent)!important;background:#0e1115!important;box-shadow:none!important}.lm-home-live .home-live-copy strong{color:#f2f5f7!important;font:800 10px/1.4 Inter,Arial,sans-serif!important;letter-spacing:.17em!important}.lm-home-live .home-live-copy span,.lm-home-live .home-live-copy small{color:#98a2ab!important}\n.lm-editorial-acts{display:grid;gap:clamp(42px,6vw,78px);max-width:var(--lm-content);margin:0 auto;padding:clamp(46px,6vw,80px) clamp(18px,3.4vw,50px) 80px}\n.lm-section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:0 0 23px;padding-bottom:15px;border-bottom:1px solid var(--lm-border)}.lm-section-head>div{min-width:0}.lm-section-head small{display:block;margin-bottom:10px;color:var(--lm-accent);font:800 8px/1.4 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}.lm-section-head h3{margin:0!important;color:#f4f6f8!important;font:850 clamp(24px,3vw,40px)/1 Inter,Arial,sans-serif!important;letter-spacing:-.045em!important}.lm-section-head p{max-width:470px;margin:0!important;color:#8f99a3!important;font:400 12px/1.6 Inter,Arial,sans-serif!important}\n.lm-roster-rail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.lm-roster-card{--creator-color:#69d9ed;display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--lm-border);border-bottom:2px solid var(--creator-color);background:#0e1115;color:#f1f4f6;text-decoration:none}.lm-roster-card:hover,.lm-roster-card:focus-visible{border-color:var(--creator-color);transform:translateY(-3px);background:#14181d}.lm-roster-media{position:relative;display:block;overflow:hidden;background:#090a0d}.lm-roster-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;filter:grayscale(1) contrast(1.05);transition:filter .22s ease,transform .28s ease}.lm-roster-card:hover img,.lm-roster-card:focus-visible img{filter:none;transform:scale(1.025)}\n.lm-roster-badges{position:absolute;top:7px;left:7px;display:flex;flex-direction:column;gap:4px}.lm-roster-badge{padding:4px 6px;color:#e9eef2;background:rgba(5,7,9,.88);border-left:2px solid var(--creator-color);font:800 7px/1.1 Inter,Arial,sans-serif;letter-spacing:.11em}.lm-roster-card-copy{display:grid;gap:4px;padding:10px}.lm-roster-card-copy strong{color:#f4f6f8;font:850 12px/1.2 Inter,Arial,sans-serif}.lm-roster-card-copy small{color:#818b95;font:700 7px/1.4 Inter,Arial,sans-serif;letter-spacing:.1em}.lm-roster-data{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;padding-top:8px;border-top:1px solid var(--lm-border)}.lm-roster-data small{display:block;color:#69737d;font:700 6px/1.2 Inter,Arial,sans-serif}.lm-roster-data b{color:var(--creator-color);font:800 12px/1.2 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}\n.lm-home-acts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lm-home-act{display:flex;flex-direction:column;min-height:218px;padding:22px;border:1px solid var(--lm-border);background:linear-gradient(145deg,#12161b,#0a0c0e)}.lm-home-act>small{color:var(--lm-accent);font:800 8px/1.4 Inter,Arial,sans-serif;letter-spacing:.2em}.lm-home-act h4{margin:15px 0 8px!important;color:#f4f6f8!important;font:850 20px/1.1 Inter,Arial,sans-serif!important}.lm-home-act p{margin:0 0 17px!important;color:#929ca6!important;font:400 11px/1.55 Inter,Arial,sans-serif!important}.lm-home-act nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.lm-home-act nav button{padding:7px 9px;color:#c3cbd2;background:#11151a;border:1px solid var(--lm-border);font:800 7px/1.2 Inter,Arial,sans-serif;letter-spacing:.09em;cursor:pointer}.lm-home-act nav button:hover{color:var(--lm-accent);border-color:var(--lm-accent)}\n.lm-session-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lm-session-card{min-width:0;overflow:hidden;border:1px solid var(--lm-border);background:#0e1115}.lm-session-art{position:relative;display:block;height:150px;background:#151a20;overflow:hidden}.lm-session-art img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.75)}.lm-session-art span{position:absolute;top:10px;left:10px;padding:5px 7px;color:#e6ebef;background:rgba(8,9,11,.86);font:800 7px/1 Inter,Arial,sans-serif;letter-spacing:.15em}.lm-session-copy{display:grid;gap:8px;padding:15px}.lm-session-copy h4{margin:0!important;color:#f5f6f7!important;font:850 16px/1.15 Inter,Arial,sans-serif!important}.lm-session-copy p{margin:0!important;color:#929da7!important;font:400 10px/1.5 Inter,Arial,sans-serif!important}.lm-session-copy small{color:#69747e;font:700 7px/1.3 Inter,Arial,sans-serif;letter-spacing:.14em}.lm-session-copy a{width:max-content;color:var(--lm-accent);font:800 8px/1.2 Inter,Arial,sans-serif;letter-spacing:.12em;text-decoration:none}\n.lm-footer{width:100%;padding:46px max(5vw,calc((100vw - var(--lm-content))/2)) 25px;border-top:1px solid var(--lm-border);background:#090a0c}.lm-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding-bottom:36px}.lm-footer-brand strong{display:block;color:#f1f4f6;font:900 15px/1.1 Inter,Arial,sans-serif;letter-spacing:.2em}.lm-footer-brand p{max-width:280px;color:#818c96;font:400 11px/1.6 Inter,Arial,sans-serif}.lm-footer h4{margin:0 0 12px!important;color:#707b85!important;font:800 8px/1.2 Inter,Arial,sans-serif!important;letter-spacing:.2em;text-transform:uppercase}.lm-footer-links{display:grid;gap:9px}.lm-footer-links button,.lm-footer-links a{width:max-content;max-width:100%;padding:0;color:#bdc5cc;background:transparent;border:0;text-align:left;text-decoration:none;font:500 11px/1.4 Inter,Arial,sans-serif;cursor:pointer}.lm-footer-links button:hover,.lm-footer-links a:hover{color:var(--lm-accent)}.lm-footer-wordmark{padding:25px 0 20px;border-top:1px solid var(--lm-border);color:transparent;-webkit-text-stroke:1px rgba(220,230,237,.23);font:900 clamp(36px,8vw,105px)/.88 Inter,Arial,sans-serif;letter-spacing:-.08em;white-space:nowrap;overflow:hidden}.lm-footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:17px;border-top:1px solid var(--lm-border);color:#69737d;font:700 7px/1.5 Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}\n/* Roster y expedientes */\n#chapter-2 .comic-roster-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:0 0 25px!important;padding-bottom:18px;border-bottom:1px solid var(--lm-border)}#chapter-2 .comic-roster-heading h2,#chapter-2 .comic-roster-heading h3{color:#f3f5f7!important;font:850 clamp(30px,4vw,52px)/1 Inter,Arial,sans-serif!important;letter-spacing:-.055em}#chapter-2 .comic-roster-heading p{max-width:430px;color:#929ca6!important;font:400 12px/1.6 Inter,Arial,sans-serif!important}\n#chapter-2 .roster-v3-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--lm-border);margin:0 0 20px!important}#chapter-2 .roster-v3-kpi{padding:15px;border-right:1px solid var(--lm-border);background:#0d1013!important}#chapter-2 .roster-v3-kpi:last-child{border-right:0}#chapter-2 .roster-v3-kpi small{color:#76818b!important;letter-spacing:.16em}#chapter-2 .roster-v3-kpi b{color:#f3f5f7!important;font:850 23px/1.1 Inter,Arial,sans-serif!important}\n#chapter-2 .roster-v3-toolbar{display:grid!important;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(120px,.7fr)) auto!important;gap:10px!important;align-items:end!important;margin:0 0 27px!important;padding:14px!important;border:1px solid var(--lm-border)!important;background:#0d1013!important}#chapter-2 .roster-v3-toolbar label{color:#7f8992!important;font:800 8px/1.3 Inter,Arial,sans-serif!important;letter-spacing:.15em!important}#chapter-2 .roster-v3-toolbar input,#chapter-2 .roster-v3-toolbar select{display:block;width:100%;min-height:39px;margin-top:7px;padding:8px 10px;color:#e8edf1!important;background:#090b0e!important;border:1px solid var(--lm-border)!important;border-radius:0!important;font:500 11px Inter,Arial,sans-serif!important}#chapter-2 .roster-v3-count{color:#8e98a2!important;font:700 8px/1.4 Inter,Arial,sans-serif!important}\n#chapter-2 .roster-v3-group{margin:0 0 36px!important}#chapter-2 .roster-v3-group>h3{color:#f2f5f7!important;font:850 20px/1.1 Inter,Arial,sans-serif!important}#chapter-2 .roster-v3-group>p{color:#89939d!important;font:400 11px/1.5 Inter,Arial,sans-serif!important}\n#chapter-2 .roster-v3-group-grid,.comic-roster-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin-top:16px!important}#chapter-2 .comic-roster-card{--creator-color:var(--lm-accent);min-width:0!important;overflow:hidden!important;border:1px solid var(--lm-border)!important;border-bottom:2px solid var(--creator-color)!important;border-radius:0!important;background:#0e1115!important;box-shadow:none!important;transform:none!important}#chapter-2 .comic-roster-card:hover,#chapter-2 .comic-roster-card:focus-within{border-color:var(--creator-color)!important;background:#161a1f!important;transform:translateY(-2px)!important}#chapter-2 .comic-roster-card img,#chapter-2 .roster-card-front img{filter:grayscale(1) contrast(1.05);transition:filter .2s ease,transform .25s ease}#chapter-2 .comic-roster-card:hover img,#chapter-2 .comic-roster-card:focus-within img{filter:none;transform:scale(1.02)}#chapter-2 .comic-roster-card h3,#chapter-2 .comic-roster-card strong{color:#f4f6f8!important;text-shadow:none!important}#chapter-2 .comic-roster-card .roster-card-back{background:#101419!important}\n#hero-profile-page[hidden]{display:none!important}#hero-profile-page.is-active{display:block!important}#hero-profile-page .comic-profile-layout{display:grid!important;grid-template-columns:minmax(270px,38%) minmax(0,1fr)!important;gap:clamp(22px,3.8vw,54px)!important;align-items:start!important;max-width:1320px!important;margin:0 auto!important}#hero-profile-page .comic-profile-sidebar{min-width:0!important}#hero-profile-page .hero-profile-id-image{position:relative;overflow:hidden;border:1px solid var(--lm-border)!important;background:#0d1014!important;box-shadow:none!important}#hero-profile-page .hero-profile-id-image img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%}#hero-profile-page .hero-profile-id-name{padding:16px!important;background:#0d1014!important}#hero-profile-page .hero-profile-id-name small{color:var(--lm-accent)!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.2em}#hero-profile-page .hero-profile-id-name strong{color:#f4f6f8!important;font:900 clamp(24px,3vw,38px)/1 Inter,Arial,sans-serif!important;letter-spacing:-.05em}\n#hero-profile-page .comic-profile-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 20px;padding-bottom:13px;border-bottom:1px solid var(--lm-border)}#hero-profile-page .comic-profile-breadcrumb{color:#98a2ab!important;background:transparent!important;border:0!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.14em;cursor:pointer}\n#hero-profile-page .hero-profile-metric-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;margin:20px 0!important;border:1px solid var(--lm-border)!important;background:#0c0f12!important}#hero-profile-page .hero-profile-metric{min-width:0;padding:20px!important;border-right:1px solid var(--lm-border)!important;border-bottom:1px solid var(--lm-border)!important;background:transparent!important;box-shadow:none!important}#hero-profile-page .hero-profile-metric:nth-child(2n){border-right:0!important}#hero-profile-page .hero-profile-metric small{color:#77828c!important;font:800 7px Inter,Arial,sans-serif!important;letter-spacing:.18em!important}#hero-profile-page .hero-profile-metric strong{color:#f3f6f8!important;font:850 25px/1.1 Inter,Arial,sans-serif!important;font-variant-numeric:tabular-nums}#hero-profile-page .hero-profile-metric span{color:#87929d!important;font:400 9px/1.5 Inter,Arial,sans-serif!important}\n#hero-profile-page .hero-profile-tabs{display:flex!important;flex-wrap:wrap!important;gap:5px!important;border-bottom:1px solid var(--lm-border)!important}#hero-profile-page .hero-profile-tabs button{padding:12px 15px!important;color:#919ba5!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.15em}#hero-profile-page .hero-profile-tabs button[aria-selected=true]{color:var(--lm-accent)!important;border-bottom-color:var(--lm-accent)!important}#hero-profile-page .profile-overview-section,#hero-profile-page .profile-sessions-section{padding:18px 0!important;border-bottom:1px solid var(--lm-border)!important}#hero-profile-page .profile-overview-section h4{color:#f0f3f5!important;font:850 14px Inter,Arial,sans-serif!important}\n/* Estadísticas */\n#chapter-3 .impact-hero{display:flex!important;align-items:end!important;justify-content:space-between!important;gap:28px!important;padding:25px 0 30px!important;margin:0 0 32px!important;border:0!important;border-bottom:1px solid var(--lm-border)!important;background:transparent!important;box-shadow:none!important}#chapter-3 .impact-hero-copy{max-width:850px}#chapter-3 .impact-kicker,#chapter-3 .impact-section-heading>span{color:var(--lm-accent)!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.22em!important}#chapter-3 .impact-hero h2{color:#f4f6f8!important;font:900 clamp(34px,5vw,62px)/.95 Inter,Arial,sans-serif!important;letter-spacing:-.06em!important;text-shadow:none!important}#chapter-3 .impact-hero h2 em{color:var(--lm-accent)!important;font-style:normal}#chapter-3 .impact-hero p{max-width:680px;color:#a0aab3!important;font:400 12px/1.7 Inter,Arial,sans-serif!important}#chapter-3 .impact-hero-mark{border:1px solid var(--lm-border)!important;background:#0e1115!important;box-shadow:none!important}#chapter-3 .impact-hero-mark span{color:var(--lm-accent)!important}\n#chapter-3 .impact-kpi-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;border:1px solid var(--lm-border)!important;background:#0c0e11!important}#chapter-3 .impact-kpi{padding:19px!important;border:0!important;border-right:1px solid var(--lm-border)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}#chapter-3 .impact-kpi:last-child{border-right:0!important}#chapter-3 .impact-kpi strong{color:#f2f5f7!important;font:850 28px/1.1 Inter,Arial,sans-serif!important}#chapter-3 .impact-kpi span{color:#7f8a94!important;font:800 7px Inter,Arial,sans-serif!important;letter-spacing:.17em!important}#chapter-3 .impact-kpi small{color:#818b95!important;font:400 9px/1.5 Inter,Arial,sans-serif!important}\n#chapter-3 .impact-section-heading{margin:36px 0 20px!important}#chapter-3 .impact-section-heading h3{margin:10px 0!important;color:#f1f4f6!important;font:850 25px/1.08 Inter,Arial,sans-serif!important;letter-spacing:-.04em}#chapter-3 .impact-section-heading p{max-width:760px;color:#89949e!important;font:400 11px/1.65 Inter,Arial,sans-serif!important}\n#chapter-3 .stats-directory-controls{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:12px!important;padding:12px 14px!important;border:1px solid var(--lm-border)!important;background:#0d1013!important}#chapter-3 .stats-filter-group{display:flex;flex-wrap:wrap;gap:5px}#chapter-3 .stats-filter,#chapter-3 .stats-sort-control select{padding:9px 12px!important;color:#aab3bb!important;background:#0a0c0f!important;border:1px solid var(--lm-border)!important;border-radius:0!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.11em!important}#chapter-3 .stats-filter.is-active,#chapter-3 .stats-filter[aria-pressed=true]{color:#061014!important;background:var(--lm-accent)!important;border-color:var(--lm-accent)!important}#chapter-3 .stats-sort-control{color:#76818a!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.16em}\n#chapter-3 .stats-channel-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#chapter-3 .stats-channel-grid>article,#chapter-3 .stats-channel-card{min-width:0;border:1px solid var(--lm-border)!important;border-radius:0!important;background:#0e1115!important;box-shadow:none!important}#chapter-3 .stats-chart,#chapter-3 .stats-chart-card,#chapter-3 .stats-comparison{padding:18px!important;border:1px solid var(--lm-border)!important;border-radius:0!important;background:#0d1013!important;box-shadow:none!important}#chapter-3 .stats-chart-title span{color:#f0f3f5!important;font:850 15px Inter,Arial,sans-serif!important}#chapter-3 .stats-bar-track,#chapter-3 .stats-comparison-track{background:#242a30!important}#chapter-3 .stats-bar-fill{background:var(--lm-accent)!important}#chapter-3 .stats-bar-label,#chapter-3 .stats-bar-value{color:#aeb7bf!important;font-family:Inter,Arial,sans-serif!important}\n#chapter-3 .stats-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--lm-border)}#chapter-3 .stats-table{width:100%;min-width:780px;border-collapse:collapse;background:#0a0c0f!important}#chapter-3 .stats-table th{padding:12px 14px!important;color:#78838d!important;background:#0e1115!important;border-bottom:1px solid var(--lm-border)!important;font:800 7px Inter,Arial,sans-serif!important;letter-spacing:.17em!important;text-align:left!important}#chapter-3 .stats-table td{padding:14px!important;color:#c7ced4!important;border-bottom:1px solid rgba(255,255,255,.08)!important;font:500 10px Inter,Arial,sans-serif!important}#chapter-3 .stats-table tr:hover td{background:#12161a!important}\n/* Experiencias y Bitácora */\n#chapter-12 .collab-cover{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(300px,.95fr)!important;align-items:center!important;gap:34px!important;padding:24px 0 38px!important;border:0!important;border-bottom:1px solid var(--lm-border)!important;background:transparent!important;box-shadow:none!important}#chapter-12 .collab-cover-copy{min-width:0}#chapter-12 .collab-kicker{color:var(--lm-accent)!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.22em!important}#chapter-12 .collab-cover h2{color:#f2f5f7!important;font:900 clamp(34px,5vw,64px)/.95 Inter,Arial,sans-serif!important;letter-spacing:-.06em!important;text-shadow:none!important}#chapter-12 .collab-cover h2 span{color:var(--lm-accent)!important}#chapter-12 .collab-cover-copy>p{color:#a0aab3!important;font:400 12px/1.7 Inter,Arial,sans-serif!important}#chapter-12 .collab-cover-stamp{color:var(--lm-accent)!important;border-color:var(--lm-border)!important;background:#0e1115!important}#chapter-12 .collab-cover-art{margin:0!important;border:1px solid var(--lm-border)!important;box-shadow:none!important;transform:none!important;background:#0a0c0f!important}#chapter-12 .collab-cover-art img{display:block;width:100%;max-height:380px;object-fit:cover}\n#chapter-12 .collab-intro,#chapter-12 .collab-how,#chapter-12 .collab-registry,#chapter-12 .arsenal-registry{padding:34px 0!important;border-bottom:1px solid var(--lm-border)!important;background:transparent!important}#chapter-12 .section-kicker{color:var(--lm-accent)!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.2em!important}#chapter-12 .section-heading h3,#chapter-12 .collab-registry-heading h3{color:#f2f5f7!important;font:850 clamp(24px,3vw,38px)/1.05 Inter,Arial,sans-serif!important;letter-spacing:-.045em!important}#chapter-12 .section-heading h3 span{color:var(--lm-accent)!important}#chapter-12 .collab-principles{gap:10px!important}#chapter-12 .collab-principles article,#chapter-12 .collab-poster{min-width:0;border:1px solid var(--lm-border)!important;border-radius:0!important;background:#0e1115!important;box-shadow:none!important}#chapter-12 .collab-poster{overflow:hidden!important}#chapter-12 .collab-poster img,#chapter-12 .collab-game-cover img{display:block;width:100%;object-fit:cover}#chapter-12 .collab-poster h3,#chapter-12 .collab-poster h4{color:#f3f5f7!important;font:850 16px Inter,Arial,sans-serif!important}#chapter-12 .collab-registry-toolbar,#chapter-12 .arsenal-registry-toolbar{padding:12px!important;border:1px solid var(--lm-border)!important;background:#0d1013!important}#chapter-12 .collab-tablist [role=tab]{color:#aab4bd!important;background:transparent!important;border:1px solid var(--lm-border)!important;border-radius:0!important}#chapter-12 .collab-tablist [role=tab][aria-selected=true]{color:#071014!important;background:var(--lm-accent)!important;border-color:var(--lm-accent)!important}#chapter-12 .collab-session-actions a,#chapter-12 .collab-contact a,#chapter-12 .arsenal-registry-links a{color:var(--lm-accent)!important;border-color:var(--lm-border)!important;background:#0b0e11!important}#chapter-12 .collab-bit-id,#chapter-12 .collab-kicker,#chapter-12 .arsenal-registry-card .premium-kicker{color:var(--lm-accent)!important}\n.lm-experience-nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0;padding:12px 0;border-bottom:1px solid var(--lm-border)}.lm-experience-nav button{padding:9px 12px;color:#aab4bd;background:#0e1115;border:1px solid var(--lm-border);font:800 8px Inter,Arial,sans-serif;letter-spacing:.13em;cursor:pointer}.lm-experience-nav button:hover{color:var(--lm-accent);border-color:var(--lm-accent)}\n/* Alianzas y contacto */\n#chapter-8 .alliance-hero{padding:28px 0!important;border:0!important;border-bottom:1px solid var(--lm-border)!important;background:transparent!important;box-shadow:none!important}#chapter-8 .alliance-eyebrow{color:var(--lm-accent)!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.22em!important}#chapter-8 .alliance-hero .comic-title{color:#f2f5f7!important;font:900 clamp(34px,5vw,62px)/.95 Inter,Arial,sans-serif!important;letter-spacing:-.06em!important}#chapter-8 .alliance-lead{color:#eef2f5!important;font:600 16px/1.4 Inter,Arial,sans-serif!important}#chapter-8 .alliance-intro{max-width:850px;color:#a2acb5!important;font:400 12px/1.7 Inter,Arial,sans-serif!important}#chapter-8 .alliance-quick-nav{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin-top:24px!important}#chapter-8 .alliance-quick-nav a{padding:9px 11px!important;color:#aab4bd!important;background:#0e1115!important;border:1px solid var(--lm-border)!important;border-radius:0!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.08em!important;text-decoration:none!important}#chapter-8 .alliance-quick-nav a:hover{color:var(--lm-accent)!important;border-color:var(--lm-accent)!important}\n#chapter-8 .alliance-section{padding:34px 0!important;border-bottom:1px solid var(--lm-border)!important}#chapter-8 .alliance-section-heading h3{color:#f2f5f7!important;font:850 clamp(24px,3vw,38px)/1.05 Inter,Arial,sans-serif!important;letter-spacing:-.04em!important}#chapter-8 .alliance-section-heading>span{color:var(--lm-accent)!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.2em!important}#chapter-8 .alliance-paths-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}#chapter-8 .alliance-path-card,#chapter-8 .alliance-section article{border:1px solid var(--lm-border)!important;border-radius:0!important;background:#0e1115!important;box-shadow:none!important}#chapter-8 .alliance-path-card h4{color:#f2f5f7!important;font:850 15px Inter,Arial,sans-serif!important}#chapter-8 .alliance-path-card p{color:#929da7!important;font:400 11px/1.6 Inter,Arial,sans-serif!important}#chapter-8 .chapter-cta{color:#071014!important;background:var(--lm-accent)!important;border:1px solid var(--lm-accent)!important;border-radius:0!important;box-shadow:none!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.13em!important;text-shadow:none!important}\n#chapter-6 .chapter-tag{margin-bottom:18px!important}#chapter-6>h2,#chapter-6 .comic-title{color:#f2f5f7!important;font:900 clamp(34px,5vw,62px)/.95 Inter,Arial,sans-serif!important;letter-spacing:-.06em!important}#chapter-6 #brand-proposal,#chapter-6 #creator-application{border:1px solid var(--lm-border)!important;border-radius:0!important;background:#0e1115!important;box-shadow:none!important}#chapter-6 form{gap:13px}#chapter-6 label{color:#7f8993!important;font:800 8px Inter,Arial,sans-serif!important;letter-spacing:.16em!important}#chapter-6 input,#chapter-6 textarea,#chapter-6 select{width:100%;min-height:43px;padding:11px 12px!important;color:#eff2f4!important;background:#080a0d!important;border:1px solid var(--lm-border)!important;border-radius:0!important;box-shadow:none!important;font:500 12px Inter,Arial,sans-serif!important}#chapter-6 textarea{min-height:120px;resize:vertical}#chapter-6 button[type=submit]{min-height:48px;color:#061014!important;background:var(--lm-accent)!important;border:1px solid var(--lm-accent)!important;border-radius:0!important;box-shadow:none!important;font:800 9px Inter,Arial,sans-serif!important;letter-spacing:.18em!important}#chapter-6 .recruitment-tabs button[aria-selected=true],#chapter-6 [role=tab][aria-selected=true]{color:#061014!important;background:var(--lm-accent)!important;border-color:var(--lm-accent)!important}\n/* Origen, valores, comunidad, en vivo y mapa */\n#chapter-1 .chapter-cover,#chapter-11 .manifesto-hero,#chapter-9 .community-hero,#chapter-10 .live-program-hero{border:0!important;border-bottom:1px solid var(--lm-border)!important;background:transparent!important;box-shadow:none!important}#chapter-1 .chapter-main-title,#chapter-11 .comic-title,#chapter-9 .comic-title,#chapter-10 .comic-title{color:#f4f6f8!important;font:900 clamp(34px,5vw,62px)/.96 Inter,Arial,sans-serif!important;letter-spacing:-.06em!important;text-shadow:none!important}#chapter-1 .chapter-main-title span,#chapter-11 .comic-title span,#chapter-9 .comic-title span,#chapter-10 .comic-title span{color:var(--lm-accent)!important}\n#chapter-1 .dimension,#chapter-1 .timeline-entry,#chapter-11 .value-card,#chapter-9 .community-missions article,#chapter-9 .community-achievements article,#chapter-10 .live-program-card,#chapter-13 .multiverse-node{border:1px solid var(--lm-border)!important;border-radius:0!important;background:#0f1216!important;box-shadow:none!important}#chapter-13 .multiverse-map-canvas,#chapter-13 .multiverse-core,#chapter-13 .community-missions,#chapter-13 .community-achievements,#chapter-13 .community-progress-note{border-color:var(--lm-border)!important;background:#0e1115!important;box-shadow:none!important}#chapter-13 .multiverse-node.is-active,#chapter-13 .multiverse-node:focus-visible{border-color:var(--lm-accent)!important}\n@media(max-width:1050px){body>header{padding:0 16px!important}body>header .header-top{gap:14px!important}body>header .primary-navigation{gap:14px!important}body>header .primary-navigation .nav-btn{font-size:8px!important;letter-spacing:.13em!important}.lm-home-hero{min-height:520px}.lm-roster-rail{grid-template-columns:repeat(4,minmax(0,1fr))}#chapter-2 .roster-v3-group-grid,.comic-roster-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}\n@media(max-width:760px){body>header{padding:0 12px!important}body>header .header-top{grid-template-columns:auto minmax(0,1fr) auto!important;gap:10px!important;min-height:62px!important}body>header .logo-container{min-width:0!important;gap:7px!important}body>header .header-brand-emblem{width:29px!important;height:29px!important;flex-basis:29px!important}body>header .title-group h1{font-size:10px!important;letter-spacing:.12em!important}body>header .title-group p{font-size:6px!important}body>header .primary-navigation{justify-content:flex-start!important;gap:13px!important;overflow-x:auto!important;scrollbar-width:none!important}body>header .primary-navigation::-webkit-scrollbar{display:none}body>header .primary-navigation .nav-btn{min-height:62px!important;font-size:7px!important;letter-spacing:.1em!important}body>header .lm-brand-cta{min-width:0;min-height:34px;padding:0 9px!important;font-size:7px!important;letter-spacing:.1em!important}.lm-home-hero{display:block;min-height:590px;padding:55px 22px 45px}.lm-home-art{inset:20% 0 0 10%;opacity:.72}.lm-home-art img{object-position:60% center}.lm-home-copy{width:100%}.lm-home-title{max-width:640px;font-size:clamp(48px,13vw,78px)!important}.lm-home-lead{max-width:540px;font-size:14px!important}.lm-home-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.lm-home-kpi{padding:18px 16px;border-bottom:1px solid var(--lm-border)}.lm-home-kpi:nth-child(2){border-right:0}.lm-home-kpi:nth-child(3),.lm-home-kpi:nth-child(4){border-bottom:0}.lm-home-ticker{justify-content:flex-start;gap:12px 18px;padding:14px 18px}.lm-editorial-acts{gap:42px;padding:42px 18px 55px}.lm-section-head{align-items:flex-start;flex-direction:column}.lm-roster-rail{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lm-home-acts-grid{grid-template-columns:1fr}.lm-home-act{min-height:0}.lm-session-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lm-session-art{height:120px}.lm-footer{padding:36px 18px 20px}.lm-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px}.lm-footer-brand{grid-column:1/-1}.lm-footer-wordmark{font-size:12vw}.chapter-panel{padding:34px 18px!important}#chapter-2 .comic-roster-heading{align-items:flex-start;flex-direction:column}#chapter-2 .roster-v3-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}#chapter-2 .roster-v3-search,#chapter-2 .roster-v3-count{grid-column:1/-1}#chapter-2 .roster-v3-group-grid,.comic-roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#hero-profile-page .comic-profile-layout{grid-template-columns:1fr!important}#hero-profile-page .comic-profile-sidebar{display:grid;grid-template-columns:minmax(130px,.7fr) minmax(0,1fr);gap:12px}#hero-profile-page .hero-profile-id-image img{aspect-ratio:4/5}#hero-profile-page .hero-profile-back{grid-column:1/-1}#chapter-3 .impact-hero{align-items:flex-start!important;flex-direction:column!important}#chapter-3 .impact-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#chapter-3 .impact-kpi:nth-child(2){border-right:0!important}#chapter-3 .impact-kpi:nth-child(3),#chapter-3 .impact-kpi:nth-child(4){border-top:1px solid var(--lm-border)!important}#chapter-3 .impact-kpi:nth-child(4){border-right:0!important}#chapter-3 .stats-channel-grid{grid-template-columns:1fr!important}#chapter-12 .collab-cover{grid-template-columns:1fr!important}#chapter-12 .collab-cover-art{order:-1}#chapter-8 .alliance-paths-grid{grid-template-columns:1fr!important}}\n@media(max-width:480px){body>header .header-top{gap:7px!important}body>header .title-group h1{font-size:8px!important}body>header .title-group p{display:none!important}body>header .primary-navigation{gap:10px!important}body>header .primary-navigation .nav-btn{font-size:6px!important;letter-spacing:.07em!important}body>header .lm-brand-cta{padding:0 7px!important;font-size:6px!important}.lm-home-hero{min-height:560px;padding:45px 18px 35px}.lm-home-title{font-size:clamp(42px,12.5vw,58px)!important}.lm-home-actions{display:grid;grid-template-columns:1fr 1fr}.lm-action-primary,.lm-action-secondary{min-height:44px;padding:0 10px;font-size:7px;letter-spacing:.1em}.lm-home-kpi{padding:15px 12px}.lm-home-kpi strong{font-size:24px}.lm-roster-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.lm-session-grid{grid-template-columns:1fr}.lm-session-art{height:155px}#chapter-2 .roster-v3-group-grid,.comic-roster-grid{gap:8px!important}#hero-profile-page .comic-profile-sidebar{grid-template-columns:1fr}#hero-profile-page .hero-profile-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#chapter-3 .impact-kpi{padding:13px!important}#chapter-3 .impact-kpi strong{font-size:22px!important}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.lm-roster-card:hover,.lm-session-card:hover .lm-session-art img{transform:none!important}}\n";
+  document.head.appendChild(style);
+  document.documentElement.style.colorScheme = "dark";
 
-    $('[data-indicator="profiles"]', editorial).textContent = heroes.length.toLocaleString("es-AR");
-    $('[data-indicator="sessions"]', editorial).textContent = bits.size.toLocaleString("es-AR");
-    $('[data-indicator="games"]', editorial).textContent = games.length.toLocaleString("es-AR");
-    $('[data-indicator="pov"]', editorial).textContent = povCount.toLocaleString("es-AR");
+  function goChapter(number, targetId, after) {
+    if (typeof window.switchChapter === "function") window.switchChapter(Number(number));
+    else {
+      const panel = document.getElementById("chapter-" + number);
+      $$(".chapter-panel").forEach(item => item.classList.toggle("active", item === panel));
+    }
+    if (typeof after === "function") {
+      requestAnimationFrame(() => requestAnimationFrame(() => after()));
+    } else if (targetId) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior:"smooth", block:"start" });
+      }));
+    } else {
+      window.scrollTo({
+        top:0,
+        behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    }
+  }
 
-    const sourceDates = [metricData.generated_at, activityData.updated_at]
-      .map((value) => Date.parse(value || "")).filter(Number.isFinite);
-    const latest = sourceDates.length ? new Date(Math.max.apply(null, sourceDates)) : null;
-    $('[data-indicator-updated]', editorial).textContent = latest
-      ? "Última actualización de fuentes: " + latest.toLocaleString("es-AR", {
-          day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",
-          timeZone:"America/Argentina/Buenos_Aires"
-        }) + " · Métricas públicas y catálogo; no equivale a analítica privada."
-      : "Actualización de fuentes: no disponible en esta captura.";
-
-    const colorMap = colorData.creators || {};
-    const rail = $("#lm-roster-rail", editorial);
-    const metricOf = (id, suffix) => {
-      const creator = (metricData.creators || {})[id] || {};
-      const found = list(creator.metrics).find((m) => String(m.metric_id || "").endsWith(":" + suffix));
-      return found && typeof found.value === "number" ? found.value : null;
-    };
-    const fmt = (value, digits) => value === null ? "—" : value.toLocaleString("es-AR", { maximumFractionDigits: digits });
-    const badgesOf = (hero) => {
-      const out = [];
-      const account = list(hero.accounts).find((item) => item.account_type === "creator_channel") || list(hero.accounts)[0] || {};
-      const login = String(account.login || hero.twitch || "").split("/").pop().toLowerCase();
-      const channel = Object.values(activityData.channels || {}).find((c) => String(c.login || "").toLowerCase() === login);
-      if (channel && channel.broadcaster_type === "partner") out.push("TWITCH PARTNER");
-      else if (channel && channel.broadcaster_type === "affiliate") out.push("TWITCH AFILIADO");
-      const record = ((recordsData.channels || {})[hero.id] || {});
-      const titles = list(record.collaborations).map((c) => String(c.title || ""));
-      if (titles.some((t) => /lurkit/i.test(t))) out.push("LURKIT");
-      if (titles.some((t) => /keymailer/i.test(t))) out.push("KEYMAILER");
-      return out;
-    };
-    const cards = heroes.map((hero) => {
-      const identity = hero.identity_scope === "shared_project" ? "PROYECTO COMPARTIDO" : "EXPEDIENTE INDIVIDUAL";
-      const platforms = list(hero.platforms).map((platform) => platform.toUpperCase()).join(" · ") || "PLATAFORMA NO REGISTRADA";
-      const account = list(hero.accounts).find((item) => item.account_type === "creator_channel") || list(hero.accounts)[0] || {};
-      const platform = String(account.platform || list(hero.platforms)[0] || "").toLowerCase();
-      const color = colorMap[hero.id] || {};
-      const slug = hero.slug || hero.id;
-      const name = esc(hero.display_name || hero.name);
-      const badges = badgesOf(hero).map((label) => '<span class="lm-roster-badge">' + label + '</span>').join("");
-      const metricSlots = platform === "youtube"
-        ? [
-            { label: "SUSCRIPTORES", value: metricOf(hero.id, "subscribers"), digits: 0 },
-            { label: "VISTAS", value: metricOf(hero.id, "total_views"), digits: 0 }
-          ]
-        : platform === "twitch"
-          ? [
-              { label: "SEGUIDORES", value: metricOf(hero.id, "followers_total"), digits: 0 },
-              { label: "PROM. MUEST.", value: metricOf(hero.id, "average_viewers_sampled"), digits: 1 }
-            ]
-          : [];
-      const metricMarkup = metricSlots.map((metric) =>
-        '<span><small>' + metric.label + '</small><b>' + fmt(metric.value, metric.digits) + '</b></span>'
-      ).join("");
-      return '<a class="lm-roster-card" data-creator-id="' + esc(hero.id) + '" href="#roster/' + encodeURIComponent(slug) +
-        '" style="--creator-color:' + esc(color.color || "#6bd4e8") +
-        '" aria-label="Abrir expediente de ' + name + '">' +
-        '<span class="lm-roster-media"><span class="lm-roster-badges">' + badges + '</span>' + '<img src="' + esc(hero.portrait) + '" alt="Retrato oficial de ' + name +
-        '" loading="lazy" decoding="async"></span><span class="lm-roster-card-copy"><strong>' + name +
-        '</strong><small>' + identity + '</small><small>' + esc(platforms) + '</small>' +
-        (metricMarkup ? '<span class="lm-roster-data">' + metricMarkup + '</span>' : '') + '</span></a>';
+  function openBrandContact() {
+    goChapter(6, null, () => {
+      if (typeof window.setRecruitmentMode === "function") window.setRecruitmentMode("brand");
+      const brand = document.getElementById("brand-proposal");
+      if (brand) {
+        brand.hidden = false;
+        brand.scrollIntoView({ behavior:"smooth", block:"start" });
+        const first = brand.querySelector("input,select,textarea,button");
+        if (first) first.focus({ preventScroll:true });
+      }
     });
-    rail.innerHTML = cards.join("");
+  }
 
-    const names = Object.fromEntries(heroes.map((hero) => [hero.id, hero.display_name || hero.name]));
-    const latestEntries = sessions
-      .filter((entry) => entry.session.bit && entry.game.id !== "barfender")
-      .sort((a, b) => String(b.session.fecha || "").localeCompare(String(a.session.fecha || "")))
-      .slice(0, 3);
-    const logHost = $("#lm-session-log", editorial);
-    logHost.innerHTML = latestEntries.map(({ game, session }) => {
-      const participants = list(session.participantes).map((id) => names[id]).filter(Boolean);
-      const povs = list(session.pov);
-      const firstPov = povs.find((entry) => entry && entry.url);
-      const participantText = participants.length ? participants.join(" · ") : "Participantes no consignados";
-      const action = firstPov
-        ? '<a class="lm-log-action" href="' + esc(firstPov.url) + '" target="_blank" rel="noopener noreferrer">ABRIR POV ↗</a>'
-        : '<a class="lm-log-action" href="#colaboraciones" data-open-chapter="12">VER EXPEDIENTE</a>';
-      return '<article class="lm-log-card"><span class="lm-log-code">' + esc(session.bit) + ' · ' +
-        esc(dateLabel(session.fecha)) + '</span><h4>' + esc(game.nombre) + '</h4><p>' +
-        esc(participantText) + '</p><footer><span>' + povs.length + ' POV registrado(s)</span>' +
-        action + '</footer></article>';
-    }).join("") || '<p>No hay sesiones publicables en la captura actual.</p>';
-  }).catch(() => {
-    $('[data-indicator-updated]', editorial).textContent = "Los registros automáticos no están disponibles ahora; no se muestran cifras estimadas.";
-    ["profiles","sessions","games","pov"].forEach((key) => {
-      const node = $('[data-indicator="' + key + '"]', editorial);
-      if (node) node.textContent = "—";
+  function buildHeader() {
+    const top = $(".header-top", header);
+    const nav = $(".primary-navigation", header);
+    const brand = $(".logo-container", header);
+    if (!top || !nav || !brand) return;
+    const oldSound = $("#sound-toggle", header);
+    brand.setAttribute("role","link");
+    brand.setAttribute("tabindex","0");
+    brand.setAttribute("aria-label","Volver al inicio de Legión Multiversal");
+    brand.addEventListener("click", () => goChapter(0));
+    brand.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        goChapter(0);
+      }
     });
-    $("#lm-roster-rail", editorial).textContent = "No se pudo cargar el registro de identidades.";
-    $("#lm-session-log", editorial).textContent = "No se pudo consultar la Bitácora en este momento.";
+
+    const destinations = [
+      { label:"MÉTRICAS", chapter:3 },
+      { label:"ROSTER", chapter:2 },
+      { label:"EXPERIENCIAS", chapter:12 },
+      { label:"SERVICIOS", chapter:8 },
+      { label:"CONTACTO", chapter:6 }
+    ];
+    nav.replaceChildren();
+    destinations.forEach(destination => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "nav-btn";
+      button.textContent = destination.label;
+      button.dataset.lmDestination = String(destination.chapter);
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        if (destination.chapter === 6) openBrandContact();
+        else if (destination.chapter === 12) goChapter(12,"collab-games-registry");
+        else goChapter(destination.chapter);
+      });
+      nav.appendChild(button);
+    });
+
+    const cta = document.createElement("button");
+    cta.type = "button";
+    cta.className = "lm-brand-cta";
+    cta.textContent = "SOY MARCA ↗";
+    cta.addEventListener("click", openBrandContact);
+
+    top.insertBefore(nav, oldSound || null);
+    if (oldSound) oldSound.remove();
+    top.appendChild(cta);
+
+    const activeObserver = new MutationObserver(syncNavigation);
+    $$(".chapter-panel").forEach(panel => activeObserver.observe(panel, {
+      attributes:true, attributeFilter:["class"]
+    }));
+    window.addEventListener("hashchange", syncNavigation);
+    syncNavigation();
+
+    function syncNavigation() {
+      const active = $(".chapter-panel.active");
+      let activeNumber = active ? active.id.replace("chapter-","") : "0";
+      const hash = location.hash || "";
+      if (hash.startsWith("#roster/")) activeNumber = "2";
+      if (hash === "#estadisticas") activeNumber = "3";
+      if (hash === "#colaboraciones") activeNumber = "12";
+      if (hash === "#alianzas") activeNumber = "8";
+      if (hash === "#reclutamiento") activeNumber = "6";
+      $$(".primary-navigation .nav-btn").forEach(button => {
+        const selected = button.dataset.lmDestination === activeNumber;
+        button.classList.toggle("active",selected);
+        if (selected) button.setAttribute("aria-current","page");
+        else button.removeAttribute("aria-current");
+      });
+    }
+  }
+
+  function rebuildHome() {
+    const oldHero = $(".executive-hero", home);
+    const sourceImage = oldHero ? $("img", oldHero) : null;
+    const liveStrip = $(".home-live-strip", home);
+    const image = sourceImage ? sourceImage.cloneNode(true) : null;
+    if (image) {
+      image.loading = "eager";
+      image.fetchPriority = "high";
+      image.alt = "Integrantes de Legión Multiversal reunidos frente a distintos universos";
+    }
+
+    home.replaceChildren();
+    const hero = document.createElement("section");
+    hero.className = "lm-home-hero";
+    hero.innerHTML =
+      '<div class="lm-home-copy">' +
+        '<span class="lm-eyebrow">MEDIA KIT 2026 · GAMING · CULTURA POP</span>' +
+        '<h2 id="home-title" class="lm-home-title">OCHO VOCES.<span>UN MULTIVERSO.</span></h2>' +
+        '<p class="lm-home-lead">Legión Multiversal es un colectivo de creadores de gaming y cultura pop con audiencias propias. Este media kit reúne sus números, sus canales y las experiencias que ya ejecutaron.</p>' +
+        '<div class="lm-home-actions">' +
+          '<button type="button" class="lm-action-primary" data-lm-action="metrics">VER MÉTRICAS ↘</button>' +
+          '<button type="button" class="lm-action-secondary" data-lm-action="brand">SOY MARCA ↗</button>' +
+        '</div>' +
+      '</div><figure class="lm-home-art" aria-hidden="true"></figure>';
+    if (image) $(".lm-home-art",hero).appendChild(image);
+
+    const kpis = document.createElement("section");
+    kpis.className = "lm-home-kpis";
+    kpis.setAttribute("aria-label","Indicadores públicos del colectivo");
+    kpis.innerHTML =
+      '<article class="lm-home-kpi"><small>SEGUIDORES EN TWITCH</small><strong data-home-kpi="followers">—</strong><em>Suma de los siete canales de Twitch</em></article>' +
+      '<article class="lm-home-kpi"><small>PROMEDIO SIMULTÁNEO</small><strong data-home-kpi="average">—</strong><em>Suma de promedios muestreados por canal</em></article>' +
+      '<article class="lm-home-kpi"><small>PICO SUMADO POR CANAL</small><strong data-home-kpi="peak">—</strong><em>Suma de máximos individuales observados</em></article>' +
+      '<article class="lm-home-kpi"><small>CAMPAÑAS COMPLETADAS</small><strong data-home-kpi="campaigns">8</strong><em>Documentadas en Lurkit</em></article>';
+
+    const ticker = document.createElement("div");
+    ticker.className = "lm-home-ticker";
+    ticker.setAttribute("aria-label","Datos de contexto de la Legión");
+    ticker.innerHTML =
+      '<span>8 CAMPAÑAS COMPLETADAS EN LURKIT</span>' +
+      '<span>7 CANALES DE TWITCH</span>' +
+      '<span>YOUTUBE · PATO ORATORIS</span>' +
+      '<span>BARFENDER · 4 CANALES</span>' +
+      '<span>18 JUEGOS CATALOGADOS</span>';
+
+    const live = document.createElement("div");
+    live.className = "lm-home-live";
+    if (liveStrip) live.appendChild(liveStrip);
+
+    const editorial = document.createElement("div");
+    editorial.className = "lm-editorial-acts";
+    editorial.id = "home-editorial-acts";
+    editorial.setAttribute("aria-label","Explorá Legión Multiversal");
+    editorial.innerHTML =
+      '<section class="lm-home-roster">' +
+        '<div class="lm-section-head"><div><small>01 / IDENTIDAD</small><h3>OCHO IDENTIDADES.</h3></div><p>Siete canales de Twitch y uno de YouTube. Cada perfil conserva su voz, su comunidad y su color propio.</p></div>' +
+        '<div id="lm-roster-rail" class="lm-roster-rail" aria-label="Acceso a los ocho expedientes"><p>Consultando identidades…</p></div>' +
+      '</section>' +
+      '<section class="lm-home-act-overview">' +
+        '<div class="lm-section-head"><div><small>02 / EL RECORRIDO</small><h3>UNA LEGIÓN. TRES ACTOS.</h3></div><p>Una historia compartida, experiencias documentadas y oportunidades para crear algo en conjunto.</p></div>' +
+        '<div class="lm-home-acts-grid">' +
+          '<article class="lm-home-act"><small>ACTO I · LA LEGIÓN</small><h4>Quiénes somos</h4><p>De dónde venimos, qué nos une y quiénes forman parte del equipo.</p><nav aria-label="Identidad"><button type="button" data-go="1">ORIGEN ↗</button><button type="button" data-go="11">VALORES ↗</button><button type="button" data-go="2">ROSTER ↗</button></nav></article>' +
+          '<article class="lm-home-act"><small>ACTO II · LA EVIDENCIA</small><h4>Lo que hacemos</h4><p>Actividad pública, directos, sesiones, juegos y POV con fuente y fecha.</p><nav aria-label="Evidencia"><button type="button" data-go="3">MÉTRICAS ↗</button><button type="button" data-go="12" data-target="collab-games-registry">BITÁCORA ↗</button><button type="button" data-go="10">EN VIVO ↗</button><button type="button" data-go="9">COMUNIDAD ↗</button></nav></article>' +
+          '<article class="lm-home-act"><small>ACTO III · EL FUTURO</small><h4>Trabajemos juntos</h4><p>Credenciales, propuestas comerciales y nuevas incorporaciones conversadas con cada creador.</p><nav aria-label="Servicios"><button type="button" data-go="8">ALIANZAS ↗</button><button type="button" data-brand="true">CONTACTO ↗</button><button type="button" data-go="6" data-mode="creator">RECLUTAMIENTO ↗</button><button type="button" data-go="13">MAPA ↗</button></nav></article>' +
+        '</div>' +
+      '</section>' +
+      '<section class="lm-home-sessions">' +
+        '<div class="lm-section-head"><div><small>03 / ARCHIVO VIVO</small><h3>ÚLTIMAS EXPERIENCIAS.</h3></div><p>Partidas compartidas, fechas, participantes y POV publicados por sus propios canales.</p></div>' +
+        '<div class="lm-session-grid" id="lm-session-log"><p>Consultando la Bitácora…</p></div>' +
+      '</section>';
+
+    home.append(hero,kpis,ticker,live,editorial);
+    home.querySelector('[data-lm-action="metrics"]')?.addEventListener("click",() => goChapter(3));
+    home.querySelector('[data-lm-action="brand"]')?.addEventListener("click",openBrandContact);
+    editorial.addEventListener("click",event => {
+      const brandButton = event.target.closest("[data-brand]");
+      if (brandButton) { event.preventDefault(); openBrandContact(); return; }
+      const button = event.target.closest("[data-go]");
+      if (!button) return;
+      event.preventDefault();
+      const chapter = Number(button.dataset.go);
+      const target = button.dataset.target || null;
+      if (button.dataset.mode === "creator") {
+        goChapter(chapter,null,() => {
+          if (typeof window.setRecruitmentMode === "function") window.setRecruitmentMode("creator");
+        });
+      } else goChapter(chapter,target);
+    });
+    return editorial;
+  }
+
+  function buildFooter() {
+    if (!footer) return;
+    footer.className = "lm-footer";
+    footer.innerHTML =
+      '<div class="lm-footer-grid">' +
+        '<section class="lm-footer-brand"><strong>LEGIÓN<br>MULTIVERSAL</strong><p>Diferentes mundos. Una misma Legión. Un colectivo de creadores independientes que construye experiencias compartidas.</p></section>' +
+        '<section><h4>SECCIONES</h4><div class="lm-footer-links">' +
+          '<button data-footer-go="1">Origen</button><button data-footer-go="2">Roster</button><button data-footer-go="3">Métricas</button><button data-footer-go="12">Experiencias</button>' +
+        '</div></section>' +
+        '<section><h4>COMUNIDAD</h4><div class="lm-footer-links">' +
+          '<button data-footer-go="9">Comunidad</button><button data-footer-go="10">En vivo</button><button data-footer-go="11">Valores</button><button data-footer-go="13">Mapa multiversal</button>' +
+        '</div></section>' +
+        '<section><h4>TRABAJEMOS JUNTOS</h4><div class="lm-footer-links">' +
+          '<button data-footer-go="8">Alianzas</button><button data-footer-brand="true">Contacto comercial</button><a href="https://twitch.tv/losmoriartys" target="_blank" rel="noopener noreferrer">Twitch</a><a href="https://www.youtube.com/@patoteexplica" target="_blank" rel="noopener noreferrer">YouTube · Pato Oratoris</a>' +
+        '</div></section>' +
+      '</div>' +
+      '<div class="lm-footer-wordmark" aria-hidden="true">LEGIÓN MULTIVERSAL</div>' +
+      '<div class="lm-footer-bottom"><span>DIFERENTES MUNDOS. UNA MISMA LEGIÓN.</span><span>DATOS PÚBLICOS · FUENTES Y PERÍODOS IDENTIFICADOS</span><span>© LEGIÓN MULTIVERSAL</span></div>';
+    footer.addEventListener("click",event => {
+      const brandButton = event.target.closest("[data-footer-brand]");
+      if (brandButton) { openBrandContact(); return; }
+      const button = event.target.closest("[data-footer-go]");
+      if (button) goChapter(Number(button.dataset.footerGo));
+    });
+  }
+
+  function addChapterNavigation() {
+    const chapter = document.getElementById("chapter-12");
+    if (chapter && !$(".lm-experience-nav",chapter)) {
+      const nav = document.createElement("nav");
+      nav.className = "lm-experience-nav";
+      nav.setAttribute("aria-label","Navegación de experiencias");
+      nav.innerHTML =
+        '<button type="button" data-scroll="collab-games-registry">BITÁCORA Y SESIONES</button>' +
+        '<button type="button" data-scroll="collab-catalog">CATÁLOGO DE JUEGOS</button>' +
+        '<button type="button" data-scroll="arsenal-registry">ARSENAL</button>' +
+        '<button type="button" data-scroll="barfender-expediente">CASO BARFENDER</button>';
+      const cover = $(".collab-cover",chapter) || $(".chapter-tag",chapter);
+      if (cover) cover.insertAdjacentElement("afterend",nav);
+      nav.addEventListener("click",event => {
+        const button = event.target.closest("[data-scroll]");
+        if (!button) return;
+        const target = document.getElementById(button.dataset.scroll);
+        if (target) target.scrollIntoView({ behavior:"smooth", block:"start" });
+      });
+    }
+    const quick = $(".alliance-quick-nav",document.getElementById("chapter-8"));
+    if (quick) quick.setAttribute("aria-label","Navegación de servicios y alianzas");
+  }
+
+  function populateHomeData(editorial) {
+    Promise.all([
+      loadJson("./data/roster.json"),
+      loadJson("./data/creator-colors.json"),
+      loadJson("./data/games.json"),
+      loadJson("./creator-metrics.json"),
+      loadJson("./data-resumen.json"),
+      loadJson("./data/creator-records.json").catch(() => ({ channels:{} }))
+    ]).then(([rosterData,colorData,gamesData,metricsData,activityData,recordsData]) => {
+      const heroes = list(rosterData.heroes);
+      const games = list(gamesData.juegos);
+      const sessions = games.flatMap(game => list(game.sesiones).map(session => ({ game,session })));
+      const colors = colorData.creators || {};
+      const metrics = metricsData.creators || {};
+      const twitchIds = heroes.filter(hero =>
+        list(hero.platforms).includes("twitch") ||
+        list(hero.accounts).some(account => account.platform === "twitch")
+      );
+      const totals = { followers:0,average:0,peak:0 };
+      let followerCount = 0, averageCount = 0, peakCount = 0;
+      twitchIds.forEach(hero => {
+        const items = list((metrics[hero.id] || {}).metrics);
+        const followers = metricValue(items,"followers_total");
+        const average = metricValue(items,"average_viewers_sampled");
+        const peak = metricValue(items,"peak_viewers_sampled");
+        if (followers !== null) { totals.followers += followers; followerCount += 1; }
+        if (average !== null) { totals.average += average; averageCount += 1; }
+        if (peak !== null) { totals.peak += peak; peakCount += 1; }
+      });
+      const kpi = key => $("[data-home-kpi='" + key + "']",home);
+      if (kpi("followers")) kpi("followers").textContent = followerCount ? fmt(totals.followers) : "—";
+      if (kpi("average")) kpi("average").textContent = averageCount ? fmt(totals.average,1) : "—";
+      if (kpi("peak")) kpi("peak").textContent = peakCount ? fmt(totals.peak) : "—";
+      const gameTicker = $(".lm-home-ticker span:last-child",home);
+      if (gameTicker) gameTicker.textContent = games.length + " JUEGOS CATALOGADOS";
+
+      const activity = activityData.channels || {};
+      const creatorBadges = hero => {
+        const badges = [];
+        const account = list(hero.accounts).find(item => item.account_type === "creator_channel") || list(hero.accounts)[0] || {};
+        const login = String(account.login || hero.twitch || "").split("/").filter(Boolean).pop().toLowerCase();
+        const channel = Object.values(activity).find(item => String(item.login || "").toLowerCase() === login);
+        if (channel && channel.broadcaster_type === "partner") badges.push("PARTNER");
+        else if (channel && channel.broadcaster_type === "affiliate") badges.push("AFILIADO");
+        const record = (recordsData.channels || {})[hero.id] || {};
+        if (list(record.collaborations).some(item => /lurkit/i.test(item.title || ""))) badges.push("LURKIT");
+        return badges.slice(0,2);
+      };
+      const metricOf = (id,key) => metricValue(list((metrics[id] || {}).metrics),key);
+      const rail = $("#lm-roster-rail",editorial);
+      if (rail) {
+        rail.innerHTML = heroes.map(hero => {
+          const id = hero.id || hero.slug;
+          const color = colors[id]?.color || "#69d9ed";
+          const name = esc(hero.display_name || hero.name || id);
+          const platform = list(hero.platforms).map(value => value.toUpperCase()).join(" · ") || "PLATAFORMA";
+          const isYoutube = list(hero.platforms).includes("youtube");
+          const firstMetric = isYoutube ? metricOf(id,"subscribers") : metricOf(id,"followers_total");
+          const secondMetric = isYoutube ? metricOf(id,"total_views") : metricOf(id,"average_viewers_sampled");
+          const firstLabel = isYoutube ? "SUSCRIPTORES" : "SEGUIDORES";
+          const secondLabel = isYoutube ? "VISTAS" : "PROM. MUESTRA";
+          const badges = creatorBadges(hero).map(label => '<span class="lm-roster-badge">' + esc(label) + '</span>').join("");
+          const portrait = esc(hero.portrait || hero.image || "");
+          const slug = encodeURIComponent(hero.slug || id);
+          return '<a class="lm-roster-card" href="#roster/' + slug + '" data-home-profile="' + esc(hero.slug || id) + '" style="--creator-color:' + esc(color) + '" aria-label="Abrir expediente de ' + name + '">' +
+            '<span class="lm-roster-media">' + (badges ? '<span class="lm-roster-badges">' + badges + '</span>' : '') +
+              '<img src="' + portrait + '" alt="Retrato de ' + name + '" loading="lazy" decoding="async">' +
+            '</span><span class="lm-roster-card-copy"><strong>' + name + '</strong><small>' + platform + '</small>' +
+            '<span class="lm-roster-data"><span><small>' + firstLabel + '</small><b>' + fmt(firstMetric) + '</b></span><span><small>' + secondLabel + '</small><b>' + fmt(secondMetric,1) + '</b></span></span></span></a>';
+        }).join("");
+        rail.addEventListener("click",event => {
+          const card = event.target.closest("[data-home-profile]");
+          if (!card) return;
+          event.preventDefault();
+          const slug = card.dataset.homeProfile;
+          goChapter(2,null,() => {
+            if (typeof window.openHeroFromRoute === "function") window.openHeroFromRoute(slug,true);
+            else if (typeof window.restoreHeroProfileFromHash === "function") {
+              history.pushState({lmRosterProfile:true},"","#roster/" + encodeURIComponent(slug));
+              window.restoreHeroProfileFromHash();
+            } else location.hash = "#roster/" + encodeURIComponent(slug);
+          });
+        });
+      }
+
+      const names = Object.fromEntries(heroes.map(hero => [hero.id || hero.slug,hero.display_name || hero.name]));
+      const latest = sessions.filter(entry => entry.session && entry.session.bit)
+        .sort((a,b) => String(b.session.fecha || "").localeCompare(String(a.session.fecha || "")))
+        .slice(0,3);
+      const host = $("#lm-session-log",editorial);
+      if (host) host.innerHTML = latest.map(({game,session}) => {
+        const participants = list(session.participantes).map(id => names[id]).filter(Boolean);
+        const povs = list(session.pov);
+        const pov = povs.find(item => item && item.url);
+        const parsedDate = session.fecha ? new Date(session.fecha) : null;
+        const date = parsedDate && !Number.isNaN(parsedDate.getTime())
+          ? parsedDate.toLocaleDateString("es-AR",{day:"2-digit",month:"short",year:"numeric"})
+          : "FECHA NO INFORMADA";
+        const imageUrl = game.portada || game.cover || "";
+        const art = imageUrl
+          ? '<span class="lm-session-art"><img src="' + esc(imageUrl) + '" alt="" loading="lazy" decoding="async"><span>' + esc(session.bit) + '</span></span>'
+          : '<span class="lm-session-art"><span>' + esc(session.bit) + '</span></span>';
+        return '<article class="lm-session-card">' + art + '<div class="lm-session-copy"><small>' + esc(session.bit) + ' · ' + esc(date) + '</small><h4>' + esc(game.nombre) + '</h4><p>' + esc(participants.join(" · ") || "Participantes registrados en el expediente") + '</p>' +
+          (pov ? '<a href="' + esc(pov.url) + '" target="_blank" rel="noopener noreferrer">ABRIR POV ↗</a>' : '<a href="#colaboraciones" data-open-chapter="12">VER EXPEDIENTE ↗</a>') +
+          '</div></article>';
+      }).join("") || '<p>No hay sesiones publicables en la captura actual.</p>';
+    }).catch(error => {
+      console.warn("No se pudieron completar los módulos de portada:",error);
+      const rail = $("#lm-roster-rail",editorial);
+      const sessions = $("#lm-session-log",editorial);
+      if (rail) rail.textContent = "Los expedientes siguen disponibles desde la sección Roster.";
+      if (sessions) sessions.textContent = "La Bitácora no pudo consultarse en esta carga.";
+    });
+  }
+
+  buildHeader();
+  const editorial = rebuildHome();
+  buildFooter();
+  addChapterNavigation();
+  populateHomeData(editorial);
+
+  document.addEventListener("click",event => {
+    const scroll = event.target.closest("[data-scroll]");
+    if (scroll) {
+      const target = document.getElementById(scroll.dataset.scroll);
+      if (target) { event.preventDefault(); target.scrollIntoView({behavior:"smooth",block:"start"}); }
+    }
+    const contact = event.target.closest("[data-brand-contact]");
+    if (contact) { event.preventDefault(); openBrandContact(); }
   });
+
+  document.documentElement.classList.add("lm-base44-experience-ready");
 })();
