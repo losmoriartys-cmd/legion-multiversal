@@ -567,8 +567,8 @@ body > header .primary-navigation .nav-btn.is-active {
   #chapter-2 .comic-roster-photo { height: clamp(190px,48vw,280px); }
 }
 @media (max-width: 420px) {
-  #chapter-2 .comic-roster-grid { grid-template-columns: 1fr; }
-  #chapter-2 .comic-roster-photo { height: 300px; }
+  #chapter-2 .comic-roster-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  #chapter-2 .comic-roster-photo { height: clamp(170px,48vw,190px); }
 }
 @media (max-width: 600px) {
   #chapter-2 .comic-profile-main { padding: 14px; }
