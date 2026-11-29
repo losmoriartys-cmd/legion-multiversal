@@ -132,7 +132,7 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(twitchCard.locator('.lm-roster-card-copy > small').nth(0)).toHaveText('PROYECTO COMPARTIDO');
     await expect(twitchCard.locator('.lm-roster-card-copy > small').nth(1)).toHaveText('TWITCH');
     await expect(twitchCard.locator('.lm-roster-data')).toContainText('SEGUIDORES');
-    await expect(twitchCard.locator('.lm-roster-data')).toContainText('PROM. MUEST.');
+    await expect(twitchCard.locator('.lm-roster-data')).toContainText('PROM. MUESTRA');
     expect(await twitchCard.evaluate(node => getComputedStyle(node).getPropertyValue('--creator-color').trim())).toBe('#4da3ff');
 
     const youtubeCard = page.locator('#lm-roster-rail .lm-roster-card[data-creator-id="pato-oratoris"]');
