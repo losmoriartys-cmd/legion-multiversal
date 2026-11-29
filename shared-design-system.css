@@ -2405,3 +2405,121 @@ table tbody tr:hover { background:rgba(102,223,243,.055); }
   border-color:#66dff3!important;
   box-shadow:0 0 0 1px #66dff3!important;
 }
+
+
+/* HOTFIX DE PRESENTACIÓN · navegación siempre visible y contenido nítido.
+   La navegación es parte estructural del sitio: no debe depender de efectos
+   translúcidos ni quedar por debajo de capas decorativas. */
+html, body { filter:none!important; }
+body > header {
+  position:sticky!important;
+  top:0!important;
+  z-index:10000!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:8px!important;
+  width:100%!important;
+  min-height:0!important;
+  padding:10px clamp(14px,2.4vw,32px)!important;
+  background:#080808!important;
+  background-image:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border:0!important;
+  border-bottom:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.38)!important;
+}
+body > header .header-top {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:48px!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+body > header .logo-container { display:flex!important; align-items:center!important; }
+body > header .primary-navigation {
+  display:flex!important;
+  position:relative!important;
+  inset:auto!important;
+  flex:1 1 auto!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:clamp(8px,1.15vw,18px)!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:36px!important;
+  margin:0!important;
+  padding:5px 0 2px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  filter:none!important;
+  background:transparent!important;
+  scrollbar-width:thin;
+  scrollbar-color:#515b64 transparent;
+}
+body > header .primary-navigation .nav-btn,
+body > header .primary-navigation a.nav-btn {
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:32px!important;
+  padding:7px 10px!important;
+  color:#c5cbd0!important;
+  background:transparent!important;
+  border:0!important;
+  border-bottom:2px solid transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  filter:none!important;
+  font-family:Arial,sans-serif!important;
+  font-size:clamp(.68rem,.78vw,.82rem)!important;
+  font-weight:800!important;
+  letter-spacing:.09em!important;
+  line-height:1.2!important;
+  text-shadow:none!important;
+  white-space:nowrap!important;
+}
+body > header .primary-navigation .nav-btn:hover,
+body > header .primary-navigation .nav-btn:focus-visible {
+  color:#fff!important;
+  border-bottom-color:#66dff3!important;
+  background:rgba(255,255,255,.045)!important;
+}
+body > header .primary-navigation .nav-btn.active,
+body > header .primary-navigation .nav-btn[aria-current="page"],
+body > header .primary-navigation .nav-btn.is-active {
+  color:#66dff3!important;
+  border-bottom-color:#66dff3!important;
+}
+body > header #mission-progress-trigger { z-index:10001!important; }
+body > header + main { position:relative; z-index:1; }
+body::before { z-index:0!important; }
+#chapter-transition { pointer-events:none!important; }
+@media(max-width:900px) {
+  body > header { padding:8px 12px!important; }
+  body > header .primary-navigation { justify-content:flex-start!important; }
+}
+@media(max-width:600px) {
+  body > header .header-top { flex-wrap:nowrap!important; }
+  body > header .primary-navigation { gap:5px!important; }
+  body > header .primary-navigation .nav-btn,
+  body > header .primary-navigation a.nav-btn {
+    min-height:30px!important;
+    padding:6px 8px!important;
+    font-size:.68rem!important;
+  }
+}
