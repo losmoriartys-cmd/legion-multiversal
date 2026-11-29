@@ -1185,7 +1185,8 @@ table tbody tr:hover { background:rgba(102,223,243,.055); }
 }
 @media(max-width:760px) {
   .premium-panel,.premium-card,.editorial-panel,.dossier-panel { border-radius:6px!important; }
-  table,.data-table,.stats-table,.comparison-table { display:block; max-width:100%; overflow-x:auto; }
+  table:not(.stats-table),.data-table:not(.stats-table),.comparison-table:not(.stats-table) { display:block; max-width:100%; overflow-x:auto; }
+  #chapter-3 .stats-table { display:table!important; overflow:visible!important; }
   .hero,.chapter-hero,.impact-hero,.alliance-hero,.live-hero,
   .expediente-hero,.editorial-hero { border-radius:6px; }
 }
