@@ -221,7 +221,7 @@ for (const viewport of viewports) {
     expect(result.stats.candidate.followerHistory).toBeGreaterThan(0);
     expect(result.stats.candidate.channels).toBe(result.stats.baseline.channels);
     expect(result.historyIntegrity.missingSnapshots, 'Todos los snapshots del baseline deben seguir presentes; se permiten snapshots nuevos').toEqual([]);
-    expect(result.stats.candidate.followerHistory).toBe(result.stats.baseline.followerHistory);
+    expect(result.stats.candidate.followerHistory, 'Se permiten nuevas entradas de seguidores; las del baseline deben seguir presentes').toBeGreaterThanOrEqual(result.stats.baseline.followerHistory);
     expect(result.historyIntegrity.missingFollowerHistory, 'El historial de seguidores del baseline debe conservarse íntegro').toEqual([]);
   });
 }
