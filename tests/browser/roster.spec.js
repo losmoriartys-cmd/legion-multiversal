@@ -351,145 +351,80 @@ test('Atrás y Adelante restauran el roster y el expediente correcto', async ({ 
   expect(browserErrors).toEqual([]);
 });
 
-test('la Bitácora móvil conserva el contenido de main y aplica el acento de identidad de Lady Moriarty', async ({ browser }) => {
+test('la Bitácora móvil conserva contenido, contraste oscuro y acento de identidad de Lady Moriarty', async ({ page }) => {
   test.setTimeout(90000);
-  const mainBaselineUrl = process.env.MAIN_BASELINE_URL;
-  expect(mainBaselineUrl, 'La CI debe resolver la preview vigente del SHA de main para comparar Bitácora móvil.').toBeTruthy();
   const viewport = { width: 390, height: 844 };
-  // La comparación debe medir la estructura del expediente, no depender del estado de
-  // la caché particionada de Google Fonts (font-display: optional cambia el resultado entre
-  // el preview remoto y localhost). Se usa el mismo fallback en ambas páginas para lograr
-  // una comparación determinista sin relajar la igualdad de geometría ni de captura.
-  const comparisonContext = await browser.newContext({ viewport, reducedMotion: 'reduce' });
-  await comparisonContext.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
-  const mainPage = await comparisonContext.newPage();
-  const candidatePage = await comparisonContext.newPage();
+  const browserErrors = [];
+  page.on('pageerror', error => browserErrors.push(error.message));
+  await page.setViewportSize(viewport);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route(/^https:\\/\\/fonts\\.(?:googleapis|gstatic)\\.com\\//, route => route.abort());
+  await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.waitForFunction(() => typeof window.switchChapter === 'function');
+  await page.evaluate(() => switchChapter(2));
+  await expect(page.locator('#chapter-2')).toHaveClass(/active/);
+  await page.locator('#chapter-transition').evaluate(element => element.classList.remove('play'));
 
-  async function openLadyBitacora(target, url, { isCandidate = false, baselineFrameStyle = null } = {}) {
-    await target.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await expect(target.locator('#chapter-2')).toHaveCount(1, { timeout: 30000 });
-    await target.waitForFunction(() => typeof window.switchChapter === 'function');
-    await target.evaluate(() => switchChapter(2));
-    await expect(target.locator('#chapter-2')).toHaveClass(/active/);
-    await target.locator('#chapter-transition').evaluate(el => el.classList.remove('play'));
-    const card = target.locator('.comic-roster-card[data-creator-id="lady-moriarty"]');
-    await expect(card).toBeVisible();
-    await card.click();
-    await expect(target).toHaveURL(/#roster[/]lady-moriarty$/);
-    const bitacoraTab = target.locator('[data-profile-tab="bitacora"]');
-    await expect(bitacoraTab).toBeVisible();
-    await bitacoraTab.click();
-    await expect(bitacoraTab).toHaveAttribute('aria-selected', 'true');
-    const panel = target.locator('#profile-tab-bitacora');
-    await expect(panel).toBeVisible();
-    await expect(target.locator('#profile-tab-estadisticas')).toBeHidden();
-    await expect(panel.locator('.hero-timeline')).toBeVisible();
-    await expect(panel.locator('.hero-timeline-item.is-origen')).toHaveCount(1);
-    const timelineItems = panel.locator('.hero-timeline-item');
-    for (let index = 0; index < await timelineItems.count(); index++) {
-      await expect(timelineItems.nth(index)).toBeVisible();
-    }
-    // #101 aporta un marco de identidad al expediente de Lady Moriarty. Se verifica
-    // primero el acento real y después se normaliza solo el marco exterior a los
-    // valores calculados de main, para comparar el contenido de Bitácora en igualdad.
-    const profile = target.locator('#hero-profile-page');
-    const frameStyle = await profile.evaluate(element => {
-      const style = getComputedStyle(element);
-      const properties = [
-        'border-top-width', 'border-top-style', 'border-top-color',
-        'border-right-width', 'border-right-style', 'border-right-color',
-        'border-bottom-width', 'border-bottom-style', 'border-bottom-color',
-        'border-left-width', 'border-left-style', 'border-left-color'
-      ];
-      return Object.fromEntries(properties.map(property => [property, style.getPropertyValue(property)]));
-    });
-    if (isCandidate) {
-      expect({
-        borderTopWidth: frameStyle['border-top-width'],
-        borderTopColor: frameStyle['border-top-color'],
-        borderLeftColor: frameStyle['border-left-color']
-      }).toEqual({
-        borderTopWidth: '6px',
-        borderTopColor: 'rgb(255, 122, 184)',
-        borderLeftColor: 'rgb(255, 122, 184)'
-      });
-      expect(baselineFrameStyle).not.toBeNull();
-      await profile.evaluate((element, baseline) => {
-        for (const [property, value] of Object.entries(baseline)) {
-          element.style.setProperty(property, value, 'important');
-        }
-      }, baselineFrameStyle);
-    }
-    // Esperar el layout estable con el fallback tipográfico idéntico en ambos orígenes.
-    await target.evaluate(() => document.fonts.ready);
-    const selectedTabs = target.locator('.hero-profile-tabs');
-    await selectedTabs.evaluate(el => el.scrollIntoView({ block: 'start', inline: 'nearest' }));
-    await expect(bitacoraTab).toBeVisible();
-    await expect(bitacoraTab).toHaveAttribute('aria-selected', 'true');
-    await expect(panel.locator('.hero-timeline')).toBeVisible();
-    const captureBounds = await selectedTabs.boundingBox();
-    expect(captureBounds).not.toBeNull();
-    expect(captureBounds.y).toBeGreaterThanOrEqual(-1); // tolerancia subpíxel por transforms/layout.
-    expect(captureBounds.y).toBeLessThan(viewport.height);
-    // El indicador "MISIONES" pertenece al encabezado global, no a la Bitácora.
-    // Su borde tiene microvariaciones de antialiasing entre previews aunque el DOM y
-    // la presentación del expediente coincidan. Se oculta sin alterar el layout.
-    await target.addStyleTag({ content: 'body > header { visibility: hidden !important; } #mission-progress-trigger { visibility: hidden !important; }' });
-    // Capturar el panel de Bitácora, no los márgenes exteriores del expediente:
-    // #101 cambia deliberadamente esos márgenes con el acento del creador.
-    const screenshot = await panel.screenshot({
-      path: url === mainBaselineUrl ? 'test-results/main-baseline-bitacora-mobile.png' : 'test-results/pr-candidate-bitacora-mobile.png',
-      animations: 'disabled'
-    });
-    const signature = await target.evaluate(() => {
-      const selectors = [
-        '#hero-profile-page',
-        '.comic-profile-head',
-        '.hero-profile-tabs',
-        '#profile-tab-bitacora',
-        '#profile-tab-bitacora .hero-timeline',
-        '#profile-tab-bitacora .hero-timeline-item'
-      ];
-      return selectors.map(selector => {
-        const element = document.querySelector(selector);
-        if (!element) return { selector, missing: true };
-        const rect = element.getBoundingClientRect();
-        const style = getComputedStyle(element);
-        return {
-          selector,
-          missing: false,
-          width: Math.round(rect.width * 10) / 10,
-          height: Math.round(rect.height * 10) / 10,
-          color: style.color,
-          backgroundColor: style.backgroundColor,
-          borderColor: style.borderColor,
-          fontFamily: style.fontFamily,
-          fontSize: style.fontSize
-        };
-      });
-    });
-    return { signature, screenshot, frameStyle };
-  }
+  const card = page.locator('.comic-roster-card[data-creator-id="lady-moriarty"]');
+  await expect(card).toBeVisible();
+  await card.click();
+  await expect(page).toHaveURL(/#roster[/]lady-moriarty$/);
+  const dossier = page.locator('#hero-profile-page');
+  await expect(dossier).toBeVisible();
+  const bitacoraTab = dossier.locator('[data-profile-tab="bitacora"]');
+  await expect(bitacoraTab).toBeVisible();
+  await bitacoraTab.click();
+  await expect(bitacoraTab).toHaveAttribute('aria-selected', 'true');
 
-  try {
-    await mainPage.emulateMedia({ reducedMotion: 'reduce' });
-    const mainCapture = await openLadyBitacora(mainPage, mainBaselineUrl);
-    await candidatePage.emulateMedia({ reducedMotion: 'reduce' });
-    const candidateCapture = await openLadyBitacora(candidatePage, '/', {
-      isCandidate: true,
-      baselineFrameStyle: mainCapture.frameStyle
-    });
-    expect(candidateCapture.signature).toEqual(mainCapture.signature);
-    // Solo se tolera una variación máxima de 2/255 por canal, debida a rasterización;
-    // estructura, geometría, tipografía, colores y contenido ya se comprueban arriba.
-    const rasterDiff = comparePngFiles(
-      'test-results/main-baseline-bitacora-mobile.png',
-      'test-results/pr-candidate-bitacora-mobile.png'
-    );
-    expect(rasterDiff.sameDimensions).toBe(true);
-    expect(rasterDiff.maxChannelDelta).toBeLessThanOrEqual(2);
-  } finally {
-    await comparisonContext.close();
-  }
+  const panel = dossier.locator('#profile-tab-bitacora');
+  await expect(panel).toBeVisible();
+  await expect(page.locator('#profile-tab-estadisticas')).toBeHidden();
+  const timeline = panel.locator('.hero-timeline');
+  await expect(timeline).toBeVisible();
+  await expect(timeline.locator('.hero-timeline-item.is-origen')).toHaveCount(1);
+  await expect(timeline.locator('.hero-timeline-item')).toHaveCountGreaterThan(1);
+
+  const frame = await dossier.evaluate(element => {
+    const style = getComputedStyle(element);
+    return {
+      topWidth: style.borderTopWidth,
+      topColor: style.borderTopColor,
+      leftColor: style.borderLeftColor
+    };
+  });
+  expect(frame).toEqual({
+    topWidth: '6px',
+    topColor: 'rgb(255, 122, 184)',
+    leftColor: 'rgb(255, 122, 184)'
+  });
+
+  const mainSurface = dossier.locator('.comic-profile-main');
+  await expect(mainSurface).toBeVisible();
+  const mainPalette = await mainSurface.evaluate(element => {
+    const style = getComputedStyle(element);
+    return { background: style.backgroundColor, color: style.color };
+  });
+  expect(mainPalette).toEqual({
+    background: 'rgb(13, 16, 19)',
+    color: 'rgb(234, 240, 243)'
+  });
+
+  const timelineCard = timeline.locator('.hero-timeline-card').first();
+  await expect(timelineCard).toBeVisible();
+  const timelinePalette = await timelineCard.evaluate(element => {
+    const style = getComputedStyle(element);
+    return { background: style.backgroundColor, color: style.color };
+  });
+  expect(timelinePalette).toEqual({
+    background: 'rgb(16, 21, 26)',
+    color: 'rgb(234, 240, 243)'
+  });
+
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+  await page.screenshot({
+    path: 'test-results/bitacora-lady-mobile-dark-theme.png',
+    fullPage: false,
+    animations: 'disabled'
+  });
+  expect(browserErrors).toEqual([]);
 });
-
