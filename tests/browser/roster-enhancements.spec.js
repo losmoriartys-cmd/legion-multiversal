@@ -41,6 +41,7 @@ test('Roster V3 conserva los ocho expedientes y separa Formación de Colaborador
     await expect(card.locator('.comic-roster-last-live')).toContainText('ÚLTIMO DIRECTO OBSERVADO');
     await expect(card.locator('.roster-v3-rhythm-meter i')).toHaveCount(3);
     const bounds = await card.boundingBox();
+    expect(bounds.width).toBeGreaterThan(180);
     const values = await card.locator('.roster-v3-metric-value').evaluateAll(nodes => nodes.map(node => ({
       client: node.clientWidth,
       scroll: node.scrollWidth,
@@ -48,6 +49,7 @@ test('Roster V3 conserva los ocho expedientes y separa Formación de Colaborador
       right: node.getBoundingClientRect().right
     })));
     for (const value of values) {
+      expect(value.client).toBeGreaterThan(0);
       expect(value.scroll).toBeLessThanOrEqual(value.client + 1);
       expect(value.left).toBeGreaterThanOrEqual(bounds.x - 1);
       expect(value.right).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
