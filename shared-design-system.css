@@ -1,0 +1,2194 @@
+/* LEGIÓN MULTIVERSAL · sistema visual compartido · dirección editorial Base44
+   Base negro + blanco/grises + acento frío. Los colores de creador siguen viniendo
+   exclusivamente de data/creator-colors.json y no se redefinen en esta hoja. */
+:root {
+  color-scheme: dark;
+
+  /* Superficies: negro editorial, sin dominante azul ni acentos lima. */
+  --lm-color-canvas: #080808;
+  --lm-color-surface: #101010;
+  --lm-color-surface-raised: #171717;
+  --lm-color-surface-soft: #1d1d1d;
+  --lm-color-text: #f4f4f4;
+  --lm-color-text-muted: #a7adb5;
+  --lm-color-text-subtle: #737a83;
+  --lm-color-border: rgba(255,255,255,.14);
+  --lm-color-border-strong: rgba(255,255,255,.25);
+
+  /* Acento global hielo/cian; nunca sustituye el color propio de cada creador. */
+  --lm-color-accent-primary: #66dff3;
+  --lm-color-accent-secondary: #a8bfff;
+  --lm-color-accent-editorial: #d8e3eb;
+  --lm-color-accent-alert: #ff5264;
+  --lm-color-success: #67d69b;
+  --lm-color-warning: #e8bd69;
+  --lm-color-danger: #ff6677;
+  --lm-color-focus: #8beaff;
+
+  /* Tipografía y ritmo editorial. */
+  --lm-font-display: 'Roboto Condensed', Arial, sans-serif;
+  --lm-font-body: 'Roboto Condensed', Arial, sans-serif;
+  --lm-font-editorial: 'Roboto Condensed', Arial, sans-serif;
+  --lm-type-body: clamp(.96rem,.93rem + .16vw,1.04rem);
+  --lm-leading-body: 1.58;
+  --lm-leading-heading: .98;
+  --lm-space-1: 4px;
+  --lm-space-2: 8px;
+  --lm-space-3: 12px;
+  --lm-space-4: 16px;
+  --lm-space-5: 24px;
+  --lm-space-6: 32px;
+  --lm-space-section: clamp(28px,4vw,48px);
+  --lm-radius-sm: 2px;
+  --lm-radius-md: 4px;
+  --lm-radius-lg: 8px;
+  --lm-shadow-card: 0 8px 24px rgba(0,0,0,.24);
+  --lm-shadow-raised: 0 14px 36px rgba(0,0,0,.32);
+
+  /* Aliases históricos: el antiguo amarillo global pasa al acento frío. */
+  --bg-color: var(--lm-color-canvas);
+  --panel-bg: var(--lm-color-surface);
+  --card-bg: var(--lm-color-surface-raised);
+  --text-color: var(--lm-color-text);
+  --yellow-accent: var(--lm-color-accent-primary);
+  --red-accent: var(--lm-color-accent-alert);
+  --blue-accent: var(--lm-color-accent-primary);
+  --border-color: var(--lm-color-border);
+  --bg: var(--lm-color-canvas);
+  --panel: var(--lm-color-surface);
+  --panel2: var(--lm-color-surface-raised);
+  --line: var(--lm-color-border);
+  --cyan: var(--lm-color-accent-primary);
+  --gold: var(--lm-color-accent-primary);
+  --ink: var(--lm-color-text);
+  --muted: var(--lm-color-text-muted);
+  --lm-night: var(--lm-color-canvas);
+  --lm-panel: var(--lm-color-surface);
+  --lm-panel-raised: var(--lm-color-surface-raised);
+  --lm-ice: #d8e3eb;
+  --lm-cyan: var(--lm-color-accent-primary);
+  --lm-violet: var(--lm-color-accent-secondary);
+  --lm-magenta: #d18acb;
+  --lm-muted: var(--lm-color-text-muted);
+  --lm-line: var(--lm-color-border);
+  --type-body-size: var(--lm-type-body);
+  --type-body-leading: var(--lm-leading-body);
+  --space-section: var(--lm-space-section);
+  --space-content: clamp(14px,2vw,22px);
+  --link-focus-ring: var(--lm-color-focus);
+}
+
+/* Base compartida. Se conserva la textura, pero la superficie deja de ser azul. */
+body {
+  background-color: var(--lm-color-canvas);
+  color: var(--lm-color-text);
+  font-family: var(--lm-font-body);
+  font-size: var(--lm-type-body);
+}
+body > header {
+  background: rgba(8,8,8,.97);
+  border-bottom: 1px solid var(--lm-color-border);
+  box-shadow: none;
+}
+body > header .title-group h1 {
+  color: var(--lm-color-text);
+  font-family: var(--lm-font-display);
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-shadow: none;
+}
+body > header .title-group p { color: var(--lm-color-text-subtle); letter-spacing: .18em; }
+body > header .header-brand-emblem { filter: none; }
+body > header .sound-toggle {
+  background: #111;
+  color: var(--lm-color-accent-primary);
+  border: 1px solid var(--lm-color-border);
+  box-shadow: none;
+}
+body > header .primary-navigation .nav-btn {
+  background: transparent;
+  color: #9da3aa;
+  border: 1px solid transparent;
+  box-shadow: none;
+  font-family: var(--lm-font-body);
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+}
+body > header .primary-navigation .nav-btn:hover,
+body > header .primary-navigation .nav-btn:focus-visible {
+  color: var(--lm-color-accent-primary);
+  border-color: var(--lm-color-border);
+  background: rgba(255,255,255,.035);
+}
+body > header .primary-navigation .nav-btn[aria-current="page"],
+body > header .primary-navigation .nav-btn.is-active {
+  color: var(--lm-color-text);
+  border-bottom-color: var(--lm-color-accent-primary);
+}
+.executive-home { background: #080808; }
+#chapter-0 .executive-hero {
+  border: 1px solid var(--lm-color-border);
+  background-color: #080808;
+}
+#chapter-0 .executive-hero-art img { filter: saturate(.72) contrast(1.04); }
+#chapter-0 .executive-hero:after {
+  background: linear-gradient(90deg,rgba(5,5,5,.96),rgba(5,5,5,.72) 58%,rgba(5,5,5,.25)),
+              linear-gradient(0deg,rgba(5,5,5,.5),transparent 60%);
+}
+#chapter-0 .executive-hero-copy {
+  border: 0;
+  background: linear-gradient(145deg,rgba(8,8,8,.84),rgba(8,8,8,.56));
+  box-shadow: none;
+}
+#chapter-0 .executive-kicker,
+#chapter-0 .executive-hero h2 span { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-hero h2 {
+  color: var(--lm-color-text);
+  font-family: var(--lm-font-display);
+  font-weight: 900;
+  letter-spacing: -.035em;
+  text-shadow: none;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-lead { color: #c3c8ce; }
+#chapter-0 .executive-proofline { color: var(--lm-color-text-muted); }
+#chapter-0 .executive-proofline span {
+  border-color: var(--lm-color-border);
+  background: rgba(255,255,255,.035);
+  color: var(--lm-color-text-muted);
+}
+#chapter-0 .executive-button {
+  border: 1px solid var(--lm-color-border-strong);
+  background: transparent;
+  color: var(--lm-color-text);
+  box-shadow: none;
+  font-family: var(--lm-font-body);
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-button-primary {
+  border-color: var(--lm-color-accent-primary);
+  background: var(--lm-color-accent-primary);
+  color: #071014;
+}
+#chapter-0 .executive-button:hover { border-color: var(--lm-color-accent-primary); }
+
+/* Primitivas editoriales para las páginas independientes. */
+.subpage-shell {
+  color: var(--lm-color-text);
+  background: var(--lm-color-canvas);
+  font-family: var(--lm-font-body);
+  line-height: var(--lm-leading-body);
+}
+.subpage-top, .subpage-foot { border-color: var(--lm-color-border); background: #080808; }
+.subpage-brand, .subpage-card h2, .subpage-card h3, .media-kit .media-stat {
+  color: var(--lm-color-text);
+}
+.subpage-kicker, .subpage-card>header span, .channel-kit-card>header span {
+  color: var(--lm-color-accent-primary);
+}
+.subpage-card {
+  border: 1px solid var(--lm-color-border);
+  border-radius: var(--lm-radius-md);
+  background: var(--lm-color-surface);
+  box-shadow: var(--lm-shadow-card);
+}
+.subpage-button {
+  border: 1px solid var(--lm-color-border-strong);
+  border-radius: var(--lm-radius-sm);
+  background: transparent;
+  color: var(--lm-color-text);
+  transition: transform .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.subpage-button:hover { border-color: var(--lm-color-accent-primary); transform: translateY(-1px); }
+.subpage-button:focus-visible, .subpage-nav a:focus-visible,
+.subpage-top a:focus-visible, .subpage-foot a:focus-visible {
+  outline: 2px solid var(--lm-color-focus);
+  outline-offset: 3px;
+}
+.subpage-note, .channel-kit-disclaimer { border-left-color: var(--lm-color-accent-primary); }
+
+/* ROSTER · estructura editorial de ocho perfiles. */
+#chapter-2 .comic-roster-heading { color: var(--lm-color-text); margin-bottom: 22px; }
+#chapter-2 .comic-roster-heading > span {
+  color: var(--lm-color-accent-primary);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+#chapter-2 .comic-roster-heading h2 {
+  color: var(--lm-color-text);
+  font: 900 clamp(2.5rem,5vw,4.4rem)/.94 var(--lm-font-display);
+  letter-spacing: -.035em;
+  text-shadow: none;
+  text-transform: uppercase;
+}
+#chapter-2 .comic-roster-heading p { color: var(--lm-color-text-muted); }
+#chapter-2 .comic-roster-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: clamp(12px,1.25vw,18px);
+}
+#chapter-2 .comic-roster-card {
+  position: relative;
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #101010;
+  color: var(--lm-color-text);
+  box-shadow: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+#chapter-2 .comic-roster-card[style*="--creator-color"] {
+  border-color: #303030;
+  box-shadow: none;
+}
+#chapter-2 .comic-roster-card::before {
+  height: 2px;
+  background: #3a3a3a;
+  border: 0;
+}
+#chapter-2 .comic-roster-card[style*="--creator-color"]:is(:hover,:focus,:focus-visible,:active)::before {
+  background: var(--creator-color);
+}
+#chapter-2 .comic-roster-photo {
+  height: clamp(260px,29vw,390px);
+  background: #111;
+}
+#chapter-2 .comic-roster-photo img {
+  filter: grayscale(1) saturate(0) brightness(.78) contrast(1.04);
+  transition: filter .28s ease, transform .32s ease;
+}
+#chapter-2 .comic-roster-card:hover .comic-roster-photo img,
+#chapter-2 .comic-roster-card:focus .comic-roster-photo img,
+#chapter-2 .comic-roster-card:focus-visible .comic-roster-photo img,
+#chapter-2 .comic-roster-card:active .comic-roster-photo img {
+  filter: grayscale(0) saturate(1) brightness(1) contrast(1.02);
+  transform: scale(1.035);
+}
+#chapter-2 .comic-roster-card[style*="--creator-color"]:is(:hover,:focus,:focus-visible,:active) {
+  border-color: var(--creator-color);
+  box-shadow: 0 0 0 1px var(--creator-color), 0 12px 28px rgba(0,0,0,.4);
+  transform: translateY(-2px);
+}
+#chapter-2 .comic-roster-photo-shade {
+  background: linear-gradient(transparent 28%,rgba(0,0,0,.9));
+}
+#chapter-2 .comic-roster-photo-copy small { color: var(--creator-color, var(--lm-color-accent-primary)); }
+#chapter-2 .comic-roster-photo-copy strong {
+  color: #fff;
+  font: 900 clamp(1.3rem,2vw,2rem)/.98 var(--lm-font-display);
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 8px #000;
+  -webkit-text-stroke: 0;
+}
+#chapter-2 .comic-roster-card-data,
+#chapter-2 .comic-roster-card[style*="--creator-color"] .comic-roster-card-data {
+  background: #101010;
+  color: var(--lm-color-text);
+  border-top: 1px solid var(--lm-color-border);
+}
+#chapter-2 .comic-roster-badges b {
+  border: 1px solid #3a3a3a;
+  background: #181818;
+  color: #c4c9ce;
+}
+#chapter-2 .comic-roster-frequency,
+#chapter-2 .comic-roster-activity {
+  background: #171717;
+  color: #d1d5d9;
+}
+#chapter-2 .comic-roster-last-live {
+  border: 1px solid var(--lm-color-border);
+  background: #171717;
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-roster-stat {
+  border-bottom-color: var(--lm-color-border);
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-roster-stat b { color: var(--lm-color-text); }
+#chapter-2 .comic-roster-stat-purple { color: var(--lm-color-text-muted); }
+#chapter-2 .comic-roster-games i {
+  border: 1px solid var(--lm-color-border);
+  background: #171717;
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-roster-card-footer { border-top: 1px solid var(--lm-color-border); }
+#chapter-2 .comic-roster-card-footer small { color: var(--lm-color-text-subtle); }
+#chapter-2 .comic-roster-card-footer strong {
+  border: 1px solid var(--lm-color-border-strong);
+  background: transparent;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-roster-card[style*="--creator-color"] .roster-v3-metric.has-data {
+  border-left: 2px solid var(--creator-color);
+}
+#chapter-2 .roster-v3-metric,
+#chapter-2 .roster-v3-metric-value,
+#chapter-2 .roster-v3-metric-detail { color: var(--lm-color-text); }
+#chapter-2 .roster-v3-metric-label { color: var(--lm-color-text-subtle); }
+#chapter-2 .roster-v3-metrics {
+  border-color: var(--lm-color-border);
+  background: #101010;
+}
+#chapter-2 .roster-v3-metric {
+  border-bottom-color: var(--lm-color-border);
+  background: #101010;
+}
+#chapter-2 .roster-v3-day-strip i { border-color: #343434; background: #1c1c1c; }
+#chapter-2 .roster-v3-day-strip i.is-active {
+  border-color: var(--creator-color, var(--lm-color-accent-primary));
+  background: var(--creator-color, var(--lm-color-accent-primary));
+}
+#chapter-2 .roster-v3-next {
+  border: 1px solid var(--lm-color-border);
+  background: color-mix(in srgb,var(--creator-color,var(--lm-color-accent-primary)) 12%,#101010);
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-roster-card:focus-visible,
+#chapter-2 .roster-selector button:focus-visible {
+  outline: 2px solid var(--creator-color, var(--lm-color-focus));
+  outline-offset: 3px;
+}
+
+/* La franja de selección conserva los mismos retratos: solo cambia el tratamiento. */
+#chapter-2 .roster-selector-tile {
+  border: 1px solid #333;
+  border-radius: 0;
+  background: #101010;
+  box-shadow: none;
+}
+#chapter-2 .roster-selector-tile img {
+  filter: grayscale(1) saturate(0) brightness(.78);
+  transition: filter .28s ease, transform .28s ease;
+}
+#chapter-2 .roster-selector-tile:hover img,
+#chapter-2 .roster-selector-tile:focus img,
+#chapter-2 .roster-selector-tile.is-selected img {
+  filter: grayscale(0) saturate(1) brightness(1);
+}
+#chapter-2 .roster-selector-tile:hover,
+#chapter-2 .roster-selector-tile.is-selected {
+  border-color: var(--creator-color, var(--lm-color-accent-primary));
+  box-shadow: 0 0 0 1px var(--creator-color, var(--lm-color-accent-primary));
+}
+#chapter-2 .roster-selector-tile-name { color: #fff; font-family: var(--lm-font-display); font-weight: 900; }
+#chapter-2 .roster-selector-tile-role { color: #a7adb5; }
+
+/* EXPEDIENTE INDIVIDUAL · retrato protagonista + ficha oscura a dos columnas. */
+#chapter-2 .hero-profile-reference-layout.comic-profile-layout {
+  grid-template-columns: minmax(280px,36%) minmax(0,64%);
+  border: 1px solid #343434;
+  border-radius: 0;
+  background: #0a0a0a;
+  color: var(--lm-color-text);
+  box-shadow: none;
+}
+#chapter-2 .comic-profile-sidebar {
+  padding: 14px;
+  border-right: 1px solid var(--lm-color-border);
+  background: #0a0a0a;
+}
+#chapter-2 .hero-profile-id-card {
+  border: 1px solid #333;
+  border-radius: 0;
+  background: #101010;
+}
+#chapter-2 .hero-profile-id-image { min-height: 460px; }
+#chapter-2 .hero-profile-id-image > img {
+  height: 460px;
+  object-fit: cover;
+  object-position: center 18%;
+}
+#chapter-2 .hero-profile-id-name {
+  background: linear-gradient(transparent,rgba(0,0,0,.96));
+}
+#chapter-2 .hero-profile-id-name small,
+#chapter-2 .comic-profile-breadcrumb { color: var(--hero-accent, var(--lm-color-accent-primary)); }
+#chapter-2 .hero-profile-id-name strong {
+  color: #fff;
+  font: 900 clamp(2rem,3vw,3.2rem)/.92 var(--lm-font-display);
+  letter-spacing: -.025em;
+  text-shadow: 0 2px 10px #000;
+  -webkit-text-stroke: 0;
+}
+#chapter-2 .hero-profile-id-name span { color: #c2c7cc; }
+#chapter-2 .hero-profile-live {
+  border: 1px solid #ff5264;
+  border-radius: 0;
+  background: #241012;
+  color: #ff9da7;
+}
+#chapter-2 .hero-profile-live:not(.is-live) {
+  border-color: var(--lm-color-border);
+  background: #151515;
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-profile-quote {
+  border: 1px solid var(--lm-color-border);
+  border-radius: 0;
+  background: #111;
+  color: var(--lm-color-text);
+  box-shadow: none;
+}
+#chapter-2 .comic-profile-quote small { color: var(--hero-accent, var(--lm-color-accent-primary)); }
+#chapter-2 .comic-profile-quote blockquote {
+  color: #f2f2f2;
+  font: 700 1.08rem/1.35 var(--lm-font-body);
+}
+#chapter-2 .comic-profile-quote p { color: var(--lm-color-text-subtle); }
+#chapter-2 .comic-profile-socials > small { color: var(--lm-color-text-muted); font: 800 .72rem var(--lm-font-body); letter-spacing: .16em; }
+#chapter-2 .comic-profile-socials a {
+  border: 1px solid var(--lm-color-border);
+  border-radius: 0;
+  background: #171717;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-socials a:hover { border-color: var(--hero-accent, var(--lm-color-accent-primary)); }
+#chapter-2 .comic-profile-back {
+  border: 1px solid var(--lm-color-border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-main { padding: clamp(16px,2vw,26px); background: #090909; color: var(--lm-color-text); }
+#chapter-2 .comic-profile-head { border-bottom: 1px solid var(--lm-color-border); }
+#chapter-2 .comic-profile-head-right { align-items:center; }
+#chapter-2 .comic-profile-rhythm {
+  border: 1px solid var(--lm-color-border);
+  background: #141414;
+  color: var(--lm-color-text-muted);
+}
+#chapter-2 .comic-profile-main .hero-profile-tabs {
+  gap: 8px;
+  border-bottom: 1px solid var(--lm-color-border);
+}
+#chapter-2 .comic-profile-main .hero-profile-tab {
+  border: 1px solid transparent;
+  border-radius: 0;
+  border-bottom: 0;
+  background: transparent;
+  color: #9da3aa;
+  font: 800 .72rem var(--lm-font-body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#chapter-2 .comic-profile-main .hero-profile-tab.is-active,
+#chapter-2 .comic-profile-main .hero-profile-tab[aria-selected="true"] {
+  border-color: var(--hero-accent, var(--lm-color-accent-primary));
+  background: color-mix(in srgb,var(--hero-accent,var(--lm-color-accent-primary)) 12%,#101010);
+  color: #fff;
+}
+#chapter-2 .comic-profile-main .hero-profile-tab-panel { color: #d8dce0; }
+#chapter-2 .comic-profile-main .hero-profile-tab-panel h4 { color: #fff; font: 900 1.1rem var(--lm-font-display); }
+#chapter-2 .comic-profile-main .hero-profile-quote,
+#chapter-2 .comic-profile-main .hero-profile-metric,
+#chapter-2 .comic-profile-main .hero-profile-game-grid article,
+#chapter-2 .comic-profile-main .hero-profile-clip {
+  border: 1px solid var(--lm-color-border);
+  border-radius: 0;
+  background: #111;
+  color: var(--lm-color-text);
+  box-shadow: none;
+}
+#chapter-2 .comic-profile-main .hero-profile-quote blockquote { color: #f2f2f2; font-family: var(--lm-font-body); }
+#chapter-2 .comic-profile-main .hero-profile-quote small,
+#chapter-2 .comic-profile-main .hero-profile-metric strong { color: var(--hero-accent, var(--lm-color-accent-primary)); }
+#chapter-2 .comic-profile-main .hero-profile-bio { color: #c8cdd2; }
+#chapter-2 .comic-profile-main .hero-profile-status-grid article {
+  border: 1px solid var(--lm-color-border);
+  background: #151515;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-main .hero-profile-status-grid article:nth-child(2),
+#chapter-2 .comic-profile-main .hero-profile-status-grid article:nth-child(3) {
+  background: #151515;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-main .hero-profile-status-grid small { color: var(--lm-color-text-subtle); }
+#chapter-2 .comic-profile-main .hero-profile-method { color: var(--lm-color-text-subtle); }
+#chapter-2 .comic-profile-main .hero-profile-pager { border-color: var(--lm-color-border); }
+#chapter-2 .comic-profile-main .hero-profile-pager button,
+#chapter-2 .comic-profile-main .hero-profile-pager a {
+  border: 1px solid var(--lm-color-border);
+  background: #151515;
+  color: var(--lm-color-text);
+}
+#chapter-2 .comic-profile-main .hero-profile-pager button:hover,
+#chapter-2 .comic-profile-main .hero-profile-pager a:hover {
+  border-color: var(--hero-accent, var(--lm-color-accent-primary));
+}
+#chapter-2 .comic-profile-channel-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--hero-accent, var(--lm-color-accent-primary));
+  background: transparent;
+  color: #f4f4f4;
+  text-decoration: none;
+  font: 800 .7rem var(--lm-font-body);
+  letter-spacing: .11em;
+}
+
+/* Tabla del comparador del Roster: líneas finas y lectura de datos. */
+#chapter-2 .roster-selector-comparator {
+  border: 1px solid var(--lm-color-border);
+  border-radius: 0;
+  background: #101010;
+}
+#chapter-2 .roster-selector-comparator summary,
+#chapter-2 .roster-selector-table-wrap thead th { color: var(--lm-color-accent-primary); }
+#chapter-2 .roster-selector-table-wrap th,
+#chapter-2 .roster-selector-table-wrap td { border-bottom: 1px solid var(--lm-color-border); }
+#chapter-2 .roster-selector-table-wrap td { color: var(--lm-color-text-muted); }
+#chapter-2 .roster-selector-table-wrap td:first-child { color: var(--lm-color-text); }
+
+/* Movimiento discreto, sin tilt ni animación invasiva en el tratamiento nuevo. */
+@media (max-width: 1050px) {
+  #chapter-2 .comic-roster-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 820px) {
+  #chapter-2 .hero-profile-reference-layout.comic-profile-layout { grid-template-columns: 1fr; }
+  #chapter-2 .comic-profile-sidebar {
+    position: relative;
+    top: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--lm-color-border);
+  }
+  #chapter-2 .hero-profile-id-image { min-height: 0; }
+  #chapter-2 .hero-profile-id-image > img { height: auto; max-height: 560px; aspect-ratio: 4/5; }
+  #chapter-2 .comic-profile-main .hero-profile-status-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  #chapter-2 .comic-roster-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  #chapter-2 .comic-roster-photo { height: clamp(190px,48vw,280px); }
+}
+@media (max-width: 420px) {
+  #chapter-2 .comic-roster-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  #chapter-2 .comic-roster-photo { height: clamp(170px,48vw,190px); }
+}
+@media (max-width: 600px) {
+  #chapter-2 .comic-profile-main { padding: 14px; }
+  #chapter-2 .comic-profile-head { grid-template-columns: 1fr; }
+  #chapter-2 .comic-profile-head-right { justify-content:flex-start; }
+  #chapter-2 .comic-profile-main .hero-profile-status-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #chapter-2 .comic-roster-card,
+  #chapter-2 .comic-roster-photo img,
+  #chapter-2 .roster-selector-tile img { transition:none !important; transform:none !important; }
+  #chapter-2 .comic-roster-card:hover { transform:none; }
+  body > header .primary-navigation .nav-btn { transition:none; }
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --lm-color-canvas: #fff;
+    --lm-color-surface: #fff;
+    --lm-color-surface-raised: #fff;
+    --lm-color-surface-soft: #fff;
+    --lm-color-text: #101820;
+    --lm-color-text-muted: #303d49;
+    --lm-color-text-subtle: #44515e;
+    --lm-color-border: #aab3bd;
+    --lm-color-border-strong: #7d8995;
+    --lm-color-accent-primary: #125b70;
+    --lm-color-accent-secondary: #344c68;
+  }
+  .subpage-card { box-shadow:none; }
+}
+
+
+/* Correcciones de cascada confirmadas en la captura Playwright 2026-11-29.
+   Algunas reglas antiguas del capítulo llevan !important o mayor especificidad. */
+body {
+  background-color: #080808 !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px) !important;
+  background-size: 72px 72px !important;
+}
+#chapter-2.comic-page {
+  border: 1px solid rgba(255,255,255,.14) !important;
+  background: #080808 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#chapter-2 .roster-v3-group > h3 {
+  color: #f4f4f4 !important;
+  font: 900 clamp(1.35rem,2vw,1.8rem)/1 var(--lm-font-display) !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase;
+}
+#chapter-2 .roster-v3-group > p,
+#chapter-2 .roster-v3-group-count { color: #8b929a !important; }
+#chapter-2 .comic-roster-photo img {
+  filter: grayscale(1) saturate(0) brightness(.78) contrast(1.04) !important;
+}
+#chapter-2 .comic-roster-card:hover .comic-roster-photo img,
+#chapter-2 .comic-roster-card:focus .comic-roster-photo img,
+#chapter-2 .comic-roster-card:focus-visible .comic-roster-photo img,
+#chapter-2 .comic-roster-card:active .comic-roster-photo img {
+  filter: grayscale(0) saturate(1) brightness(1) contrast(1.02) !important;
+}
+#chapter-2 .roster-selector-tile:not(.is-selected) img {
+  filter: grayscale(1) saturate(0) brightness(.78) !important;
+}
+#chapter-2 .roster-selector-tile:hover img,
+#chapter-2 .roster-selector-tile:focus img,
+#chapter-2 .roster-selector-tile.is-selected img {
+  filter: grayscale(0) saturate(1) brightness(1) !important;
+}
+
+
+/* PORTADA · superficies y bloques editoriales alineados con Base44. */
+#chapter-0 .executive-credential-strip {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  border: 1px solid var(--lm-color-border);
+  background: #0b0b0b;
+  box-shadow: none;
+}
+#chapter-0 .executive-credential-strip article {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-right: 1px solid var(--lm-color-border);
+  background: transparent;
+}
+#chapter-0 .executive-credential-strip article:last-child { border-right: 0; }
+#chapter-0 .executive-credential-strip strong {
+  color: var(--lm-color-text);
+  font: 800 .7rem/1.25 var(--lm-font-body);
+  letter-spacing: .13em;
+}
+#chapter-0 .executive-credential-strip article span {
+  color: var(--lm-color-text-subtle);
+  font-size: .8rem;
+}
+#chapter-0 .home-live-strip {
+  border: 1px solid var(--lm-color-border);
+  border-left: 2px solid var(--lm-color-accent-primary);
+  background: #101010;
+  box-shadow: none;
+}
+#chapter-0 .home-live-copy strong { color: var(--lm-color-text); }
+#chapter-0 .home-live-copy small,
+#chapter-0 #home-live-status { color: var(--lm-color-text-muted); }
+#chapter-0 .executive-directory,
+#chapter-0 .executive-offers,
+#chapter-0 .executive-community,
+#chapter-0 .executive-featured-case {
+  border-color: var(--lm-color-border);
+  background: transparent;
+  box-shadow: none;
+}
+#chapter-0 .executive-section-heading h3,
+#chapter-0 .executive-featured-copy h3,
+#chapter-0 .executive-community h3,
+#chapter-0 .executive-contact h3 {
+  color: var(--lm-color-text);
+  font: 900 clamp(1.9rem,3.7vw,3rem)/.98 var(--lm-font-display);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-featured-copy h3 { font-size: clamp(2.8rem,5vw,4.5rem); }
+#chapter-0 .executive-kicker,
+#chapter-0 .executive-section-heading > span,
+#chapter-0 .executive-directory-index,
+#chapter-0 .executive-offer-grid article > span { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-section-heading p,
+#chapter-0 .executive-featured-copy > p,
+#chapter-0 .executive-community > p,
+#chapter-0 .executive-origin p,
+#chapter-0 .executive-contact p { color: var(--lm-color-text-muted); }
+#chapter-0 .executive-directory-grid { gap: 10px; }
+#chapter-0 .executive-directory-card {
+  border: 1px solid var(--lm-color-border);
+  border-top: 2px solid #343a40;
+  background: #101010;
+  box-shadow: none;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+#chapter-0 .executive-directory-card:hover {
+  border-top-color: var(--lm-color-accent-primary);
+  border-color: var(--lm-color-border-strong);
+  background: #151515;
+  transform: translateY(-2px);
+}
+#chapter-0 .executive-directory-card h4,
+#chapter-0 .executive-offer-grid h4 {
+  color: var(--lm-color-text);
+  font: 800 1.1rem/1.08 var(--lm-font-body);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-directory-card p,
+#chapter-0 .executive-offer-grid p { color: var(--lm-color-text-muted); }
+#chapter-0 .executive-directory-card > button {
+  border: 1px solid var(--lm-color-border-strong);
+  background: transparent;
+  color: var(--lm-color-text);
+  font: 800 .68rem var(--lm-font-body);
+  letter-spacing: .12em;
+}
+#chapter-0 .executive-directory-card > button:hover {
+  border-color: var(--lm-color-accent-primary);
+  color: var(--lm-color-accent-primary);
+}
+#chapter-0 .executive-case-art {
+  padding: 8px;
+  border: 1px solid var(--lm-color-border);
+  background: #101010;
+  box-shadow: none;
+}
+#chapter-0 .executive-case-summary {
+  border-color: var(--lm-color-border);
+  background: #101010;
+  color: var(--lm-color-text);
+}
+#chapter-0 .executive-case-summary strong { color: var(--lm-color-text); }
+#chapter-0 .executive-case-summary b { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-offer-grid { gap: 10px; }
+#chapter-0 .executive-offer-grid article {
+  min-height: 155px;
+  border: 1px solid var(--lm-color-border);
+  border-top: 2px solid #343a40;
+  background: #101010;
+}
+#chapter-0 .executive-offer-grid article:hover { border-top-color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-audience-link {
+  border: 1px solid var(--lm-color-border);
+  background: #101010;
+  color: var(--lm-color-text);
+  box-shadow: none;
+}
+#chapter-0 .executive-audience-link:hover {
+  border-color: var(--lm-color-accent-primary);
+  background: #151515;
+  transform: translateY(-2px);
+}
+#chapter-0 .executive-audience-link span { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-audience-link strong { color: var(--lm-color-text); font: 800 1.05rem/1.15 var(--lm-font-body); }
+#chapter-0 .executive-text-link { color: var(--lm-color-accent-primary); }
+#chapter-0 .executive-contact {
+  border: 1px solid var(--lm-color-border);
+  background: #101010;
+  box-shadow: none;
+}
+#chapter-0 .executive-contact-link {
+  border: 1px solid var(--lm-color-accent-primary);
+  background: var(--lm-color-accent-primary);
+  color: #071014;
+  box-shadow: none;
+  font: 800 .72rem var(--lm-font-body);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#chapter-0 .executive-contact-link:hover { background: #8ae9f7; }
+@media (max-width: 900px) {
+  #chapter-0 .executive-credential-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #chapter-0 .executive-credential-strip article:nth-child(2) { border-right:0; }
+  #chapter-0 .executive-credential-strip article:nth-child(-n+2) { border-bottom:1px solid var(--lm-color-border); }
+}
+@media (max-width: 640px) {
+  #chapter-0 .executive-credential-strip article { padding: 10px; }
+  #chapter-0 .executive-directory-card { padding: 14px; }
+  #chapter-0 .executive-offer-grid { grid-template-columns: 1fr; }
+  #chapter-0 .executive-audience-link { min-height: 90px; }
+}
+
+
+/* HOME EDITORIAL DINÁMICO · prevalecer sobre los estilos inyectados por home-editorial.js. */
+#chapter-0 .lm-indicator-strip {
+  border:1px solid var(--lm-color-border)!important;
+  border-left:2px solid var(--lm-color-accent-primary)!important;
+  background:#101010!important;
+}
+#chapter-0 .lm-indicator { border-right:1px solid var(--lm-color-border)!important; }
+#chapter-0 .lm-indicator strong {
+  color:var(--lm-color-text)!important;
+  font:900 clamp(1.8rem,3vw,2.6rem)/.95 var(--lm-font-display)!important;
+}
+#chapter-0 .lm-indicator span,
+#chapter-0 .lm-indicator-update { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-act {
+  border:1px solid var(--lm-color-border)!important;
+  background:#0b0b0b!important;
+  box-shadow:none!important;
+}
+#chapter-0 .lm-act-banner {
+  border-bottom:1px solid var(--lm-color-border)!important;
+}
+#chapter-0 .lm-act-banner:before {
+  opacity:.42!important;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)!important;
+  background-size:48px 48px!important;
+  background-color:#080808!important;
+}
+#chapter-0 .lm-act-banner:after {
+  background:linear-gradient(90deg,rgba(5,5,5,.96),rgba(5,5,5,.82) 65%,rgba(5,5,5,.58))!important;
+}
+#chapter-0 .lm-act-kicker,
+#chapter-0 .lm-act-two .lm-act-kicker,
+#chapter-0 .lm-act-three .lm-act-kicker {
+  color:var(--lm-color-accent-primary)!important;
+}
+#chapter-0 .lm-act-banner h3,
+#chapter-0 .lm-act-two .lm-act-banner h3 {
+  color:var(--lm-color-text)!important;
+  font:900 clamp(2.2rem,5vw,3.5rem)/.95 var(--lm-font-display)!important;
+  letter-spacing:-.025em!important;
+  text-shadow:none!important;
+  text-transform:uppercase;
+}
+#chapter-0 .lm-act-banner p { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-act-one .lm-act-banner:before,
+#chapter-0 .lm-act-two .lm-act-banner:before,
+#chapter-0 .lm-act-three .lm-act-banner:before {
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)!important;
+  background-size:48px 48px!important;
+  background-color:#080808!important;
+}
+#chapter-0 .lm-act-two .lm-act-banner svg * {
+  stroke:var(--lm-color-accent-primary)!important;
+}
+#chapter-0 .lm-act-links { background:transparent!important; }
+#chapter-0 .lm-act-link,
+#chapter-0 .lm-act-two .lm-act-link,
+#chapter-0 .lm-act-three .lm-act-link {
+  --act-color:var(--lm-color-accent-primary)!important;
+  border:1px solid var(--lm-color-border)!important;
+  border-top:2px solid #3a3a3a!important;
+  background:#101010!important;
+  color:var(--lm-color-text)!important;
+  box-shadow:none!important;
+}
+#chapter-0 .lm-act-link:hover,
+#chapter-0 .lm-act-link:focus-visible {
+  border-color:var(--lm-color-border-strong)!important;
+  border-top-color:var(--lm-color-accent-primary)!important;
+  background:#151515!important;
+}
+#chapter-0 .lm-act-link span { color:var(--lm-color-accent-primary)!important; }
+#chapter-0 .lm-act-link strong {
+  color:var(--lm-color-text)!important;
+  font:800 1.1rem/1.12 var(--lm-font-body)!important;
+  letter-spacing:.02em!important;
+}
+#chapter-0 .lm-act-link small { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-act-live { background:var(--lm-color-accent-primary)!important; color:#071014!important; }
+#chapter-0 .lm-subheading h4 {
+  color:var(--lm-color-text)!important;
+  font:800 1.12rem var(--lm-font-body)!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase;
+}
+#chapter-0 .lm-subheading p { color:var(--lm-color-text-subtle)!important; }
+#chapter-0 .lm-roster-rail { scrollbar-color:#555 #171717!important; }
+#chapter-0 .lm-roster-card {
+  border:1px solid var(--lm-color-border)!important;
+  border-bottom:2px solid var(--creator-color)!important;
+  background:#101010!important;
+  color:var(--lm-color-text)!important;
+}
+#chapter-0 .lm-roster-card:hover,
+#chapter-0 .lm-roster-card:focus-visible {
+  border-color:var(--creator-color)!important;
+  box-shadow:0 0 0 1px var(--creator-color)!important;
+}
+#chapter-0 .lm-roster-card img {
+  filter:grayscale(1) saturate(0) brightness(.78) contrast(1.04)!important;
+}
+#chapter-0 .lm-roster-card:hover img,
+#chapter-0 .lm-roster-card:focus-visible img,
+#chapter-0 .lm-roster-card:active img {
+  filter:grayscale(0) saturate(1) brightness(1)!important;
+}
+#chapter-0 .lm-roster-badge {
+  background:#080808eF!important;
+  border-color:color-mix(in srgb,var(--creator-color) 65%,transparent)!important;
+  color:var(--creator-color)!important;
+}
+#chapter-0 .lm-roster-card-copy { background:#101010!important; }
+#chapter-0 .lm-roster-card strong {
+  color:var(--lm-color-text)!important;
+  font:900 1rem var(--lm-font-body)!important;
+  letter-spacing:.02em!important;
+}
+#chapter-0 .lm-roster-card small { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-roster-data { border-top-color:var(--lm-color-border)!important; }
+#chapter-0 .lm-roster-card .lm-roster-data small { color:var(--lm-color-text-subtle)!important; }
+#chapter-0 .lm-roster-data b { color:var(--creator-color)!important; }
+#chapter-0 .lm-log-card {
+  border:1px solid var(--lm-color-border)!important;
+  background:#101010!important;
+}
+#chapter-0 .lm-log-code { color:var(--lm-color-accent-primary)!important; }
+#chapter-0 .lm-log-card h4 {
+  color:var(--lm-color-text)!important;
+  font:800 1.05rem var(--lm-font-body)!important;
+  text-transform:uppercase;
+}
+#chapter-0 .lm-log-card p { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-log-card footer {
+  border-top-color:var(--lm-color-border)!important;
+  color:var(--lm-color-text-subtle)!important;
+}
+#chapter-0 .lm-log-action {
+  border:1px solid var(--lm-color-border-strong)!important;
+  background:transparent!important;
+  color:var(--lm-color-text)!important;
+  font:800 .7rem var(--lm-font-body)!important;
+  letter-spacing:.1em;
+}
+#chapter-0 .lm-log-action:hover { border-color:var(--lm-color-accent-primary)!important; color:var(--lm-color-accent-primary)!important; }
+#chapter-0 .lm-recruitment-note { color:var(--lm-color-text-muted)!important; }
+#chapter-0 .lm-recruitment-art { filter:grayscale(.7) drop-shadow(0 12px 15px #0006)!important; }
+#chapter-0 .lm-act-annex {
+  border:1px dashed var(--lm-color-border-strong)!important;
+  color:var(--lm-color-text-muted)!important;
+}
+#chapter-0 .lm-act-annex a { color:var(--lm-color-accent-primary)!important; }
+#chapter-0 .lm-nav-brand-primary {
+  border:1px solid var(--lm-color-accent-primary)!important;
+  background:var(--lm-color-accent-primary)!important;
+  color:#071014!important;
+  box-shadow:none!important;
+}
+header .primary-navigation .nav-act.is-active-act .nav-act-label {
+  color:var(--lm-color-accent-primary)!important;
+}
+@media(max-width:640px) {
+  #chapter-0 .lm-indicator-strip { background:#101010!important; }
+  #chapter-0 .lm-act-links { background:transparent!important; }
+  #chapter-0 .lm-act-link { background:#101010!important; }
+}
+
+
+/* =========================================================
+   REDISEÑO GLOBAL BASE44 · aplicación transversal
+   Esta capa redefine presentación, no datos ni lógica.
+   Los colores de creador siguen siendo exclusivamente canónicos.
+   ========================================================= */
+:root {
+  --lm-color-canvas:#080808;
+  --lm-color-surface:#101010;
+  --lm-color-surface-raised:#171717;
+  --lm-color-surface-soft:#1d1d1d;
+  --lm-color-text:#f4f4f4;
+  --lm-color-text-muted:#a7adb5;
+  --lm-color-text-subtle:#737a83;
+  --lm-color-border:rgba(255,255,255,.14);
+  --lm-color-border-strong:rgba(255,255,255,.25);
+  --lm-color-accent-primary:#66dff3;
+  --lm-color-accent-secondary:#a8bfff;
+  --lm-color-focus:#8beaff;
+}
+html { background:#080808; scroll-behavior:smooth; }
+body, body > main, .site-shell, .main-content {
+  background:#080808;
+  color:#f4f4f4;
+}
+body { font-family:Inter,Arial,sans-serif; }
+body > header, .site-header, .main-header {
+  background:rgba(8,8,8,.97)!important;
+  border-bottom:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:0 12px 36px rgba(0,0,0,.28)!important;
+  backdrop-filter:blur(16px);
+}
+body > header .title-group h1,.chapter-title,.comic-title,
+.chapter-panel h2,.chapter-panel h3 {
+  color:#f4f4f4;
+  text-shadow:none;
+}
+.chapter-panel, .comic-page, section.chapter-panel {
+  color:#f4f4f4;
+  background:#080808;
+}
+.chapter-panel > header, .chapter-panel .chapter-header,
+.chapter-panel .section-heading, .chapter-panel .chapter-intro {
+  border-color:rgba(255,255,255,.14);
+}
+.chapter-tag,.premium-kicker,.eyebrow,.section-kicker {
+  color:#66dff3!important;
+  font-family:Inter,Arial,sans-serif;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.chapter-panel p,.chapter-panel li,.chapter-panel dd {
+  color:#c4c8ce;
+}
+.chapter-panel small,.chapter-panel .muted,.chapter-panel .meta {
+  color:#9299a2;
+}
+.premium-panel,.premium-card,.premium-card-base,.editorial-panel,
+.dossier-panel,.stat-card,.metric-card,.creator-card,
+.roster-card,.alliance-card,.collab-card,.game-card,
+.live-card,.community-card,.recruitment-card,
+.chapter-panel .panel,.chapter-panel .card {
+  color:#f4f4f4;
+  background:linear-gradient(145deg,#151515,#0e0e0e)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:8px!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.26)!important;
+}
+.premium-panel,.editorial-panel,.dossier-panel {
+  padding:clamp(18px,2.4vw,30px);
+}
+.premium-card:hover,.creator-card:hover,.roster-card:hover,
+.alliance-card:hover,.collab-card:hover,.game-card:hover,
+.live-card:hover {
+  border-color:rgba(102,223,243,.48)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.36),0 0 0 1px rgba(102,223,243,.10)!important;
+  transform:translateY(-2px);
+}
+button,.button,.btn,.primary-button,.secondary-button,
+a.button,a.btn {
+  font-family:Inter,Arial,sans-serif;
+  font-weight:800;
+  letter-spacing:.045em;
+  border-radius:4px;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:2px solid #8beaff!important;
+  outline-offset:3px!important;
+}
+input,select,textarea,.form-control,.field-control {
+  color:#f4f4f4!important;
+  background:#111!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:4px!important;
+}
+input::placeholder,textarea::placeholder { color:#737a83!important; }
+table,.data-table,.stats-table,.comparison-table {
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  color:#e9edf0;
+  background:#101010;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;
+  overflow:hidden;
+}
+table thead th,.data-table th,.stats-table th,.comparison-table th {
+  color:#dffaff!important;
+  background:#171717!important;
+  border-bottom:1px solid rgba(102,223,243,.32)!important;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+table td,table th,.data-table td,.data-table th,
+.stats-table td,.stats-table th,.comparison-table td,.comparison-table th {
+  padding:12px 14px;
+  border-color:rgba(255,255,255,.09)!important;
+}
+table tbody tr:nth-child(even) { background:rgba(255,255,255,.025); }
+table tbody tr:hover { background:rgba(102,223,243,.055); }
+.stats-grid,.metrics-grid,.impact-metrics,.kpi-grid {
+  gap:12px;
+}
+.stats-grid article,.metrics-grid article,.impact-metrics article,
+.kpi-card,.stat-tile,.metric-tile {
+  background:#111!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-top:2px solid #66dff3!important;
+  border-radius:6px!important;
+  box-shadow:none!important;
+}
+.stats-grid strong,.metrics-grid strong,.impact-metrics strong,
+.kpi-card strong,.stat-tile strong,.metric-tile strong {
+  color:#f4f4f4;
+  font-variant-numeric:tabular-nums;
+}
+.hero,.chapter-hero,.impact-hero,.alliance-hero,.live-hero,
+.expediente-hero,.editorial-hero {
+  color:#f4f4f4;
+  background:#080808;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;
+  overflow:hidden;
+}
+.hero h1,.chapter-hero h1,.impact-hero h1,.alliance-hero h1,
+.live-hero h1,.expediente-hero h1,.editorial-hero h1 {
+  color:#fff;
+  letter-spacing:-.035em;
+  text-shadow:none;
+}
+.banner,.game-banner,.chapter-banner,.editorial-banner {
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;
+  overflow:hidden;
+}
+.chapter-panel hr,.divider,.section-divider {
+  border-color:rgba(255,255,255,.12);
+}
+.badge,.chip,.tag,.status-pill {
+  border-radius:3px;
+}
+#chapter-0,#chapter-1,#chapter-2,#chapter-3,#chapter-4,
+#chapter-5,#chapter-6,#chapter-7,#chapter-8,#chapter-9,#chapter-10 {
+  background:#080808;
+}
+#chapter-0 .executive-hero,#chapter-0 .executive-hero-copy {
+  background-color:#080808;
+  border-color:rgba(255,255,255,.14);
+}
+#chapter-0 .executive-hero h2,#chapter-0 .executive-hero h1 {
+  color:#fff;
+  text-shadow:none;
+}
+#chapter-0 .executive-kicker,#chapter-0 .executive-hero h2 span {
+  color:#66dff3;
+}
+#chapter-2 .roster-grid,#chapter-2 .hero-grid { gap:clamp(12px,1.8vw,22px); }
+#chapter-2 .creator-card img,#chapter-2 .roster-card img,
+#chapter-2 .hero-card img {
+  filter:grayscale(1) saturate(0) brightness(.82) contrast(1.04);
+  transition:filter .28s ease,transform .28s ease;
+}
+#chapter-2 .creator-card:hover img,#chapter-2 .creator-card:focus-within img,
+#chapter-2 .roster-card:hover img,#chapter-2 .roster-card:focus-visible img,
+#chapter-2 .hero-card:hover img,#chapter-2 .hero-card:focus-within img {
+  filter:grayscale(0) saturate(1) brightness(1);
+}
+#chapter-2 [data-creator-id],#chapter-2 [data-creator] {
+  --identity-accent:var(--creator-color,#66dff3);
+}
+#chapter-2 .creator-card,#chapter-2 .roster-card,#chapter-2 .hero-card {
+  border-bottom:2px solid var(--identity-accent)!important;
+}
+#chapter-2 .creator-card .creator-name,#chapter-2 .roster-card .creator-name {
+  color:#fff;
+}
+#chapter-8 .alliance-card,#chapter-12 .collab-card,
+#chapter-12 .arsenal-registry-card,#chapter-10 .live-card,
+#chapter-6 .recruitment-card {
+  background:#101010!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:8px!important;
+}
+#chapter-10 .live-status,.live-status.is-live,[data-live="true"] {
+  color:#080808;
+  background:#66dff3;
+}
+@media(max-width:760px) {
+  .premium-panel,.premium-card,.editorial-panel,.dossier-panel { border-radius:6px!important; }
+  table:not(.stats-table),.data-table:not(.stats-table),.comparison-table:not(.stats-table) { display:block; max-width:100%; overflow-x:auto; }
+  #chapter-3 .stats-table { display:table!important; overflow:visible!important; }
+  .hero,.chapter-hero,.impact-hero,.alliance-hero,.live-hero,
+  .expediente-hero,.editorial-hero { border-radius:6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; animation-iteration-count:1!important; }
+}
+
+
+/* =========================================================
+   BASE44 · capa editorial por capítulo (DOM vigente)
+   IDs comprobados en index.html:
+   0 Inicio · 1 Origen · 2 Roster · 3 Estadísticas · 11 Valores
+   9 Comunidad · 8 Alianzas · 12 Colaboraciones/Expedientes/Arsenal
+   10 EN VIVO · 6 Reclutamiento · 13 Mapa Multiversal
+   ========================================================= */
+
+#chapter-0,#chapter-1,#chapter-2,#chapter-3,#chapter-6,#chapter-8,
+#chapter-9,#chapter-10,#chapter-11,#chapter-12,#chapter-13 {
+  background:#080808!important;
+  color:#f4f4f4;
+  border-color:rgba(255,255,255,.12);
+  box-shadow:0 16px 44px rgba(0,0,0,.34);
+}
+#chapter-0 .chapter-tag,#chapter-1 .chapter-tag,#chapter-2 .chapter-tag,
+#chapter-3 .chapter-tag,#chapter-6 .chapter-tag,#chapter-8 .chapter-tag,
+#chapter-9 .chapter-tag,#chapter-10 .chapter-tag,#chapter-11 .chapter-tag,
+#chapter-12 .chapter-tag,#chapter-13 .chapter-tag {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#66dff3!important;
+  padding:0!important;
+  transform:none!important;
+  font:800 .68rem/1.4 Inter,Arial,sans-serif!important;
+  letter-spacing:.18em!important;
+  text-transform:uppercase;
+}
+#chapter-0 :is(h2,h3),#chapter-1 :is(h2,h3),#chapter-2 :is(h2,h3),
+#chapter-3 :is(h2,h3),#chapter-6 :is(h2,h3),#chapter-8 :is(h2,h3),
+#chapter-9 :is(h2,h3),#chapter-10 :is(h2,h3),#chapter-11 :is(h2,h3),
+#chapter-12 :is(h2,h3),#chapter-13 :is(h2,h3) {
+  color:#f4f4f4;
+  text-shadow:none;
+}
+#chapter-0 :is(a,button),#chapter-1 :is(a,button),
+#chapter-2 :is(a,button),#chapter-3 :is(a,button),
+#chapter-6 :is(a,button),#chapter-8 :is(a,button),
+#chapter-9 :is(a,button),#chapter-10 :is(a,button),
+#chapter-11 :is(a,button),#chapter-12 :is(a,button),
+#chapter-13 :is(a,button) { outline-offset:3px; }
+
+/* INICIO · portada ejecutiva, sin recuperar la estética anterior. */
+#chapter-0 .executive-directory-card,
+#chapter-0 .executive-offer-grid article,
+#chapter-0 .executive-audience-link,
+#chapter-0 .executive-contact-link,
+#chapter-0 .executive-featured-case {
+  background:linear-gradient(145deg,#151515,#0d0d0d)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+  color:#f4f4f4!important;
+}
+#chapter-0 .executive-directory-card h4,
+#chapter-0 .executive-offer-grid h4,
+#chapter-0 .executive-audience-link strong { color:#f4f4f4!important; }
+#chapter-0 .executive-directory-card p,
+#chapter-0 .executive-offer-grid p,
+#chapter-0 .executive-audience-link span { color:#a7adb5!important; }
+#chapter-0 .executive-section-heading :is(span,small),
+#chapter-0 .executive-case-summary strong { color:#66dff3!important; }
+#chapter-0 .executive-directory-card:hover,
+#chapter-0 .executive-offer-grid article:hover,
+#chapter-0 .executive-audience-link:hover,
+#chapter-0 .executive-contact-link:hover {
+  border-color:rgba(102,223,243,.55)!important;
+  transform:translateY(-2px);
+}
+
+/* ORIGEN · cronología y archivo de identidad. */
+#chapter-1 .origin-editorial-hero,
+#chapter-1 .origin-editorial-founders,
+#chapter-1 .origin-editorial-chapter,
+#chapter-1 .origin-editorial-evolution,
+#chapter-1 .origin-editorial-current {
+  background:#101010!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-1 .origin-editorial-kicker,
+#chapter-1 .origin-editorial-number,
+#chapter-1 .origin-editorial-stepno { color:#66dff3!important; }
+#chapter-1 .origin-editorial-label,
+#chapter-1 .origin-editorial-lead,
+#chapter-1 .origin-editorial-evolution-copy { color:#a7adb5!important; }
+#chapter-1 .origin-editorial-timeline { border-color:rgba(102,223,243,.25)!important; }
+#chapter-1 .origin-editorial-step { border-color:rgba(255,255,255,.13)!important; }
+#chapter-1 .origin-editorial-cover { border:1px solid rgba(255,255,255,.16)!important; }
+
+/* ROSTER · ocho identidades canónicas; fotos monocromas hasta interacción. */
+#chapter-2 .comic-roster-card {
+  --identity-accent:var(--creator-color,#66dff3);
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-bottom:2px solid var(--identity-accent)!important;
+  border-radius:4px!important;
+  background:#101010!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.32)!important;
+}
+#chapter-2 .comic-roster-card :is(h3,h4,strong) { color:#f4f4f4; }
+#chapter-2 .comic-roster-card :is(p,small,span) { color:#a7adb5; }
+#chapter-2 .comic-roster-card .comic-roster-photo img,
+#chapter-2 .comic-roster-photo img {
+  filter:grayscale(1) saturate(0) brightness(.82) contrast(1.04);
+  transition:filter .28s ease,transform .28s ease;
+}
+#chapter-2 .comic-roster-card:is(:hover,:focus-within,:focus-visible,:active) {
+  border-color:var(--identity-accent)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.42),0 0 0 1px var(--identity-accent)!important;
+  transform:translateY(-2px);
+}
+#chapter-2 .comic-roster-card:is(:hover,:focus-within,:focus-visible,:active) img {
+  filter:grayscale(0) saturate(1) brightness(1);
+}
+#chapter-2 .comic-roster-card .roster-v3-metric.has-data,
+#chapter-2 .comic-roster-card [data-creator-id] {
+  border-color:var(--identity-accent);
+}
+@media(hover:none) {
+  #chapter-2 .comic-roster-card img { filter:grayscale(.35) saturate(.72); }
+}
+
+/* ESTADÍSTICAS · jerarquía ejecutiva, fuentes y tablas legibles. */
+#chapter-3 .impact-hero {
+  background:linear-gradient(120deg,#151515,#090909)!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-3 .impact-kicker,
+#chapter-3 .impact-proof-line,
+#chapter-3 .impact-hero-mark,
+#chapter-3 .stats-channel-heading,
+#chapter-3 .impact-section-heading span { color:#66dff3!important; }
+#chapter-3 .impact-hero-copy,
+#chapter-3 .stats-note,
+#chapter-3 .stats-methodology { color:#a7adb5!important; }
+#chapter-3 .impact-kpi-grid,
+#chapter-3 .stats-channel-grid,
+#chapter-3 .stats-platform-grid,
+#chapter-3 .impact-story-grid { gap:12px; }
+#chapter-3 .impact-kpi,
+#chapter-3 .stats-channel-grid>article,
+#chapter-3 .stats-platform-grid>article,
+#chapter-3 .impact-story-card,
+#chapter-3 .impact-highlights,
+#chapter-3 .stats-comparison-section,
+#chapter-3 .stats-games-section,
+#chapter-3 .stats-evolution-section,
+#chapter-3 .stats-week-section {
+  background:#111!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-top:2px solid #66dff3!important;
+  box-shadow:none!important;
+}
+#chapter-3 .impact-kpi strong,
+#chapter-3 .impact-kpi b { color:#f4f4f4!important; }
+#chapter-3 .stats-table-wrap { max-width:100%; overflow-x:auto; border:1px solid rgba(255,255,255,.12); }
+#chapter-3 .stats-table { min-width:620px; }
+#chapter-3 .stats-filter,
+#chapter-3 .stats-sort-control {
+  color:#cbd3da!important;
+  background:#111!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+}
+#chapter-3 .stats-filter.is-active { color:#071014!important; background:#66dff3!important; }
+
+/* VALORES · manifiesto humano y compromisos, no un catálogo frío. */
+#chapter-11 .manifesto-hero,
+#chapter-11 .manifesto-clarity-is,
+#chapter-11 .manifesto-clarity-isnt,
+#chapter-11 .manifesto-people,
+#chapter-11 .manifesto-values,
+#chapter-11 .manifesto-practice,
+#chapter-11 .manifesto-offer,
+#chapter-11 .manifesto-faq {
+  background:#101010!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-11 .manifesto-kicker,
+#chapter-11 .manifesto-origin,
+#chapter-11 .manifesto-section-heading span,
+#chapter-11 .manifesto-stepno { color:#66dff3!important; }
+#chapter-11 .manifesto-clarity-grid,
+#chapter-11 .manifesto-people-grid,
+#chapter-11 .manifesto-values-grid,
+#chapter-11 .manifesto-onboarding-grid { gap:12px; }
+#chapter-11 .manifesto-values-grid article,
+#chapter-11 .manifesto-onboarding-grid article,
+#chapter-11 .manifesto-faq-list details {
+  background:#151515!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  color:#e7eaed!important;
+}
+#chapter-11 :is(p,li,dd) { color:#c0c6cc; }
+
+/* COMUNIDAD · recorridos de entrada, participación y vínculos. */
+#chapter-9 .belonging-hero {
+  background:#101010!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+}
+#chapter-9 .belonging-hero-shade {
+  background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.45))!important;
+}
+#chapter-9 .belonging-kicker,
+#chapter-9 .belonging-index,
+#chapter-9 .belonging-principles-heading span { color:#66dff3!important; }
+#chapter-9 .belonging-path-card,
+#chapter-9 .belonging-community-principles,
+#chapter-9 .belonging-community-archive {
+  background:#111!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-9 .belonging-path-card :is(h3,strong) { color:#f4f4f4!important; }
+#chapter-9 .belonging-path-card p,
+#chapter-9 .belonging-bottom { color:#a7adb5!important; }
+
+/* ALIANZAS · credenciales comprobables y expedientes de marca. */
+#chapter-8 .alliance-hero {
+  background:linear-gradient(125deg,#151515,#090909)!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+}
+#chapter-8 .alliance-eyebrow,
+#chapter-8 .alliance-index,
+#chapter-8 .alliance-benchmark-label { color:#66dff3!important; }
+#chapter-8 .alliance-path-card,
+#chapter-8 .alliance-credential,
+#chapter-8 .alliance-person-card,
+#chapter-8 .alliance-platform-card,
+#chapter-8 .alliance-market-benchmark,
+#chapter-8 .alliance-market-stat,
+#chapter-8 .alliance-format-card,
+#chapter-8 .alliance-model-card,
+#chapter-8 .alliance-case-card {
+  background:#111!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-8 .alliance-credential-featured { border-color:rgba(102,223,243,.42)!important; }
+#chapter-8 .alliance-status-confirmed {
+  color:#9de9c1!important;
+  background:rgba(103,214,155,.08)!important;
+  border:1px solid rgba(103,214,155,.28)!important;
+}
+#chapter-8 .alliance-credential-copy,
+#chapter-8 .alliance-person-main,
+#chapter-8 .alliance-market-reading { color:#c2c8ce!important; }
+#chapter-8 .alliance-case-art img,
+#chapter-8 .alliance-person-avatar img { border:1px solid rgba(255,255,255,.14); }
+#chapter-8 .alliance-contact-link {
+  border:1px solid rgba(102,223,243,.38)!important;
+  background:#101010!important;
+  color:#eafaff!important;
+}
+
+/* COLABORACIONES / EXPEDIENTES / ARSENAL · archivo audiovisual por sesión.
+   Una tarjeta = una sesión; los POV conservan el color canónico del participante. */
+#chapter-12 .collab-cover {
+  background:#0b0b0b!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+}
+#chapter-12 .collab-kicker,
+#chapter-12 .collab-cover-stamp,
+#chapter-12 .collab-registry-stamp { color:#66dff3!important; }
+#chapter-12 .collab-intro,
+#chapter-12 .collab-registry,
+#chapter-12 .collab-log-section,
+#chapter-12 .campaign-feature,
+#chapter-12 .campaign-vods,
+#chapter-12 .campaign-clips,
+#chapter-12 .campaign-brand-value,
+#chapter-12 .arsenal-registry,
+#chapter-12 .arsenal-play-guide {
+  color:#e9edf0!important;
+  background:#0e0e0e!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-12 .collab-registry-heading h3,
+#chapter-12 .collab-registry-summary strong,
+#chapter-12 .collab-log-card h4,
+#chapter-12 .campaign-subhead h3,
+#chapter-12 .arsenal-selection-heading h3 { color:#f4f4f4!important; }
+#chapter-12 .collab-registry-heading p,
+#chapter-12 .collab-registry-footnote,
+#chapter-12 .collab-registry-status,
+#chapter-12 .collab-session-note,
+#chapter-12 .campaign-footnote,
+#chapter-12 .arsenal-registry-footnote { color:#a7adb5!important; }
+#chapter-12 .collab-registry-summary article,
+#chapter-12 .collab-session-card,
+#chapter-12 .collab-log-card,
+#chapter-12 .campaign-summary-copy,
+#chapter-12 .campaign-roster,
+#chapter-12 .campaign-value-grid article,
+#chapter-12 .arsenal-registry-card {
+  background:#121212!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.3)!important;
+}
+#chapter-12 .collab-session-card { border-top:2px solid #66dff3!important; }
+#chapter-12 .collab-game-cover {
+  background:#080808!important;
+  border-bottom:1px solid rgba(102,223,243,.25)!important;
+}
+#chapter-12 .collab-game-cover img,
+#chapter-12 .arsenal-registry-cover img {
+  filter:none!important;
+  transition:transform .28s ease;
+}
+#chapter-12 .collab-session-card:hover .collab-game-cover img,
+#chapter-12 .arsenal-registry-card:hover .arsenal-registry-cover img { transform:scale(1.025); }
+#chapter-12 .collab-game-meta-item,
+#chapter-12 .collab-participant,
+#chapter-12 .collab-session-categories .collab-category-chip,
+#chapter-12 .arsenal-registry-categories .arsenal-category-chip {
+  background:#191919!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  color:#bfc6cd!important;
+}
+#chapter-12 .collab-pov-link {
+  background:#101010!important;
+  border-color:var(--creator-color,rgba(102,223,243,.32))!important;
+  border-left:3px solid var(--creator-color,#66dff3)!important;
+  color:#f0f3f5!important;
+}
+#chapter-12 .collab-pov-link strong { color:var(--creator-color,#66dff3)!important; }
+#chapter-12 .collab-registry-controls input,
+#chapter-12 .collab-registry-controls select,
+#chapter-12 .arsenal-registry-controls input,
+#chapter-12 .arsenal-registry-controls select {
+  color:#f4f4f4!important;
+  background:#111!important;
+  border-color:rgba(255,255,255,.2)!important;
+}
+#chapter-12 .collab-session-actions a,
+#chapter-12 .arsenal-registry-links a,
+#chapter-12 .arsenal-store-link {
+  color:#a9eeff!important;
+  border-color:rgba(102,223,243,.28)!important;
+}
+#chapter-12 .campaign-feature-head,
+#chapter-12 .campaign-summary-grid,
+#chapter-12 .campaign-four-views { border-color:rgba(255,255,255,.14)!important; }
+#chapter-12 .campaign-edition,
+#chapter-12 .campaign-case-index,
+#chapter-12 .collab-log-code { color:#66dff3!important; }
+
+/* EN VIVO · mantiene la selección de canal y el reproductor Twitch existentes. */
+#chapter-10 .live-lead { color:#a7adb5!important; }
+#chapter-10 .live-program { color:#e9edf0!important; }
+#chapter-10 .lp-status,
+#chapter-10 .lp-queue {
+  background:#111!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:none!important;
+}
+#chapter-10 .lp-status.is-live {
+  background:#151010!important;
+  border-left:3px solid #ff5264!important;
+}
+#chapter-10 .lp-status small,
+#chapter-10 .lp-note,
+#chapter-10 .lp-section-head span,
+#chapter-10 .lp-section-head p,
+#chapter-10 .lp-q-meta { color:#a7adb5!important; }
+#chapter-10 .lp-screen {
+  border:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.38)!important;
+}
+#chapter-10 .lp-eyebrow,
+#chapter-10 .lp-section-head h2 { color:#66dff3!important; text-shadow:none!important; }
+#chapter-10 .lp-badge,
+#chapter-10 .lp-btn.is-primary {
+  color:#071014!important;
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  box-shadow:none!important;
+}
+#chapter-10 .lp-badge.is-live,
+#chapter-10 .lp-chip.is-live { color:#fff!important; background:#8f2434!important; }
+#chapter-10 .lp-btn,
+#chapter-10 .lp-chip,
+#chapter-10 .lp-q {
+  border:1px solid rgba(255,255,255,.18)!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+}
+#chapter-10 .lp-btn.is-ghost,
+#chapter-10 .lp-chip,
+#chapter-10 .lp-q {
+  color:#e9edf0!important;
+  background:#151515!important;
+}
+#chapter-10 .lp-chip.is-on,
+#chapter-10 .lp-q.is-current {
+  border-color:#66dff3!important;
+  background:#1a2022!important;
+}
+#chapter-10 .lp-chip-name,
+#chapter-10 .lp-q-title { color:#f4f4f4!important; }
+#chapter-10 .lp-chip-sub { color:#a7adb5!important; }
+
+/* RECLUTAMIENTO · formulario como punto de entrada claro. */
+#chapter-6 .recruitment-intro,
+#chapter-6 .recruitment-form-section,
+#chapter-6 .brand-proposal-section,
+#chapter-6 .premium-panel {
+  background:#101010!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-6 .recruitment-path-number,
+#chapter-6 .recruitment-form-heading .premium-kicker { color:#66dff3!important; }
+#chapter-6 .recruitment-fields-grid .form-group label,
+#chapter-6 .contact-privacy-note { color:#c2c8ce!important; }
+#chapter-6 .comic-submit-btn {
+  color:#071014!important;
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  box-shadow:none!important;
+}
+
+/* MAPA MULTIVERSAL · recursos y navegación contextual. */
+#chapter-13 .multiverse-hero,
+#chapter-13 .multiverse-map-section,
+#chapter-13 .multiverse-progress-section,
+#chapter-13 .multiverse-achievements-section,
+#chapter-13 .live-player-wrap {
+  background:#101010!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-13 .multiverse-kicker,
+#chapter-13 .multiverse-section-heading span { color:#66dff3!important; }
+#chapter-13 .live-player-heading,
+#chapter-13 .live-player-message { color:#c2c8ce!important; }
+
+/* Comportamiento adaptable y accesible sin alterar los módulos ni sus datos. */
+@media(max-width:760px) {
+  #chapter-0,#chapter-1,#chapter-2,#chapter-3,#chapter-6,#chapter-8,
+  #chapter-9,#chapter-10,#chapter-11,#chapter-12,#chapter-13 {
+    padding-left:clamp(14px,4vw,22px);
+    padding-right:clamp(14px,4vw,22px);
+  }
+  #chapter-8 .alliance-paths-grid,
+  #chapter-8 .alliance-platform-grid,
+  #chapter-8 .alliance-format-grid,
+  #chapter-8 .alliance-model-grid,
+  #chapter-11 .manifesto-values-grid,
+  #chapter-11 .manifesto-onboarding-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #chapter-12 .collab-registry-summary { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #chapter-12 .collab-session-grid,
+  #chapter-12 .arsenal-grid,
+  #chapter-12 .premium-grid { grid-template-columns:minmax(0,1fr)!important; }
+}
+@media(max-width:520px) {
+  #chapter-8 .alliance-paths-grid,
+  #chapter-8 .alliance-platform-grid,
+  #chapter-8 .alliance-format-grid,
+  #chapter-8 .alliance-model-grid,
+  #chapter-11 .manifesto-values-grid,
+  #chapter-11 .manifesto-onboarding-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  #chapter-12 .collab-registry-summary { grid-template-columns:1fr; }
+  #chapter-12 .collab-registry-heading { flex-direction:column; }
+  #chapter-10 .lp-stage { flex-direction:column; }
+  #chapter-10 .lp-stage-main,#chapter-10 .lp-queue { width:100%; flex:1 1 auto; }
+  #chapter-10 .lp-screen { aspect-ratio:16/9; }
+}
+
+
+/* BASE44 · consolidación de acentos y superficies en Alianzas y Archivo */
+#chapter-8,#chapter-12 {
+  --accent-gold:#66dff3;
+  --selector-gold:#66dff3;
+  --alliance-gold:#66dff3;
+  --arsenal-accent:#66dff3;
+  --collab-accent:#66dff3;
+}
+#chapter-8 :is(.chapter-cta,.alliance-contact-link) {
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  color:#071014!important;
+  box-shadow:none!important;
+}
+#chapter-8 :is(.alliance-person-main,.alliance-credential-body,
+  .alliance-model-card,.alliance-models,.alliance-transparency,
+  .alliance-market-benchmark,.alliance-market-stat,.alliance-case-art,
+  .alliance-case-copy,.alliance-market-section,.alliance-section) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(102,223,243,.22)!important;
+  box-shadow:none!important;
+}
+#chapter-8 :is(.alliance-path-card,.alliance-credential,.alliance-person-card,
+  .alliance-platform-card,.alliance-format-card,.alliance-model-card,
+  .alliance-case-card,.alliance-market-benchmark,.alliance-market-stat) {
+  background:#101010!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+#chapter-8 :is(.alliance-index,.alliance-format-number,.alliance-model-index,
+  .alliance-eyebrow,.alliance-benchmark-label,.alliance-market-label) {
+  color:#66dff3!important;
+}
+#chapter-8 :is(.alliance-credential-copy,.alliance-person-main,
+  .alliance-market-reading,.alliance-case-copy p,.alliance-model-note) {
+  color:#bac4cc!important;
+}
+#chapter-8 :is(.alliance-stamp,.alliance-format-icon,.alliance-platform-symbol) {
+  border-color:rgba(102,223,243,.35)!important;
+}
+#chapter-8 .alliance-credential-featured {
+  border-color:rgba(102,223,243,.55)!important;
+}
+#chapter-8 .alliance-case-art strong {
+  color:#eafaff!important;
+}
+#chapter-8 .alliance-case-art small,
+#chapter-8 .alliance-case-art span {
+  color:#66dff3!important;
+}
+
+/* EXPEDIENTES + ARSENAL · mismo lenguaje visual, datos y medios preservados. */
+#chapter-12 :is(.chapter-cta,.arsenal-store-link,.arsenal-bit-link,
+  .arsenal-player-source,.collab-bitacora-link,.collab-store-link) {
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+  color:#071014!important;
+  box-shadow:none!important;
+}
+#chapter-12 :is(.arsenal-card,.arsenal-registry-card,.arsenal-registry-card-body,
+  .arsenal-roulette-panel,.arsenal-roulette-result,.arsenal-chapter,
+  .arsenal-checklist,.arsenal-legend,.collab-catalog,.collab-catalog-head,
+  .collab-prerendered-card,.collab-ficha,.collab-doors,.collab-contact,
+  .collab-principles,.collab-timeline,.collab-log-card,
+  .collab-session-content,.collab-session-art,.collab-log-metrics,
+  .collab-log-participants,.campaign-agent,.campaign-transparency,
+  .campaign-editorial-art,.campaign-wide-art,.clip-feature-card,
+  .clip-preview-card,.clip-context,.vod-grid) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-12 :is(.arsenal-card,.arsenal-registry-card,.collab-prerendered-card,
+  .collab-session-card,.collab-log-card,.collab-ficha,.campaign-feature,
+  .clip-feature-card,.clip-preview-card) {
+  border-top:2px solid rgba(102,223,243,.75)!important;
+}
+#chapter-12 :is(.arsenal-card h3,.arsenal-registry-card h3,
+  .collab-catalog-head h3,.collab-session-content h3,.collab-log-card h4,
+  .campaign-subhead h3,.campaign-feature h3) {
+  color:#f4f7f9!important;
+}
+#chapter-12 :is(.arsenal-registry-description,.arsenal-registry-evidence,
+  .arsenal-registry-meta,.arsenal-registry-summary,.collab-cover-copy,
+  .collab-session-note,.collab-participant-copy,.collab-log-status,
+  .campaign-transparency,.campaign-credit,.clip-context,.vod-total) {
+  color:#aeb9c2!important;
+}
+#chapter-12 :is(.arsenal-registry-toolbar,.arsenal-search-field,
+  .arsenal-filter-bar,.collab-filter-search,.collab-registry-controls) {
+  background:#0c0c0c!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+#chapter-12 :is(.arsenal-search-field input,.arsenal-filter-bar input,
+  .arsenal-filter-bar select,.collab-filter-search input,
+  .collab-registry-controls input,.collab-registry-controls select) {
+  color:#f4f4f4!important;
+  background:#111!important;
+  border-color:rgba(255,255,255,.2)!important;
+}
+#chapter-12 .arsenal-filter-bar button.is-active {
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+  color:#071014!important;
+}
+#chapter-12 :is(.arsenal-registry-categories .arsenal-category-chip,
+  .collab-session-categories .collab-category-chip,
+  .collab-game-meta-item,.collab-participant,.arsenal-legend) {
+  color:#c3ccd3!important;
+  background:#171717!important;
+  border-color:rgba(255,255,255,.15)!important;
+}
+#chapter-12 :is(.arsenal-roulette-kicker,.collab-cover-stamp,
+  .collab-registry-stamp,.campaign-edition,.campaign-case-index,
+  .collab-bit-id,.collab-kicker) {
+  color:#66dff3!important;
+}
+#chapter-12 .collab-pov-link {
+  background:#101010!important;
+  border-color:var(--creator-color,rgba(102,223,243,.3))!important;
+  border-left-color:var(--creator-color,#66dff3)!important;
+}
+#chapter-12 .collab-pov-link strong {
+  color:var(--creator-color,#66dff3)!important;
+}
+#chapter-12 :is(.arsenal-registry-cover img,.collab-cover-art img,
+  .collab-session-art img,.collab-poster img,.clip-preview-image img) {
+  filter:none!important;
+}
+#chapter-8 :is(button,a):focus-visible,
+#chapter-12 :is(button,a):focus-visible {
+  outline:2px solid #9defff!important;
+  outline-offset:3px;
+}
+@media(max-width:760px) {
+  #chapter-8 :is(.alliance-paths-grid,.alliance-platform-grid,
+    .alliance-format-grid,.alliance-model-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #chapter-12 :is(.arsenal-grid,.collab-session-grid,.collab-catalog,
+    .campaign-value-grid,.clip-channel-grid,.vod-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+
+
+/* BASE44 · corrección de cascada real para los componentes legacy de alianzas/archivo.
+   Reglas !important acotadas a las clases efectivamente renderizadas en index.html. */
+#chapter-8 :is(.alliance-person-card,.alliance-person-main,.alliance-credential,
+  .alliance-credential-body,.alliance-credential-top,.alliance-model-card,
+  .alliance-models,.alliance-market-benchmark,.alliance-market-stat,
+  .alliance-case-card,.alliance-case-art,.alliance-case-copy,
+  .epic-code-record) {
+  background:#101010!important;
+  color:#edf1f4!important;
+  box-shadow:none!important;
+  border-color:rgba(255,255,255,.16)!important;
+}
+#chapter-8 .alliance-person-card {
+  border-left:3px solid #f0545a!important;
+}
+#chapter-8 .epic-code-record {
+  border-left:4px solid #4da3ff!important;
+}
+#chapter-8 :is(.epic-code-state,.alliance-index,.alliance-eyebrow,
+  .alliance-benchmark-label,.alliance-market-label,.alliance-format-number,
+  .alliance-model-index,.alliance-case-index,.alliance-stamp) {
+  color:#66dff3!important;
+}
+#chapter-8 .epic-code-value,
+#chapter-8 :is(.alliance-person-heading h4,.alliance-credential h4,
+  .alliance-model-card h4,.alliance-case-copy h4) {
+  color:#f4f4f4!important;
+}
+#chapter-8 :is(.epic-code-copy,.epic-code-actions a,
+  .alliance-person-links a,.alliance-credential a,.alliance-contact-link,
+  .alliance-case-copy .chapter-cta,.alliance-model-card a) {
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  color:#071014!important;
+  box-shadow:none!important;
+}
+#chapter-8 .alliance-status-confirmed {
+  color:#a9efc8!important;
+  background:rgba(103,214,155,.08)!important;
+  border-color:rgba(103,214,155,.3)!important;
+}
+#chapter-8 :is(.alliance-game-tags span,.alliance-platform-symbol,
+  .alliance-model-tabs button,.alliance-info-link) {
+  color:#b5f2ff!important;
+  background:#161616!important;
+  border-color:rgba(102,223,243,.28)!important;
+}
+#chapter-8 .epic-code-owner,
+#chapter-8 .epic-code-evidence,
+#chapter-8 .epic-code-unavailable,
+#chapter-8 :is(.alliance-person-main p,.alliance-credential-copy,
+  .alliance-case-copy p,.alliance-model-note,.alliance-market-reading) {
+  color:#b9c3cb!important;
+}
+
+/* ARSENAL · su componente real usa .arsenal-chapter; unificar tarjetas,
+   portadas sin imagen, metadatos y botones sin alterar las portadas originales. */
+#chapter-12.arsenal-chapter {
+  --accent-gold:#66dff3;
+  --selector-gold:#66dff3;
+  --arsenal-accent:#66dff3;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-card,.arsenal-registry-card-body,
+  .arsenal-card,.arsenal-roulette-panel,.arsenal-roulette-result,
+  .arsenal-checklist,.arsenal-legend,.arsenal-registry-toolbar,
+  .arsenal-registry-summary,.arsenal-registry-evidence) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-12.arsenal-chapter .arsenal-registry-cover {
+  background:#090909!important;
+  border-bottom-color:rgba(102,223,243,.28)!important;
+}
+#chapter-12.arsenal-chapter .arsenal-registry-cover-fallback {
+  background:linear-gradient(140deg,#151515,#080808)!important;
+}
+#chapter-12.arsenal-chapter .arsenal-registry-cover>span {
+  color:#071014!important;
+  background:#66dff3!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-card h3,
+  .arsenal-registry-cover-fallback strong,.arsenal-roulette-panel h4) {
+  color:#f4f4f4!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-card-body>.premium-kicker,
+  .arsenal-roulette-kicker,.arsenal-registry-evidence span,
+  .arsenal-registry-summary strong) {
+  color:#66dff3!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-description,
+  .arsenal-registry-meta li,.arsenal-registry-cover-fallback small,
+  .arsenal-roulette-panel p,.arsenal-registry-evidence) {
+  color:#adb7c0!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-registry-categories .arsenal-category-chip,
+  .arsenal-legend,.arsenal-registry-toolbar button) {
+  color:#c4d0d7!important;
+  background:#171717!important;
+  border-color:rgba(255,255,255,.16)!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-store-link,.arsenal-player-source,
+  .arsenal-bit-link,.arsenal-registry-links a) {
+  color:#061116!important;
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  box-shadow:none!important;
+}
+#chapter-12.arsenal-chapter .arsenal-roulette-panel>button,
+#chapter-12.arsenal-chapter .arsenal-filter-bar button.is-active {
+  color:#071014!important;
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  box-shadow:none!important;
+}
+#chapter-12.arsenal-chapter :is(.arsenal-filter-bar,.arsenal-registry-controls,
+  .arsenal-registry-toolbar) {
+  background:#0b0b0b!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+
+/* EXPEDIENTES / BITÁCORA · panels y tablists de la ficha audiovisual. */
+#chapter-12.collaboration-chapter :is(.collab-principles article,
+  .collab-how-steps article,.collab-ficha,.collab-ficha-close,
+  .collab-session-card,.collab-session-content,.collab-session-art,
+  .collab-log-section,.collab-log-card,.collab-catalog,
+  .collab-catalog-head,.collab-timeline,.collab-doors,
+  .collab-contact,.collab-next,.collab-principles,
+  .campaign-feature,.campaign-vods,.campaign-clips,
+  .campaign-brand-value,.campaign-transparency,.clip-feature-card,
+  .clip-preview-card,.vod-grid) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-12.collaboration-chapter :is(.collab-principles article strong,
+  .collab-kicker,.collab-cover-stamp,.collab-registry-stamp,
+  .collab-bit-id,.collab-panel-title,.collab-next-stamp,
+  .campaign-edition,.campaign-case-index,.clip-card-channel,
+  .vod-total) {
+  color:#66dff3!important;
+}
+#chapter-12.collaboration-chapter :is(.collab-cover-copy h2,
+  .collab-intro h3,.collab-registry-heading h3,
+  .collab-session-content h3,.collab-log-card h4,
+  .campaign-subhead h3,.campaign-feature h3) {
+  color:#f4f4f4!important;
+}
+#chapter-12.collaboration-chapter :is(.collab-principles article p,
+  .collab-intro p,.collab-registry-heading p,.collab-session-note,
+  .collab-participant-copy,.collab-log-status,.campaign-transparency,
+  .campaign-credit,.clip-context) {
+  color:#b7c0c8!important;
+}
+#chapter-12.collaboration-chapter .collab-tablist [role="tab"][aria-selected="true"] {
+  color:#071014!important;
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+}
+#chapter-12.collaboration-chapter :is(.collab-bitacora-link,
+  .collab-session-actions a,.collab-store-link,.campaign-vods a,
+  .campaign-clips a,.clip-card-source,.collab-ficha-close) {
+  color:#061116!important;
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+  box-shadow:none!important;
+}
+#chapter-12 :is(.arsenal-chapter,.collaboration-chapter) :is(a,button):focus-visible {
+  outline:2px solid #a5efff!important;
+  outline-offset:3px;
+}
+
+
+/* BASE44 · cierre de la migración visual del resto de capítulos.
+   Todos los CTA globales usan cian/hielo; las ocho identidades permanecen intactas. */
+#chapter-0 .chapter-cta,#chapter-1 .chapter-cta,#chapter-2 .chapter-cta,
+#chapter-3 .chapter-cta,#chapter-6 .chapter-cta,#chapter-8 .chapter-cta,
+#chapter-9 .chapter-cta,#chapter-10 .chapter-cta,#chapter-11 .chapter-cta,
+#chapter-12 .chapter-cta,#chapter-13 .chapter-cta,
+#chapter-0 .chapter-cta-secondary,#chapter-1 .chapter-cta-secondary,
+#chapter-6 .comic-submit-btn,#chapter-11 .manifesto-offer a {
+  color:#071014!important;
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+#chapter-0 .chapter-cta:hover,#chapter-1 .chapter-cta:hover,
+#chapter-6 .chapter-cta:hover,#chapter-8 .chapter-cta:hover,
+#chapter-9 .chapter-cta:hover,#chapter-11 .chapter-cta:hover,
+#chapter-12 .chapter-cta:hover {
+  background:#a5efff!important;
+  border-color:#a5efff!important;
+  color:#071014!important;
+}
+
+/* ORIGEN · paneles y botones con contraste editorial, arte histórico intacto. */
+#chapter-1 :is(.origin-editorial-hero,.origin-editorial-founders,
+  .origin-editorial-chapter,.origin-editorial-evolution,
+  .origin-editorial-current,.origin-editorial-step) {
+  background:#101010!important;
+  color:#edf1f4!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-1 :is(.origin-editorial-current h2,.origin-editorial-current h3,
+  .origin-editorial-current strong) { color:#f4f4f4!important; }
+#chapter-1 :is(.origin-editorial-current p,.origin-editorial-step p,
+  .origin-editorial-lead) { color:#b8c1c9!important; }
+#chapter-1 :is(.origin-editorial-kicker,.origin-editorial-number,
+  .origin-editorial-stepno,.origin-editorial-label) { color:#66dff3!important; }
+#chapter-1 .origin-editorial-cta {
+  color:#071014!important;background:#66dff3!important;
+  border-color:#66dff3!important;box-shadow:none!important;
+}
+
+/* COMUNIDAD · tarjetas oscuras, sin botones amarillos ni violetas heredados. */
+#chapter-9 :is(.belonging-community-principles,.belonging-path-card,
+  .belonging-community-archive,.belonging-path-grid,
+  .belonging-principles-grid) {
+  color:#e9edf0!important;
+}
+#chapter-9 :is(.belonging-path-card,.belonging-community-principles,
+  .belonging-community-archive,.belonging-principles-grid article,
+  .belonging-path-grid article) {
+  background:#101010!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-9 :is(.belonging-path-card h3,.belonging-path-card h4,
+  .belonging-community-principles h3,.belonging-community-archive h3) {
+  color:#f4f4f4!important;
+}
+#chapter-9 :is(.belonging-index,.belonging-kicker,
+  .belonging-principles-heading span,.belonging-path-card .eyebrow) {
+  color:#66dff3!important;
+}
+#chapter-9 :is(.belonging-path-card p,.belonging-community-principles p,
+  .belonging-community-archive p) { color:#b8c1c9!important; }
+#chapter-9 .belonging-hero-copy h2 span { color:#66dff3!important; }
+#chapter-9 .belonging-hero-copy { color:#fff!important; }
+#chapter-9 .belonging-hero-shade {
+  background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.28))!important;
+}
+
+/* VALORES · manifesto y onboarding; únicamente las tarjetas de creadores
+   conservan sus ocho acentos oficiales. */
+#chapter-11 :is(.manifesto-hero,.manifesto-clarity-is,
+  .manifesto-clarity-isnt,.manifesto-people,.manifesto-values,
+  .manifesto-practice,.manifesto-offer,.manifesto-faq,
+  .manifesto-history,.manifesto-phase-panel,.manifesto-invitation) {
+  background:#101010!important;
+  color:#edf1f4!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-11 :is(.manifesto-clarity-grid article,.manifesto-values-grid article,
+  .manifesto-onboarding-grid article,.manifesto-faq-list details,
+  .manifesto-history-line,.manifesto-practice article) {
+  background:#151515!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-11 :is(.manifesto-hero h2 span,.manifesto-origin,
+  .manifesto-kicker,.manifesto-section-heading span,
+  .manifesto-stepno,.manifesto-history-link) {
+  color:#66dff3!important;
+}
+#chapter-11 :is(.manifesto-hero h2,.manifesto-clarity h3,
+  .manifesto-values h3,.manifesto-practice h3,.manifesto-offer h3,
+  .manifesto-faq h3) { color:#f4f4f4!important; }
+#chapter-11 :is(.manifesto-history-line strong,.manifesto-values-grid h4,
+  .manifesto-onboarding-grid h4,.manifesto-practice h4) {
+  color:#e9edf0!important;
+}
+#chapter-11 :is(.manifesto-hero p,.manifesto-clarity p,
+  .manifesto-values-grid p,.manifesto-onboarding-grid p,
+  .manifesto-practice p,.manifesto-faq-list p) { color:#b9c3cb!important; }
+#chapter-11 .manifesto-phase-tabs button[aria-selected="true"] {
+  color:#071014!important;background:#66dff3!important;border-color:#66dff3!important;
+}
+
+/* RECLUTAMIENTO · formularios negros, campos legibles y foco visible. */
+#chapter-6 :is(.recruitment-contact-form,.comic-form,.recruitment-form-section,
+  .brand-proposal-section,.premium-panel,.recruitment-fields-grid) {
+  background:#101010!important;
+  color:#edf1f4!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-6 :is(.recruitment-form-heading h3,.recruitment-form-heading h4,
+  .recruitment-contact-form h3,.brand-proposal-section h3) {
+  color:#f4f4f4!important;
+}
+#chapter-6 :is(.recruitment-form-heading .premium-kicker,
+  .recruitment-path-number,.recruitment-form-heading span) { color:#66dff3!important; }
+#chapter-6 :is(.recruitment-contact-form label,.recruitment-fields-grid label,
+  .form-group label,.contact-privacy-note) { color:#d3dae0!important; }
+#chapter-6 :is(.recruitment-contact-form input,.recruitment-contact-form select,
+  .recruitment-contact-form textarea,.comic-form input,.comic-form select,
+  .comic-form textarea) {
+  color:#f4f4f4!important;
+  background:#080808!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:none!important;
+}
+#chapter-6 :is(input,select,textarea):focus-visible {
+  outline:2px solid #66dff3!important;outline-offset:2px;
+}
+#chapter-6 .comic-submit-btn {
+  color:#071014!important;background:#66dff3!important;
+  border-color:#66dff3!important;box-shadow:none!important;
+}
+#chapter-6 :is(.contact-form-status,.contact-privacy-note) {
+  background:#151515!important;border-color:rgba(102,223,243,.3)!important;
+}
+
+/* EN VIVO · conserva detección, selección y reproducción; solo migra paneles. */
+#chapter-10 :is(.campaign-vods,.campaign-clips,.campaign-summary-copy,
+  .campaign-roster,.campaign-feature,.campaign-feature-head,
+  .campaign-subhead,.barfender-game-profile,.barfender-reading,
+  .barfender-reading-body,.barfender-summary-grid,
+  .campaign-value-grid,.campaign-brand-value,.campaign-transparency,
+  .clip-feature-card,.vod-grid> a,.campaign-agent,
+  .live-player-wrap,.live-player-drawer,.live-player-heading,
+  .live-player-message) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.15)!important;
+  box-shadow:none!important;
+}
+#chapter-10 :is(.vod-grid>a,.campaign-agent,.clip-feature-card) {
+  border-top:2px solid rgba(102,223,243,.45)!important;
+}
+#chapter-10 :is(.vod-grid>a strong,.vod-grid>a span,
+  .campaign-summary-copy h4,.campaign-subhead h4,
+  .barfender-game-profile h4,.barfender-reading h4,
+  .campaign-agent strong,.clip-feature-card h5) {
+  color:#f4f4f4!important;
+}
+#chapter-10 :is(.campaign-credit,.campaign-transparency,
+  .barfender-game-profile p,.barfender-game-profile dd,
+  .clip-context,.vod-total span,.campaign-agent small) {
+  color:#b8c1c9!important;
+}
+#chapter-10 :is(.campaign-vods .collab-kicker,.campaign-clips .collab-kicker,
+  .campaign-subhead span,.clip-card-channel,.vod-total strong) {
+  color:#66dff3!important;
+}
+#chapter-10 .vod-grid>a {
+  background:#121212!important;
+  border-color:rgba(102,223,243,.25)!important;
+  color:#f4f4f4!important;
+}
+#chapter-10 .clip-preview-play {
+  color:#071014!important;background:#66dff3!important;border-color:#66dff3!important;
+}
+#chapter-10 :is(.campaign-summary-copy,.campaign-roster,.barfender-reading,
+  .barfender-game-profile,.barfender-summary-grid>div) {
+  border-color:rgba(255,255,255,.14)!important;
+}
+#chapter-10 .live-program :is(.lp-stage,.lp-screen,.lp-queue,.lp-status) {
+  background:#101010!important;border-color:rgba(255,255,255,.16)!important;
+}
+@media(max-width:760px) {
+  #chapter-10 .clip-channel-grid,
+  #chapter-10 .vod-grid,
+  #chapter-10 .barfender-summary-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
