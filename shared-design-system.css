@@ -1669,3 +1669,150 @@ table tbody tr:hover { background:rgba(102,223,243,.055); }
   #chapter-10 .lp-stage-main,#chapter-10 .lp-queue { width:100%; flex:1 1 auto; }
   #chapter-10 .lp-screen { aspect-ratio:16/9; }
 }
+
+
+/* BASE44 · consolidación de acentos y superficies en Alianzas y Archivo */
+#chapter-8,#chapter-12 {
+  --accent-gold:#66dff3;
+  --selector-gold:#66dff3;
+  --alliance-gold:#66dff3;
+  --arsenal-accent:#66dff3;
+  --collab-accent:#66dff3;
+}
+#chapter-8 :is(.chapter-cta,.alliance-contact-link) {
+  background:#66dff3!important;
+  border:1px solid #66dff3!important;
+  color:#071014!important;
+  box-shadow:none!important;
+}
+#chapter-8 :is(.alliance-person-main,.alliance-credential-body,
+  .alliance-model-card,.alliance-models,.alliance-transparency,
+  .alliance-market-benchmark,.alliance-market-stat,.alliance-case-art,
+  .alliance-case-copy,.alliance-market-section,.alliance-section) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(102,223,243,.22)!important;
+  box-shadow:none!important;
+}
+#chapter-8 :is(.alliance-path-card,.alliance-credential,.alliance-person-card,
+  .alliance-platform-card,.alliance-format-card,.alliance-model-card,
+  .alliance-case-card,.alliance-market-benchmark,.alliance-market-stat) {
+  background:#101010!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+#chapter-8 :is(.alliance-index,.alliance-format-number,.alliance-model-index,
+  .alliance-eyebrow,.alliance-benchmark-label,.alliance-market-label) {
+  color:#66dff3!important;
+}
+#chapter-8 :is(.alliance-credential-copy,.alliance-person-main,
+  .alliance-market-reading,.alliance-case-copy p,.alliance-model-note) {
+  color:#bac4cc!important;
+}
+#chapter-8 :is(.alliance-stamp,.alliance-format-icon,.alliance-platform-symbol) {
+  border-color:rgba(102,223,243,.35)!important;
+}
+#chapter-8 .alliance-credential-featured {
+  border-color:rgba(102,223,243,.55)!important;
+}
+#chapter-8 .alliance-case-art strong {
+  color:#eafaff!important;
+}
+#chapter-8 .alliance-case-art small,
+#chapter-8 .alliance-case-art span {
+  color:#66dff3!important;
+}
+
+/* EXPEDIENTES + ARSENAL · mismo lenguaje visual, datos y medios preservados. */
+#chapter-12 :is(.chapter-cta,.arsenal-store-link,.arsenal-bit-link,
+  .arsenal-player-source,.collab-bitacora-link,.collab-store-link) {
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+  color:#071014!important;
+  box-shadow:none!important;
+}
+#chapter-12 :is(.arsenal-card,.arsenal-registry-card,.arsenal-registry-card-body,
+  .arsenal-roulette-panel,.arsenal-roulette-result,.arsenal-chapter,
+  .arsenal-checklist,.arsenal-legend,.collab-catalog,.collab-catalog-head,
+  .collab-prerendered-card,.collab-ficha,.collab-doors,.collab-contact,
+  .collab-principles,.collab-timeline,.collab-log-card,
+  .collab-session-content,.collab-session-art,.collab-log-metrics,
+  .collab-log-participants,.campaign-agent,.campaign-transparency,
+  .campaign-editorial-art,.campaign-wide-art,.clip-feature-card,
+  .clip-preview-card,.clip-context,.vod-grid) {
+  background:#101010!important;
+  color:#e9edf0!important;
+  border-color:rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+}
+#chapter-12 :is(.arsenal-card,.arsenal-registry-card,.collab-prerendered-card,
+  .collab-session-card,.collab-log-card,.collab-ficha,.campaign-feature,
+  .clip-feature-card,.clip-preview-card) {
+  border-top:2px solid rgba(102,223,243,.75)!important;
+}
+#chapter-12 :is(.arsenal-card h3,.arsenal-registry-card h3,
+  .collab-catalog-head h3,.collab-session-content h3,.collab-log-card h4,
+  .campaign-subhead h3,.campaign-feature h3) {
+  color:#f4f7f9!important;
+}
+#chapter-12 :is(.arsenal-registry-description,.arsenal-registry-evidence,
+  .arsenal-registry-meta,.arsenal-registry-summary,.collab-cover-copy,
+  .collab-session-note,.collab-participant-copy,.collab-log-status,
+  .campaign-transparency,.campaign-credit,.clip-context,.vod-total) {
+  color:#aeb9c2!important;
+}
+#chapter-12 :is(.arsenal-registry-toolbar,.arsenal-search-field,
+  .arsenal-filter-bar,.collab-filter-search,.collab-registry-controls) {
+  background:#0c0c0c!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+#chapter-12 :is(.arsenal-search-field input,.arsenal-filter-bar input,
+  .arsenal-filter-bar select,.collab-filter-search input,
+  .collab-registry-controls input,.collab-registry-controls select) {
+  color:#f4f4f4!important;
+  background:#111!important;
+  border-color:rgba(255,255,255,.2)!important;
+}
+#chapter-12 .arsenal-filter-bar button.is-active {
+  background:#66dff3!important;
+  border-color:#66dff3!important;
+  color:#071014!important;
+}
+#chapter-12 :is(.arsenal-registry-categories .arsenal-category-chip,
+  .collab-session-categories .collab-category-chip,
+  .collab-game-meta-item,.collab-participant,.arsenal-legend) {
+  color:#c3ccd3!important;
+  background:#171717!important;
+  border-color:rgba(255,255,255,.15)!important;
+}
+#chapter-12 :is(.arsenal-roulette-kicker,.collab-cover-stamp,
+  .collab-registry-stamp,.campaign-edition,.campaign-case-index,
+  .collab-bit-id,.collab-kicker) {
+  color:#66dff3!important;
+}
+#chapter-12 .collab-pov-link {
+  background:#101010!important;
+  border-color:var(--creator-color,rgba(102,223,243,.3))!important;
+  border-left-color:var(--creator-color,#66dff3)!important;
+}
+#chapter-12 .collab-pov-link strong {
+  color:var(--creator-color,#66dff3)!important;
+}
+#chapter-12 :is(.arsenal-registry-cover img,.collab-cover-art img,
+  .collab-session-art img,.collab-poster img,.clip-preview-image img) {
+  filter:none!important;
+}
+#chapter-8 :is(button,a):focus-visible,
+#chapter-12 :is(button,a):focus-visible {
+  outline:2px solid #9defff!important;
+  outline-offset:3px;
+}
+@media(max-width:760px) {
+  #chapter-8 :is(.alliance-paths-grid,.alliance-platform-grid,
+    .alliance-format-grid,.alliance-model-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #chapter-12 :is(.arsenal-grid,.collab-session-grid,.collab-catalog,
+    .campaign-value-grid,.clip-channel-grid,.vod-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
