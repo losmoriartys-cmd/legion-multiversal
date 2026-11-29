@@ -154,7 +154,20 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
       images.map(image => ({ width: image.naturalWidth, height: image.naturalHeight }))
     );
     expect(portraitDimensions.every(image => image.width > 0 && image.height > 0)).toBe(true);
-    // La carga de retratos desplazó la página; restaurar el origen antes de medir la portada.
+
+    // Evidencia visual: capturar la fila solo después de verificar las ocho imágenes.
+    if (viewport.width === 1440) {
+      await portraitRail.screenshot({ path: 'test-results/home-roster-desktop.png' });
+    }
+    if (viewport.width === 390) {
+      await portraitRail.evaluate(node => { node.scrollLeft = 0; });
+      await portraitRail.screenshot({ path: 'test-results/home-roster-mobile-inicio.png' });
+      await portraitRail.evaluate(node => { node.scrollLeft = node.scrollWidth; });
+      await portraitRail.screenshot({ path: 'test-results/home-roster-mobile-final.png' });
+      await portraitRail.evaluate(node => { node.scrollLeft = 0; });
+    }
+
+    // La carga y las capturas desplazaron la página; restaurar el origen antes de medir la portada.
     await page.evaluate(() => window.scrollTo(0, 0));
 
     const counts = await page.evaluate(async () => {
