@@ -189,6 +189,15 @@
       "to_sha256": "90fa15008598c31459118169df758aef0fdf897f5d19beae385949790e023527",
       "reason": "Cargar shared-design-system.css como última capa global con referencia versionada; no cambia contenido, estructura de capítulos, datos ni destinos de navegación.",
       "reference": "PR implementación #166 · fase A hash-specific · 2026-11-29"
+    },
+    {
+      "id": "base44-global-shared-css-mobile-table-fix-2026-11-29",
+      "path": "shared-design-system.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "00b968457702e261a554ac531e59c88f10c7a4b2d4832bdafe91b590c282f815",
+      "reason": "Autorizar la versión corregida de la hoja global Base44 antes de su publicación: el contenedor .stats-table-wrap mantiene el único scroll horizontal de Estadísticas y la tabla interior deja de crear una segunda zona de desplazamiento en móvil.",
+      "reference": "PR #166 · revisión Playwright móvil · fase A complementaria · 2026-11-29"
     }
   ]
 }
