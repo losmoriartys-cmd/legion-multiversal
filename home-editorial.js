@@ -16,9 +16,11 @@
   const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   })[ch]);
-  const fmt = (value, digits = 0) => Number.isFinite(Number(value))
-    ? Number(value).toLocaleString("es-AR", { maximumFractionDigits: digits })
-    : "—";
+  const fmt = (value, digits = 0) => value === null || value === undefined || value === ""
+    ? "—"
+    : Number.isFinite(Number(value))
+      ? Number(value).toLocaleString("es-AR", { maximumFractionDigits: digits })
+      : "—";
   const metricValue = (metrics, key) => {
     const found = list(metrics).find(item => item && (
       item.key === key || String(item.metric_id || "").endsWith(":" + key)
@@ -284,6 +286,7 @@
       '<p>Siete canales de Twitch y uno de YouTube. Cada integrante tiene su propia audiencia, personalidad y forma de crear. Abrí cualquier ficha para ver métricas, enlaces, trayectoria y colaboraciones.</p></header>' +
       '<div class="lm-roster-grid" id="lm-roster-grid" aria-label="Ocho integrantes de Legión Multiversal"><p>Consultando expedientes…</p></div>';
     home.replaceChildren(directory);
+    if (oldSelector) home.appendChild(oldSelector);
     return directory;
   }
 
