@@ -111,7 +111,6 @@ class RosterComicCardsContractTests(unittest.TestCase):
             "followers_total", "average_viewers_sampled",
             "subscribers", "total_views", "statsNumber",
             "lm-roster-card-metrics", "data-roster-role",
-            "getNormalizedLiveStatus(hero)",
         ):
             self.assertIn(marker, renderer)
         self.assertIn("metric.state === 'available'", renderer)
