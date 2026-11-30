@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mk-shell{width:min(1160px,calc(100% - 40px));margin:auto}
-.mk-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.mk-nav{position:sticky;top:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
 .mk-brand{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:800;letter-spacing:.08em;text-decoration:none}
 .mk-nav-links{display:flex;gap:20px;flex-wrap:wrap;font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .mk-nav-links a{text-decoration:none;color:var(--muted)}
