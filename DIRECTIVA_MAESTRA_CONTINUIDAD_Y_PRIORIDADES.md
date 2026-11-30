@@ -302,3 +302,23 @@ No se inspeccionó la web mediante un navegador gráfico, no se generaron captur
 ### Próximo bloque técnico
 
 El primer cambio de código debe ser el Roster 4×2 con dos cifras compartidas, usando los ocho retratos existentes y los colores canónicos. Debe actualizar conjuntamente `app.js`, los estilos realmente activos, el contrato de datos de roles y las pruebas; no debe limitarse a ocultar elementos por CSS. Después se simplifica `/marcas/` retirando tabla, roster y fichas, y limpiando el JavaScript que los alimenta.
+
+## 15. Implementación integrada iniciada — 30/11/2026
+
+La rama `feat/incorporacion-integral-legion-2026-11-30` y la PR #179 reúnen la primera implementación de los acuerdos de producto, sin integrar todavía a producción.
+
+Cambios presentes en esta rama:
+- Navegación principal con seis destinos: Inicio, Creadores, Juegos y experiencias, Estadísticas, Comunidad y Para marcas. EN VIVO y Súmate permanecen como acciones separadas.
+- Roster en carnets breves: retrato oficial, nombre, dos métricas normalizadas y etiqueta de integrante/colaborador; color oficial al hover/focus y color visible en dispositivos táctiles.
+- Roles canónicos: seis integrantes y dos colaboradores (Pato Oratoris y Hábitos).
+- Catálogo único por juego, con sesiones BIT, participantes, POV y clips dentro de la ficha; se elimina la segunda grilla por sesión. Se conservan las 18 entradas del catálogo y los 11 registros de sesión existentes.
+- Media kit `/marcas/` reducido a presentación, collage de retratos oficiales, cuatro indicadores institucionales, experiencias documentadas y enlaces a estadísticas, metodología, expedientes y alianzas. No duplica tablas, carnets ni credenciales.
+- Tipografía de identidad restituida: Bangers, Barlow Condensed, Inter y Space Mono.
+
+Validación al momento de esta actualización:
+- La PR #179 permanece en borrador.
+- La primera ejecución de CI encontró contratos de pruebas ligados a la estructura anterior; se están actualizando para validar la nueva arquitectura sin eliminar controles.
+- No se ha integrado ni desplegado esta rama.
+- La validación visual final de escritorio/móvil, accesibilidad, rendimiento y formulario sigue pendiente de artefactos verificables.
+
+Regla de continuidad: seguir sobre esta misma rama y PR, corregir los fallos reales y conservar las pruebas técnicas. No abrir PR paralelas para cada sección, no debilitar CI y no integrar sin autorización explícita del usuario.

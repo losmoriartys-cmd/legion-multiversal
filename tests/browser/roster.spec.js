@@ -63,8 +63,9 @@ test('el capítulo Roster presenta las ocho cartas juntas y cada una abre su Bit
   for (const creator of creators) {
     const card = page.locator('.comic-roster-card[data-creator-id="' + creator.id + '"]');
     await expect(card).toHaveCount(1);
+    await expect(card).toHaveAttribute('aria-label', /Abrir expediente/);
     await expect(card).not.toContainText(/Just Chatting|JUEGOS POR DOCUMENTAR/i);
-    await expect(card.locator('.roster-carnet-data > span')).toHaveCount(2);
+    await expect(card.locator('.lm-roster-metric')).toHaveCount(2);
     const expectedPrimaryMetric = await page.evaluate(creatorId => {
       const hero = heroesData.find(item => item.id === creatorId);
       const account = hero.accounts.find(item => item.account_type === 'creator_channel');
@@ -72,7 +73,8 @@ test('el capítulo Roster presenta las ocho cartas juntas y cada una abre su Bit
       const metric = getNormalizedCreatorMetric(hero, metricKey, account.platform);
       return normalizedMetricValue(metric, 0);
     }, creator.id);
-    await expect(card.locator('.roster-carnet-data b').first()).toHaveText(expectedPrimaryMetric);
+    await expect(card.locator('.lm-roster-metric strong').first()).toHaveText(expectedPrimaryMetric);
+    await expect(card.locator('.lm-roster-card-metrics')).not.toContainText('Seguidores');
 
     await card.click();
 
@@ -217,15 +219,15 @@ test('el capítulo Roster presenta las ocho cartas juntas y cada una abre su Bit
 });
 
 
-test('la navegación editorial ofrece nueve capítulos y separa marcas de creadores', async ({ page }) => {
+test('la navegación editorial conserva siete accesos canónicos y separa marcas de creadores', async ({ page }) => {
   await page.goto('/');
   const nav = page.locator('.primary-navigation');
-  await expect(nav.locator('[data-chapter]')).toHaveCount(9);
+  await expect(nav.locator('[data-chapter]')).toHaveCount(7);
   await expect(nav.locator('.nav-act')).toHaveCount(3);
   await expect(nav.locator('.nav-act[data-act="identity"]')).toContainText('I · IDENTIDAD');
   await expect(nav.locator('.nav-act[data-act="action"]')).toContainText('II · EN ACCIÓN');
   await expect(nav.locator('.nav-act[data-act="future"]')).toContainText('III · FUTURO Y COMUNIDAD');
-  const chapterOrder = ['1', '11', '2', '3', '12', '10', '9', '8', '6'];
+  const chapterOrder = ['0', '2', '12', '3', '9', '10', '6'];
   const positions = [];
   for (const chapter of chapterOrder) {
     const item = nav.locator('[data-chapter="' + chapter + '"]');
@@ -255,7 +257,7 @@ test('las cartas se organizan en cuatro columnas de escritorio y dos en móvil',
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileNav = page.locator('.primary-navigation [data-chapter]');
   const navigation = page.locator('.primary-navigation');
-  await expect(mobileNav).toHaveCount(9);
+  await expect(mobileNav).toHaveCount(7);
   const navigationSize = await navigation.evaluate(el => ({
     overflowX: getComputedStyle(el).overflowX,
     clientWidth: el.clientWidth,

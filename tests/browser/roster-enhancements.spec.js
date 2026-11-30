@@ -8,28 +8,30 @@ test.beforeEach(async ({ context }) => {
   }));
 });
 
-test('Roster conserva los ocho expedientes en una sola grilla sin separar por grupos', async ({ page }) => {
+test('Roster conserva ocho expedientes, dos métricas canónicas y colaboradores identificados', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
   await expect(page.locator('#chapter-2')).toHaveClass(/active/);
-  await expect(page.locator('.comic-roster-card')).toHaveCount(8);
-  await expect(page.locator('.roster-v3-group')).toHaveCount(1);
-  await expect(page.locator('.roster-v3-group h3')).toHaveCount(0);
-  await expect(page.locator('#chapter-2')).not.toContainText(/FORMACIÓN|COLABORADORES/);
-  await expect(page.locator('.roster-v3-count')).toHaveText('Mostrando 8 de 8');
-
-  const search = page.getByRole('searchbox', { name: 'Buscar por nombre, tema, juego o arquetipo' });
-  await search.fill('fantasma');
-  await expect(page.locator('.roster-v3-count')).toHaveText('Mostrando 1 de 8');
-  await expect(page.locator('.comic-roster-card:visible')).toHaveCount(1);
-  await search.fill('');
-  await page.getByLabel('Filtrar por tema').selectOption('Terror');
-  await expect(page.locator('.comic-roster-card:visible')).toHaveCount(1);
-  await page.getByLabel('Filtrar por tema').selectOption('all');
-  await page.getByLabel('Ordenar perfiles', { exact: true }).selectOption('days');
-  await expect(page.locator('.comic-roster-card')).toHaveCount(8);
+  const cards = page.locator('.comic-roster-card');
+  await expect(cards).toHaveCount(8);
+  for (const card of await cards.all()) {
+    await expect(card.locator('.lm-roster-role')).toBeVisible();
+    await expect(card.locator('.lm-roster-card-metrics')).toBeVisible();
+    await expect(card.locator('.lm-roster-metric')).toHaveCount(2);
+    const creatorId = await card.getAttribute('data-creator-id');
+    const labels = await card.locator('.lm-roster-metric small').allTextContents();
+    if (creatorId === 'pato-oratoris') {
+      expect(labels).toEqual(['SUSCRIPTORES', 'VISTAS']);
+      await expect(card).toHaveAttribute('data-roster-role', 'collaborator');
+    } else {
+      expect(labels).toEqual(['SEGUIDORES', 'PROMEDIO OBS.']);
+    }
+    const details = await card.locator('.lm-roster-metric').evaluateAll(nodes => nodes.map(node => node.title));
+    expect(details.every(detail => detail.includes('Captura:'))).toBe(true);
+  }
+  await expect(page.locator('.comic-roster-card[data-creator-id="pato-oratoris"]')).toContainText('COLABORADOR');
   expect(errors).toEqual([]);
 });
 
@@ -38,11 +40,42 @@ test('Roster V3 mantiene cuatro columnas en escritorio y dos en móvil sin desbo
   await page.evaluate(() => switchChapter(2));
   const firstCard = page.locator('.comic-roster-card').first();
   await expect(firstCard).toBeVisible();
-  const desktopColumns = await firstCard.evaluate(el => getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length);
-  expect(desktopColumns).toBe(4);
+  const readRosterLayout = () => page.locator('#roster-selector').evaluate(host => {
+    const root = host.querySelector('.lm-roster-grid');
+    const group = root?.querySelector('.roster-v3-group');
+    const grid = group?.querySelector('.roster-v3-group-grid');
+    return {
+      hostWidth: host.getBoundingClientRect().width,
+      rootWidth: root?.getBoundingClientRect().width || 0,
+      groupWidth: group?.getBoundingClientRect().width || 0,
+      gridWidth: grid?.getBoundingClientRect().width || 0,
+      rootDisplay: root ? getComputedStyle(root).display : 'missing',
+      columns: grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 0
+    };
+  });
+  const desktopLayout = await readRosterLayout();
+  expect(desktopLayout.rootDisplay).toBe('block');
+  expect(desktopLayout.groupWidth).toBeGreaterThan(desktopLayout.hostWidth * 0.9);
+  expect(desktopLayout.gridWidth).toBeGreaterThan(desktopLayout.hostWidth * 0.9);
+  expect(desktopLayout.columns).toBe(4);
   await page.setViewportSize({ width: 390, height: 844 });
-  const mobileColumns = await firstCard.evaluate(el => getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length);
-  expect(mobileColumns).toBe(2);
+  const mobileLayout = await readRosterLayout();
+  expect(mobileLayout.rootDisplay).toBe('block');
+  expect(mobileLayout.groupWidth).toBeGreaterThan(mobileLayout.hostWidth * 0.9);
+  expect(mobileLayout.gridWidth).toBeGreaterThan(mobileLayout.hostWidth * 0.9);
+  expect(mobileLayout.columns).toBe(2);
+  const mobileTextOverflow = await page.locator('#roster-selector .lm-roster-role, #roster-selector .lm-roster-metric small, #roster-selector .comic-roster-photo-copy strong').evaluateAll(nodes =>
+    nodes.map(node => ({
+      text: (node.textContent || '').trim(),
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth
+    })).filter(item => item.scrollWidth > item.clientWidth + 1)
+  );
+  expect(mobileTextOverflow).toEqual([]);
+  const mobileMetricColumns = await page.locator('#roster-selector .lm-roster-card-metrics').first().evaluate(node =>
+    getComputedStyle(node).gridTemplateColumns.split(' ').length
+  );
+  expect(mobileMetricColumns).toBe(1);
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth
