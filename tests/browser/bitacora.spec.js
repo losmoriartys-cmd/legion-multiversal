@@ -2,30 +2,38 @@ const { test, expect } = require('@playwright/test');
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/#chapter-12');
-  await page.evaluate(() => window.gamesRegistryReady);
-  await expect(page.locator('#collab-games-registry')).toHaveAttribute('data-collab-ready', 'true');
+  await expect(page.locator('#arsenal-registry')).toBeVisible();
+  await page.waitForFunction(() => window.arsenalRegistryReady);
 });
 
-test('la Bitácora integrada publica once sesiones y catorce POV desde el registro maestro', async ({ page }) => {
-  await expect(page.locator('#chapter-12')).toHaveClass(/active/);
-  const sessions = page.locator('#collab-registry-grid [data-collab-session]');
-  await expect(sessions).toHaveCount(11);
-  await expect(page.locator('#collab-registry-status')).toContainText('11 sesiones visibles');
-  await expect(page.locator('#collab-registry-grid a.collab-pov-link')).toHaveCount(14);
-  await expect(sessions.filter({ hasText: 'BIT-001' }).first()).toContainText('Escape the Backrooms');
+test('el registro único contiene 18 juegos, 11 sesiones, 14 POV y 7 por descubrir', async ({ page }) => {
+  const cards = page.locator('#arsenal-grid [data-arsenal-game]');
+  await expect(cards).toHaveCount(18);
+  await expect(page.locator('#arsenal-registry-summary strong')).toHaveText(['18', '11', '14', '7']);
+  await expect(page.locator('#arsenal-registry-summary')).toContainText('POV REGISTRADOS');
+  const sessionCards = page.locator('#arsenal-grid [data-session-id]');
+  await expect(sessionCards).toHaveCount(11);
+  await expect(page.locator('#arsenal-grid .arsenal-session-link').filter({ hasText: 'ABRIR VOD' })).toHaveCount(14);
+  await page.locator('#arsenal-status-filter').selectOption('discovery');
+  await expect(cards).toHaveCount(7);
+  await page.locator('#arsenal-status-filter').selectOption('documented');
+  await expect(cards).toHaveCount(11);
 });
 
-test('la ficha BIT-011 conserva participantes, POV, clips y el archivo histórico EXP-001', async ({ page }) => {
-  const card = page.locator('#collab-registry-grid [data-collab-session="BIT-011"]');
-  await expect(card).toHaveCount(1);
-  await card.locator('details.collab-ficha > summary').click();
-  await expect(card.locator('[data-collab-participant]')).toHaveCount(4);
-  await expect(card.locator('.collab-pov-link')).toHaveCount(3);
-  await expect(card.locator('.collab-clip-list li')).toHaveCount(4);
-  await expect(card.locator('.collab-session-art img')).toHaveAttribute('src', 'BarFenderLos4.jpg');
-  await expect(card.locator('.collab-session-actions a').filter({ hasText: 'ARCHIVO HISTÓRICO · EXP-001' })).toHaveAttribute('href', '#barfender-expediente');
-  const archive = page.locator('#barfender-expediente');
-  await expect(archive.locator(':scope > summary')).toContainText('ARCHIVO HISTÓRICO');
-  await expect(archive).toHaveJSProperty('open', false);
-  await expect(archive.locator('.collab-log-section')).toContainText('SIN VOD PÚBLICO');
+test('BIT-011 y EXP-001 permanecen dentro del expediente BarFender', async ({ page }) => {
+  const bar = page.locator('#arsenal-game-barfender');
+  await expect(bar).toHaveCount(1);
+  await bar.locator('.arsenal-game-sessions > summary').click();
+  const session = bar.locator('[data-session-id="BIT-011"]');
+  await expect(session).toBeVisible();
+  await expect(session).toContainText('cuatro creadores');
+  await expect(session.locator('.arsenal-session-link')).toHaveCount(7);
+  await expect(session.locator('[data-open-commercial="true"]')).toHaveAttribute('href', '#barfender-expediente');
+  await expect(page.locator('#barfender-expediente')).toContainText('EXP-001');
+});
+
+test('el catálogo único no duplica juegos ni genera una Bitácora paralela', async ({ page }) => {
+  await expect(page.locator('#arsenal-grid [data-arsenal-game]')).toHaveCount(18);
+  await expect(page.locator('#collab-registry-grid')).toHaveCount(0);
+  await expect(page.locator('#collab-games-registry')).toHaveCount(0);
 });
