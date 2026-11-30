@@ -10,10 +10,12 @@ test.beforeEach(async ({ context }) => {
 });
 
 async function assertHomeActionsFit(page, viewportHeight) {
-  const title = page.locator('.executive-hero-copy h2');
-  const creators = page.getByRole('button', { name: /CONOCÉ A LOS CREADORES/i });
-  const brands = page.getByRole('link', { name: /SOY MARCA/i });
-  const recruitment = page.getByRole('button', { name: /QUIERO SUMARME/i });
+  const hero = page.locator('.executive-hero');
+  const actions = hero.locator('.executive-hero-actions');
+  const title = hero.locator('.executive-hero-copy h2');
+  const creators = actions.getByRole('button', { name: /CONOCÉ A LOS CREADORES/i });
+  const brands = actions.getByRole('link', { name: /SOY MARCA/i });
+  const recruitment = actions.getByRole('button', { name: /QUIERO SUMARME/i });
   await expect(title).toBeVisible();
   await expect(creators).toBeVisible();
   await expect(brands).toBeVisible();
@@ -62,9 +64,9 @@ test('el CSS global de capítulos se solicita al navegar, no al abrir la portada
   const stylesheetResponse = page.waitForResponse(response =>
     response.url().includes('/styles.css?v=20261126-ficha-tabs-1') && response.ok()
   );
-  await page.locator('.primary-navigation [data-chapter="1"]').click();
+  await page.locator('.primary-navigation [data-chapter="2"]').click();
   await stylesheetResponse;
-  await expect(page.locator('#chapter-1')).toHaveClass(/active/);
+  await expect(page.locator('#chapter-2')).toHaveClass(/active/);
   expect(stylesheetRequests).toHaveLength(1);
 });
 
@@ -82,8 +84,8 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(page.locator('#home-editorial-acts')).toBeVisible();
     const navigation = page.locator('.primary-navigation');
     await expect(navigation.locator('.nav-act')).toHaveCount(3);
-    await expect(navigation.locator('.nav-act[data-act="identity"] [data-chapter]').first()).toHaveAttribute('data-chapter', '1');
-    await expect(navigation.locator('.nav-act[data-act="action"] [data-chapter]').first()).toHaveAttribute('data-chapter', '3');
+    await expect(navigation.locator('.nav-act[data-act="identity"] [data-chapter]').first()).toHaveAttribute('data-chapter', '0');
+    await expect(navigation.locator('.nav-act[data-act="action"] [data-chapter]').first()).toHaveAttribute('data-chapter', '12');
     await expect(navigation.locator('.nav-act[data-act="future"] [data-chapter]').first()).toHaveAttribute('data-chapter', '9');
     await expect(navigation.locator('.nav-act[data-act="future"] a[href="./marcas/"]')).toBeVisible();
     const navigationBounds = await navigation.boundingBox();
@@ -94,8 +96,8 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     expect(identityBounds.x).toBeGreaterThanOrEqual(navigationBounds.x - 1);
     expect(identityBounds.x + identityBounds.width).toBeLessThanOrEqual(navigationBounds.x + navigationBounds.width + 1);
     expect(await navigation.evaluate(node => node.scrollLeft)).toBe(0);
-    await expect(navigation.locator('.nav-act[data-act="identity"] .nav-act-items > .nav-btn')).toHaveCount(3);
-    await expect(navigation.locator('.nav-act[data-act="action"] .nav-act-items > .nav-btn')).toHaveCount(3);
+    await expect(navigation.locator(' .nav-act[data-act="identity"] .nav-act-items > .nav-btn')).toHaveCount(2);
+    await expect(navigation.locator(' .nav-act[data-act="action"] .nav-act-items > .nav-btn')).toHaveCount(2);
     await expect(navigation.locator('.nav-act[data-act="future"] .nav-act-items > .nav-btn')).toHaveCount(4);
     if (viewport.width <= 900) {
       const scrollState = await navigation.evaluate(node => ({
@@ -237,7 +239,7 @@ test('ficha para marcas: indicadores canónicos, impresión PDF y traducción in
   await page.goto('/marcas/');
   await expect(page.locator('.media-data-strip')).toBeVisible();
   await expect(page.locator('.media-data-cell')).toHaveCount(5);
-  await expect(page.locator('.media-stat').first()).toHaveText('8');
+  await expect(page.locator('.media-stat')).toHaveText(['11', '14', '7', '19', '1']);
   await expect(page.getByRole('button', { name: /GUARDAR \/ IMPRIMIR PDF/i })).toBeVisible();
   await expect(page.locator('.language-toggle')).toHaveText('ENGLISH');
   await page.locator('.language-toggle').click();
@@ -247,7 +249,7 @@ test('ficha para marcas: indicadores canónicos, impresión PDF y traducción in
   await page.locator('.language-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.locator('.subpage-hero h1')).toContainText('Diferentes mundos.');
-  await expect(page.locator('.brand-nav-cta')).toBeVisible();
-  await expect(page.locator('.channel-kit-dossier-link a').first()).toHaveAttribute('href', /#roster\//);
+  await expect(page.locator('.mk-actions a[href="../#chapter-2"]')).toBeVisible();
+  await expect(page.locator('.mk-actions a[href="../#chapter-2"]')).toHaveAttribute('href', '../#chapter-2');
 });
 

@@ -110,7 +110,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check Pillow
       - name: Auditar dimensiones intrínsecas de imágenes HTML
         run: python scripts/add_image_dimensions.py --check --measure-remotes index.html
-      - name: Verificar candidatos responsive del Hero y preload adaptable
+      - name: Verificar collage oficial del Hero y carga crítica
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -118,20 +118,28 @@ jobs:
           import re
 
           html = Path("index.html").read_text(encoding="utf-8")
-          widths = (480, 640, 960, 1280)
-          for width in widths:
-              path = Path(f"image_20261106_124855-{width}.webp")
-              assert path.is_file(), f"Falta el candidato responsive {path.name}."
-              with Image.open(path) as image:
-                  image.load()
-                  assert image.format == "WEBP", f"{path.name} no es WebP."
-                  assert image.width == width, f"{path.name} no tiene el ancho esperado."
-          assert 'src="image_20261106_124855-960.webp"' in html, "El Hero no usa el candidato responsive como fallback."
-          assert 'width="960" height="505"' in html, "Las dimensiones intrínsecas no coinciden con el fallback del Hero."
-          assert all(f"image_20261106_124855-{width}.webp {width}w" in html for width in widths), "Falta un candidato en srcset."
-          assert 'imagesrcset=' in html and 'imagesizes=' in html, "El preload no negocia imágenes responsive."
-          assert 'calc(100vw - 64px)' in html, "El sizes móvil no refleja el ancho útil del Hero."
-          assert 'fetchpriority="high"' in html, "El Hero perdió fetchpriority high."
+          theme = Path("site-theme.js").read_text(encoding="utf-8")
+          home = html.split('<section id="chapter-0"', 1)[1].split('<section id="chapter-1"', 1)[0]
+          creators = {
+              "moriartys": "DemuianCarnet.jpg",
+              "rod3r1k": "rod3r1k.jpg",
+              "lady": "LadyCarnet.jpg",
+              "ardipii": "ardipii.jpg",
+              "akuma": "Akuma_dark.jpg",
+              "dave": "nexus.jpg",
+              "pato": "oratoris.jpg",
+              "habitos": "habitos.jpg",
+          }
+          assert 'class="lm-home-portrait-collage"' in home, "Falta el collage editorial de ocho retratos."
+          assert all(f'lm-home-portrait--{key}' in home for key in creators), "Falta uno de los ocho espacios del collage."
+          assert 'image_20261106_124855-960.webp' not in home, "El banner grupal anterior sigue publicado."
+          assert 'href="./assets/carnet/DemuianCarnet.jpg"' in html, "Falta priorizar el primer retrato del collage."
+          for key, filename in creators.items():
+              asset = Path("assets/carnet") / filename
+              assert asset.is_file(), f"Falta el retrato oficial {asset}."
+              assert f"assets/carnet/{filename}" in theme, f"El tema no asigna el retrato de {key}."
+              with Image.open(asset) as image:
+                  image.verify()
           assert '<style id="critical-home-styles">' in html, "Falta CSS crítico inline para la primera pantalla."
           assert '<style id="conversion-overhaul-inline">' in html and '<style id="conversion-phase2-inline">' in html, "Faltan los estilos de conversión inline."
           assert 'href="./conversion-overhaul.css' not in html and 'href="./conversion-phase2.css' not in html, "Quedaron hojas de conversión bloqueantes externas."
@@ -142,9 +150,9 @@ jobs:
           assert stylesheet_match, "La hoja global de capítulos no está diferida bajo demanda."
           assert f'<noscript><link rel="stylesheet" href="./styles.css?v={stylesheet_match.group(1)}"></noscript>' in html, "Falta fallback de CSS global sin JavaScript o su versión no coincide."
           critical = html.split('<style id="critical-home-styles">', 1)[1].split('</style>', 1)[0]
-          for selector in ("header{", ".header-top{", "main{", ".chapter-panel{", ".executive-hero{", ".executive-hero-art img{", "#chapter-0 .executive-hero-art.executive-hero-banner{", "#chapter-0 .executive-hero-art.executive-hero-banner img{", ".executive-button{", "#chapter-0.chapter-panel.active{", "#chapter-0.chapter-panel.active .chapter-tag{"):
+          for selector in ("header{", ".header-top{", "main{", ".chapter-panel{", ".executive-hero{", ".executive-hero-art{", "#chapter-0 .lm-home-portrait-collage{", "#chapter-0 .lm-home-portrait--moriartys{", "#chapter-0 .lm-home-portrait--habitos{", ".executive-button{", "#chapter-0.chapter-panel.active{", "#chapter-0.chapter-panel.active .chapter-tag{"):
               assert selector in critical, f"Falta estilo crítico: {selector}"
-          print("OK: Hero responsive, preload adaptable, CSS crítico inline y fallback noscript verificados.")
+          print("OK: collage de ocho retratos oficiales, assets, CSS crítico inline y fallback noscript verificados.")
           PY
       - name: Verificar contrato del emblema WebP lossless
         run: |

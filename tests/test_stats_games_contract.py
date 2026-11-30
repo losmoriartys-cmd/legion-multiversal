@@ -155,5 +155,14 @@ class SourceContractTests(unittest.TestCase):
         self.assertNotIn("#ff2bd6", CSS)
 
 
+    def test_industry_benchmark_lives_only_inside_the_statistics_chapter(self):
+        stats = INDEX.split('<section id="chapter-3"', 1)[1].split('<section id="chapter-11"', 1)[0]
+        community = INDEX.split('<section id="chapter-9"', 1)[1].split('<section id="chapter-10"', 1)[0]
+        self.assertIn('id="alliance-market"', stats)
+        self.assertIn("372,3 M", stats)
+        self.assertIn("COMUNIDAD · ALIANZAS Y OPORTUNIDADES", community)
+        self.assertNotIn('id="alliance-market"', community)
+        self.assertNotIn("372,3 M", community)
+
 if __name__ == "__main__":
     unittest.main()
