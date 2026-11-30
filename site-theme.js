@@ -26,7 +26,7 @@ body .chapter-eyebrow,body .section-kicker,body .premium-kicker,body .stats-meth
 body .origin-section-heading>span,body .lm-act-kicker,body .lm-act-link span,body .nav-act-label,body .badge-comic,body .hero-click-hint{
   font-family:var(--lm-mono)!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--lm-accent)!important}
 /* encabezado y navegación */
-html body header{position:sticky;top:0;z-index:60;background:rgba(5,5,6,.94)!important;backdrop-filter:blur(8px);border-bottom:1px solid var(--lm-rule)!important;box-shadow:none!important}
+html body > header{position:sticky;top:0;z-index:60;background:rgba(5,5,6,.94)!important;backdrop-filter:blur(8px);border-bottom:1px solid var(--lm-rule)!important;box-shadow:none!important}
 body header .logo-container h1{font-size:clamp(1rem,1.6vw,1.25rem)!important;color:var(--lm-ink)!important;letter-spacing:.08em!important;-webkit-text-stroke:0!important}
 body header .logo-container p{font-family:var(--lm-mono);font-size:.62rem;letter-spacing:.16em;color:var(--lm-muted)!important}
 body .nav-btn,body .primary-navigation a.nav-btn{font-family:var(--lm-mono)!important;font-weight:700!important;font-size:.74rem!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--lm-muted)!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;transform:none!important}
