@@ -1732,50 +1732,72 @@ function renderRosterBrandSlots(hero, context) {
         }).join('') + '</span>';
 }
 function renderRosterSelector() {
-    const host = document.getElementById('roster-selector');
-    if (!host || !Array.isArray(heroesData) || !heroesData.length) return;
+    const hosts = [
+        document.getElementById('home-roster-selector'),
+        document.getElementById('roster-selector')
+    ].filter(Boolean);
+    if (!hosts.length || !Array.isArray(heroesData) || !heroesData.length) return;
     const safe = escapeStatsHtml;
-    const cardsHtml = heroesData.map((hero, index) => {
-        const account = (hero.accounts || []).find(item => item.account_type === 'creator_channel') || (hero.accounts || [])[0] || null;
-        const platform = account?.platform || (hero.creator_type === 'video_creator' ? 'youtube' : 'twitch');
-        const isVideo = platform === 'youtube';
-        const liveStatus = getNormalizedLiveStatus(hero);
-        const isLive = liveStatus.state === 'live';
-        const role = hero.role === 'collaborator' ? 'COLABORADOR' : 'INTEGRANTE';
-        const definitions = isVideo
-            ? [
-                { key: 'subscribers', label: 'SUSCRIPTORES', digits: 0 },
-                { key: 'total_views', label: 'VISTAS', digits: 0 }
-              ]
-            : [
-                { key: 'followers_total', label: 'SEGUIDORES', digits: 0 },
-                { key: 'average_viewers_sampled', label: 'PROMEDIO OBS.', digits: 1 }
-              ];
-        const metrics = definitions.map(definition => {
-            const metric = getNormalizedCreatorMetric(hero, definition.key, platform);
-            const usable = metric && metric.state === 'available' && typeof metric.value === 'number' && Number.isFinite(metric.value);
-            const value = usable ? statsNumber(metric.value, definition.digits) : '—';
-            const capture = metric?.capturedAt ? normalizedMetricCaptureLabel(metric) : 'captura no disponible';
-            const source = metric?.source ? ' · Fuente: ' + metric.source : '';
-            const title = definition.label + ' · ' + (usable ? 'dato vigente' : 'dato no disponible') + ' · Captura: ' + capture + source;
-            return '<span class="lm-roster-metric" title="' + safe(title) + '"><small>' + safe(definition.label) + '</small><strong>' + safe(value) + '</strong></span>';
+
+    hosts.forEach(host => {
+        const isHome = host.id === 'home-roster-selector';
+        const cardsHtml = heroesData.map((hero, index) => {
+            const account = (hero.accounts || []).find(item => item.account_type === 'creator_channel') || (hero.accounts || [])[0] || null;
+            const platform = account?.platform || (hero.creator_type === 'video_creator' ? 'youtube' : 'twitch');
+            const isVideo = platform === 'youtube';
+            const liveStatus = getNormalizedLiveStatus(hero);
+            const isLive = liveStatus.state === 'live';
+            const role = hero.role === 'collaborator' ? 'COLABORADOR' : 'FORMACIÓN';
+            const definitions = isVideo
+                ? [
+                    { key: 'subscribers', label: 'SUSCRIPTORES', digits: 0 },
+                    { key: 'total_views', label: 'VISTAS', digits: 0 }
+                  ]
+                : [
+                    { key: 'followers_total', label: 'SEGUIDORES', digits: 0 },
+                    { key: 'average_viewers_sampled', label: 'PROMEDIO OBS.', digits: 1 }
+                  ];
+            const metrics = definitions.map(definition => {
+                const metric = getNormalizedCreatorMetric(hero, definition.key, platform);
+                const usable = metric && metric.state === 'available' && typeof metric.value === 'number' && Number.isFinite(metric.value);
+                const value = usable ? statsNumber(metric.value, definition.digits) : '—';
+                const capture = metric?.capturedAt ? normalizedMetricCaptureLabel(metric) : 'captura no disponible';
+                const source = metric?.source ? ' · Fuente: ' + metric.source : '';
+                const title = definition.label + ' · ' + (usable ? 'dato vigente' : 'dato no disponible') + ' · Captura: ' + capture + source;
+                return '<span class="lm-roster-metric" title="' + safe(title) + '"><small>' + safe(definition.label) + '</small><strong>' + safe(value) + '</strong></span>';
+            }).join('');
+            const loading = isHome ? 'lazy' : (index < 4 ? 'eager' : 'lazy');
+            const portrait = hero.portrait ? '<img src="' + safe(hero.portrait) + '" alt="Fotografía carnet de ' + safe(getHeroDisplayName(hero)) + '" loading="' + loading + '" decoding="async">'
+                : '<span class="roster-selector-no-portrait" role="img" aria-label="Retrato no disponible">' + safe((hero.display_name || hero.name || '?').slice(0, 1)) + '</span>';
+            const liveBadge = isLive ? '<span class="roster-selector-tile-live" aria-label="En directo">● EN VIVO</span>' : '';
+            const roleBadge = '<span class="lm-roster-role">' + role + '</span>';
+            return '<button type="button" class="lm-roster-card roster-selector-tile comic-roster-card' + (isLive ? ' is-live' : '') + '" data-roster-select="' + index + '" data-creator-id="' + safe(hero.id || hero.slug) + '" data-roster-role="' + safe(hero.role || 'member') + '" aria-label="Abrir expediente de ' + safe(getHeroDisplayName(hero)) + '">' +
+                '<span class="comic-roster-photo">' + portrait + '<span class="comic-roster-photo-shade"></span><span class="comic-roster-photo-copy"><strong>' + safe(getHeroDisplayName(hero)) + '</strong></span>' + liveBadge + '</span>' +
+                '<span class="lm-roster-card-info">' + roleBadge + '<span class="lm-roster-card-metrics">' + metrics + '</span></span>' +
+            '</button>';
         }).join('');
-        const portrait = hero.portrait ? '<img src="' + safe(hero.portrait) + '" alt="Fotografía carnet de ' + safe(getHeroDisplayName(hero)) + '" loading="' + (index < 4 ? 'eager' : 'lazy') + '" decoding="async">'
-            : '<span class="roster-selector-no-portrait" role="img" aria-label="Retrato no disponible">' + safe((hero.display_name || hero.name || '?').slice(0, 1)) + '</span>';
-        const liveBadge = isLive ? '<span class="roster-selector-tile-live" aria-label="En directo">● EN VIVO</span>' : '';
-        const roleBadge = '<span class="lm-roster-role">' + role + '</span>';
-        return '<button type="button" class="lm-roster-card roster-selector-tile comic-roster-card' + (isLive ? ' is-live' : '') + '" data-roster-select="' + index + '" data-creator-id="' + safe(hero.id || hero.slug) + '" data-roster-role="' + safe(hero.role || 'member') + '" aria-label="Abrir expediente de ' + safe(getHeroDisplayName(hero)) + '">' +
-            '<span class="comic-roster-photo">' + portrait + '<span class="comic-roster-photo-shade"></span><span class="comic-roster-photo-copy"><strong>' + safe(getHeroDisplayName(hero)) + '</strong></span>' + liveBadge + '</span>' +
-            '<span class="lm-roster-card-info">' + roleBadge + '<span class="lm-roster-card-metrics">' + metrics + '</span></span>' +
-        '</button>';
-    }).join('');
-    host.innerHTML = '<div class="comic-roster-heading"><span>ARCHIVO CENTRAL · CAPÍTULO 03</span><h2>LAS PERSONAS DETRÁS DE LA LEGIÓN</h2><p>Ocho identidades. Una misma Legión. Cada carnet abre su expediente.</p></div><div class="comic-roster-grid lm-roster-grid" role="list" aria-label="Los ocho perfiles de Legión Multiversal">' + cardsHtml + '</div>';
-    host.querySelectorAll('[data-roster-select]').forEach(button => {
-        button.addEventListener('click', event => openHeroProfile(Number(button.dataset.rosterSelect), event.currentTarget));
+        const heading = isHome
+            ? '<div class="comic-roster-heading"><span>EL ROSTER · 6 FORMACIÓN + 2 COLABORADORES</span><h3>OCHO IDENTIDADES. UNA MISMA LEGIÓN.</h3><p>Dos indicadores por carnet; el detalle, las fuentes y la trayectoria están en cada expediente.</p></div>'
+            : '<div class="comic-roster-heading"><span>ARCHIVO CENTRAL · CAPÍTULO 03</span><h2>LAS PERSONAS DETRÁS DE LA LEGIÓN</h2><p>Ocho identidades. Una misma Legión. Cada carnet abre su expediente.</p></div>';
+        host.innerHTML = heading + '<div class="comic-roster-grid lm-roster-grid" role="list" aria-label="Los ocho perfiles de Legión Multiversal">' + cardsHtml + '</div>';
+        host.querySelectorAll('[data-roster-select]').forEach(button => {
+            button.addEventListener('click', event => {
+                const index = Number(button.dataset.rosterSelect);
+                if (isHome) {
+                    switchChapter(2, {
+                        skipHistory: true,
+                        scrollBehavior: 'auto',
+                        afterEnter: () => openHeroProfile(index, event.currentTarget)
+                    });
+                } else {
+                    openHeroProfile(index, event.currentTarget);
+                }
+            });
+        });
+        host.querySelectorAll('.comic-roster-photo img').forEach(image => image.addEventListener('error', () => {
+            image.replaceWith(Object.assign(document.createElement('span'), { className: 'roster-selector-no-portrait', textContent: 'RETRATO NO DISPONIBLE' }));
+        }, { once: true }));
     });
-    host.querySelectorAll('.comic-roster-photo img').forEach(image => image.addEventListener('error', () => {
-        image.replaceWith(Object.assign(document.createElement('span'), { className: 'roster-selector-no-portrait', textContent: 'RETRATO NO DISPONIBLE' }));
-    }, { once: true }));
 }
 
 function refreshRosterMetricsViews(){
@@ -2343,8 +2365,13 @@ window.addEventListener('popstate', () => {
     if (hash.startsWith('#expediente-')) { restoreHeroProfileFromHash(); return; }
     if (window.currentHeroProfileIndex !== null && window.currentHeroProfileIndex !== undefined) closeHeroProfile({ fromHistory: true });
     const hashChapter = typeof chapterFromHash === 'function' ? chapterFromHash(hash) : null;
-    if (hashChapter !== null) switchChapter(hashChapter, { skipHistory: true });
-    else if (!hash || hash === '#') switchChapter(0, { skipHistory: true });
+    if (hashChapter !== null) {
+        const allianceAnchor = hash === '#chapter-8' || hash === '#alianzas';
+        switchChapter(hashChapter, {
+            skipHistory: true,
+            afterEnter: allianceAnchor ? () => document.getElementById('chapter-8')?.scrollIntoView({ block: 'start', behavior: 'auto' }) : undefined
+        });
+    } else if (!hash || hash === '#') switchChapter(0, { skipHistory: true });
 });
 document.addEventListener('keydown', function(event) {
     if (event.key !== 'Escape') return;
@@ -2831,6 +2858,8 @@ function printHeroDossier(){
             const jobs = [];
             const add = (key, loader) => jobs.push(loadResourceOnce(key, loader));
 
+            // Inicio muestra los mismos carnets del Roster; carga identidad y métricas normalizadas, no el historial pesado.
+            if (Number(chapterNum) === 0) jobs.push(ensureRosterResources());
             // Inicio y central EN VIVO consumen el feed ligero; el historial se reserva para Estadísticas.
             if ([0, 10].includes(Number(chapterNum))) add('twitch-summary', loadHomeTwitchSummary);
 
@@ -2858,17 +2887,13 @@ function printHeroDossier(){
             // El expediente incluye códigos Epic; cargar el registro al entrar en el Roster.
             if (Number(chapterNum) === 2) add('epic-programs', loadEpicCreatorPrograms);
 
-            // Las credenciales externas solo se consultan al entrar en Alianzas.
-            if (Number(chapterNum) === 8) {
-                add('epic-programs', loadEpicCreatorPrograms);
-                add('partner-metrics', loadPartnerMetrics);
-                add('platform-stats', loadPlatformStatsData);
-            }
-
-            // Noticias y playbook se descargan al abrir Comunidad.
+            // Comunidad y Alianzas comparten capítulo; sus fuentes se consultan en el mismo recorrido.
             if (Number(chapterNum) === 9) {
                 jobs.push(ensureRosterResources().then(() => loadResourceOnce('community-playbook', loadCommunityPlaybook)));
                 add('legion-news', loadLegionNews);
+                add('epic-programs', loadEpicCreatorPrograms);
+                add('partner-metrics', loadPartnerMetrics);
+                add('platform-stats', loadPlatformStatsData);
             }
 
             return Promise.allSettled(jobs).then(results => {
@@ -2903,14 +2928,18 @@ function printHeroDossier(){
         document.addEventListener('keydown', () => { void ensureGlobalChapterStyles(); }, { once: true, capture: true });
 
         // Anclajes por nombre (#roster, #estadisticas…). Los #chapter-N viejos siguen funcionando como alias.
-        const CHAPTER_SLUGS = { 1: 'origen', 11: 'quienes-somos', 2: 'roster', 3: 'estadisticas', 12: 'colaboraciones', 10: 'en-vivo', 9: 'comunidad', 8: 'alianzas', 6: 'reclutamiento', 13: 'mapa' };
+        const CHAPTER_SLUGS = { 1: 'origen', 11: 'quienes-somos', 2: 'roster', 3: 'estadisticas', 12: 'juegos-y-experiencias', 10: 'en-vivo', 9: 'comunidad-y-alianzas', 6: 'reclutamiento', 13: 'mapa' };
         const SLUG_TO_CHAPTER = Object.fromEntries(Object.entries(CHAPTER_SLUGS).map(([num, slug]) => [slug, Number(num)]));
         SLUG_TO_CHAPTER.arsenal = 12;
+        SLUG_TO_CHAPTER.colaboraciones = 12;
+        SLUG_TO_CHAPTER.comunidad = 9;
+        SLUG_TO_CHAPTER.alianzas = 9;
         function chapterFromHash(hash) {
             const value = String(hash || '');
             if (value.startsWith('#chapter-')) {
                 let num = Number(value.slice('#chapter-'.length));
-                if (num === 5) num = 12; // Arsenal quedó dentro de Colaboraciones
+                if (num === 5) num = 12; // Ruta antigua de Arsenal.
+                if (num === 8) num = 9; // Alianzas ahora forma parte de Comunidad.
                 return Number.isFinite(num) ? num : null;
             }
             const slug = value.replace(/^#/, '').split(/[/?]/)[0];
@@ -2918,11 +2947,17 @@ function printHeroDossier(){
         }
         window.chapterFromHash = chapterFromHash;
         function switchChapter(chapterNum, options = {}) {
-            // Arsenal se fusionó con Colaboraciones: los enlaces viejos al capítulo 5 llevan al catálogo.
+            // Los enlaces históricos se conservan: Arsenal lleva al catálogo y Alianzas al bloque dentro de Comunidad.
             if (Number(chapterNum) === 5) {
                 chapterNum = 12;
                 if (typeof options.afterEnter !== 'function') {
                     options = Object.assign({}, options, { afterEnter: () => document.getElementById('collab-catalog')?.scrollIntoView({ block: 'start', behavior: 'auto' }) });
+                }
+            }
+            if (Number(chapterNum) === 8) {
+                chapterNum = 9;
+                if (typeof options.afterEnter !== 'function') {
+                    options = Object.assign({}, options, { afterEnter: () => document.getElementById('chapter-8')?.scrollIntoView({ block: 'start', behavior: 'auto' }) });
                 }
             }
             const panel = document.getElementById('chapter-' + chapterNum);
@@ -3010,10 +3045,14 @@ function printHeroDossier(){
         function initializeLegionApp() {
             const hash = location.hash || '';
             const hashChapter = chapterFromHash(hash);
+            const allianceAnchor = hash === '#chapter-8' || hash === '#alianzas';
             if (hash === '#roster' || hash.startsWith('#roster?') || hash.startsWith('#roster/') || hash.startsWith('#expediente-')) {
                 switchChapter(2, { skipHistory: true });
             } else if (hashChapter !== null && document.getElementById('chapter-' + hashChapter)) {
-                switchChapter(hashChapter, { skipHistory: true });
+                switchChapter(hashChapter, {
+                    skipHistory: true,
+                    afterEnter: allianceAnchor ? () => document.getElementById('chapter-8')?.scrollIntoView({ block: 'start', behavior: 'auto' }) : undefined
+                });
             }
             const initialChapter = document.querySelector('.chapter-panel.active');
             const initialNumber = initialChapter ? Number(initialChapter.id.replace('chapter-', '')) : 0;
