@@ -351,7 +351,7 @@ async function compareElement(mainPage, candidatePage, testInfo, viewportName, s
   }
 }
 
-test('Roster: comparación visual exacta de las ocho cartas en escritorio y móvil', async ({ browser }, testInfo) => {
+test('Roster: ocho cartas, estado monocromo y revelado a color en escritorio y móvil', async ({ browser }, testInfo) => {
   test.setTimeout(180000);
 
   for (const viewport of viewports) {
@@ -376,10 +376,40 @@ test('Roster: comparación visual exacta de las ocho cartas en escritorio y móv
         await expect.poll(() => images.evaluateAll(nodes => nodes.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
       }
 
+      // La comparación contra main debe conservar el control estricto de píxeles,
+      // pero normalizar únicamente el tratamiento monocromo que ahora es intencional.
+      await mainPage.addStyleTag({
+        content: '#chapter-2 #roster-home .comic-roster-card .comic-roster-photo img { filter: grayscale(1) !important; }'
+      });
+
+      const candidateCards = candidatePage.locator('#roster-home .comic-roster-card');
+      const candidateImages = candidateCards.locator('.comic-roster-photo img');
+      const initialFilters = await candidateImages.evaluateAll(nodes => nodes.map(image => getComputedStyle(image).filter));
+      expect(
+        initialFilters.every(filter => filter.includes('grayscale(1)')),
+        'Las ocho cartas deben iniciar en escala de grises.'
+      ).toBe(true);
+
       await compareElement(mainPage, candidatePage, testInfo, viewport.name, {
-        name: 'roster-ocho-cartas',
+        name: 'roster-ocho-cartas-monocromo',
         locator: page => page.locator('#roster-home')
       });
+
+      // Verifica el revelado de color de cada carta al pasar el puntero.
+      for (let index = 0; index < 8; index += 1) {
+        const card = candidateCards.nth(index);
+        const image = card.locator('.comic-roster-photo img');
+        await card.hover();
+        await expect.poll(() => image.evaluate(node => getComputedStyle(node).filter)).toMatch(/none|grayscale\\(0\\)/);
+      }
+
+      // Verifica también que el foco de teclado active el mismo estado visual.
+      const firstCard = candidateCards.first();
+      await firstCard.focus();
+      await candidatePage.keyboard.press('Shift+Tab');
+      await candidatePage.keyboard.press('Tab');
+      await expect.poll(() => firstCard.locator('.comic-roster-photo img').evaluate(node => getComputedStyle(node).filter)).toMatch(/none|grayscale\\(0\\)/);
+
       expect(errors, 'Errores JavaScript durante la comparación visual de Roster').toEqual([]);
     } finally {
       await context.close();
