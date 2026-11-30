@@ -145,7 +145,7 @@ body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%
 /* carnet del roster: retrato, nombre y 2 datos */
 body .roster-carnet{display:flex!important;flex-direction:column;padding:0!important;text-align:left}
 body .roster-carnet .comic-roster-photo{position:relative;display:block;height:auto!important;min-height:0!important;aspect-ratio:4/5!important;overflow:hidden;padding:0!important;margin:0!important}
-body .roster-carnet .comic-roster-photo img{position:absolute!important;inset:0;padding:0!important;border:0!important;display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center top!important}
+body .roster-carnet .comic-roster-photo img{position:absolute!important;inset:0;padding:0!important;border:0!important;display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 18%!important}
 body .roster-carnet-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 body .roster-carnet-badges b{font-family:var(--lm-mono);font-size:.62rem;letter-spacing:.08em;background:rgba(5,5,6,.88);border:1px solid var(--lm-accent);color:var(--lm-ink);padding:3px 7px;font-weight:700}
 body .roster-carnet-badges b.roster-carnet-live{border-color:var(--lm-ink)}
