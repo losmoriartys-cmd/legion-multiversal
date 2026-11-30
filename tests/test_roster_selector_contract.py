@@ -104,7 +104,7 @@ class RosterComicCardsContractTests(unittest.TestCase):
 
     def test_cards_use_two_normalized_metrics_as_the_only_numeric_summary(self):
         start = self.app.index("function renderRosterSelector()")
-        end = self.app.index("\\nfunction refreshRosterMetricsViews", start)
+        end = self.app.index("\nfunction refreshRosterMetricsViews", start)
         renderer = self.app[start:end]
         for marker in (
             "getNormalizedCreatorMetric(hero, definition.key, platform)",
@@ -243,7 +243,7 @@ class RosterComicCardsContractTests(unittest.TestCase):
         for metric in ("average_viewers_sampled","peak_viewers_sampled","observed_live_hours"):
             self.assertIn(metric, self.app)
         start = self.app.index("function renderHeroProfileTabs")
-        end = self.app.index("\\nfunction activateHeroProfileTab", start)
+        end = self.app.index("\nfunction activateHeroProfileTab", start)
         tabs = self.app[start:end]
         self.assertIn('''id="profile-tab-perfil" role="tabpanel">'+overview''', tabs)
         self.assertIn("hero-profile-epic-codes", tabs)
