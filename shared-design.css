@@ -32,9 +32,10 @@
 #chapter-2 .roster-selector-tile[data-creator-id]:focus-visible,
 #chapter-2 .roster-selector-tile[data-creator-id].is-selected{border-color:var(--roster-accent);box-shadow:0 0 0 1px var(--roster-accent)}
 #chapter-2 .roster-selector-tile[data-creator-id]:hover .comic-roster-photo img,
-#chapter-2 .roster-selector-tile[data-creator-id]:focus-visible .comic-roster-photo img,
-#chapter-2 .roster-selector-tile[data-creator-id].is-selected .comic-roster-photo img{filter:grayscale(0)}
-#chapter-2 .roster-selector-tile[data-creator-id] .comic-roster-photo-copy strong{color:var(--roster-accent)}
+#chapter-2 .roster-selector-tile[data-creator-id]:focus-visible .comic-roster-photo img{filter:grayscale(0)}
+#chapter-2 .roster-selector-tile[data-creator-id] .comic-roster-photo-copy strong{transition:color .2s ease}
+#chapter-2 .roster-selector-tile[data-creator-id]:hover .comic-roster-photo-copy strong,
+#chapter-2 .roster-selector-tile[data-creator-id]:focus-visible .comic-roster-photo-copy strong{color:var(--roster-accent)}
 @media(prefers-reduced-motion:reduce){
  #chapter-2 .roster-selector-tile[data-creator-id],#chapter-2 .roster-selector-tile[data-creator-id] .comic-roster-photo img{transition:none}
 }
