@@ -1750,8 +1750,6 @@ function renderRosterSelector() {
             const account = (hero.accounts || []).find(item => item.account_type === 'creator_channel') || (hero.accounts || [])[0] || null;
             const platform = account?.platform || (hero.creator_type === 'video_creator' ? 'youtube' : 'twitch');
             const isVideo = platform === 'youtube';
-            const liveStatus = getNormalizedLiveStatus(hero);
-            const isLive = liveStatus.state === 'live';
             const role = hero.role === 'collaborator' ? 'COLABORADOR' : 'FORMACIÓN';
             const definitions = isVideo
                 ? [
@@ -1774,17 +1772,16 @@ function renderRosterSelector() {
             const loading = isHome ? 'lazy' : (index < 4 ? 'eager' : 'lazy');
             const portrait = hero.portrait ? '<img src="' + safe(hero.portrait) + '" alt="Fotografía carnet de ' + safe(getHeroDisplayName(hero)) + '" loading="' + loading + '" decoding="async">'
                 : '<span class="roster-selector-no-portrait" role="img" aria-label="Retrato no disponible">' + safe((hero.display_name || hero.name || '?').slice(0, 1)) + '</span>';
-            const liveBadge = isLive ? '<span class="roster-selector-tile-live" aria-label="En directo">● EN VIVO</span>' : '';
             const roleBadge = '<span class="lm-roster-role">' + role + '</span>';
-            return '<button type="button" class="lm-roster-card roster-selector-tile comic-roster-card' + (isLive ? ' is-live' : '') + '" data-roster-select="' + index + '" data-creator-id="' + safe(hero.id || hero.slug) + '" data-roster-role="' + safe(hero.role || 'member') + '" aria-label="Abrir expediente de ' + safe(getHeroDisplayName(hero)) + '">' +
-                '<span class="comic-roster-photo">' + portrait + '<span class="comic-roster-photo-shade"></span><span class="comic-roster-photo-copy"><strong>' + safe(getHeroDisplayName(hero)) + '</strong></span>' + liveBadge + '</span>' +
+            return '<button type="button" class="lm-roster-card roster-selector-tile comic-roster-card" data-roster-select="' + index + '" data-creator-id="' + safe(hero.id || hero.slug) + '" data-roster-role="' + safe(hero.role || 'member') + '" aria-label="Abrir expediente de ' + safe(getHeroDisplayName(hero)) + '">' +
+                '<span class="comic-roster-photo">' + portrait + '<span class="comic-roster-photo-shade"></span><span class="comic-roster-photo-copy"><strong>' + safe(getHeroDisplayName(hero)) + '</strong></span></span>' +
                 '<span class="lm-roster-card-info">' + roleBadge + '<span class="lm-roster-card-metrics">' + metrics + '</span></span>' +
             '</button>';
         }).join('');
         const heading = isHome
             ? ''
             : '<div class="comic-roster-heading"><span>ARCHIVO CENTRAL · CAPÍTULO 03</span><h2>LAS PERSONAS DETRÁS DE LA LEGIÓN</h2><p>Ocho identidades. Una misma Legión. Cada carnet abre su expediente.</p></div>';
-        host.innerHTML = heading + '<div class="comic-roster-grid lm-roster-grid" role="list" aria-label="Los ocho perfiles de Legión Multiversal">' + cardsHtml + '</div>';
+        host.innerHTML = heading + '<div class="comic-roster-grid lm-roster-grid" role="group" aria-label="Los ocho perfiles de Legión Multiversal">' + cardsHtml + '</div>';
         host.setAttribute('aria-busy', 'false');
         host.querySelectorAll('[data-roster-select]').forEach(button => {
             button.addEventListener('click', event => {
