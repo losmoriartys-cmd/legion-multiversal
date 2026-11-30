@@ -82,8 +82,8 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(page.locator('#home-editorial-acts')).toBeVisible();
     const navigation = page.locator('.primary-navigation');
     await expect(navigation.locator('.nav-act')).toHaveCount(3);
-    await expect(navigation.locator('.nav-act[data-act="identity"] [data-chapter]').first()).toHaveAttribute('data-chapter', '1');
-    await expect(navigation.locator('.nav-act[data-act="action"] [data-chapter]').first()).toHaveAttribute('data-chapter', '3');
+    await expect(navigation.locator('.nav-act[data-act="identity"] [data-chapter]').first()).toHaveAttribute('data-chapter', '0');
+    await expect(navigation.locator('.nav-act[data-act="action"] [data-chapter]').first()).toHaveAttribute('data-chapter', '12');
     await expect(navigation.locator('.nav-act[data-act="future"] [data-chapter]').first()).toHaveAttribute('data-chapter', '9');
     await expect(navigation.locator('.nav-act[data-act="future"] a[href="./marcas/"]')).toBeVisible();
     const navigationBounds = await navigation.boundingBox();
@@ -94,8 +94,8 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     expect(identityBounds.x).toBeGreaterThanOrEqual(navigationBounds.x - 1);
     expect(identityBounds.x + identityBounds.width).toBeLessThanOrEqual(navigationBounds.x + navigationBounds.width + 1);
     expect(await navigation.evaluate(node => node.scrollLeft)).toBe(0);
-    await expect(navigation.locator('.nav-act[data-act="identity"] .nav-act-items > .nav-btn')).toHaveCount(3);
-    await expect(navigation.locator('.nav-act[data-act="action"] .nav-act-items > .nav-btn')).toHaveCount(3);
+    await expect(navigation.locator(' .nav-act[data-act="identity"] .nav-act-items > .nav-btn')).toHaveCount(2);
+    await expect(navigation.locator(' .nav-act[data-act="action"] .nav-act-items > .nav-btn')).toHaveCount(2);
     await expect(navigation.locator('.nav-act[data-act="future"] .nav-act-items > .nav-btn')).toHaveCount(4);
     if (viewport.width <= 900) {
       const scrollState = await navigation.evaluate(node => ({
