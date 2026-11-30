@@ -5,31 +5,22 @@
   function promoteLiveStrip() {
     var strip = document.querySelector(".home-live-strip");
     var credentials = document.querySelector(".executive-credential-strip");
-    if (!strip || !credentials) return;
-    if (strip.parentNode !== credentials.parentNode) return;
-    if (credentials.compareDocumentPosition(strip) & Node.DOCUMENT_POSITION_FOLLOWING) {
-      credentials.parentNode.insertBefore(strip, credentials);
-    }
+    if (!strip || !credentials || !credentials.parentNode) return;
+    if (strip.nextElementSibling === credentials) return;
+    credentials.parentNode.insertBefore(strip, credentials);
   }
 
-  function chipsContainer() {
+  function renderLive() {
     var strip = document.querySelector(".home-live-strip");
-    if (!strip) return null;
+    if (!strip) return;
     var copy = strip.querySelector(".home-live-copy");
-    if (!copy) return null;
+    if (!copy) return;
     var box = copy.querySelector(".lm-live-chips");
     if (!box) {
       box = document.createElement("div");
       box.className = "lm-live-chips";
       copy.appendChild(box);
     }
-    return box;
-  }
-
-  function renderLive() {
-    var strip = document.querySelector(".home-live-strip");
-    var box = chipsContainer();
-    if (!strip || !box) return;
 
     fetch("./data.json", { cache: "no-store" })
       .then(function (response) { return response.json(); })
@@ -61,8 +52,12 @@
   function start() {
     promoteLiveStrip();
     renderLive();
-    window.setTimeout(promoteLiveStrip, 1200);
-    window.setTimeout(promoteLiveStrip, 3200);
+    var attempts = 0;
+    var timer = window.setInterval(function () {
+      promoteLiveStrip();
+      attempts += 1;
+      if (attempts >= 16) window.clearInterval(timer);
+    }, 700);
   }
 
   if (document.readyState === "loading") {
