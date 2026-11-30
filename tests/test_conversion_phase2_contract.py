@@ -72,7 +72,7 @@ class ConversionPhase2Contract(unittest.TestCase):
         games = registry["juegos"]
         sessions = [session for game in games for session in game["sesiones"]]
         povs = [pov for session in sessions for pov in session["pov"]]
-        self.assertIn("18 JUEGOS", arsenal)
+        self.assertIn("JUEGOS REGISTRADOS", arsenal)\n        self.assertIn("SESIONES BIT", arsenal)\n        self.assertIn("POV REGISTRADOS", arsenal)
         self.assertIn('id="arsenal-grid"', arsenal)
         self.assertIn('data-arsenal-ready="prerendered"', arsenal)
         self.assertEqual(len(games), 18)
