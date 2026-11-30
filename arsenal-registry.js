@@ -163,9 +163,15 @@
     }catch(error){
       console.error('No se pudo cargar el catálogo unificado:',error);
       root.dataset.arsenalReady='error';root.setAttribute('aria-busy','false');grid.setAttribute('aria-busy','false');
-      status.textContent='No se pudo actualizar el catálogo. Los registros originales permanecen en el repositorio.';
+      const hasPrerendered=Boolean(grid.querySelector('[data-prerendered="true"]'));
+      if(hasPrerendered){
+        status.textContent='No se pudo actualizar el catálogo; se conserva la versión HTML con los juegos y registros disponibles.';
+        [search,stateFilter,categoryFilter,playersFilter,rouletteButton,resetButton].forEach(control=>{if(control)control.disabled=true;});
+        return null;
+      }
+      status.textContent='No se pudo actualizar el catálogo. Volvé a intentar la carga.';
       const retry=document.createElement('button');retry.type='button';retry.textContent='REINTENTAR';retry.addEventListener('click',load);
-      grid.innerHTML='<div class="arsenal-registry-empty" role="alert"><strong>EL CATÁLOGO NO ESTÁ DISPONIBLE.</strong><p>Volvé a intentar la carga.</p></div>';
+      grid.innerHTML='<div class="arsenal-registry-empty" role="alert"><strong>EL CATÁLOGO NO ESTÁ DISPONIBLE.</strong></div>';
       grid.querySelector('.arsenal-registry-empty').appendChild(retry);return null;
     }
   }
