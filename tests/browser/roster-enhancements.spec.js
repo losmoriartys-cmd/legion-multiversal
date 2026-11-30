@@ -64,6 +64,18 @@ test('Roster V3 mantiene cuatro columnas en escritorio y dos en móvil sin desbo
   expect(mobileLayout.groupWidth).toBeGreaterThan(mobileLayout.hostWidth * 0.9);
   expect(mobileLayout.gridWidth).toBeGreaterThan(mobileLayout.hostWidth * 0.9);
   expect(mobileLayout.columns).toBe(2);
+  const mobileTextOverflow = await page.locator('#roster-selector .lm-roster-role, #roster-selector .lm-roster-metric small, #roster-selector .comic-roster-photo-copy strong').evaluateAll(nodes =>
+    nodes.map(node => ({
+      text: (node.textContent || '').trim(),
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth
+    })).filter(item => item.scrollWidth > item.clientWidth + 1)
+  );
+  expect(mobileTextOverflow).toEqual([]);
+  const mobileMetricColumns = await page.locator('#roster-selector .lm-roster-card-metrics').first().evaluate(node =>
+    getComputedStyle(node).gridTemplateColumns.split(' ').length
+  );
+  expect(mobileMetricColumns).toBe(1);
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth
