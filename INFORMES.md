@@ -4433,3 +4433,14 @@ La auditoría efectiva del ruleset `PROTECCION-MAIN-LEGION` queda en `docs/RESOU
 
 ### Resultado
 Los criterios técnicos de BASE-04 quedan cumplidos: política e inventario versionados, detección de cambios no autorizados probada por la suite, transición deliberada autorizada A/B demostrada de extremo a extremo, recuperación documentada y ejercitada, CI/Playwright aprobados, PR integrados y backup externo actualizado verificado en el SHA vigente de main. Las observaciones administrativas anteriores permanecen registradas como seguimiento separado.
+
+
+## Paso 1/5 · Diseño común y Roster (en curso)
+
+- **Rama:** `feat/unify-design-step-1-roster` (base `main`).
+- **Implementado en rama:** creado `shared-design.css` con tokens compartidos (fondos, texto, paneles, acento, tipografías, espaciado), utilidades de tarjetas/tablas y una primera regla de Roster monocromo/color con soporte `prefers-reduced-motion`. Enlazado desde `index.html` y `marcas/index.html`; la paleta de `/marcas` ya consume tokens comunes.
+- **Commits iniciales:** `6ba590a` (capa común), `ad279ab` (sitio principal), `d61609d` (link en marcas), `1f4dbbc` (tokens de marcas).
+- **No modificado:** `main`, capítulos fuera de alcance, data/roster y expedientes; `/marcas` sigue existiendo.
+- **No probado aún:** Playwright, capturas desktop/mobile, overflow, CLS, accesibilidad dinámica, regresión visual contra `main`, CI y preview.
+- **Pendiente de implementación:** terminar de migrar/compartir componentes de diseño (incluida la familia tipográfica acordada), asegurar el componente de ocho perfiles del sitio principal con expediente y fuente canónica, completar el informe con SHA final y evidencia, y revisar el PR antes de integrar/publicar.
+- **Estado:** avance parcial en rama; no integrado ni desplegado.
