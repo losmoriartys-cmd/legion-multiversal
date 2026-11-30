@@ -127,12 +127,14 @@
   }
   function renderSummary(){
     const documented=games.filter(game=>(game.sesiones||[]).length>0).length;
+    const discovery=games.filter(game=>(game.sesiones||[]).length===0).length;
     const sessionCount=games.reduce((sum,game)=>sum+(game.sesiones||[]).length,0);
     const povCount=games.reduce((sum,game)=>sum+(game.sesiones||[]).reduce((n,session)=>n+(session.pov||[]).length,0),0);
     summary.innerHTML='<article><strong>'+games.length+'</strong><span>JUEGOS REGISTRADOS</span></article>'+
       '<article><strong>'+documented+'</strong><span>CON SESIONES</span></article>'+
       '<article><strong>'+sessionCount+'</strong><span>SESIONES BIT</span></article>'+
-      '<article><strong>'+povCount+'</strong><span>POV REGISTRADOS</span></article>';
+      '<article><strong>'+povCount+'</strong><span>POV REGISTRADOS</span></article>'+
+      '<article><strong>'+discovery+'</strong><span>POR DESCUBRIR</span></article>';
   }
   function render(){
     visibleGames=filtered();
