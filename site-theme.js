@@ -192,6 +192,11 @@ body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%
 @media(prefers-reduced-motion:reduce){#chapter-0 .lm-roster-card,#chapter-0 .lm-roster-card .comic-roster-photo img{transition:none!important}#chapter-0 .lm-roster-card:hover{transform:none!important}}
 
 
+
+#chapter-0 .home-roster-showcase{margin:clamp(28px,4vw,56px) 0;padding:clamp(20px,3.5vw,38px);background:#080b10;border:1px solid #252c36;border-radius:12px}
+#chapter-0 .home-roster-showcase>.executive-section-heading{max-width:760px;margin-bottom:18px}
+#chapter-0 .home-roster-showcase>.executive-text-link{margin-top:18px}
+#chapter-0 .home-roster-showcase .lm-roster-grid{margin-top:0}
 /* Portada: collage de los ocho retratos oficiales, sin crear una falsa fotografía grupal. */
 #chapter-0 .executive-hero-banner{display:block!important;position:relative!important;overflow:hidden!important;aspect-ratio:1.9!important;min-height:0!important;background:#07090d!important;border:1px solid #252c36!important}
 #chapter-0 .lm-home-portrait-collage{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:3px!important;width:100%!important;height:100%!important;min-height:0!important;background:#07090d!important}
