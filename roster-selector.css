@@ -1311,3 +1311,21 @@
   min-width:0;
 }
 #chapter-2 .lm-roster-card-metrics > * { min-width:0; }
+
+/* Inicio usa el mismo carnet, con el mismo límite de ancho y el mismo foco accesible. */
+#chapter-0 .lm-roster-card-info {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  min-width:0; max-width:100%; box-sizing:border-box;
+}
+#chapter-0 .lm-roster-role {
+  display:inline-flex; align-items:center; justify-content:center;
+  max-width:56px; min-width:0; padding:3px 4px; box-sizing:border-box;
+  white-space:normal; overflow-wrap:anywhere; text-align:center;
+  font-size:.48rem; line-height:1.15; letter-spacing:0;
+}
+#chapter-0 .lm-roster-card-metrics {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px; width:100%; min-width:0;
+}
+#chapter-0 .lm-roster-card-metrics > * { min-width:0; }
+#chapter-0 .lm-roster-card:focus-visible { outline:3px solid var(--creator-color,var(--lm-accent)); outline-offset:3px; }
