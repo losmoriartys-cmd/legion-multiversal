@@ -400,7 +400,7 @@ test('Roster: ocho cartas, estado monocromo y revelado a color en escritorio y m
         const card = candidateCards.nth(index);
         const image = card.locator('.comic-roster-photo img');
         await card.hover();
-        await expect.poll(() => image.evaluate(node => getComputedStyle(node).filter)).toMatch(/none|grayscale\\(0\\)/);
+        await expect.poll(() => image.evaluate(node => getComputedStyle(node).filter)).toMatch(/none|grayscale\(0\)/);
       }
 
       // Verifica también que el foco de teclado active el mismo estado visual.
@@ -408,7 +408,7 @@ test('Roster: ocho cartas, estado monocromo y revelado a color en escritorio y m
       await firstCard.focus();
       await candidatePage.keyboard.press('Shift+Tab');
       await candidatePage.keyboard.press('Tab');
-      await expect.poll(() => firstCard.locator('.comic-roster-photo img').evaluate(node => getComputedStyle(node).filter)).toMatch(/none|grayscale\\(0\\)/);
+      await expect.poll(() => firstCard.locator('.comic-roster-photo img').evaluate(node => getComputedStyle(node).filter)).toMatch(/none|grayscale\(0\)/);
 
       expect(errors, 'Errores JavaScript durante la comparación visual de Roster').toEqual([]);
     } finally {
