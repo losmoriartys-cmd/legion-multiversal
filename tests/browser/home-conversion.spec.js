@@ -62,9 +62,9 @@ test('el CSS global de capítulos se solicita al navegar, no al abrir la portada
   const stylesheetResponse = page.waitForResponse(response =>
     response.url().includes('/styles.css?v=20261126-ficha-tabs-1') && response.ok()
   );
-  await page.locator('.primary-navigation [data-chapter="1"]').click();
+  await page.locator('.primary-navigation [data-chapter="2"]').click();
   await stylesheetResponse;
-  await expect(page.locator('#chapter-1')).toHaveClass(/active/);
+  await expect(page.locator('#chapter-2')).toHaveClass(/active/);
   expect(stylesheetRequests).toHaveLength(1);
 });
 
