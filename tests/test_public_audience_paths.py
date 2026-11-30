@@ -26,13 +26,14 @@ class PublicAudiencePathsContractTests(unittest.TestCase):
         self.assertNotIn('href="../recursos/"', self.methodology)
         self.assertIn('name="robots" content="noindex,nofollow"', self.resources)
 
-    def test_brand_page_points_to_profile_credentials_without_duplicating_them(self):
-        self.assertNotIn("Keymailer", self.brand)
+    def test_brand_page_has_one_line_to_the_documented_key_platform_bitacoras(self):
+        self.assertEqual(self.brand.count("Keymailer"), 1)
+        self.assertIn("Lurkit y Keymailer", self.brand)
+        self.assertIn("no una declaración de patrocinio", self.brand)
+        self.assertIn('href="../#roster/moriartys"', self.brand)
+        self.assertIn('href="../#roster/rod3r1k"', self.brand)
         self.assertNotIn("Twitch Partner", self.brand)
         self.assertNotIn("Lurkit Partner Creator", self.brand)
-        self.assertIn("expedientes individuales", self.brand)
-        self.assertIn('href="../#chapter-2"', self.brand)
-        self.assertIn('href="../#chapter-8"', self.brand)
 
     def test_public_methodology_avoids_internal_filename_inventory(self):
         self.assertNotIn("data.json", self.methodology)
