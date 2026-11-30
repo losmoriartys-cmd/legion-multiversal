@@ -1329,3 +1329,16 @@
 }
 #chapter-0 .lm-roster-card-metrics > * { min-width:0; }
 #chapter-0 .lm-roster-card:focus-visible { outline:3px solid var(--creator-color,var(--lm-accent)); outline-offset:3px; }
+/* Refuerzo responsive: las dos métricas deben caber sin desbordar el carnet. */
+#chapter-2 .lm-roster-card-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
+#chapter-2 .lm-roster-card-metrics>*{min-width:0;max-width:100%;overflow:hidden;box-sizing:border-box;}
+#chapter-2 .lm-roster-metric{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal;}
+#chapter-2 .lm-roster-metric small{display:block;max-width:100%;font-size:clamp(.48rem,1.4vw,.62rem);line-height:1.15;overflow-wrap:anywhere;}
+#chapter-2 .lm-roster-metric strong{display:block;max-width:100%;font-size:clamp(.88rem,2.8vw,1.12rem);line-height:1.1;overflow-wrap:anywhere;}
+@media(max-width:420px){
+ #chapter-2 .lm-roster-card-metrics{gap:4px;}
+ #chapter-2 .lm-roster-metric{padding:5px;line-height:1.15;}
+ #chapter-2 .lm-roster-metric small{font-size:.46rem;letter-spacing:0;}
+ #chapter-2 .lm-roster-metric strong{font-size:.88rem;}
+ #chapter-2 .lm-roster-card-data{min-width:0;max-width:100%;overflow:hidden;}
+}
