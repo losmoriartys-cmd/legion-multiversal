@@ -69,6 +69,14 @@
       if (node) node.innerHTML = translations[key][language];
     });
     if (languageToggle) languageToggle.textContent = language === "es" ? "ENGLISH" : "ESPAÑOL";
+    var navLabels = language === "en" ? ["Overview", "Experiences", "Partnerships", "Contact", "Home"] : ["Resumen", "Experiencias", "Alianzas", "Contacto", "Sitio"];
+    document.querySelectorAll(".mk-nav-links a").forEach(function (node, index) { if (navLabels[index]) node.textContent = navLabels[index]; });
+    var kpiLabels = language === "en" ? ["Roster profiles", "Twitch channels", "YouTube channels", "Registered games"] : ["Perfiles del roster", "Canales Twitch", "Canales YouTube", "Juegos registrados"];
+    document.querySelectorAll(".mk-kpi span").forEach(function (node, index) { if (kpiLabels[index]) node.textContent = kpiLabels[index]; });
+    var stripLabels = language === "en" ? ["Documented sessions", "POV records", "Games to discover", "Clips / highlights", "Archived experiences"] : ["Sesiones documentadas", "POV registrados", "Juegos por descubrir", "Clips / destacados", "Experiencias con archivo"];
+    document.querySelectorAll(".media-data-cell small").forEach(function (node, index) { if (stripLabels[index]) node.textContent = stripLabels[index]; });
+    var serviceTitles = language === "en" ? ["Individual", "Co-op", "Cross-platform"] : ["Individual", "Cooperativo", "Multiplataforma"];
+    document.querySelectorAll(".mk-service h3").forEach(function (node, index) { if (serviceTitles[index]) node.textContent = serviceTitles[index]; });
   }
   if (languageToggle) languageToggle.addEventListener("click", function () {
     setLanguage(document.documentElement.lang === "es" ? "en" : "es");
