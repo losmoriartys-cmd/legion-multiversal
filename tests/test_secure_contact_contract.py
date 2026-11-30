@@ -66,7 +66,7 @@ class SecureContactContractTests(unittest.TestCase):
         self.assertNotIn("followers_total", self.media_kit)
         self.assertNotIn("average_viewers_sampled", self.media_kit)
         self.assertIn("no se suman como alcance conjunto", self.brands)
-        self.assertIn("expedientes individuales", self.brands)
+        self.assertIn("bitácoras de", self.brands)
         self.assertNotIn("creator-media-kit", self.brands)
 
 
