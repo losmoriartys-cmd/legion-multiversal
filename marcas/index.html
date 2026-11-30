@@ -40,7 +40,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .mk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
 .mk-kpi{background:var(--panel);border:1px solid var(--line);padding:22px;min-width:0}
 .mk-kpi strong{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1.1;font-variant-numeric:tabular-nums}
-.mk-kpi span{display:block;margin-top:8px;color:var(--muted);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.mk-kpi span{display:block;margin-top:8px;color:var(--muted);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}.mk-kpi small{display:block;margin-top:12px;color:#7f8998;font:9px var(--mono);letter-spacing:.06em;line-height:1.4}
 .mk-note{font-size:13px;color:var(--muted);margin-top:16px}
 .mk-case{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
 .mk-case-channel{background:var(--panel);border:1px solid var(--line);padding:20px}
@@ -81,9 +81,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <section class="mk-section" id="resumen">
 <p class="mk-eyebrow">01 · Legión en datos</p><h2>Una mirada general</h2>
 <p class="mk-lead">Indicadores institucionales del roster, los canales y el catálogo. Las audiencias de plataformas distintas no se suman como alcance conjunto ni se presentan como personas únicas.</p>
-<div class="mk-kpis" id="mk-kpis" aria-live="polite"><article class="mk-kpi"><strong>8</strong><span>Perfiles del roster</span></article><article class="mk-kpi"><strong>7</strong><span>Canales Twitch</span></article><article class="mk-kpi"><strong>1</strong><span>Canal YouTube</span></article><article class="mk-kpi"><strong>18</strong><span>Juegos registrados</span></article></div>
-<p class="mk-note" id="brand-updated-at">Actualización de fuentes: consultando registros.</p>
-<div class="mk-links"><a href="../#chapter-3">Estadísticas completas ↗</a><a href="../metodologia/">Fuentes y metodología ↗</a><a href="../#chapter-2">Expedientes de creadores ↗</a></div>\n<p class="mk-note">Acceso a claves mediante Lurkit y Keymailer: la atribución y el contexto se documentan en las bitácoras de <a href="../#roster/moriartys">Los Moriartys</a> y <a href="../#roster/rod3r1k">ROD3R1K</a>. Son accesos a plataformas, no una declaración de patrocinio ni remuneración activa.</p>
+<div class="mk-kpis" id="mk-kpis" aria-live="polite"><article class="mk-kpi"><strong>8</strong><span>Perfiles del roster</span><small>FUENTE · ROSTER · 30/11/2026</small></article><article class="mk-kpi"><strong>7</strong><span>Canales Twitch</span><small>FUENTE · ROSTER · 30/11/2026</small></article><article class="mk-kpi"><strong>1</strong><span>Canal YouTube</span><small>FUENTE · ROSTER · 30/11/2026</small></article><article class="mk-kpi"><strong>18</strong><span>Juegos registrados</span><small>FUENTE · CATÁLOGO · 26/11/2026</small></article></div>
+<p class="mk-note" id="brand-updated-at" hidden></p>
+<div class="mk-links"><a href="../metodologia/">Fuentes y metodología ↗</a><a href="../#chapter-2">Expedientes de creadores ↗</a></div>\n<p class="mk-note">Acceso a claves mediante Lurkit y Keymailer: la atribución y el contexto se documentan en las bitácoras de <a href="../#roster/moriartys">Los Moriartys</a> y <a href="../#roster/rod3r1k">ROD3R1K</a>. Son accesos a plataformas, no una declaración de patrocinio ni remuneración activa.</p>
 </section>
 <section class="mk-section" id="experiencias">
 <p class="mk-eyebrow">02 · Ejemplos y comprobaciones</p><h2>Experiencias documentadas</h2>
@@ -93,13 +93,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <section class="mk-section" id="alianzas">
 <p class="mk-eyebrow">03 · Colaboraciones</p><h2>Formatos posibles</h2>
 <div class="mk-services"><article class="mk-service"><b>01</b><h3>Individual</h3><p>Presentación o integración desde el canal de un creador, con alcance y entregables acordados previamente.</p></article><article class="mk-service"><b>02</b><h3>Cooperativo</h3><p>Partidas, desafíos o eventos entre creadores, con cada canal y su evidencia documentados por separado.</p></article><article class="mk-service"><b>03</b><h3>Multiplataforma</h3><p>Piezas coordinadas entre canales y formatos compatibles, con métricas diferenciadas por plataforma.</p></article></div>
-<div class="mk-links"><a href="../#chapter-8">Alianzas ↗</a><a href="../#chapter-12">Colaboraciones ↗</a><a href="../#chapter-6">Reclutamiento ↗</a></div>
+<div class="mk-links"><a href="../#chapter-8">Alianzas ↗</a><a href="../#chapter-12">Juegos y experiencias ↗</a><a href="../#chapter-6">Reclutamiento ↗</a></div>
 </section>
 <section class="mk-section" id="contacto">
 <p class="mk-eyebrow">04 · Contacto</p><div class="mk-contact"><div><h2>Hablemos de tu próxima experiencia</h2><p>Contanos qué objetivo tenés, qué juego o producto querés presentar y qué formato imaginás. La propuesta se conversa con los perfiles y recursos pertinentes.</p></div><a class="mk-button" href="../#brand-proposal">Iniciar propuesta comercial</a></div>
 </section>
 <footer class="mk-footer"><span>LEGIÓN MULTIVERSAL · Diferentes mundos. Una misma Legión.</span><nav><a href="../">Inicio</a><a href="../metodologia/">Metodología</a><a href="../#chapter-3">Estadísticas</a></nav></footer>
 </main>
-<script src="./media-kit.js?v=20261130-summary-1" defer></script>
+<script src="./media-kit.js?v=20261130-summary-2" defer></script>
 </body>
 </html>
