@@ -11,29 +11,30 @@ class ConversionNavigationContractTests(unittest.TestCase):
         cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
         cls.css = (ROOT / "conversion-overhaul.css").read_text(encoding="utf-8")
 
-    def test_primary_navigation_separates_brands_and_creator_recruitment(self):
+    def test_primary_navigation_has_six_destinations_and_two_separate_actions(self):
         nav = self.html.split('<nav class="primary-navigation"', 1)[1].split("</nav>", 1)[0]
         expected = (
-            ("ORIGEN", "1"), ("QUIÉNES SOMOS", "11"), ("ROSTER", "2"),
-            ("ESTADÍSTICAS", "3"), ("COMUNIDAD", "9"), ("ALIANZAS", "8"),
-            ("COLABORACIONES", "12"), ("EN VIVO", "10"),
-            ("SUMATE", "6"),
+            ("INICIO", "0"), ("CREADORES", "2"),
+            ("JUEGOS Y EXPERIENCIAS", "12"), ("ESTADÍSTICAS", "3"),
+            ("COMUNIDAD", "9"),
         )
-        self.assertEqual(nav.count('data-chapter='), 9)
         positions = []
         for label, chapter in expected:
             self.assertIn(f'data-chapter="{chapter}"', nav)
             self.assertIn(label, nav)
             positions.append(nav.index(f'data-chapter="{chapter}"'))
         self.assertEqual(positions, sorted(positions))
+        self.assertEqual(nav.count('data-chapter='), 7)
         self.assertIn('href="./marcas/"', nav)
         self.assertIn("PARA MARCAS", nav)
+        self.assertIn('data-chapter="10"', nav)
+        self.assertIn("EN VIVO", nav)
+        self.assertIn('data-chapter="6"', nav)
+        self.assertIn("SUMATE", nav)
         self.assertIn("setRecruitmentMode('creator')", nav)
-        self.assertIn('onclick="switchChapter(11)"', self.html)
-        self.assertIn('onclick="switchChapter(9)"', self.html)
-        self.assertIn('onclick="switchChapter(8)"', self.html)
-        self.assertIn('onclick="switchChapter(12)"', self.html)
-        markup_without_styles = re.sub(r"<style\b[^>]*>.*?</style>", "", self.html, flags=re.IGNORECASE | re.DOTALL)
+        self.assertNotIn('data-chapter="1"', nav.replace('data-chapter="10"', ''))
+        self.assertNotIn('data-chapter="11"', nav)
+        markup_without_styles = re.sub(r"<style\\b[^>]*>.*?</style>", "", self.html, flags=re.IGNORECASE | re.DOTALL)
         self.assertNotIn("secondary-navigation", markup_without_styles)
 
     def test_home_hero_has_three_distinct_audience_paths(self):
