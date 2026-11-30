@@ -11,7 +11,9 @@ class PublicSubpagesContractTests(unittest.TestCase):
         self.assertIn("window.print()", html)
         self.assertIn("6 integrantes + 2 colaboradores", html)
         self.assertIn("expedientes individuales", html)
-        self.assertNotIn("Keymailer", html)
+        self.assertIn("Keymailer", html)
+        self.assertIn('href="../#roster/moriartys"', html)
+        self.assertIn('href="../#roster/rod3r1k"', html)
 
     def test_resources_and_methodology_are_separate_pages(self):
         resources = (ROOT / "recursos" / "index.html").read_text(encoding="utf-8")
