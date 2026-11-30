@@ -1223,7 +1223,7 @@ async function loadHomeTwitchSummary() {
    if(stamp)stamp.textContent='Última captura: '+(updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString('es-AR'):'fecha no disponible')+' · '+channels.length+' canales Twitch consultados · cadencia objetivo '+interval+' min. No es una conexión en tiempo real.';
    const follow=document.getElementById('home-follow-link');if(follow)follow.hidden=fresh&&live.length>0;
    const liveNav=document.querySelector('.nav-btn-live[data-chapter="10"]');
-   if(liveNav){liveNav.classList.toggle('is-live',fresh&&live.length>0);liveNav.innerHTML='EN VIVO <span aria-hidden="true">'+(fresh&&live.length?'● '+live.length:'●')+'</span>';liveNav.setAttribute('aria-label',fresh&&live.length?live.length+' canal(es) detectado(s) en directo en la última captura':'Consultar estado de transmisiones; '+(fresh?'sin canales en directo en la última captura':'última captura demorada'));}
+   if(liveNav){liveNav.classList.toggle('is-live',fresh&&live.length>0);liveNav.innerHTML='EN VIVO'+(fresh&&live.length?' <span aria-hidden="true">● '+live.length+'</span>':'');liveNav.setAttribute('aria-label',fresh&&live.length?live.length+' canal(es) detectado(s) en directo en la última captura':'Consultar estado de transmisiones; '+(fresh?'sin canales en directo en la última captura':'última captura demorada'));}
    document.querySelectorAll('[data-act-live]').forEach(badge=>{
     const nextSlot=!fresh&&window.LMSchedule?channels.map(channel=>window.LMSchedule.next(channel)).filter(Boolean).sort((a,b)=>a.date-b.date)[0]:null;
     const label=fresh&&live.length?'● EN VIVO · '+live.length:(nextSlot&&nextSlot.date?'PRÓXIMO · '+window.LMSchedule.format(nextSlot.date):'');
