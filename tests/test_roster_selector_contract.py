@@ -102,37 +102,25 @@ class RosterComicCardsContractTests(unittest.TestCase):
         self.assertIn("VER CARTA COMPLETA", self.app)
         self.assertIn("openHeroModal(' + index + ')", self.app)
 
-    def test_cards_use_normalized_metrics_as_the_commercial_source_of_truth(self):
+    def test_cards_use_two_normalized_metrics_as_the_only_numeric_summary(self):
         start = self.app.index("function renderRosterSelector()")
-        end = self.app.index("\nfunction selectRosterCreator", start)
+        end = self.app.index("\\nfunction refreshRosterMetricsViews", start)
         renderer = self.app[start:end]
-        context = self.app.split("function getRosterBrandContext", 1)[1].split("function normalizedMetricSlotDetail", 1)[0]
-        slots = self.app.split("function getRosterBrandSlots", 1)[1].split("function renderRosterBrandSlots", 1)[0]
-        self.assertIn("getRosterBrandContext(hero, channel, account)", renderer)
-        self.assertIn("renderRosterBrandSlots(hero, brandContext)", renderer)
-        self.assertIn("renderSocialIcons(hero)", renderer)
-        self.assertIn("hero.tagline", renderer)
-        self.assertNotIn("hero.role_label || platformName", renderer)
-        self.assertIn("metric('average_viewers_sampled')", context)
-        self.assertIn("metric('observed_live_hours')", context)
-        self.assertIn("metric('streams_observed')", context)
-        self.assertIn("metric('subscribers')", context)
-        self.assertIn("metric('total_views')", context)
-        self.assertIn("metric('videos_total')", context)
-        self.assertNotIn("getCreatorAudienceMetric(hero)", context)
-        self.assertNotIn("getCreatorAudienceMetric", self.app)
-        self.assertIn("normalizedMetricValue", slots)
-        self.assertIn("normalizedMetricSlotDetail", slots)
-        self.assertIn("comic-roster-stat-average", self.app)
-        self.assertIn("comic-roster-stat-activity", self.app)
-        self.assertNotIn("window.LMBrand.cardSlots", self.app)
-        self.assertIn("window.LMBrand.computeRhythm", self.app)
-        self.assertIn("last_published", context)
+        for marker in (
+            "getNormalizedCreatorMetric(hero, definition.key, platform)",
+            "followers_total", "average_viewers_sampled",
+            "subscribers", "total_views", "statsNumber",
+            "lm-roster-card-metrics", "data-roster-role",
+            "getNormalizedLiveStatus(hero)",
+        ):
+            self.assertIn(marker, renderer)
+        self.assertIn("metric.state === 'available'", renderer)
+        self.assertNotIn("getRosterBrandContext(hero, channel, account)", renderer)
+        self.assertNotIn("renderRosterBrandSlots(hero, brandContext)", renderer)
+        self.assertNotIn("renderSocialIcons(hero)", renderer)
+        self.assertNotIn("hero.tagline", renderer)
         self.assertNotIn("RITMO: EN SEGUIMIENTO", renderer)
-        self.assertIn("getNormalizedLiveStatus(hero)", renderer)
-        self.assertNotIn("getRosterLiveState(hero)", renderer)
         self.assertNotIn("hero.schedule", renderer)
-        self.assertIn("SIN DATOS SUFICIENTES", self.brand_model)
         self.assertIn("MIN_SAMPLES = 20", self.brand_model)
         self.assertIn("MIN_SPAN_DAYS = 14", self.brand_model)
         self.assertIn("WINDOW_DAYS = 28", self.brand_model)
@@ -242,21 +230,20 @@ class RosterComicCardsContractTests(unittest.TestCase):
         self.assertIn("page.classList.add('is-active')", self.app)
         self.assertIn("page.classList.remove('is-active')", self.app)
 
-    def test_dossier_stats_use_source_dashboard_and_clips_are_limited(self):
+    def test_dossier_stats_keep_full_source_dashboard_and_clip_detail(self):
         self.assertIn("function renderCommercialQuickView(hero)", self.app)
         self.assertNotIn("renderCommercialQuickView(hero)", self.app.split("function renderHeroProfileTabs", 1)[1].split("function activateHeroProfileTab", 1)[0])
         self.assertIn("renderStatsDashboard(hero,channel,sullyChannel)", self.app)
         self.assertIn("clips.slice(0,4)", self.app)
-        self.assertIn("MÁS JUGADO · ", self.app)
+        self.assertNotIn("MÁS JUGADO · ", self.app)
         self.assertIn("getMostPlayedGames(hero,channel,sullyChannel)", self.app)
         self.assertIn("JUEGOS Y RITMO", self.app)
         self.assertNotIn("JUEGO RECIENTE · ", self.app)
         self.assertNotIn("observaciones recientes", self.app)
-        self.assertIn("average_viewers_sampled", self.app)
-        self.assertIn("peak_viewers_sampled", self.app)
-        self.assertIn("observed_live_hours", self.app)
+        for metric in ("average_viewers_sampled","peak_viewers_sampled","observed_live_hours"):
+            self.assertIn(metric, self.app)
         start = self.app.index("function renderHeroProfileTabs")
-        end = self.app.index("\nfunction activateHeroProfileTab", start)
+        end = self.app.index("\\nfunction activateHeroProfileTab", start)
         tabs = self.app[start:end]
         self.assertIn('''id="profile-tab-perfil" role="tabpanel">'+overview''', tabs)
         self.assertIn("hero-profile-epic-codes", tabs)
@@ -288,18 +275,17 @@ class RosterComicCardsContractTests(unittest.TestCase):
         self.assertNotIn('class="roster-product-nav"', self.html)
         self.assertIn("ARCHIVO CENTRAL · CAPÍTULO 03", self.app)
 
-    def test_roster_is_chapter_three_after_who_we_are(self):
+    def test_roster_is_a_primary_destination_while_institutional_chapters_remain_available(self):
         nav = self.html[self.html.index('<nav class="primary-navigation"'):self.html.index('</nav>', self.html.index('<nav class="primary-navigation"'))]
-        self.assertLess(nav.index('data-chapter="11"'), nav.index('data-chapter="2"'))
-        self.assertLess(nav.index('data-chapter="1"'), nav.index('data-chapter="11"'))
-        self.assertIn('>ORIGEN</button>', nav)
-        self.assertIn('>QUIÉNES SOMOS</button>', nav)
-        self.assertIn('>ROSTER</button>', nav)
+        self.assertIn('data-chapter="2"', nav)
+        self.assertIn('>CREADORES</button>', nav)
+        self.assertNotIn('data-chapter="1"', nav)
+        self.assertNotIn('data-chapter="11"', nav)
         for label in (
             'CAPÍTULO 01 · ORIGEN', 'CAPÍTULO 02 · QUIÉNES SOMOS',
             'CAPÍTULO 03 · ROSTER', 'CAPÍTULO 04 · ESTADÍSTICAS',
             'CAPÍTULO 05 · COMUNIDAD', 'CAPÍTULO 06 · ALIANZAS',
-            'CAPÍTULO 07 · COLABORACIONES',
+            'CAPÍTULO 07 · JUEGOS Y EXPERIENCIAS',
             'CAPÍTULO 08 · EN VIVO', 'CAPÍTULO 09 · RECLUTAMIENTO',
         ):
             self.assertIn(label, self.html)
@@ -412,9 +398,12 @@ if __name__ == "__main__":
         self.assertIn('>AUDIENCIA Y ESTADÍSTICAS</button>', self.html)
         self.assertIn('>TRAYECTORIA Y COLABORACIONES</button>', self.html)
 
-    def test_roster_uses_the_integrated_collaboration_registry_as_bitacora(self):
+    def test_roster_bitacora_is_nested_in_the_single_game_catalog(self):
         self.assertNotIn("roster-bitacora-link", self.html)
         self.assertNotIn("BITÁCORA GENERAL (VISTA PREVIA)", self.html)
         chapter = self.html.split('id="chapter-12"', 1)[1].split('id="chapter-6"', 1)[0]
-        self.assertIn('id="collab-games-registry"', chapter)
-        self.assertIn('href="#collab-games-registry"', chapter)
+        self.assertIn('id="collab-catalog"', chapter)
+        self.assertIn('id="arsenal-registry"', chapter)
+        self.assertIn('class="arsenal-game-sessions"', chapter)
+        self.assertIn('data-session-id="BIT-011"', chapter)
+        self.assertNotIn('id="collab-games-registry"', chapter)
