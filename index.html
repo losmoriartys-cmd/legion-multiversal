@@ -427,7 +427,7 @@ header .primary-navigation .nav-btn[href] { display:inline-flex; align-items:cen
             <button class="nav-btn nav-btn-roster" data-chapter="2" onclick="switchChapter(2)">CREADORES</button>
             <button class="nav-btn" data-chapter="12" onclick="switchChapter(12)">JUEGOS Y EXPERIENCIAS</button>
             <button class="nav-btn" data-chapter="3" onclick="switchChapter(3)">ESTADÍSTICAS</button>
-            <button class="nav-btn" data-chapter="9" onclick="switchChapter(9)">COMUNIDAD</button>
+            <button class="nav-btn" data-chapter="9" onclick="switchChapter(9)">COMUNIDAD Y ALIANZAS</button>
             <a class="nav-btn" href="./marcas/">PARA MARCAS</a>
             <button class="nav-btn nav-btn-live" data-chapter="10" onclick="switchChapter(10)" aria-label="Consultar estado de transmisiones">EN VIVO</button>
             <button class="nav-btn nav-btn-join" data-chapter="6" onclick="switchChapter(6);setRecruitmentMode('creator')">SUMATE</button>
@@ -441,8 +441,17 @@ header .primary-navigation .nav-btn[href] { display:inline-flex; align-items:cen
 <section id="chapter-0" class="chapter-panel executive-home active" aria-labelledby="home-title" data-editorial-number="0">
             <div class="chapter-tag">CAPÍTULO 00 · INICIO</div>
             <div class="executive-hero">
-                <figure class="executive-hero-art executive-hero-banner">
-                    <img src="image_20261106_124855-960.webp" alt="Imagen grupal de Legión Multiversal, con sus integrantes reunidos frente a distintos portales" loading="eager" fetchpriority="high" decoding="async" width="960" height="505" srcset="image_20261106_124855-480.webp 480w, image_20261106_124855-640.webp 640w, image_20261106_124855-960.webp 960w, image_20261106_124855-1280.webp 1280w, image_20261106_124855.webp 1536w" sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 900px) calc(100vw - 80px), 1200px">
+                <figure class="executive-hero-art executive-hero-banner" aria-label="Collage editorial de los ocho retratos oficiales de Legión Multiversal">
+                    <div class="lm-home-portrait-collage" role="group" aria-label="Ocho retratos oficiales; no representa una fotografía grupal nueva">
+                        <span class="lm-home-portrait lm-home-portrait--moriartys" data-creator-id="moriartys" role="img" aria-label="Retrato oficial de Los Moriartys"></span>
+                        <span class="lm-home-portrait lm-home-portrait--rod3r1k" data-creator-id="rod3r1k" role="img" aria-label="Retrato oficial de ROD3R1K"></span>
+                        <span class="lm-home-portrait lm-home-portrait--lady" data-creator-id="lady-moriarty" role="img" aria-label="Retrato oficial de Lady Moriarty"></span>
+                        <span class="lm-home-portrait lm-home-portrait--ardipii" data-creator-id="ardipii" role="img" aria-label="Retrato oficial de Ardipii"></span>
+                        <span class="lm-home-portrait lm-home-portrait--akuma" data-creator-id="akuma" role="img" aria-label="Retrato oficial de Akuma"></span>
+                        <span class="lm-home-portrait lm-home-portrait--dave" data-creator-id="dave-nexus" role="img" aria-label="Retrato oficial de Dave Nexus"></span>
+                        <span class="lm-home-portrait lm-home-portrait--pato" data-creator-id="pato-oratoris" role="img" aria-label="Retrato oficial de Pato Oratoris"></span>
+                        <span class="lm-home-portrait lm-home-portrait--habitos" data-creator-id="habitos" role="img" aria-label="Retrato oficial de Hábitos"></span>
+                    </div>
                 </figure>
                 <div class="executive-hero-copy">
                     <p class="executive-kicker">CREADORES · GAMING · EXPERIENCIAS COMPARTIDAS</p>
@@ -474,6 +483,17 @@ header .primary-navigation .nav-btn[href] { display:inline-flex; align-items:cen
                     <a id="home-follow-link" class="home-follow-link" href="https://twitch.tv/losmoriartys" target="_blank" rel="noopener noreferrer" hidden>SEGUÍ A LOS MORIARTYS EN TWITCH ↗</a>
                 </div>
                 <button class="executive-button executive-button-primary" type="button" onclick="openLiveDrawer()">ABRIR CENTRAL EN VIVO →</button>
+            </section>
+            <section class="home-roster-showcase" aria-labelledby="home-roster-title">
+                <div class="executive-section-heading">
+                    <span>01 / LAS PERSONAS DETRÁS DE LA LEGIÓN</span>
+                    <h3 id="home-roster-title">CONOCÉ A LOS OCHO CREADORES</h3>
+                    <p>El mismo carnet del Roster: retrato, nombre y dos datos de la fuente de cada canal. Abrí cualquier tarjeta para ver su expediente.</p>
+                </div>
+                <div id="home-roster-selector" data-roster-directory="home" aria-live="polite" aria-busy="true">
+                    <div class="loading-skeleton-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                </div>
+                <button class="executive-text-link" type="button" onclick="switchChapter(2)">VER LOS OCHO EXPEDIENTES →</button>
             </section>
 <section class="executive-directory" aria-labelledby="executive-directory-title">
                 <div class="executive-section-heading">
@@ -765,7 +785,7 @@ header .primary-navigation .nav-btn[href] { display:inline-flex; align-items:cen
 </section>
 
 <section id="chapter-9" class="chapter-panel comic-page belonging-chapter" data-editorial-number="5" data-pager="false">
- <div class="chapter-tag">CAPÍTULO 05 · COMUNIDAD</div>
+ <div class="chapter-tag">CAPÍTULO 05 · COMUNIDAD Y ALIANZAS</div>
     <button type="button" class="supplementary-return" onclick="switchChapter(0)">← VOLVER AL INICIO</button>
  <header class="belonging-hero">
   <img src="image_20261112_151833.jpg" alt="Integrantes de Legión Multiversal reunidos alrededor de una mesa en una sala gamer retro, compartiendo una sesión y una conversación" loading="lazy" width="2048" height="1152">
@@ -796,11 +816,16 @@ header .primary-navigation .nav-btn[href] { display:inline-flex; align-items:cen
  <div id="live-directory" class="live-program" aria-live="polite"><p class="stats-note">Consultando el estado de los canales…</p></div>
  
  
-</section>
 
-<section id="chapter-8" class="chapter-panel comic-page chapter-8-alliance" aria-labelledby="alliance-title" data-editorial-number="6" data-pager="false">
+ <div class="community-alliance-divider" aria-labelledby="community-alliance-title">
+  <span class="belonging-index">04 / CONSTRUIR EN CONJUNTO</span>
+  <h3 id="community-alliance-title">UNA COMUNIDAD QUE TAMBIÉN CREA ALIANZAS.</h3>
+  <p>Las credenciales, oportunidades, programas y condiciones para colaborar conviven acá con la vida de la comunidad. Cada reconocimiento conserva su fuente y su atribución.</p>
+  <button class="chapter-cta" type="button" onclick="switchChapter(8)">EXPLORAR ALIANZAS Y CREDENCIALES →</button>
+ </div>
+<section id="chapter-8" class="chapter-8-alliance community-alliance-content" aria-labelledby="alliance-title">
  <header class="alliance-hero">
-  <div class="chapter-tag">CAPÍTULO 06 · ALIANZAS</div>
+  <div class="chapter-tag">COMUNIDAD · ALIANZAS Y OPORTUNIDADES</div>
     <button type="button" class="supplementary-return" onclick="switchChapter(0)">← VOLVER AL INICIO</button>
   <p id="alianzas" class="alliance-eyebrow">LEGIÓN MULTIVERSAL · CREDENCIALES Y OPORTUNIDADES</p>
   <h2 id="alliance-title" class="comic-title">ALIANZAS Y OPORTUNIDADES</h2>
@@ -895,6 +920,7 @@ header .primary-navigation .nav-btn[href] { display:inline-flex; align-items:cen
  </section>
  <section class="alliance-section alliance-transparency" aria-labelledby="alliance-transparency-title"><span class="alliance-index">07 / CRITERIO EDITORIAL</span><h3 id="alliance-transparency-title">TRANSPARENCIA Y ALCANCE</h3><p>Una credencial identifica un programa, una plataforma o un acceso. No implica, por sí sola, patrocinio, pago ni contrato, y participar en un programa no equivale a una alianza comercial.</p><p>El acceso a BarFender fue facilitado mediante Keymailer y no se presenta como patrocinio ni como campaña remunerada.</p><p>Si alguna vez hay una colaboración comercial acordada, la contamos por separado y con todas las letras.</p></section>
  <section class="alliance-contact" id="alliance-contact" aria-labelledby="alliance-contact-title"><span class="alliance-index">08 / CONTACTO COMERCIAL</span><h3 id="alliance-contact-title">HABLEMOS DE UNA COLABORACIÓN</h3><p>Si sos de un estudio, un publisher, una agencia o una marca, contanos qué tenés en mente. No hace falta una propuesta cerrada: con una idea alcanza para empezar a conversar.</p><p>Para poder responderte mejor, ayuda saber el juego o la marca, qué querés lograr, las fechas, las plataformas y, si ya lo tenés, el presupuesto disponible.</p><a class="alliance-contact-link" href="#brand-proposal">ENVIAR UNA PROPUESTA →</a><p class="alliance-contact-alt">Si preferís escribir directo: losmoriartys@gmail.com</p></section>
+</section>
 </section>
 
 <section id="chapter-12" class="chapter-panel comic-page collaboration-chapter arsenal-chapter" data-editorial-number="7" data-pager="false">
