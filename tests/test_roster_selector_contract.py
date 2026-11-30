@@ -275,6 +275,15 @@ class RosterComicCardsContractTests(unittest.TestCase):
         self.assertNotIn('class="roster-product-nav"', self.html)
         self.assertIn("ARCHIVO CENTRAL · CAPÍTULO 03", self.app)
 
+    def test_same_two_metric_carnets_are_mounted_on_home_and_roster(self):
+        self.assertIn('id="home-roster-selector"', self.html)
+        self.assertIn('id="roster-selector"', self.html)
+        self.assertIn("document.getElementById('home-roster-selector')", self.app)
+        self.assertIn("document.getElementById('roster-selector')", self.app)
+        self.assertIn("'FORMACIÓN'", self.app)
+        self.assertIn("'COLABORADOR'", self.app)
+        self.assertIn("getNormalizedCreatorMetric(hero, definition.key, platform)", self.app)
+
     def test_roster_is_a_primary_destination_while_institutional_chapters_remain_available(self):
         nav = self.html[self.html.index('<nav class="primary-navigation"'):self.html.index('</nav>', self.html.index('<nav class="primary-navigation"'))]
         self.assertIn('data-chapter="2"', nav)
@@ -284,7 +293,7 @@ class RosterComicCardsContractTests(unittest.TestCase):
         for label in (
             'CAPÍTULO 01 · ORIGEN', 'CAPÍTULO 02 · QUIÉNES SOMOS',
             'CAPÍTULO 03 · ROSTER', 'CAPÍTULO 04 · ESTADÍSTICAS',
-            'CAPÍTULO 05 · COMUNIDAD', 'CAPÍTULO 06 · ALIANZAS',
+            'CAPÍTULO 05 · COMUNIDAD Y ALIANZAS',
             'CAPÍTULO 07 · JUEGOS Y EXPERIENCIAS',
             'CAPÍTULO 08 · EN VIVO', 'CAPÍTULO 09 · RECLUTAMIENTO',
         ):
