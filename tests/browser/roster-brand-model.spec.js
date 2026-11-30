@@ -60,20 +60,26 @@ test('las ocho fichas publican solo enlaces sociales confirmados y válidos', as
   }
 });
 
-test('cada carnet muestra exactamente dos datos y ninguna etiqueta de espera', async ({ page }) => {
+test('cada carnet muestra exactamente dos métricas de su fuente canónica', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
   for (const card of await page.locator('.comic-roster-card').all()) {
-    await expect(card.locator('.roster-carnet-data > span')).toHaveCount(2);
-    await expect(card).not.toContainText('EN SEGUIMIENTO');
+    await expect(card.locator('.lm-roster-metric')).toHaveCount(2);
+    const labels = await card.locator('.lm-roster-metric small').allTextContents();
+    const id = await card.getAttribute('data-creator-id');
+    expect(labels).toEqual(id === 'pato-oratoris' ? ['SUSCRIPTORES', 'VISTAS'] : ['SEGUIDORES', 'PROMEDIO OBS.']);
+    await expect(card).not.toContainText('DIRECCIÓN');
   }
 });
 
-test('los carnets son simples: sin enlaces internos ni rangos internos', async ({ page }) => {
+test('los carnets mantienen rol, plataforma y métricas sin enlaces ni rangos internos', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
-  await expect(page.locator('.comic-roster-card')).toHaveCount(8);
-  for (const card of await page.locator('.comic-roster-card').all()) {
+  const cards = page.locator('.comic-roster-card');
+  await expect(cards).toHaveCount(8);
+  for (const card of await cards.all()) {
+    await expect(card.locator('.lm-roster-role')).not.toBeEmpty();
+    await expect(card.locator('.lm-roster-metric')).toHaveCount(2);
     await expect(card).not.toContainText('DIRECCIÓN');
     await expect(card.locator('a')).toHaveCount(0);
   }

@@ -1,3 +1,4 @@
+import json
 import pathlib
 import re
 import unittest
@@ -33,10 +34,22 @@ class SiteEditorialImageContract(unittest.TestCase):
 
     def test_all_static_images_declare_verified_intrinsic_dimensions(self):
         images = re.findall(r"<img\b[^>]*>", self.html, flags=re.IGNORECASE)
-        self.assertEqual(len(images), 26)
+        games = json.loads((ROOT / "data" / "games.json").read_text(encoding="utf-8"))["juegos"]
+        expected = 24 + sum(bool(game.get("portada")) for game in games)
+        self.assertEqual(len(images), expected)
         for image in images:
             self.assertRegex(image, r'\bwidth="[1-9][0-9]*"')
             self.assertRegex(image, r'\bheight="[1-9][0-9]*"')
+
+    def test_home_banner_is_an_eight_portrait_collage_from_official_assets(self):
+        home = self.html.split('<section id="chapter-0"', 1)[1].split('<section id="chapter-1"', 1)[0]
+        self.assertIn('class="lm-home-portrait-collage"', home)
+        for creator in ("moriartys", "rod3r1k", "lady", "ardipii", "akuma", "dave", "pato", "habitos"):
+            self.assertIn("lm-home-portrait--" + creator, home)
+        theme = (ROOT / "site-theme.js").read_text(encoding="utf-8")
+        for asset in ("DemuianCarnet.jpg", "rod3r1k.jpg", "LadyCarnet.jpg", "ardipii.jpg", "Akuma_dark.jpg", "nexus.jpg", "oratoris.jpg", "habitos.jpg"):
+            self.assertIn("assets/carnet/" + asset, theme)
+        self.assertNotIn("image_20261106_124855-960.webp", home)
 
     def test_origin_comic_cover_remains_vertical_and_uncropped(self):
         self.assertIn('src="image_20261107_021355.jpg', self.html)
@@ -70,14 +83,16 @@ class SiteEditorialImageContract(unittest.TestCase):
         self.assertNotIn("El historial de campañas y accesos se retiró", self.html)
 
 
-    def test_collaboration_archive_avoids_roster_portraits_and_links_bitacora(self):
-        start = self.html.index('<section id="chapter-12"')
-        end = self.html.index('\n</section>', start)
-        chapter = self.html[start:end]
-        self.assertEqual(chapter.count('href="#collab-games-registry"'), 1)
-        self.assertIn('id="collab-games-registry"', chapter)
-        self.assertIn('id="collab-registry-grid"', chapter)
-        self.assertIn('data-collab-ready="prerendered"', chapter)
+    def test_collaboration_archive_uses_one_game_card_with_nested_bitacora(self):
+        chapter = self.html.split('<section id="chapter-12"', 1)[1].split('<section id="chapter-6"', 1)[0]
+        self.assertIn('href="#collab-catalog"', chapter)
+        self.assertIn('id="collab-catalog"', chapter)
+        self.assertIn('id="arsenal-registry"', chapter)
+        self.assertIn('id="arsenal-grid"', chapter)
+        self.assertIn('data-arsenal-ready="prerendered"', chapter)
+        self.assertIn('data-session-id="BIT-011"', chapter)
+        self.assertNotIn('id="collab-games-registry"', chapter)
+        self.assertNotIn('id="collab-registry-grid"', chapter)
         self.assertNotIn('assets/carnet/', chapter)
         self.assertNotIn('assets/ladymoriarty.jpg', chapter)
         self.assertNotIn('assets/rod3r1k.jpg', chapter)
@@ -92,9 +107,8 @@ class SiteEditorialImageContract(unittest.TestCase):
             "CAPÍTULO 02 · QUIÉNES SOMOS": 'data-editorial-number="2"',
             "CAPÍTULO 03 · ROSTER": 'data-editorial-number="3"',
             "CAPÍTULO 04 · ESTADÍSTICAS": 'data-editorial-number="4"',
-            "CAPÍTULO 05 · COMUNIDAD": 'data-editorial-number="5"',
-            "CAPÍTULO 06 · ALIANZAS": 'data-editorial-number="6"',
-            "CAPÍTULO 07 · COLABORACIONES": 'data-editorial-number="7"',
+            "CAPÍTULO 05 · COMUNIDAD Y ALIANZAS": 'data-editorial-number="5"',
+            "CAPÍTULO 07 · JUEGOS Y EXPERIENCIAS": 'data-editorial-number="7"',
             "CAPÍTULO 08 · EN VIVO": 'data-editorial-number="8"',
             "CAPÍTULO 09 · RECLUTAMIENTO": 'data-editorial-number="9"',
         }
