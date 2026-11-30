@@ -157,4 +157,22 @@ body .roster-carnet-data b{font-size:1.15rem;color:var(--lm-ink)}
 body #chapter-2 .comic-roster-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:1050px){body #chapter-2 .comic-roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:420px){body #chapter-2 .comic-roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}body .roster-carnet-data{gap:10px}body .roster-carnet-data b{font-size:1rem}}
+/* estadisticas: fichas con color del creador y foto del canal */
+body .stats-channel-card.stats-dossier-card{background:var(--lm-panel)!important;border:1px solid var(--lm-rule)!important;border-top:4px solid var(--creator-color,var(--lm-accent))!important;border-radius:0!important;box-shadow:none!important}
+body .stats-dossier-card.is-live{border-color:var(--creator-color,var(--lm-accent))!important;box-shadow:0 0 0 1px var(--creator-color,var(--lm-accent))!important}
+body .stats-dossier-avatar{width:76px!important;height:76px!important;border:3px solid var(--creator-color,var(--lm-accent))!important;background:#000!important}
+body .stats-avatar-fallback{color:var(--creator-color,var(--lm-accent))!important;font-family:var(--lm-display,Archivo,sans-serif)!important;font-weight:900}
+body .stats-dossier-identity h5{font-family:Archivo,sans-serif!important;font-weight:900;text-transform:uppercase;letter-spacing:.01em;font-size:1.05rem!important}
+body .stats-dossier-identity a{color:var(--creator-color,var(--lm-accent))!important}
+body .stats-channel-platform{background:transparent!important;color:var(--lm-ink)!important;border:1px solid var(--creator-color,var(--lm-accent))!important;border-radius:0!important;font-family:var(--lm-mono)}
+body .stats-dossier-card dl>div{background:#050506!important;border-color:var(--lm-rule)!important;border-radius:0!important}
+body .stats-dossier-card dd{font-family:Archivo,sans-serif!important;font-weight:900}
+body .stats-dossier-card [data-stats-fill]{background:var(--creator-color,var(--lm-accent))!important}
+body .stats-filter.is-active{background:var(--lm-accent)!important;color:#050506!important;border-color:var(--lm-accent)!important}
+body .impact-kpi{background:var(--lm-panel)!important;border:1px solid var(--lm-rule)!important;border-top:3px solid var(--lm-accent)!important;border-radius:0!important}
+body .impact-kpi strong{font-family:Archivo,sans-serif!important;font-weight:900;color:var(--lm-ink)!important}
+body .impact-kpi-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px}
+body .impact-kpi strong{font-size:clamp(1.6rem,3vw,2.3rem)!important;line-height:1.1}
+body .stats-dossier-identity h5{overflow-wrap:anywhere!important;min-width:0;font-size:.95rem!important}
+@media(max-width:900px){body .impact-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 `;(document.head||document.documentElement).appendChild(s);})();
