@@ -93,7 +93,7 @@
     renderCases(records, roster);
   }).catch(function (error) {
     console.error("No se pudo completar el media kit:", error);
-    var updated = document.getElementById("mk-updated");
+    var updated = document.getElementById("brand-updated-at");
     if (updated) {
       updated.textContent = "No se pudo actualizar la fecha de métricas en esta visita. Los recuentos muestran la fecha de corte de sus fuentes.";
       updated.hidden = false;
