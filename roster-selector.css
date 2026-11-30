@@ -1277,3 +1277,37 @@
 }
 
 #chapter-2 .roster-v3-metric-gain { grid-column:1/-1; min-width:0; margin-top:2px; padding-top:4px; border-top:1px dashed rgba(17,17,17,.25); color:#14507a; font:800 .62rem/1.35 'Roboto Condensed',sans-serif; overflow-wrap:anywhere; }
+
+/* Carnets compactos: la etiqueta de rol no puede forzar el ancho del capítulo en móvil. */
+#chapter-2 .lm-roster-card-info {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+#chapter-2 .lm-roster-role {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  max-width:48px;
+  min-width:0;
+  padding:3px 4px;
+  box-sizing:border-box;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+  font-size:.48rem;
+  line-height:1.15;
+  letter-spacing:0;
+}
+#chapter-2 .lm-roster-card-metrics {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+  width:100%;
+  min-width:0;
+}
+#chapter-2 .lm-roster-card-metrics > * { min-width:0; }
