@@ -52,12 +52,22 @@
   function start() {
     promoteLiveStrip();
     renderLive();
+
     var attempts = 0;
     var timer = window.setInterval(function () {
       promoteLiveStrip();
       attempts += 1;
-      if (attempts >= 16) window.clearInterval(timer);
-    }, 700);
+      if (attempts >= 40) window.clearInterval(timer);
+    }, 500);
+
+    var home = document.getElementById("chapter-0") || document.querySelector(".executive-home");
+    if (home && window.MutationObserver) {
+      var pending = null;
+      new MutationObserver(function () {
+        if (pending) window.clearTimeout(pending);
+        pending = window.setTimeout(promoteLiveStrip, 60);
+      }).observe(home, { childList: true });
+    }
   }
 
   if (document.readyState === "loading") {
