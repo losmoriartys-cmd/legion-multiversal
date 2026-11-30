@@ -6,17 +6,20 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 GAMES = json.loads((ROOT / "data" / "games.json").read_text(encoding="utf-8"))
 SCRIPT = (ROOT / "arsenal-registry.js").read_text(encoding="utf-8")
-COLLAB_SCRIPT = (ROOT / "games-registry.js").read_text(encoding="utf-8")
 CSS = (ROOT / "styles.css").read_text(encoding="utf-8")
 
 
 class ArsenalRegistryContractTests(unittest.TestCase):
     APP = (ROOT / "app.js").read_text(encoding="utf-8")
-    def test_chapter_08_reads_the_shared_master_catalog(self):
+
+    def test_games_and_experiences_use_one_shared_catalog(self):
         chapter = HTML.split('id="collab-catalog"', 1)[1].split('id="barfender-expediente"', 1)[0]
         self.assertIn('id="arsenal-registry"', chapter)
-        self.assertIn('src="./arsenal-registry.js?v=20261122-arsenal-registry-2"', HTML)
+        self.assertIn('src="./arsenal-registry.js?v=20261130-integral-1"', HTML)
+        self.assertNotIn('src="./games-registry.js', HTML)
         self.assertIn("fetch('./data/games.json'", SCRIPT)
+        self.assertIn("fetch('./data/roster.json'", SCRIPT)
+        self.assertIn("LegionCreatorProfiles", SCRIPT)
 
     def test_catalog_summary_matches_the_master_registry(self):
         sessions = [session for game in GAMES["juegos"] for session in game["sesiones"]]
@@ -24,20 +27,25 @@ class ArsenalRegistryContractTests(unittest.TestCase):
         self.assertEqual(len(sessions), 11)
         self.assertEqual(sum(len(session["pov"]) for session in sessions), 14)
         self.assertIn("renderSummary", SCRIPT)
+        self.assertIn("SESIONES BIT", SCRIPT)
+        self.assertIn("POV REGISTRADOS", SCRIPT)
 
-    def test_escape_the_backrooms_replaces_the_old_duplicate_title_and_store(self):
+    def test_escape_the_backrooms_has_one_canonical_game_entry(self):
         game = next(item for item in GAMES["juegos"] if item["id"] == "escape-the-backrooms")
         self.assertEqual(game["nombre"], "Escape the Backrooms")
         self.assertEqual(game["tienda"], "https://store.steampowered.com/app/1943950/")
         self.assertNotIn("2141730", SCRIPT)
-        chapter = HTML.split('id="collab-catalog"', 1)[1].split('id="barfender-expediente"', 1)[0]
-        self.assertNotIn("Backrooms: Escape Together", chapter)
+        catalog = HTML.split("<!-- GAMES_PRERENDER:ARSENAL:START -->", 1)[1].split("<!-- GAMES_PRERENDER:ARSENAL:END -->", 1)[0]
+        self.assertEqual(catalog.count('data-game-id="escape-the-backrooms"'), 1)
+        self.assertNotIn("Backrooms: Escape Together", catalog)
 
     def test_barfender_is_a_regular_bit_session_linked_to_its_dossier(self):
         game = next(item for item in GAMES["juegos"] if item["id"] == "barfender")
         self.assertEqual(game["expediente_comercial"], "EXP-001")
         self.assertEqual([session["bit"] for session in game["sesiones"]], ["BIT-011"])
         self.assertIn("barfender-expediente", SCRIPT)
+        self.assertIn('href="#barfender-expediente"', HTML)
+        self.assertIn('data-session-id="BIT-011"', HTML)
 
     def test_status_filters_and_player_filter_are_data_driven(self):
         for marker in ("documented", "discovery", "arsenal-players-filter", "arsenal-category-filter"):
@@ -49,29 +57,21 @@ class ArsenalRegistryContractTests(unittest.TestCase):
         self.assertIn("visibleGames[Math.floor(Math.random()*visibleGames.length)]", SCRIPT.replace(" ", ""))
         self.assertIn("filtered()", SCRIPT)
 
-    def test_cross_navigation_uses_canonical_ids(self):
-        self.assertIn("session.bit.toLowerCase()", COLLAB_SCRIPT)
-        self.assertIn("data-open-arsenal", COLLAB_SCRIPT)
-        self.assertIn("data-open-bit", SCRIPT)
-        self.assertIn("arsenal-game-", SCRIPT)
-        self.assertIn("afterEnter:revealBit", SCRIPT)
-        self.assertIn("details.collab-ficha", SCRIPT)
-        self.assertIn("scrollToRegistryTarget(target)", SCRIPT)
-        self.assertIn("scrollIntoView({block:'center',behavior:'auto'})", SCRIPT)
-
-    def test_cross_chapter_navigation_uses_instant_scroll_without_racing_global_smooth_scroll(self):
-        self.assertIn("options.scrollBehavior === 'auto'", self.APP)
-        self.assertIn("rootScroller.style.scrollBehavior = 'auto'", self.APP)
-        self.assertIn("requestAnimationFrame(() => window.requestAnimationFrame", self.APP)
-        self.assertIn("Promise.allSettled(entranceAnimations.map(animation => animation.finished))", self.APP)
-        self.assertIn("afterEnter:revealBit", SCRIPT)
-        self.assertIn("revealCatalogCard", COLLAB_SCRIPT)
+    def test_sessions_povs_and_clips_are_nested_inside_game_cards(self):
+        for marker in ("arsenal-game-sessions", "arsenal-game-session", "arsenal-session-participants",
+                       "arsenal-session-links", "data-session-id", "session.pov", "session.clips"):
+            self.assertIn(marker, SCRIPT)
+        self.assertIn('class="arsenal-game-sessions"', HTML)
+        self.assertIn('class="arsenal-session-link"', HTML)
+        self.assertNotIn('id="collab-games-registry"', HTML)
+        self.assertNotIn('id="collab-registry-grid"', HTML)
 
     def test_missing_cover_and_player_data_are_not_invented(self):
         self.assertIn("game.portada", SCRIPT)
         self.assertIn("game.jugadores", SCRIPT)
-        self.assertIn("PORTADA OFICIAL PENDIENTE", SCRIPT)
-        self.assertIn("cantidad sin verificar", SCRIPT)
+        self.assertIn(".arsenal-registry-cover-fallback", SCRIPT)
+        self.assertNotIn("PORTADA OFICIAL PENDIENTE", SCRIPT)
+        self.assertNotIn("cantidad sin verificar", SCRIPT)
         self.assertIn(".arsenal-registry-cover-fallback", CSS)
 
 
