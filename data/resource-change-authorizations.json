@@ -261,6 +261,60 @@
       "to_sha256": "1c2bd7d1af710b466cf1f7fef3032ddd64d23bbfda745980331ff7214da90977",
       "reason": "Completar el contrato compartido lm-roster-card para el sitio y /marcas, resolver los acentos desde creator-colors.css y respetar prefers-reduced-motion.",
       "reference": "Issue #174 / PR #173 · Paso 1/5 · autorización complementaria de hashes efectivos · 2026-11-30"
+    },
+    {
+      "id": "legion-integral-games-data-2026-11-30",
+      "path": "data/games.json",
+      "action": "update",
+      "from_sha256": "ba91392d0e07d13a646d9c92f30e778dc9bfb9d58fdb0218af3640f68563a3b9",
+      "to_sha256": "c05bbd7b4c85a5c263277e67b22bbe6c61262afe5a607cdc8edf50aebb37a185",
+      "reason": "Registrar la fecha de corte del catálogo maestro sin alterar los 18 juegos ni sus 11 sesiones BIT, 14 POV y 4 clips; el cambio forma parte de la unificación de Juegos y experiencias de PR #179.",
+      "reference": "PR #179 · autorización expresa del titular para la implementación integral · 2026-11-30"
+    },
+    {
+      "id": "legion-integral-roster-data-2026-11-30",
+      "path": "data/roster.json",
+      "action": "update",
+      "from_sha256": "31dab20558b2d0ece3bc4c71e3cef14ffb2c388f85b3506f1224e074b3ebb3f0",
+      "to_sha256": "c5585263926fc10199ea6288fafed6660a633018a7d3d6a11b94f1ce480e6c66",
+      "reason": "Registrar seis integrantes y dos colaboradores (Pato Oratoris y Hábitos) y actualizar la fecha de corte del Roster; conserva los ocho IDs, cuentas, retratos y fuentes canónicas.",
+      "reference": "PR #179 · autorización expresa del titular para la implementación integral · 2026-11-30"
+    },
+    {
+      "id": "legion-integral-home-and-navigation-2026-11-30",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "35a419ea8f6b6ca0b5cafc0e938e5e3a347c6146b79d9f61850136b1ca5085d2",
+      "to_sha256": "89349ff2a5613e2e986acb9b65d19eaa43f41eeab66dfe72c129c7d16b31e330",
+      "reason": "Aplicar la navegación compacta, el mismo directorio de ocho carnets en Inicio y Roster, el collage de los ocho retratos oficiales, el catálogo único de juegos con sesiones anidadas y la integración estructural de Alianzas dentro de Comunidad; conserva EN VIVO y los capítulos y rutas existentes.",
+      "reference": "PR #179 · autorización expresa del titular para la implementación integral · 2026-11-30"
+    },
+    {
+      "id": "legion-integral-brand-media-kit-2026-11-30",
+      "path": "marcas/index.html",
+      "action": "update",
+      "from_sha256": "b33e75caafad5b274d9f4651c511054ea3e4d3a54e48bd49cfca2f1070fd41c8",
+      "to_sha256": "11d02d7f60055fd61d9efe277c0b650b37de451c8ae7bdb6996125a30172510c",
+      "reason": "Convertir /marcas/ en un media kit resumido sin tablas ni fichas duplicadas, con cuatro indicadores y fuentes/fechas, retratos oficiales, experiencias documentadas, una referencia a las bitácoras de Los Moriartys y ROD3R1K para Lurkit/Keymailer y CTA única a Estadísticas.",
+      "reference": "PR #179 · autorización expresa del titular para la implementación integral · 2026-11-30"
+    },
+    {
+      "id": "legion-integral-roster-cards-css-2026-11-30",
+      "path": "roster-selector.css",
+      "action": "update",
+      "from_sha256": "81c941c13a1273a1e6c132ebef47db8da575ebdc8fc749a29a8ddbf08528f68f",
+      "to_sha256": "701fc8c54c2f87aec68959dc2230253ea7f3fb2b009cf15130950b10eed52cc6",
+      "reason": "Estilizar los carnets compartidos entre Inicio y Roster en grilla responsive, monocromo a color con acentos oficiales, dos indicadores y etiqueta compacta de Formación/Colaborador; corrige el desbordamiento móvil sin desactivar controles.",
+      "reference": "PR #179 · autorización expresa del titular para la implementación integral · 2026-11-30"
+    },
+    {
+      "id": "legion-integral-games-schema-2026-11-30",
+      "path": "schemas/games.schema.json",
+      "action": "update",
+      "from_sha256": "5050d572033bec712946fb52dffca5bb70b57beb0ca5b30e50689ab7fc13d6e9",
+      "to_sha256": "005e38936589c8e4be151543f3355fe7aa87e934b2ce49d3d2655f78dff5a76f",
+      "reason": "Validar el campo updated_at del catálogo maestro con formato de fecha ISO, para publicar la fecha de corte del indicador de juegos sin relajar el contrato de datos.",
+      "reference": "PR #179 · autorización expresa del titular para la implementación integral · 2026-11-30"
     }
   ]
 }
