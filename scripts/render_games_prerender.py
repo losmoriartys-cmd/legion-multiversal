@@ -266,7 +266,7 @@ def validate_index(source: str, games: dict, roster: dict) -> None:
     summary_values = [int(value) for value in re.findall(r"<strong>(\d+)</strong>", blocks["arsenal_summary"])]
     expected_sessions = len(sessions)
     expected_povs = sum(len(session.get("pov") or []) for _, session in sessions)
-    expected_discovery = sum(1 for game in catalog if not game.get("sesiones))
+    expected_discovery = sum(1 for game in catalog if not game.get("sesiones"))
     if summary_values != [len(catalog), expected_sessions, expected_povs, expected_discovery]:
         raise ValueError("El resumen del catálogo no coincide con games.json.")
     if arsenal.count('data-prerendered="true"') != len(catalog):
