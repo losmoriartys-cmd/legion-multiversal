@@ -48,8 +48,8 @@ class CollaborationsRegistryContractTests(unittest.TestCase):
         self.assertEqual([pov["canal"] for pov in session["pov"]], ["moriartys", "rod3r1k"])
         card = HTML.split('data-game-id="among-us"', 1)[1].split('id="arsenal-game-', 1)[0]
         participants = card.split("<h5>PARTICIPANTES</h5>", 1)[1].split("</ul>", 1)[0]
-        self.assertIn("Akuma", participants)
-        self.assertIn("Hábitos", participants)
+        self.assertIn("AKUMA", participants)
+        self.assertIn("HABITOS", participants)
         self.assertNotIn("Los Moriartys", participants)
 
     def test_barfender_is_nested_in_the_bitacora_and_keeps_its_exp001_link(self):
