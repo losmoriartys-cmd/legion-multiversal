@@ -2898,7 +2898,6 @@ function printHeroDossier(){
                 jobs.push(ensureRosterResources().then(() => loadResourceOnce('community-playbook', loadCommunityPlaybook)));
                 add('legion-news', loadLegionNews);
                 add('epic-programs', loadEpicCreatorPrograms);
-                add('partner-metrics', loadPartnerMetrics);
                 add('platform-stats', loadPlatformStatsData);
             }
 
