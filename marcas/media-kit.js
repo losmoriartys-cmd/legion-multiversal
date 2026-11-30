@@ -107,7 +107,7 @@
       var povCount = sessions.reduce(function (sum, session) { return sum + (session.pov || []).length; }, 0);
       var discoveryCount = (games.juegos || []).filter(function (game) { return !(game.sesiones || []).length; }).length;
       var highlightCount = Object.values(records.channels || {}).reduce(function (sum, channel) { return sum + (channel.highlights || []).length; }, 0);
-      var experienceCount = Object.values(records.channels || {}).reduce(function (sum, channel) { return sum + (channel.collaboration_results || []).filter(function (item) { return Boolean(item.case_id); }).length; }, 0);
+      var experienceCount = new Set(Object.values(records.channels || {}).flatMap(function (channel) { return (channel.collaboration_results || []).map(function (item) { return item.case_id; }).filter(Boolean); })).size;
       var stripValues = [sessionIds.size, povCount, discoveryCount, highlightCount, experienceCount];
       var stripLabels = ["Sesiones documentadas", "POV registrados", "Juegos por descubrir", "Clips / destacados", "Experiencias con archivo"];
       dataStrip.innerHTML = stripValues.map(function (value, index) {
