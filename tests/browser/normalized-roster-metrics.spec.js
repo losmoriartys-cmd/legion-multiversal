@@ -272,7 +272,7 @@ test.describe('Auditoría de métricas normalizadas del Roster', () => {
     await openRosterWithFixture(page);
     const card = page.locator('.comic-roster-card[data-creator-id="moriartys"]');
     await expect(card.locator('.lm-roster-metric')).toHaveCount(2);
-    await expect(card.locator('.comic-roster-stat-average b')).toHaveText('10');
+    await expect(card.locator('.lm-roster-metric strong').nth(1)).toHaveText('10');
     await expect(card.locator('.lm-roster-metric small').nth(1)).toHaveText('PROMEDIO OBS.');
 
     await card.click();
