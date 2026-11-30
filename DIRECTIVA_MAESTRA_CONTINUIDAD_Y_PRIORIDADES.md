@@ -276,3 +276,29 @@ El encabezado principal debe permanecer fijo/visible, ser compacto y marcar la s
 Las tareas técnicas transversales (SEO, HTML inicial, navegación, accesibilidad, estados de datos, CSS, formularios, seguridad y rendimiento) se incorporan a la validación de cada bloque afectado; no se dejan como una auditoría abstracta al final.
 
 **Regla para resolver dudas:** aplicar primero los registros existentes, las confirmaciones explícitas del usuario y los documentos fuente. Si hay una atribución contradictoria o una decisión que implique borrar/mover contenido sin respaldo, no inventar: mantener el contenido y señalar el conflicto concreto para resolverlo.
+
+
+## 14. Auditoría de punto de partida del repositorio — 30/11/2026
+
+Consulta realizada sobre `main` después de registrar la revisión. Este apartado describe el código y los datos encontrados; no afirma que se haya inspeccionado visualmente el sitio en un navegador.
+
+### Hallazgos confirmados
+
+- `index.html` ya contiene `meta description`, canonical, Open Graph, Twitter metadata y un párrafo estático de presentación en `.executive-lead`. Por lo tanto, el comentario de que el HTML inicial no explica qué es Legión no coincide completamente con el HTML actual; se debe revisar la calidad y ubicación de ese texto, no duplicarlo sin necesidad.
+- La portada todavía presenta nueve destinos principales: Origen, Quiénes Somos, Roster, Estadísticas, Comunidad, Alianzas, Colaboraciones, En Vivo y Súmate, además del CTA Para marcas. La simplificación del menú sigue siendo necesaria.
+- `marcas/index.html` todavía contiene una tabla de canales, una grilla de roster, una bitácora de experiencias y fichas breves imprimibles. También usa `assets/banner-grupal.jpg`. No contiene todavía el CTA «Ver estadísticas completas». Esto confirma la duplicación señalada.
+- `marcas/media-kit.js` carga y renderiza la tabla, las ocho tarjetas, la bitácora y las fichas desde varias fuentes de datos. Quitar solo el HTML sin retirar el renderizador y sus solicitudes dejaría código y tráfico innecesarios.
+- `app.js`, en `renderRosterSelector()`, sigue construyendo carnets con ritmo, estado de actividad, tipo de creador, último directo, badges comerciales, especialidades, tagline y redes. No corresponde al nuevo contrato resumido de dos cifras.
+- `data/roster.json` contiene ocho perfiles canónicos y los ocho retratos de carnet existen en `assets/carnet/`. Los IDs actuales son: `moriartys`, `rod3r1k`, `lady-moriarty`, `ardipii`, `akuma`, `dave-nexus`, `pato-oratoris` y `habitos`.
+- En `data/roster.json`, los ocho registros tienen actualmente `role: "member"`, aunque el criterio editorial acordado es seis integrantes y dos colaboradores. Pato aparece como `creator_type: "video_creator"`; el campo `role` no refleja la distinción editorial. Corregir el dato canónico y su esquema antes de mostrar etiquetas de integrante/colaborador; no inferirlo en el renderizador.
+- `data/creator-records.json` registra partners Enshrouded y Cinderia para Los Moriartys. También registra acceso a keys de Lurkit y Keymailer para Los Moriartys, Lady Moriarty, ROD3R1K, Hábitos y Akuma; no hay registros equivalentes para Ardipii, Dave Nexus ni Pato Oratoris en el archivo consultado. Esos registros no autorizan a mostrar Keymailer como credencial pública.
+- `data/games.json` contiene 18 juegos registrados; algunos tienen sesiones y otros no. La unificación debe conservar catálogo y sesiones por separado, sin inventar actividad para juegos sin sesiones.
+- `creator-metrics.json` informa `generated_at: 2026-11-30T04:39:33Z` en la consulta realizada. Las fechas visibles deberán salir de los datos actuales, no de una fecha fija escrita en HTML.
+
+### Límites de esta auditoría
+
+No se inspeccionó la web mediante un navegador gráfico, no se generaron capturas ni se ejecutó Playwright en un entorno local. Por tanto, no se afirma que el sitio se vea de una forma concreta, que los breakpoints funcionen o que las métricas de rendimiento hayan mejorado. Esos puntos requieren artefactos reales y validación visual/funcional.
+
+### Próximo bloque técnico
+
+El primer cambio de código debe ser el Roster 4×2 con dos cifras compartidas, usando los ocho retratos existentes y los colores canónicos. Debe actualizar conjuntamente `app.js`, los estilos realmente activos, el contrato de datos de roles y las pruebas; no debe limitarse a ocultar elementos por CSS. Después se simplifica `/marcas/` retirando tabla, roster y fichas, y limpiando el JavaScript que los alimenta.
