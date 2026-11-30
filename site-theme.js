@@ -137,4 +137,7 @@ body header .nav-act-items{height:auto!important;min-height:0!important}
 body header .header-top{flex-wrap:wrap}
 }
 @media(max-width:480px){body #chapter-0 .executive-hero h2,body #chapter-0 h2.comic-title,body #chapter-0 .hero-title{font-size:2rem!important;overflow-wrap:anywhere}body .chapter-panel :is(h2,h3){overflow-wrap:anywhere}}
+body .home-live-strip,body .home-live-strip>*{min-width:0;max-width:100%}
+body .home-follow-link{width:auto!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;font-size:.74rem!important}
+body .home-live-strip :is(strong,span,small){overflow-wrap:anywhere}
 `;(document.head||document.documentElement).appendChild(s);})();
