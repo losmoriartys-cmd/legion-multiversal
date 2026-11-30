@@ -4453,3 +4453,10 @@ Los criterios técnicos de BASE-04 quedan cumplidos: política e inventario vers
 - Se preserva `prefers-reduced-motion` (transiciones desactivadas).
 - Commits adicionales: `cce79fd` (acento oficial), `0111b0f` (selección no fuerza color).
 - **Validación pendiente:** los workflows disparados por `cce79fd` están en ejecución; los cambios posteriores también necesitan su propia ejecución. No se declara Playwright ni comparación visual aprobada todavía.
+
+### Paso 1/5 · Migración del componente compartido «Ocho voces»
+- El Roster principal y el bloque «Ocho voces» de `/marcas` comparten ahora el contrato de tarjeta `lm-roster-card` y los tokens de presentación de `shared-design.css`.
+- Las dos superficies resuelven el color por `data-creator-id` desde `creator-colors.css`, generado a partir de `data/creator-colors.json`. Se elimina la dependencia del color inline por tarjeta en el media kit; no se introduce una paleta paralela.
+- Ambas superficies consumen el mismo `data/roster.json`: el Roster principal conserva la apertura del expediente interno y `/marcas` enlaza a ese expediente mediante su slug/ID canónico.
+- La prueba Playwright de Roster mantiene la tolerancia de rasterización en 2/255 y verifica escritorio (1280 px) y móvil (390 px), las ocho tarjetas, IDs únicos, escala de grises inicial, revelado a color por hover/foco, el contrato compartido del media kit y ausencia de desbordamiento horizontal.
+- **No integrado ni desplegado.** La ejecución CI del último commit es la evidencia pendiente para cerrar este paso; los hashes de autorización deben comprobarse contra los blobs finales antes de solicitar integración.
