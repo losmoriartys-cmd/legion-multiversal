@@ -1,0 +1,36 @@
+/* Legión Multiversal · capa común del diseño · Paso 1
+   Tokens compartidos entre el sitio principal y /marcas. No reemplaza estilos de capítulo.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+:root{
+  --lm-design-bg:#050506;
+  --lm-design-ink:#f4f5f8;
+  --lm-design-muted:#9aa3b2;
+  --lm-design-line:#22262e;
+  --lm-design-panel:#0b0d11;
+  --lm-design-panel-raised:#10131a;
+  --lm-design-accent:#7c8da8;
+  --lm-font-display:'Bangers',cursive;
+  --lm-font-heading:'Barlow Condensed',sans-serif;
+  --lm-font-body:'Inter',system-ui,sans-serif;
+  --lm-font-mono:'Space Mono',monospace;
+  --lm-space-1:4px;--lm-space-2:8px;--lm-space-3:12px;--lm-space-4:16px;
+  --lm-space-5:24px;--lm-space-6:32px;--lm-space-7:48px;--lm-space-8:64px;
+  --lm-card-border:1px solid var(--lm-design-line);
+  --lm-card-bg:var(--lm-design-panel);
+}
+.lm-design-card{background:var(--lm-card-bg);border:var(--lm-card-border);color:var(--lm-design-ink)}
+.lm-design-table-wrap{overflow-x:auto;border:var(--lm-card-border);background:var(--lm-design-panel)}
+.lm-design-table{width:100%;border-collapse:collapse}
+.lm-design-table th,.lm-design-table td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--lm-design-line)}
+.lm-design-table th{font-family:var(--lm-font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lm-design-accent)}
+/* Roster: color por creador, sin depender exclusivamente del hover. */
+.roster-selector-tile[data-creator-id]{--creator-color:var(--lm-design-accent);transition:border-color .2s,box-shadow .2s}
+.roster-selector-tile[data-creator-id]:hover,
+.roster-selector-tile[data-creator-id]:focus-visible{border-color:var(--creator-color);box-shadow:0 0 0 1px var(--creator-color)}
+.roster-selector-tile[data-creator-id] .comic-roster-photo img{filter:grayscale(1);transition:filter .25s ease}
+.roster-selector-tile[data-creator-id]:hover .comic-roster-photo img,
+.roster-selector-tile[data-creator-id]:focus-visible .comic-roster-photo img{filter:grayscale(0)}
+@media(prefers-reduced-motion:reduce){
+ .roster-selector-tile[data-creator-id],.roster-selector-tile[data-creator-id] .comic-roster-photo img{transition:none}
+}
