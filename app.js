@@ -1777,7 +1777,7 @@ function renderRosterSelector() {
             '</button>';
         }).join('');
         const heading = isHome
-            ? '<div class="comic-roster-heading"><span>EL ROSTER · 6 FORMACIÓN + 2 COLABORADORES</span><h3>OCHO IDENTIDADES. UNA MISMA LEGIÓN.</h3><p>Dos indicadores por carnet; el detalle, las fuentes y la trayectoria están en cada expediente.</p></div>'
+            ? ''
             : '<div class="comic-roster-heading"><span>ARCHIVO CENTRAL · CAPÍTULO 03</span><h2>LAS PERSONAS DETRÁS DE LA LEGIÓN</h2><p>Ocho identidades. Una misma Legión. Cada carnet abre su expediente.</p></div>';
         host.innerHTML = heading + '<div class="comic-roster-grid lm-roster-grid" role="list" aria-label="Los ocho perfiles de Legión Multiversal">' + cardsHtml + '</div>';
         host.querySelectorAll('[data-roster-select]').forEach(button => {
