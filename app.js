@@ -44,7 +44,12 @@ function renderRosterLoadError(error) {
     if (!host) return;
     console.error('No se pudo inicializar el roster:', error);
     const selectorHost = document.getElementById('roster-selector');
-    if (selectorHost) selectorHost.innerHTML = '<section class="roster-selector-load-error" role="alert"><strong>NO SE PUDO CARGAR EL ROSTER</strong><p>Los ocho perfiles siguen en el archivo. Revisá la conexión e intentá cargar nuevamente.</p></section>';
+    const homeSelectorHost = document.getElementById('home-roster-selector');
+    const selectorError = '<section class="roster-selector-load-error" role="alert"><strong>NO SE PUDO CARGAR EL ROSTER</strong><p>Los datos no están disponibles en esta consulta. Revisá la conexión e intentá cargar nuevamente.</p></section>';
+    [selectorHost, homeSelectorHost].filter(Boolean).forEach(target => {
+        target.innerHTML = selectorError;
+        target.setAttribute('aria-busy', 'false');
+    });
     host.setAttribute('aria-busy', 'false');
     host.innerHTML = '<section class="roster-load-error" role="alert" aria-live="assertive"><strong>EL ARCHIVO NO PUDO CARGARSE</strong><p>La información del Roster no está disponible en este momento. No significa que los expedientes se hayan perdido.</p><button class="roster-load-retry" type="button">REINTENTAR CARGA</button></section>';
     const retry = host.querySelector('.roster-load-retry');
@@ -1780,6 +1785,7 @@ function renderRosterSelector() {
             ? ''
             : '<div class="comic-roster-heading"><span>ARCHIVO CENTRAL · CAPÍTULO 03</span><h2>LAS PERSONAS DETRÁS DE LA LEGIÓN</h2><p>Ocho identidades. Una misma Legión. Cada carnet abre su expediente.</p></div>';
         host.innerHTML = heading + '<div class="comic-roster-grid lm-roster-grid" role="list" aria-label="Los ocho perfiles de Legión Multiversal">' + cardsHtml + '</div>';
+        host.setAttribute('aria-busy', 'false');
         host.querySelectorAll('[data-roster-select]').forEach(button => {
             button.addEventListener('click', event => {
                 const index = Number(button.dataset.rosterSelect);
