@@ -265,4 +265,16 @@ body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%
 #chapter-12 .arsenal-session-link strong{color:var(--lm-accent);font:700 .6rem var(--lm-mono);white-space:nowrap}
 #chapter-12 .arsenal-session-source{display:inline-block;margin-top:10px;color:var(--lm-muted);font: .6rem var(--lm-mono)}
 @media(max-width:560px){#chapter-12 .arsenal-session-links{grid-template-columns:1fr}#chapter-12 .arsenal-game-session>header{flex-direction:column;gap:4px}}
+
+/* Portada · collage horizontal para mantener el título y los accesos en el primer pliegue. */
+#chapter-0 .executive-hero-banner{aspect-ratio:6/1!important}
+#chapter-0 .lm-home-portrait-collage{grid-template-columns:repeat(8,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important}
+@media(max-width:900px){
+  #chapter-0 .executive-hero-banner{aspect-ratio:2.35/1!important}
+  #chapter-0 .lm-home-portrait-collage{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:640px){
+  #chapter-0 .executive-hero-banner{aspect-ratio:1.9/1!important}
+}
+
 `;(document.head||document.documentElement).appendChild(s);})();

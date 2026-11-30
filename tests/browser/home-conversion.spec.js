@@ -29,16 +29,28 @@ async function assertHomeActionsFit(page, viewportHeight) {
   }
 }
 
-test('escritorio: titular y las dos rutas de conversión entran en la primera pantalla', async ({ page }) => {
+test('escritorio: titular, accesos y collage horizontal entran en la primera pantalla', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await assertHomeActionsFit(page, 900);
+  const collage = page.locator('#chapter-0 .lm-home-portrait-collage');
+  const layout = await collage.evaluate(node => ({
+    columns: getComputedStyle(node).gridTemplateColumns.split(' ').length,
+    rows: getComputedStyle(node).gridTemplateRows.split(' ').length
+  }));
+  expect(layout).toEqual({ columns: 8, rows: 1 });
 });
 
-test('móvil: titular y los tres accesos diferenciados entran en la primera pantalla', async ({ page }) => {
+test('móvil: titular, accesos y collage compacto entran en la primera pantalla', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
   await assertHomeActionsFit(page, 812);
+  const collage = page.locator('#chapter-0 .lm-home-portrait-collage');
+  const layout = await collage.evaluate(node => ({
+    columns: getComputedStyle(node).gridTemplateColumns.split(' ').length,
+    rows: getComputedStyle(node).gridTemplateRows.split(' ').length
+  }));
+  expect(layout).toEqual({ columns: 4, rows: 2 });
 });
 
 test('las páginas de marcas, recursos y metodología abren con un H1 visible', async ({ page }) => {
