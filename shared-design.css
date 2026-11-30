@@ -39,3 +39,17 @@
 @media(prefers-reduced-motion:reduce){
  #chapter-2 .roster-selector-tile[data-creator-id],#chapter-2 .roster-selector-tile[data-creator-id] .comic-roster-photo img{transition:none}
 }
+
+/* Componente compartido Ocho voces: el sitio y el media kit usan la misma
+   identidad de tarjeta y resuelven el acento desde el registro oficial. */
+.lm-roster-card[data-creator-id]{--lm-roster-accent:var(--creator-color,var(--lm-design-accent))}
+#chapter-2 .lm-roster-card[data-creator-id]{border-color:color-mix(in srgb,var(--lm-roster-accent) 35%,transparent)}
+#chapter-2 .lm-roster-card[data-creator-id]:hover,
+#chapter-2 .lm-roster-card[data-creator-id]:focus-visible{border-color:var(--lm-roster-accent)}
+body.media-kit .lm-roster-card[data-creator-id]{--c:var(--lm-roster-accent);border-color:var(--lm-design-line)}
+body.media-kit .lm-roster-card[data-creator-id]:hover,
+body.media-kit .lm-roster-card[data-creator-id]:focus-visible{border-color:var(--lm-roster-accent)}
+body.media-kit .lm-roster-card[data-creator-id] .mk-card-copy{border-top-color:var(--lm-roster-accent)}
+@media(prefers-reduced-motion:reduce){
+ .lm-roster-card[data-creator-id],.lm-roster-card[data-creator-id] img{transition:none!important}
+}
