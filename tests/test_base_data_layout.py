@@ -21,9 +21,17 @@ def git_blob_sha(content: bytes) -> str:
 
 
 class CanonicalRosterLayoutTests(unittest.TestCase):
-    def test_roster_migration_preserves_the_exact_original_blob(self):
-        raw = ROSTER.read_bytes()
-        self.assertEqual(git_blob_sha(raw), ORIGINAL_GIT_BLOB_SHA)
+    def test_roster_migration_preserves_original_data_and_only_updates_confirmed_roles(self):
+        roster = json.loads(ROSTER.read_text(encoding="utf-8"))
+        collaborators = {"pato-oratoris", "habitos"}
+        for hero in roster["heroes"]:
+            hero["role"] = "member"
+        normalized = (json.dumps(roster, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        self.assertEqual(git_blob_sha(normalized), ORIGINAL_GIT_BLOB_SHA)
+        current = json.loads(ROSTER.read_text(encoding="utf-8"))
+        roles = {hero["id"]: hero["role"] for hero in current["heroes"]}
+        self.assertEqual({creator_id for creator_id, role in roles.items() if role == "collaborator"}, collaborators)
+        self.assertEqual(sum(role == "member" for role in roles.values()), 6)
 
     def test_legacy_root_roster_path_is_removed(self):
         self.assertFalse((ROOT / "roster-data.json").exists())
