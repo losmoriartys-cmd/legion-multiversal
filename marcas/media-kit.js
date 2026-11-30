@@ -45,8 +45,8 @@
         var peak = metrics.find(function (metric) { return metric.key === "peak_viewers"; });
         var en = document.documentElement.lang === "en";
         return '<article class="mk-case-channel"><h3>' + esc(names[entry.creatorId] || entry.creatorId) + '</h3><div class="mk-case-metrics">' +
-          (avg ? '<span><strong>' + esc(fmt(avg.value)) + '</strong><small>Promedio · espectadores</small></span>' : '') +
-          (peak ? '<span><strong>' + esc(fmt(peak.value)) + '</strong><small>Pico · espectadores</small></span>' : '') +
+          (avg ? '<span><strong>' + esc(fmt(avg.value)) + '</strong><small>' + (en ? 'Average · viewers' : 'Promedio · espectadores') + '</small></span>' : '') +
+          (peak ? '<span><strong>' + esc(fmt(peak.value)) + '</strong><small>' + (en ? 'Peak · viewers' : 'Pico · espectadores') + '</small></span>' : '') +
           '</div><p class="mk-note">' + esc(item.format || (en ? "Individual channel record" : "Registro individual por canal")) + ' · ' + esc(item.verification_status === "creator_reported" ? (en ? "Creator-reported data" : "Dato declarado por el creador") : (en ? "Documented record" : "Registro documentado")) + '</p></article>';
       }).join("");
       return '<div class="mk-case-channel"><p class="mk-eyebrow">' + esc(first.date || (en ? "Date not listed" : "Fecha no indicada")) + '</p><h3>' + esc(first.title || (en ? "Documented experience" : "Experiencia documentada")) + '</h3><p>' + esc(first.format || (en ? "Recorded collaboration" : "Colaboración registrada")) + '</p><p class="mk-note">' + (en ? "The following data is reported separately for each channel. It does not represent unique reach and is not aggregated across participants." : "Los datos siguientes corresponden a cada canal por separado. No representan alcance único ni se suman entre participantes.") + '</p></div>' + channels;
