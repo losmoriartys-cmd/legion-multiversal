@@ -5,7 +5,22 @@ async function openChapter(page, chapterId) {
     switchChapter(id);
   }, chapterId);
   const panel = page.locator('#chapter-' + chapterId);
-  await expect(panel).toHaveClass(/active/);
+  const activeContainer = Number(chapterId) === 8 ? page.locator('#chapter-9') : panel;
+  await expect(activeContainer).toHaveClass(/active/);
+  await expect(panel).toBeVisible();
+  if (Number(chapterId) === 2) {
+    const roster = page.locator('#roster-selector');
+    await roster.locator('.comic-roster-grid').scrollIntoViewIfNeeded();
+    await roster.locator('.comic-roster-photo img').evaluateAll(images => {
+      images.forEach(image => { image.loading = 'eager'; });
+    });
+    await page.waitForFunction(() => {
+      const cards = Array.from(document.querySelectorAll('#roster-selector [data-roster-select]'));
+      const images = Array.from(document.querySelectorAll('#roster-selector .comic-roster-photo img'));
+      return cards.length === 8 && images.length === 8 && images.every(image => image.complete && image.naturalWidth > 0);
+    }, null, { timeout: 20000 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
   return panel;
 }
 async function inspectHorizontalOverflow(panel) {
