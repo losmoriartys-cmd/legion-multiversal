@@ -81,7 +81,7 @@
       const note=session.resumen||session.nota||'';
       const dateSource=safeHttps(session.fuente_fecha);
       const archiveLink=game.expediente_comercial?'<a class="arsenal-session-source" href="#barfender-expediente" data-open-commercial="true">ARCHIVO HISTÓRICO · EXP-001 ↗</a>':'';
-      return '<article class="arsenal-game-session"><header><strong>'+escapeHtml(session.bit||'SESIÓN')+'</strong><span>'+escapeHtml(formatDate(session.fecha))+'</span></header>'+
+      return '<article class="arsenal-game-session" data-session-id="'+escapeHtml(session.bit||'')+'"><header><strong>'+escapeHtml(session.bit||'SESIÓN')+'</strong><span>'+escapeHtml(formatDate(session.fecha))+'</span></header>'+
         (note?'<p>'+escapeHtml(note)+'</p>':'')+
         (participantHtml?'<h5>PARTICIPANTES</h5>'+participantHtml:'')+
         (povHtml?'<h5>PUNTOS DE VISTA</h5><div class="arsenal-session-links">'+povHtml+'</div>':'')+
