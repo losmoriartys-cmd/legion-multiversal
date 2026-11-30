@@ -44,7 +44,7 @@
         : [["SEGUIDORES", metric(c, ":followers_total"), 0], ["PROMEDIO", metric(c, ":average_viewers_sampled"), 1]];
       var color = (col.creators && col.creators[h.id] && col.creators[h.id].color) || ACCENT;
       var name = h.display_name || h.name;
-      return '<a class="mk-card" style="--c:' + esc(color) + '" href="../#roster/' + esc(h.slug || h.id) + '" aria-label="Abrir expediente de ' + esc(name) + '"><span class="mk-badges">' +
+      return '<a class="mk-card lm-roster-card" data-creator-id="' + esc(h.id || h.slug) + '" href="../#roster/' + esc(h.slug || h.id) + '" aria-label="Abrir expediente de ' + esc(name) + '"><span class="mk-badges">' +
         b.map(function (x) { return '<span class="mk-badge">' + esc(x) + '</span>'; }).join("") + '</span><img src="../' + esc(h.portrait) + '" alt="Retrato de ' + esc(name) + '" loading="lazy" decoding="async"><span class="mk-card-copy"><strong>' + esc(name) +
         '</strong><span class="mk-card-data">' + d.map(function (x) { return '<span><small>' + x[0] + '</small><b>' + fmt(x[1], x[2]) + '</b></span>'; }).join("") + '</span></span></a>';
     }).join("");
