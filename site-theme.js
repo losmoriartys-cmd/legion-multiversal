@@ -146,7 +146,10 @@ body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%
 @media(max-width:480px){html body #chapter-0 .executive-hero-copy h2,html body #chapter-0 h2{font-size:clamp(1.5rem,7.6vw,2.1rem)!important;line-height:1!important;overflow-wrap:normal!important}}
 
 /* Roster unificado: ocho carnets, cuatro por fila en escritorio. */
-#chapter-2 .lm-roster-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(12px,1.6vw,22px)!important;align-items:stretch}
+#chapter-2 .lm-roster-grid:not(.roster-v3-groups){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(12px,1.6vw,22px)!important;align-items:stretch}
+#chapter-2 .lm-roster-grid.roster-v3-groups{display:block!important;width:100%!important;max-width:none!important}
+#chapter-2 .roster-v3-group{width:100%!important;max-width:none!important}
+#chapter-2 .roster-v3-group-grid{width:100%!important}
 #chapter-2 .lm-roster-card{display:flex!important;flex-direction:column!important;min-width:0!important;padding:0!important;overflow:hidden!important;text-align:left!important;background:#090b0f!important;border:1px solid #272d38!important;border-radius:12px!important;color:var(--lm-ink)!important;cursor:pointer!important;transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease!important}
 #chapter-2 .lm-roster-card:hover,#chapter-2 .lm-roster-card:focus-visible{border-color:var(--creator-color,var(--lm-accent))!important;box-shadow:0 0 0 1px var(--creator-color,var(--lm-accent)),0 12px 32px rgba(0,0,0,.28)!important;transform:translateY(-2px)}
 #chapter-2 .lm-roster-card .comic-roster-photo{display:block!important;position:relative!important;aspect-ratio:4/5!important;min-height:0!important;overflow:hidden!important;background:#11151d!important}
@@ -163,7 +166,7 @@ body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%
 #chapter-2 .lm-roster-metric strong{color:#fff!important;font:800 clamp(1.05rem,1.5vw,1.4rem)/1.1 var(--lm-display)!important;font-variant-numeric:tabular-nums!important}
 #chapter-2 .lm-roster-card.is-live{border-color:#e64d59!important}
 #chapter-2 .lm-roster-card .roster-selector-tile-live{position:absolute!important;top:10px!important;left:10px!important;z-index:2!important;padding:5px 8px!important;background:#b51f2b!important;color:#fff!important;font:700 .62rem var(--lm-mono)!important;letter-spacing:.08em!important}
-@media(max-width:900px){#chapter-2 .lm-roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:900px){#chapter-2 .lm-roster-grid:not(.roster-v3-groups){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:420px){#chapter-2 .lm-roster-grid{gap:10px!important}#chapter-2 .lm-roster-card-info{padding:10px!important}#chapter-2 .lm-roster-card-metrics{gap:7px!important}#chapter-2 .lm-roster-metric small{font-size:.56rem!important}#chapter-2 .lm-roster-metric strong{font-size:1.05rem!important}}
 @media(hover:none){#chapter-2 .lm-roster-card .comic-roster-photo img{filter:grayscale(0) brightness(1)!important}}
 @media(prefers-reduced-motion:reduce){#chapter-2 .lm-roster-card,#chapter-2 .lm-roster-card .comic-roster-photo img{transition:none!important}#chapter-2 .lm-roster-card:hover{transform:none!important}}

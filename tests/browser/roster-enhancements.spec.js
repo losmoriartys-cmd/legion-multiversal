@@ -40,11 +40,30 @@ test('Roster V3 mantiene cuatro columnas en escritorio y dos en móvil sin desbo
   await page.evaluate(() => switchChapter(2));
   const firstCard = page.locator('.comic-roster-card').first();
   await expect(firstCard).toBeVisible();
-  const desktopColumns = await firstCard.evaluate(el => getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length);
-  expect(desktopColumns).toBe(4);
+  const readRosterLayout = () => page.locator('#roster-selector').evaluate(host => {
+    const root = host.querySelector('.lm-roster-grid');
+    const group = root?.querySelector('.roster-v3-group');
+    const grid = group?.querySelector('.roster-v3-group-grid');
+    return {
+      hostWidth: host.getBoundingClientRect().width,
+      rootWidth: root?.getBoundingClientRect().width || 0,
+      groupWidth: group?.getBoundingClientRect().width || 0,
+      gridWidth: grid?.getBoundingClientRect().width || 0,
+      rootDisplay: root ? getComputedStyle(root).display : 'missing',
+      columns: grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 0
+    };
+  });
+  const desktopLayout = await readRosterLayout();
+  expect(desktopLayout.rootDisplay).toBe('block');
+  expect(desktopLayout.groupWidth).toBeGreaterThan(desktopLayout.hostWidth * 0.9);
+  expect(desktopLayout.gridWidth).toBeGreaterThan(desktopLayout.hostWidth * 0.9);
+  expect(desktopLayout.columns).toBe(4);
   await page.setViewportSize({ width: 390, height: 844 });
-  const mobileColumns = await firstCard.evaluate(el => getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length);
-  expect(mobileColumns).toBe(2);
+  const mobileLayout = await readRosterLayout();
+  expect(mobileLayout.rootDisplay).toBe('block');
+  expect(mobileLayout.groupWidth).toBeGreaterThan(mobileLayout.hostWidth * 0.9);
+  expect(mobileLayout.gridWidth).toBeGreaterThan(mobileLayout.hostWidth * 0.9);
+  expect(mobileLayout.columns).toBe(2);
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth
