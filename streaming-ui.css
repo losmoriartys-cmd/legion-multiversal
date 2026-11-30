@@ -334,3 +334,13 @@ article[data-game-id="barfender"] .collab-poster-fallback { display: none; }
   .home-live-strip.lm-live-on strong#home-live-title::after,
   header .primary-navigation .nav-btn-live span { animation: none !important; transition: none !important; }
 }
+
+/* ---------------- EN VIVO primero ---------------- */
+.executive-home {
+  display: flex;
+  flex-direction: column;
+}
+
+.executive-home > .home-live-strip {
+  order: -1;
+}
