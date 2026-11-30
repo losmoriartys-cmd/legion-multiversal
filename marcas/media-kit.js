@@ -1,6 +1,11 @@
 (function () {
   "use strict";
   var fmt = function (n) { return Number(n || 0).toLocaleString("es-AR"); };
+  var formatDate = function (value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return "fecha no declarada";
+    var parts = String(value).split("-");
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+  };
   var getJson = function (path) {
     return fetch(path, { cache: "no-store" }).then(function (response) {
       if (!response.ok) throw new Error("No se pudo cargar " + path);
@@ -61,21 +66,24 @@
         if (account.platform === "youtube") youtube += 1;
       });
     });
+    var rosterCut = formatDate(roster.updated_at);
+    var gamesCut = formatDate(games.updated_at);
     var values = [
-      { value: heroes.length, label: "Perfiles del roster" },
-      { value: twitch, label: "Canales Twitch" },
-      { value: youtube, label: "Canales YouTube" },
-      { value: (games.juegos || []).length, label: "Juegos registrados" }
+      { value: heroes.length, label: "Perfiles del roster", source: "Roster · " + rosterCut },
+      { value: twitch, label: "Canales Twitch", source: "Roster · " + rosterCut },
+      { value: youtube, label: "Canales YouTube", source: "Roster · " + rosterCut },
+      { value: (games.juegos || []).length, label: "Juegos registrados", source: "Catálogo · " + gamesCut }
     ];
     var kpis = document.getElementById("mk-kpis");
     if (kpis) kpis.innerHTML = values.map(function (item) {
-      return '<article class="mk-kpi"><strong>' + esc(fmt(item.value)) + '</strong><span>' + esc(item.label) + '</span></article>';
+      return '<article class="mk-kpi"><strong>' + esc(fmt(item.value)) + '</strong><span>' + esc(item.label) + '</span><small>FUENTE · ' + esc(item.source) + '</small></article>';
     }).join("");
     var updated = document.getElementById("brand-updated-at");
     if (updated && metrics.generated_at) {
       var date = new Date(metrics.generated_at);
-      updated.textContent = "Fuentes de identidad, catálogo y métricas normalizadas. Última generación de métricas: " +
-        (Number.isNaN(date.getTime()) ? "fecha no disponible" : date.toLocaleString("es-AR")) + ".";
+      updated.textContent = "Las fechas de corte de cada recuento figuran debajo de su indicador. Última generación de métricas de rendimiento: " +
+        (Number.isNaN(date.getTime()) ? "fecha no disponible" : date.toLocaleString("es-AR")) +
+        ". Los datos de audiencia y las comparativas completas están en Estadísticas.";
     }
     var collage = document.getElementById("mk-collage");
     if (collage) collage.innerHTML = heroes.map(function (hero) {
@@ -85,6 +93,6 @@
   }).catch(function (error) {
     console.error("No se pudo completar el media kit:", error);
     var updated = document.getElementById("mk-updated");
-    if (updated) updated.textContent = "No se pudieron actualizar todas las fuentes. Consultá las estadísticas y la metodología del sitio principal.";
+    if (updated) updated.textContent = "No se pudo actualizar la fecha de métricas en esta visita. Los recuentos muestran la fecha de corte de sus fuentes.";
   });
 }());
