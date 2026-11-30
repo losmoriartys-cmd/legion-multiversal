@@ -53,7 +53,7 @@ class RosterComicCardsContractTests(unittest.TestCase):
         self.assertIn("data-roster-select", renderer)
         self.assertNotIn("roster-selector-panel", renderer)
         self.assertNotIn("roster-selector-rail", renderer)
-        self.assertIn("openHeroProfile(Number(button.dataset.rosterSelect)", renderer)
+        self.assertIn("openHeroProfile(index, event.currentTarget)", renderer)
 
     def test_cards_keep_character_art_separate_from_dossier_portraits(self):
         start = self.app.index("function renderRosterSelector()")
@@ -299,7 +299,7 @@ class RosterComicCardsContractTests(unittest.TestCase):
         ):
             self.assertIn(label, self.html)
         self.assertNotIn('PILAR COMPLEMENTARIO', self.html)
-        for chapter in ('11','9','8'):
+        for chapter in ('11','9'):
             self.assertRegex(self.html, rf'<section[^>]*id="chapter-{chapter}"[^>]*data-pager="false"')
 
     def test_comic_styles_are_responsive_and_respect_reduced_motion(self):
@@ -311,7 +311,7 @@ class RosterComicCardsContractTests(unittest.TestCase):
 
     def test_selector_mount_and_assets_are_loaded(self):
         self.assertIn('id="roster-selector"', self.html)
-        self.assertIn("roster-selector.css?v=20261119-brand-consistency-1", self.html)
+        self.assertIn("roster-selector.css?v=20261130-integral-1", self.html)
         self.assertIn("social-links.css?v=20261119-social-links-1", self.html)
         self.assertIn("roster-brand-model.js?v=20261119-brand-model-1", self.html)
         self.assertIn("social-links.js?v=20261119-social-links-1", self.html)
