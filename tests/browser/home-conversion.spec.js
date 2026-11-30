@@ -237,7 +237,7 @@ test('ficha para marcas: indicadores canónicos, impresión PDF y traducción in
   await page.goto('/marcas/');
   await expect(page.locator('.media-data-strip')).toBeVisible();
   await expect(page.locator('.media-data-cell')).toHaveCount(5);
-  await expect(page.locator('.media-stat')).toHaveText(['11', '14', '7', '19', '2']);
+  await expect(page.locator('.media-stat')).toHaveText(['11', '14', '7', '19', '1']);
   await expect(page.getByRole('button', { name: /GUARDAR \/ IMPRIMIR PDF/i })).toBeVisible();
   await expect(page.locator('.language-toggle')).toHaveText('ENGLISH');
   await page.locator('.language-toggle').click();
