@@ -1,0 +1,336 @@
+/* ============================================================
+   Legión Multiversal · capa visual streaming (2026-11-30)
+   Header protagonista, bloque EN VIVO con avatares y banners
+   en los actos editoriales y el expediente BarFender.
+   ============================================================ */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  background: linear-gradient(180deg, rgba(8, 13, 24, .97), rgba(8, 13, 24, .86));
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 210, 255, .18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+
+header::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, var(--lm-cyan), var(--lm-violet), var(--red-accent), transparent);
+  opacity: .75;
+}
+
+header .header-top {
+  padding: 10px clamp(14px, 3vw, 34px) 4px;
+  align-items: center;
+}
+
+header .logo-container img.header-brand-emblem {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 0 12px rgba(0, 210, 255, .35));
+}
+
+header .title-group h1 {
+  font-size: clamp(1rem, 1.9vw, 1.4rem);
+  letter-spacing: .12em;
+  line-height: 1.05;
+}
+
+header .title-group p {
+  font-size: .58rem;
+  letter-spacing: .3em;
+  color: var(--lm-cyan);
+  opacity: .85;
+}
+
+header .sound-toggle {
+  border: 1px solid rgba(200, 229, 245, .22);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: .64rem;
+  letter-spacing: .18em;
+  background: rgba(255, 255, 255, .04);
+}
+
+header .sound-toggle:hover {
+  border-color: var(--lm-cyan);
+  color: var(--lm-cyan);
+}
+
+header .primary-navigation {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px clamp(10px, 3vw, 30px) 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+header .primary-navigation::-webkit-scrollbar { display: none; }
+
+header .primary-navigation .nav-btn {
+  flex: 0 0 auto;
+  padding: 10px 15px !important;
+  font-size: .76rem !important;
+  letter-spacing: .11em;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 229, 245, .16) !important;
+  background: rgba(255, 255, 255, .03) !important;
+  color: var(--lm-ice) !important;
+  box-shadow: none !important;
+  transform: none;
+  transition: transform .18s ease, border-color .18s ease, color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+header .primary-navigation .nav-btn:hover,
+header .primary-navigation .nav-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--lm-cyan) !important;
+  background: var(--lm-cyan) !important;
+  color: #04121a !important;
+  box-shadow: 0 10px 24px rgba(98, 217, 232, .28) !important;
+}
+
+header .primary-navigation .nav-btn.active {
+  background: linear-gradient(135deg, var(--lm-cyan), #8cefff) !important;
+  border-color: transparent !important;
+  color: #04121a !important;
+  transform: none;
+  box-shadow: 0 0 0 1px rgba(98, 217, 232, .5), 0 8px 22px rgba(98, 217, 232, .22) !important;
+}
+
+header .primary-navigation .nav-btn-roster {
+  border-color: rgba(169, 155, 255, .4) !important;
+  color: #dcd6ff !important;
+}
+
+header .primary-navigation .nav-btn-roster:hover {
+  background: var(--lm-violet) !important;
+  border-color: var(--lm-violet) !important;
+  color: #0a0618 !important;
+}
+
+header .primary-navigation .nav-btn-live {
+  border-color: rgba(255, 42, 42, .55) !important;
+  background: rgba(255, 42, 42, .12) !important;
+  color: #ffd9d9 !important;
+  font-weight: 700;
+}
+
+header .primary-navigation .nav-btn-live span {
+  display: inline-block;
+  animation: lm-nav-blink 1.6s ease-in-out infinite;
+}
+
+header .primary-navigation .nav-btn-live.is-live {
+  background: var(--red-accent) !important;
+  border-color: var(--red-accent) !important;
+  color: #fff !important;
+  animation: lm-nav-glow 2s ease-in-out infinite;
+}
+
+@keyframes lm-nav-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes lm-nav-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 42, 42, .55); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 42, 42, 0); }
+}
+
+/* ---------------- Bloque EN VIVO ---------------- */
+.home-live-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  margin: 16px clamp(14px, 3vw, 34px) 6px;
+  padding: 22px clamp(18px, 3vw, 28px);
+  border-radius: 20px;
+  border: 1px solid rgba(0, 210, 255, .3);
+  background:
+    radial-gradient(120% 180% at 0% 0%, rgba(0, 210, 255, .18), rgba(16, 26, 42, .92) 58%),
+    var(--lm-panel);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, .38);
+  overflow: hidden;
+}
+
+.home-live-strip::before {
+  content: "ON AIR";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: .6rem;
+  letter-spacing: .34em;
+  color: rgba(200, 229, 245, .32);
+}
+
+.home-live-strip .home-live-copy { display: block; }
+
+.home-live-strip strong#home-live-title {
+  display: block;
+  font-size: .68rem;
+  letter-spacing: .3em;
+  color: var(--lm-cyan);
+}
+
+.home-live-strip #home-live-status {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(1.05rem, 2.4vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  letter-spacing: -.01em;
+}
+
+.home-live-strip #home-live-updated {
+  display: block;
+  margin-top: 8px;
+  font-size: .68rem;
+  line-height: 1.5;
+  color: var(--lm-muted);
+  max-width: 62ch;
+}
+
+.home-live-strip .executive-button {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 13px 22px;
+}
+
+.home-live-strip.lm-live-on {
+  border-color: rgba(255, 42, 42, .5);
+  background:
+    radial-gradient(120% 180% at 0% 0%, rgba(255, 42, 42, .22), rgba(16, 26, 42, .92) 58%),
+    var(--lm-panel);
+  box-shadow: 0 0 0 1px rgba(255, 42, 42, .2), 0 22px 50px rgba(255, 42, 42, .14);
+}
+
+.home-live-strip.lm-live-on strong#home-live-title { color: #ff8a8a; }
+
+.home-live-strip.lm-live-on strong#home-live-title::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 10px;
+  border-radius: 999px;
+  background: var(--red-accent);
+  box-shadow: 0 0 0 0 rgba(255, 42, 42, .6);
+  animation: lm-live-dot 1.8s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes lm-live-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 42, 42, .6); }
+  50% { box-shadow: 0 0 0 9px rgba(255, 42, 42, 0); }
+}
+
+.lm-live-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.lm-live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 42, 42, .45);
+  background: rgba(255, 42, 42, .14);
+  text-decoration: none;
+  transition: transform .18s ease, background .18s ease;
+}
+
+.lm-live-chip:hover { transform: translateY(-2px); background: rgba(255, 42, 42, .26); }
+.lm-live-chip img { width: 30px; height: 30px; border-radius: 999px; object-fit: cover; border: 1px solid rgba(255, 255, 255, .3); }
+.lm-live-chip span { display: flex; flex-direction: column; line-height: 1.15; }
+.lm-live-chip b { color: #fff; font-size: .8rem; letter-spacing: .02em; }
+.lm-live-chip small { color: rgba(255, 255, 255, .68); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------------- Banners de los actos ---------------- */
+.lm-act .lm-act-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  min-height: 200px;
+  padding: clamp(20px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.lm-act .lm-act-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--lm-act-art);
+  background-size: cover;
+  background-position: center;
+}
+
+.lm-act .lm-act-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(6, 10, 20, .95) 0%, rgba(6, 10, 20, .78) 46%, rgba(6, 10, 20, .22) 100%);
+}
+
+.lm-act-one .lm-act-banner { --lm-act-art: url("assets/banner-grupal.jpg"); }
+.lm-act-two .lm-act-banner { --lm-act-art: url("BarFenderLos4.jpg"); }
+.lm-act-three .lm-act-banner { --lm-act-art: url("image_20261106_124855-960.webp"); }
+
+.lm-act .lm-act-banner h3 { text-shadow: 0 3px 18px rgba(0, 0, 0, .85); }
+.lm-act .lm-act-banner p { max-width: 62ch; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
+.lm-act-two .lm-act-banner svg,
+.lm-act-three .lm-act-banner svg { opacity: .16; }
+
+/* ---------------- Expediente BarFender ---------------- */
+.executive-case-art.executive-case-summary {
+  background-image:
+    linear-gradient(180deg, rgba(6, 10, 20, .2), rgba(6, 10, 20, .92)),
+    url("BarFenderLos4.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.executive-case-art.executive-case-summary > * { text-shadow: 0 2px 14px rgba(0, 0, 0, .85); }
+
+/* ---------------- Bitácora: BarFender con arte ---------------- */
+article[data-game-id="barfender"] .collab-poster {
+  background-image:
+    linear-gradient(180deg, rgba(6, 10, 20, .15), rgba(6, 10, 20, .88)),
+    url("BarFenderLos4.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+article[data-game-id="barfender"] .collab-poster-fallback { display: none; }
+
+@media (max-width: 860px) {
+  .home-live-strip {
+    grid-template-columns: 1fr;
+    padding: 20px 18px 22px;
+  }
+  .home-live-strip::before { display: none; }
+  .home-live-strip .executive-button { width: 100%; justify-content: center; text-align: center; }
+  header .primary-navigation .nav-btn { padding: 9px 13px !important; font-size: .72rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header .primary-navigation .nav-btn,
+  .lm-live-chip,
+  .home-live-strip.lm-live-on strong#home-live-title::after,
+  header .primary-navigation .nav-btn-live span { animation: none !important; transition: none !important; }
+}
