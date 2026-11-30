@@ -140,4 +140,5 @@ body header .header-top{flex-wrap:wrap}
 body .home-live-strip,body .home-live-strip>*{min-width:0;max-width:100%}
 body .home-follow-link{width:auto!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;font-size:.74rem!important}
 body .home-live-strip :is(strong,span,small){overflow-wrap:anywhere}
+body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%!important;white-space:normal!important;box-sizing:border-box!important;letter-spacing:.1em!important}
 `;(document.head||document.documentElement).appendChild(s);})();
