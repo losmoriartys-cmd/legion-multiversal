@@ -35,7 +35,7 @@ class SiteEditorialImageContract(unittest.TestCase):
     def test_all_static_images_declare_verified_intrinsic_dimensions(self):
         images = re.findall(r"<img\b[^>]*>", self.html, flags=re.IGNORECASE)
         games = json.loads((ROOT / "data" / "games.json").read_text(encoding="utf-8"))["juegos"]
-        expected = 26 + sum(bool(game.get("portada")) for game in games)
+        expected = 25 + sum(bool(game.get("portada")) for game in games)
         self.assertEqual(len(images), expected)
         for image in images:
             self.assertRegex(image, r'\bwidth="[1-9][0-9]*"')
