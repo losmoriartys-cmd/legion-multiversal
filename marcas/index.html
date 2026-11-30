@@ -9,7 +9,8 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preload" href="./fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../editorial-subpages.css">
-<link rel="stylesheet" href="../shared-design.css?v=step1-1">
+<link rel="stylesheet" href="../shared-design.css?v=step1-2">
+<link rel="stylesheet" href="../creator-colors.css">
 <style>
 @font-face{font-family:"Archivo";font-weight:400;font-display:swap;src:url(./fonts/archivo-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-weight:700;font-display:swap;src:url(./fonts/archivo-latin-700-normal.woff2) format("woff2")}
@@ -59,13 +60,13 @@ body.media-kit .mk-dot{display:inline-block;width:10px;height:10px;border-radius
 body.media-kit .mk-num{text-align:right!important;font-variant-numeric:tabular-nums;font-family:"Space Mono",monospace}
 body.media-kit .mk-note{font-family:"Space Mono",monospace;color:var(--muted);font-size:.7rem;margin:10px 0 0}
 body.media-kit .mk-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-body.media-kit .mk-card{position:relative;display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);overflow:hidden}
+body.media-kit .mk-card{position:relative;display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);overflow:hidden;--c:var(--creator-color,var(--lm-design-accent))}
 body.media-kit .mk-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;filter:grayscale(1) brightness(.85);transition:filter .3s}
 body.media-kit .mk-card:hover img,body.media-kit .mk-card:focus-visible img{filter:none}
 body.media-kit .mk-card:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 body.media-kit .mk-card:hover,body.media-kit .mk-card:focus-visible{border-color:var(--c)}
 body.media-kit .mk-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-body.media-kit .mk-badge{font-family:"Space Mono",monospace;font-size:.62rem;letter-spacing:.08em;background:rgba(5,5,6,.85);border:1px solid #7C8DA8;color:var(--ink);padding:3px 7px}
+body.media-kit .mk-badge{font-family:"Space Mono",monospace;font-size:.62rem;letter-spacing:.08em;background:rgba(5,5,6,.85);border:1px solid var(--creator-color,var(--lm-design-accent));color:var(--ink);padding:3px 7px}
 body.media-kit .mk-card-copy{display:block;padding:12px 14px 14px;border-top:3px solid var(--c)}
 body.media-kit .mk-card-copy strong{display:block;font-weight:900;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
 body.media-kit .mk-card-data{display:flex;margin-top:2px;gap:18px}
