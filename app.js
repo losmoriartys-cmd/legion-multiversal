@@ -1773,7 +1773,8 @@ function renderRosterSelector() {
             const portrait = hero.portrait ? '<img src="' + safe(hero.portrait) + '" alt="Fotografía carnet de ' + safe(getHeroDisplayName(hero)) + '" loading="' + loading + '" decoding="async">'
                 : '<span class="roster-selector-no-portrait" role="img" aria-label="Retrato no disponible">' + safe((hero.display_name || hero.name || '?').slice(0, 1)) + '</span>';
             const roleBadge = '<span class="lm-roster-role">' + role + '</span>';
-            return '<button type="button" class="lm-roster-card roster-selector-tile ' + (isHome ? 'home-roster-card' : 'comic-roster-card') + '" data-roster-select="' + index + '" data-creator-id="' + safe(hero.id || hero.slug) + '" data-roster-role="' + safe(hero.role || 'member') + '" aria-label="Abrir expediente de ' + safe(getHeroDisplayName(hero)) + '">' +
+            const accentStyle = /^#[0-9a-fA-F]{6}$/.test(hero.accent_color || '') ? ' style="--creator-color:' + safe(hero.accent_color) + '"' : '';
+            return '<button type="button" class="lm-roster-card roster-selector-tile ' + (isHome ? 'home-roster-card' : 'comic-roster-card') + '"' + accentStyle + ' data-roster-select="' + index + '" data-creator-id="' + safe(hero.id || hero.slug) + '" data-roster-role="' + safe(hero.role || 'member') + '" aria-label="Abrir expediente de ' + safe(getHeroDisplayName(hero)) + '">' +
                 '<span class="comic-roster-photo">' + portrait + '<span class="comic-roster-photo-shade"></span><span class="comic-roster-photo-copy"><strong>' + safe(getHeroDisplayName(hero)) + '</strong></span></span>' +
                 '<span class="lm-roster-card-info">' + roleBadge + '<span class="lm-roster-card-metrics">' + metrics + '</span></span>' +
             '</button>';
