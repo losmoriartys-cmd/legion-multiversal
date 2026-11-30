@@ -212,6 +212,18 @@ body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%
 #chapter-0 .lm-home-portrait--habitos{background-image:url("assets/carnet/habitos.jpg")!important}
 @media(max-width:640px){#chapter-0 .executive-hero-banner{aspect-ratio:1.25!important}#chapter-0 .lm-home-portrait-collage{gap:2px!important}}
 @media(prefers-reduced-motion:reduce){#chapter-0 .lm-home-portrait{filter:none!important}}
+
+/* Comparativas de industria: única ubicación pública, dentro de Estadísticas. */
+#chapter-3 .stats-market-context .alliance-market-benchmark{background:#090c11!important;color:var(--lm-ink)!important;border:1px solid var(--lm-rule)!important;border-radius:12px!important}
+#chapter-3 .stats-market-context .alliance-benchmark-label{background:#161e29!important;color:var(--lm-accent)!important}
+#chapter-3 .stats-market-context .alliance-market-stat{background:#10151c!important;border:1px solid var(--lm-rule)!important;color:var(--lm-ink)!important}
+#chapter-3 .stats-market-context .alliance-market-stat strong,#chapter-3 .stats-market-context .alliance-market-stat span,#chapter-3 .stats-market-context .alliance-market-stat small{color:var(--lm-ink)!important}
+#chapter-3 .stats-market-context .alliance-market-stat small,#chapter-3 .stats-market-context .alliance-market-label{color:var(--lm-muted)!important}
+#chapter-3 .stats-market-context .alliance-market-stat-accent{border-color:var(--lm-accent)!important;background:#131b25!important}
+#chapter-3 .stats-market-context .alliance-market-reading>div{background:#10151c!important;border:1px solid var(--lm-rule)!important;color:var(--lm-ink)!important}
+#chapter-3 .stats-market-context .alliance-market-reading p,#chapter-3 .stats-market-context .alliance-market-caveat{color:var(--lm-muted)!important}
+#chapter-3 .stats-market-context a{color:var(--lm-accent)!important}
+#chapter-3 .stats-market-context{scroll-margin-top:104px}
 /* Comunidad y Alianzas es un solo capítulo; el bloque de alianzas conserva anclas históricas. */
 #chapter-9 .community-alliance-divider{margin:clamp(34px,5vw,64px) 0 18px;padding:24px clamp(18px,3vw,32px);border-top:1px solid var(--lm-rule);border-bottom:1px solid var(--lm-rule);background:linear-gradient(110deg,#0b0e13,#080a0e)}
 #chapter-9 .community-alliance-divider h3{margin:10px 0;color:var(--lm-ink);font-family:var(--lm-display);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05}
