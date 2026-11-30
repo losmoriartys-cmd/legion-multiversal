@@ -7,7 +7,7 @@
     var credentials = document.querySelector(".executive-credential-strip");
     if (!strip || !credentials) return;
     if (strip.parentNode !== credentials.parentNode) return;
-    if (credentials.compareDocumentPosition(strip) & Node.DOCUMENT_POSITION_PRECEDING) {
+    if (credentials.compareDocumentPosition(strip) & Node.DOCUMENT_POSITION_FOLLOWING) {
       credentials.parentNode.insertBefore(strip, credentials);
     }
   }
