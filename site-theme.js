@@ -167,4 +167,25 @@ body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%
 @media(max-width:420px){#chapter-2 .lm-roster-grid{gap:10px!important}#chapter-2 .lm-roster-card-info{padding:10px!important}#chapter-2 .lm-roster-card-metrics{gap:7px!important}#chapter-2 .lm-roster-metric small{font-size:.56rem!important}#chapter-2 .lm-roster-metric strong{font-size:1.05rem!important}}
 @media(hover:none){#chapter-2 .lm-roster-card .comic-roster-photo img{filter:grayscale(0) brightness(1)!important}}
 @media(prefers-reduced-motion:reduce){#chapter-2 .lm-roster-card,#chapter-2 .lm-roster-card .comic-roster-photo img{transition:none!important}#chapter-2 .lm-roster-card:hover{transform:none!important}}
+
+/* Ficha única por juego: las sesiones, participantes, POV y clips viven dentro de la misma tarjeta. */
+#chapter-12 .arsenal-game-sessions{margin-top:16px;border:1px solid var(--lm-rule);background:#080a0e}
+#chapter-12 .arsenal-game-sessions>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none;font:700 .68rem var(--lm-mono);letter-spacing:.08em;color:var(--lm-ink)}
+#chapter-12 .arsenal-game-sessions>summary::-webkit-details-marker{display:none}
+#chapter-12 .arsenal-game-sessions>summary strong{color:var(--lm-accent);font-size:.62rem;text-align:right}
+#chapter-12 .arsenal-game-session-list{padding:0 14px 14px}
+#chapter-12 .arsenal-game-session{padding:16px 0;border-top:1px solid var(--lm-rule)}
+#chapter-12 .arsenal-game-session>header{display:flex;justify-content:space-between;gap:12px;color:var(--lm-muted);font:600 .68rem var(--lm-mono)}
+#chapter-12 .arsenal-game-session>header strong{color:var(--lm-accent)}
+#chapter-12 .arsenal-game-session>p{margin:10px 0;color:#c7ced8;font-size:.92rem}
+#chapter-12 .arsenal-game-session h5{margin:14px 0 7px;color:var(--lm-muted);font:700 .62rem var(--lm-mono);letter-spacing:.1em}
+#chapter-12 .arsenal-session-participants{display:flex;flex-wrap:wrap;gap:7px;padding:0;list-style:none}
+#chapter-12 .arsenal-session-participants li{display:flex;flex-direction:column;gap:2px;padding:7px 9px;background:var(--lm-panel);border:1px solid var(--lm-rule)}
+#chapter-12 .arsenal-session-participants li strong{font-size:.78rem}
+#chapter-12 .arsenal-session-participants li small{font: .58rem var(--lm-mono);color:var(--lm-muted)}
+#chapter-12 .arsenal-session-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#chapter-12 .arsenal-session-link{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;background:var(--lm-panel);border:1px solid var(--lm-rule);text-decoration:none;font-size:.76rem}
+#chapter-12 .arsenal-session-link strong{color:var(--lm-accent);font:700 .6rem var(--lm-mono);white-space:nowrap}
+#chapter-12 .arsenal-session-source{display:inline-block;margin-top:10px;color:var(--lm-muted);font: .6rem var(--lm-mono)}
+@media(max-width:560px){#chapter-12 .arsenal-session-links{grid-template-columns:1fr}#chapter-12 .arsenal-game-session>header{flex-direction:column;gap:4px}}
 `;(document.head||document.documentElement).appendChild(s);})();
