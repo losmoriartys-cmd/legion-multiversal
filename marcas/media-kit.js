@@ -51,6 +51,28 @@
       return '<div class="mk-case-channel"><p class="mk-eyebrow">' + esc(first.date || "Fecha no indicada") + '</p><h3>' + esc(first.title || "Experiencia documentada") + '</h3><p>' + esc(first.format || "Colaboración registrada") + '</p><p class="mk-note">Los datos siguientes corresponden a cada canal por separado. No representan alcance único ni se suman entre participantes.</p></div>' + channels;
     }).join("");
   }
+
+  var languageToggle = document.querySelector(".language-toggle");
+  var translations = {
+    "hero-title": {es:"Diferentes mundos.<br>Una misma Legión.",en:"Different worlds.<br>One Legion."},
+    "hero-kicker": {es:"Presentación comercial · 6 integrantes + 2 colaboradores",en:"Media kit · 6 members + 2 collaborators"},
+    "hero-copy": {es:"Una comunidad de creadores que conecta videojuegos, entretenimiento, conocimiento y experiencias colaborativas. Diseñamos propuestas individuales, cooperativas y multiplataforma con participantes, objetivos y entregables definidos antes de cada acción.",en:"A creator community connecting gaming, entertainment, knowledge and collaborative experiences. We design individual, cooperative and cross-platform activations with participants, goals and deliverables agreed in advance."},
+    "section-overview": {es:"Una mirada general",en:"At a glance"},
+    "section-experiences": {es:"Experiencias documentadas",en:"Documented experiences"},
+    "section-partnerships": {es:"Formatos posibles",en:"Available formats"},
+    "section-contact": {es:"Hablemos de tu próxima experiencia",en:"Let's plan your next experience"}
+  };
+  function setLanguage(language) {
+    document.documentElement.lang = language;
+    Object.keys(translations).forEach(function (key) {
+      var node = document.querySelector('[data-translate="' + key + '"]');
+      if (node) node.innerHTML = translations[key][language];
+    });
+    if (languageToggle) languageToggle.textContent = language === "es" ? "ENGLISH" : "ESPAÑOL";
+  }
+  if (languageToggle) languageToggle.addEventListener("click", function () {
+    setLanguage(document.documentElement.lang === "es" ? "en" : "es");
+  });
   Promise.all([
     getJson("../data/roster.json"),
     getJson("../data/games.json"),
@@ -78,6 +100,20 @@
     if (kpis) kpis.innerHTML = values.map(function (item) {
       return '<article class="mk-kpi"><strong>' + esc(fmt(item.value)) + '</strong><span>' + esc(item.label) + '</span><small>FUENTE · ' + esc(item.source) + '</small></article>';
     }).join("");
+    var dataStrip = document.getElementById("media-data-strip");
+    if (dataStrip) {
+      var sessions = (games.juegos || []).flatMap(function (game) { return game.sesiones || []; });
+      var sessionIds = new Set(sessions.map(function (session) { return session.bit; }).filter(Boolean));
+      var povCount = sessions.reduce(function (sum, session) { return sum + (session.pov || []).length; }, 0);
+      var discoveryCount = (games.juegos || []).filter(function (game) { return !(game.sesiones || []).length; }).length;
+      var highlightCount = Object.values(records.channels || {}).reduce(function (sum, channel) { return sum + (channel.highlights || []).length; }, 0);
+      var experienceCount = Object.values(records.channels || {}).reduce(function (sum, channel) { return sum + (channel.collaboration_results || []).filter(function (item) { return Boolean(item.case_id); }).length; }, 0);
+      var stripValues = [sessionIds.size, povCount, discoveryCount, highlightCount, experienceCount];
+      var stripLabels = ["Sesiones documentadas", "POV registrados", "Juegos por descubrir", "Clips / destacados", "Experiencias con archivo"];
+      dataStrip.innerHTML = stripValues.map(function (value, index) {
+        return '<div class="media-data-cell"><span class="media-stat">' + esc(fmt(value)) + '</span><small>' + esc(stripLabels[index]) + '</small></div>';
+      }).join("");
+    }
     var updated = document.getElementById("brand-updated-at");
     if (updated && metrics.generated_at) {
       var date = new Date(metrics.generated_at);
