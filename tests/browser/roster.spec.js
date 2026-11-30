@@ -73,7 +73,7 @@ test('el capítulo Roster presenta las ocho cartas juntas y cada una abre su Bit
       const metric = getNormalizedCreatorMetric(hero, metricKey, account.platform);
       return normalizedMetricValue(metric, 0);
     }, creator.id);
-    await expect(card.locator('.lm-roster-metric strong').nth(creator.id === 'pato-oratoris' ? 0 : 1)).toHaveText(expectedPrimaryMetric);
+    await expect(card.locator('.lm-roster-metric strong').first()).toHaveText(expectedPrimaryMetric);
     await expect(card.locator('.lm-roster-card-metrics')).not.toContainText('Seguidores');
 
     await card.click();

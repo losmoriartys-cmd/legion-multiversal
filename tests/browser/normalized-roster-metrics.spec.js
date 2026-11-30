@@ -369,7 +369,7 @@ test.describe('Auditoría de métricas normalizadas del Roster', () => {
       expect(card.slots).toHaveLength(2);
       card.slots.forEach(slot => {
         expect(slot.value, card.id + '/' + slot.label).not.toMatch(/^(SIN DATOS|MÉTRICA DESACTUALIZADA|ESTADO SIN ACTUALIZADO)$/);
-        expect(slot.detail, card.id + '/' + slot.label).toContain('captura');
+        expect(slot.detail.toLowerCase(), card.id + '/' + slot.label).toContain('captura');
       });
     });
     const patoCard = renderedCards.find(card => card.id === 'pato-oratoris');

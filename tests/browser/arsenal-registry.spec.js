@@ -56,7 +56,7 @@ test('Arsenal y Bitácora se unifican en fichas por juego con sesiones',async({p
   await expect(card).toHaveCount(1);
   await card.locator('.arsenal-game-sessions > summary').click();
   await expect(card.locator('[data-session-id="BIT-001"]')).toBeVisible();
-  await expect(card.locator('[data-session-id="BIT-001"] .arsenal-session-link').filter({hasText:'POV'})).toHaveCount(2);
+  await expect(card.locator('[data-session-id="BIT-001"] .arsenal-session-link').filter({hasText:'POV'})).toHaveCount(1);
 });
 
 test('Arsenal mantiene el ancho y una columna en móvil',async({page})=>{

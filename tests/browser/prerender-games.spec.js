@@ -23,5 +23,9 @@ test('si falla games.json se conservan los 18 juegos y se deshabilitan los filtr
   await expect(page.locator('#arsenal-registry-status')).toContainText('se conserva la versión HTML');
   await expect(page.locator('#arsenal-grid [data-session-id]')).toHaveCount(11);
   await expect(page.locator('.arsenal-registry-controls input')).toBeDisabled();
-  await expect(page.locator('.arsenal-registry-controls select')).toBeDisabled();
+  const selects = page.locator('.arsenal-registry-controls select');
+  await expect(selects).toHaveCount(3);
+  for (let index = 0; index < 3; index += 1) {
+    await expect(selects.nth(index)).toBeDisabled();
+  }
 });

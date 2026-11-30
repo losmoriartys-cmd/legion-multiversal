@@ -37,7 +37,8 @@ test('BarFender concentra los cuatro clips y la referencia histórica sin crear 
   await expect(session.locator('.arsenal-session-link').filter({ hasText: 'CLIP' })).toHaveCount(4);
   await expect(session.locator('[data-open-commercial="true"]')).toHaveAttribute('href', '#barfender-expediente');
   await expect(page.locator('#barfender-expediente')).toContainText('EXP-001');
-  await expect(page.locator('#barfender-expediente')).toContainText('no genera BIT-012');
+  await expect(card.locator('[data-session-id="BIT-012"]')).toHaveCount(0);
+  await expect(card.locator('[data-session-id]')).toHaveCount(1);
 });
 
 test('búsqueda, categoría y jugadores filtran el mismo catálogo de juegos', async ({ page }) => {

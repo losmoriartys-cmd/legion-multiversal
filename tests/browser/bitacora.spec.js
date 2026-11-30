@@ -26,7 +26,10 @@ test('BIT-011 y EXP-001 permanecen dentro del expediente BarFender', async ({ pa
   await bar.locator('.arsenal-game-sessions > summary').click();
   const session = bar.locator('[data-session-id="BIT-011"]');
   await expect(session).toBeVisible();
-  await expect(session).toContainText('cuatro creadores');
+  await expect(session.locator('.arsenal-session-participants li')).toHaveCount(4);
+  for (const creator of ['Demian', 'Lady Moriarty', 'ROD3R1K', 'Akuma']) {
+    await expect(session).toContainText(creator);
+  }
   await expect(session.locator('.arsenal-session-link')).toHaveCount(7);
   await expect(session.locator('[data-open-commercial="true"]')).toHaveAttribute('href', '#barfender-expediente');
   await expect(page.locator('#barfender-expediente')).toContainText('EXP-001');

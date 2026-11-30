@@ -10,10 +10,12 @@ test.beforeEach(async ({ context }) => {
 });
 
 async function assertHomeActionsFit(page, viewportHeight) {
-  const title = page.locator('.executive-hero-copy h2');
-  const creators = page.getByRole('button', { name: /CONOCÉ A LOS CREADORES/i });
-  const brands = page.getByRole('link', { name: /SOY MARCA/i });
-  const recruitment = page.getByRole('button', { name: /QUIERO SUMARME/i });
+  const hero = page.locator('.executive-hero');
+  const actions = hero.locator('.executive-hero-actions');
+  const title = hero.locator('.executive-hero-copy h2');
+  const creators = actions.getByRole('button', { name: /CONOCÉ A LOS CREADORES/i });
+  const brands = actions.getByRole('link', { name: /SOY MARCA/i });
+  const recruitment = actions.getByRole('button', { name: /QUIERO SUMARME/i });
   await expect(title).toBeVisible();
   await expect(creators).toBeVisible();
   await expect(brands).toBeVisible();
