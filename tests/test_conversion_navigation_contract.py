@@ -34,7 +34,7 @@ class ConversionNavigationContractTests(unittest.TestCase):
         self.assertIn("setRecruitmentMode('creator')", nav)
         self.assertNotIn('data-chapter="1"', nav.replace('data-chapter="10"', ''))
         self.assertNotIn('data-chapter="11"', nav)
-        markup_without_styles = re.sub(r"<style\\b[^>]*>.*?</style>", "", self.html, flags=re.IGNORECASE | re.DOTALL)
+        markup_without_styles = re.sub(r"<style\b[^>]*>.*?</style>", "", self.html, flags=re.IGNORECASE | re.DOTALL)
         self.assertNotIn("secondary-navigation", markup_without_styles)
 
     def test_home_hero_has_three_distinct_audience_paths(self):
