@@ -128,7 +128,7 @@ body .roster-v3-metric :is(b,strong,span,em){color:var(--lm-ink)!important}
 body .roster-v3-metric :is(small,.roster-v3-note,[class*="source"]){color:var(--lm-muted)!important}
 @media(max-width:1100px){
 body header{padding:8px 14px!important}
-body header .primary-navigation{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:18px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:4px!important;margin-top:6px!important}
+body header .primary-navigation{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:18px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:0!important;margin-top:2px!important}
 body header .primary-navigation .nav-act{display:block!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0!important;border-left:1px solid var(--lm-rule)!important;padding-left:14px!important;height:auto!important;min-height:0!important;margin:0!important;scroll-snap-align:start}
 body header .primary-navigation .nav-act:first-child{border-left:0!important;padding-left:0!important}
 body header .nav-act-items{display:flex!important;flex-wrap:nowrap!important;gap:2px 14px!important;height:auto!important;min-height:0!important}
