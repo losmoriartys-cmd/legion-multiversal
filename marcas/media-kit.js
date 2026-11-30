@@ -17,6 +17,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   };
+  var loadedRecords = null, loadedRoster = null;
   function renderCases(records, roster) {
     var host = document.getElementById("mk-cases");
     if (!host) return;
@@ -36,6 +37,7 @@
     }
     host.innerHTML = Array.from(cases.values()).map(function (entries) {
       var first = entries[0].item;
+      var en = document.documentElement.lang === "en";
       var channels = entries.map(function (entry) {
         var item = entry.item;
         var metrics = (item.metrics || []).filter(function (metric) {
@@ -43,7 +45,6 @@
         });
         var avg = metrics.find(function (metric) { return metric.key === "average_viewers"; });
         var peak = metrics.find(function (metric) { return metric.key === "peak_viewers"; });
-        var en = document.documentElement.lang === "en";
         return '<article class="mk-case-channel"><h3>' + esc(names[entry.creatorId] || entry.creatorId) + '</h3><div class="mk-case-metrics">' +
           (avg ? '<span><strong>' + esc(fmt(avg.value)) + '</strong><small>' + (en ? 'Average · viewers' : 'Promedio · espectadores') + '</small></span>' : '') +
           (peak ? '<span><strong>' + esc(fmt(peak.value)) + '</strong><small>' + (en ? 'Peak · viewers' : 'Pico · espectadores') + '</small></span>' : '') +
@@ -78,6 +79,7 @@
     document.querySelectorAll(".media-data-cell small").forEach(function (node, index) { if (stripLabels[index]) node.textContent = stripLabels[index]; });
     var serviceTitles = language === "en" ? ["Individual", "Co-op", "Cross-platform"] : ["Individual", "Cooperativo", "Multiplataforma"];
     document.querySelectorAll(".mk-service h3").forEach(function (node, index) { if (serviceTitles[index]) node.textContent = serviceTitles[index]; });
+    if (loadedRecords && loadedRoster) renderCases(loadedRecords, loadedRoster);
   }
   if (languageToggle) languageToggle.addEventListener("click", function () {
     setLanguage(document.documentElement.lang === "es" ? "en" : "es");
@@ -89,6 +91,7 @@
     getJson("../data/creator-records.json")
   ]).then(function (data) {
     var roster = data[0], games = data[1], metrics = data[2], records = data[3];
+    loadedRecords = records; loadedRoster = roster;
     var heroes = roster.heroes || [];
     var twitch = 0, youtube = 0;
     heroes.forEach(function (hero) {
