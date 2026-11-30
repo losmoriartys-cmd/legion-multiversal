@@ -51,17 +51,12 @@ test('la ruleta elige únicamente entre los juegos filtrados',async({page})=>{
   await expect(page.locator('#arsenal-roulette-result [data-roulette-open]')).toHaveAttribute('data-roulette-open','lego-batman');
 });
 
-test('Arsenal y Bitácora se enlazan mediante IDs estables',async({page})=>{
-  await page.evaluate(()=>window.gamesRegistryReady);
-  await page.locator('#arsenal-game-escape-the-backrooms [data-open-bit]').click();
-  await expect(page.locator('#chapter-12')).toHaveClass(/active/);
-  await expect(page.locator('#bit-001')).toBeVisible();
-  await expect(page.locator('#bit-001 details.collab-ficha')).toHaveJSProperty('open',true);
-  const arsenalLink=page.locator('#bit-001 [data-open-arsenal="escape-the-backrooms"]');
-  await expect(arsenalLink).toBeInViewport({ratio:1});
-  await arsenalLink.click();
-  await expect(page.locator('#chapter-12')).toHaveClass(/active/);
-  await expect(page.locator('#arsenal-game-escape-the-backrooms')).toBeVisible();
+test('Arsenal y Bitácora se unifican en fichas por juego con sesiones',async({page})=>{
+  const card=page.locator('#arsenal-game-escape-the-backrooms');
+  await expect(card).toHaveCount(1);
+  await card.locator('.arsenal-game-sessions > summary').click();
+  await expect(card.locator('[data-session-id="BIT-001"]')).toBeVisible();
+  await expect(card.locator('[data-session-id="BIT-001"] .arsenal-session-link').filter({hasText:'POV'})).toHaveCount(2);
 });
 
 test('Arsenal mantiene el ancho y una columna en móvil',async({page})=>{
