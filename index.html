@@ -422,17 +422,15 @@ header .primary-navigation .nav-btn[href] { display:inline-flex; align-items:cen
             </div>
             <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" onclick="toggleArcadeSound()" title="Activar o silenciar la identidad sonora">♫ SONIDO: OFF</button>
         </div>
-        <nav class="primary-navigation" aria-label="Recorrido principal de la Legión">
-            <button class="nav-btn" data-chapter="1" onclick="switchChapter(1)">ORIGEN</button>
-            <button class="nav-btn" data-chapter="11" onclick="switchChapter(11)">QUIÉNES SOMOS</button>
-            <button class="nav-btn nav-btn-roster" data-chapter="2" onclick="switchChapter(2)">ROSTER</button>
+        <nav class="primary-navigation" aria-label="Navegación principal de Legión Multiversal">
+            <button class="nav-btn" data-chapter="0" onclick="switchChapter(0)">INICIO</button>
+            <button class="nav-btn nav-btn-roster" data-chapter="2" onclick="switchChapter(2)">CREADORES</button>
+            <button class="nav-btn" data-chapter="12" onclick="switchChapter(12)">JUEGOS Y EXPERIENCIAS</button>
             <button class="nav-btn" data-chapter="3" onclick="switchChapter(3)">ESTADÍSTICAS</button>
             <button class="nav-btn" data-chapter="9" onclick="switchChapter(9)">COMUNIDAD</button>
-            <button class="nav-btn" data-chapter="8" onclick="switchChapter(8)">ALIANZAS</button>
-            <button class="nav-btn" data-chapter="12" onclick="switchChapter(12)">COLABORACIONES</button>
-            <button class="nav-btn nav-btn-live" data-chapter="10" onclick="switchChapter(10)">EN VIVO <span aria-hidden="true">●</span></button>
-            <a class="nav-btn" href="./marcas/">PARA MARCAS <span aria-hidden="true">→</span></a>
-            <button class="nav-btn" data-chapter="6" onclick="switchChapter(6);setRecruitmentMode('creator')">SUMATE</button>
+            <a class="nav-btn" href="./marcas/">PARA MARCAS</a>
+            <button class="nav-btn nav-btn-live" data-chapter="10" onclick="switchChapter(10)" aria-label="Consultar estado de transmisiones">EN VIVO</button>
+            <button class="nav-btn nav-btn-join" data-chapter="6" onclick="switchChapter(6);setRecruitmentMode('creator')">SUMATE</button>
         </nav>
 <button id="mission-progress-trigger" class="mission-progress-trigger" type="button" onclick="openMultiverseMap()" aria-label="Abrir Mapa Multiversal y consultar misiones" hidden>MISIONES <strong id="mission-progress-count">0/8</strong></button>
     </header>
