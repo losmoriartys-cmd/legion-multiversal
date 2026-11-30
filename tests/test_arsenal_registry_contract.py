@@ -70,8 +70,9 @@ class ArsenalRegistryContractTests(unittest.TestCase):
         self.assertIn("game.portada", SCRIPT)
         self.assertIn("game.jugadores", SCRIPT)
         self.assertIn(".arsenal-registry-cover-fallback", SCRIPT)
-        self.assertNotIn("PORTADA OFICIAL PENDIENTE", SCRIPT)
-        self.assertNotIn("cantidad sin verificar", SCRIPT)
+        catalog = HTML.split("<!-- GAMES_PRERENDER:ARSENAL:START -->", 1)[1].split("<!-- GAMES_PRERENDER:ARSENAL:END -->", 1)[0]
+        self.assertNotIn("PORTADA OFICIAL PENDIENTE", catalog)
+        self.assertNotIn("cantidad sin verificar", catalog)
         self.assertIn(".arsenal-registry-cover-fallback", CSS)
 
 
