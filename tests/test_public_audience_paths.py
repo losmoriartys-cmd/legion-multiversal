@@ -26,11 +26,13 @@ class PublicAudiencePathsContractTests(unittest.TestCase):
         self.assertNotIn('href="../recursos/"', self.methodology)
         self.assertIn('name="robots" content="noindex,nofollow"', self.resources)
 
-    def test_brand_page_uses_only_verified_credentials(self):
-        credentials = self.brand.split("<h2>CREDENCIALES</h2>", 1)[1].split("</ul>", 1)[0]
-        self.assertNotIn("Keymailer", credentials)
-        self.assertIn("Twitch Partner", credentials)
-        self.assertIn("Lurkit Partner Creator", credentials)
+    def test_brand_page_points_to_profile_credentials_without_duplicating_them(self):
+        self.assertNotIn("Keymailer", self.brand)
+        self.assertNotIn("Twitch Partner", self.brand)
+        self.assertNotIn("Lurkit Partner Creator", self.brand)
+        self.assertIn("expedientes individuales", self.brand)
+        self.assertIn('href="../#chapter-2"', self.brand)
+        self.assertIn('href="../#chapter-8"', self.brand)
 
     def test_public_methodology_avoids_internal_filename_inventory(self):
         self.assertNotIn("data.json", self.methodology)
