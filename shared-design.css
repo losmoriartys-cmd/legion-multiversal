@@ -24,13 +24,17 @@
 .lm-design-table{width:100%;border-collapse:collapse}
 .lm-design-table th,.lm-design-table td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--lm-design-line)}
 .lm-design-table th{font-family:var(--lm-font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lm-design-accent)}
-/* Roster: color por creador, sin depender exclusivamente del hover. */
-.roster-selector-tile[data-creator-id]{--creator-color:var(--lm-design-accent);transition:border-color .2s,box-shadow .2s}
-.roster-selector-tile[data-creator-id]:hover,
-.roster-selector-tile[data-creator-id]:focus-visible{border-color:var(--creator-color);box-shadow:0 0 0 1px var(--creator-color)}
-.roster-selector-tile[data-creator-id] .comic-roster-photo img{filter:grayscale(1);transition:filter .25s ease}
-.roster-selector-tile[data-creator-id]:hover .comic-roster-photo img,
-.roster-selector-tile[data-creator-id]:focus-visible .comic-roster-photo img{filter:grayscale(0)}
+/* Roster: color oficial por creador desde data/creator-colors.json.
+   creator-colors.css asigna --creator-color según data-creator-id. */
+#chapter-2 .roster-selector-tile[data-creator-id]{--roster-accent:var(--creator-color,var(--lm-design-accent));border-color:color-mix(in srgb,var(--roster-accent) 35%,transparent);transition:border-color .2s,box-shadow .2s,transform .2s}
+#chapter-2 .roster-selector-tile[data-creator-id] .comic-roster-photo img{filter:grayscale(1);transition:filter .25s ease,transform .25s ease}
+#chapter-2 .roster-selector-tile[data-creator-id]:hover,
+#chapter-2 .roster-selector-tile[data-creator-id]:focus-visible,
+#chapter-2 .roster-selector-tile[data-creator-id].is-selected{border-color:var(--roster-accent);box-shadow:0 0 0 1px var(--roster-accent)}
+#chapter-2 .roster-selector-tile[data-creator-id]:hover .comic-roster-photo img,
+#chapter-2 .roster-selector-tile[data-creator-id]:focus-visible .comic-roster-photo img,
+#chapter-2 .roster-selector-tile[data-creator-id].is-selected .comic-roster-photo img{filter:grayscale(0)}
+#chapter-2 .roster-selector-tile[data-creator-id] .comic-roster-photo-copy strong{color:var(--roster-accent)}
 @media(prefers-reduced-motion:reduce){
- .roster-selector-tile[data-creator-id],.roster-selector-tile[data-creator-id] .comic-roster-photo img{transition:none}
+ #chapter-2 .roster-selector-tile[data-creator-id],#chapter-2 .roster-selector-tile[data-creator-id] .comic-roster-photo img{transition:none}
 }
