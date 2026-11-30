@@ -84,6 +84,7 @@
       updated.textContent = "Las fechas de corte de cada recuento figuran debajo de su indicador. Última generación de métricas de rendimiento: " +
         (Number.isNaN(date.getTime()) ? "fecha no disponible" : date.toLocaleString("es-AR")) +
         ". Los datos de audiencia y las comparativas completas están en Estadísticas.";
+      updated.hidden = false;
     }
     var collage = document.getElementById("mk-collage");
     if (collage) collage.innerHTML = heroes.map(function (hero) {
@@ -93,6 +94,9 @@
   }).catch(function (error) {
     console.error("No se pudo completar el media kit:", error);
     var updated = document.getElementById("mk-updated");
-    if (updated) updated.textContent = "No se pudo actualizar la fecha de métricas en esta visita. Los recuentos muestran la fecha de corte de sus fuentes.";
+    if (updated) {
+      updated.textContent = "No se pudo actualizar la fecha de métricas en esta visita. Los recuentos muestran la fecha de corte de sus fuentes.";
+      updated.hidden = false;
+    }
   });
 }());
