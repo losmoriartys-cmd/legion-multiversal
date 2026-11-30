@@ -10,7 +10,7 @@ class PublicSubpagesContractTests(unittest.TestCase):
         self.assertEqual(html.count("<h1"), 1)
         self.assertIn("window.print()", html)
         self.assertIn("6 + 2", html)
-        self.assertIn("Partner Creator", html)
+        self.assertIn("6 integrantes + 2 colaboradores", html)\n        self.assertIn("expedientes individuales", html)\n        self.assertNotIn("Keymailer", html)
 
     def test_resources_and_methodology_are_separate_pages(self):
         resources = (ROOT / "recursos" / "index.html").read_text(encoding="utf-8")
@@ -30,10 +30,9 @@ class PublicSubpagesContractTests(unittest.TestCase):
 
     def test_brand_update_date_comes_from_latest_public_data_capture(self):
         html = (ROOT / "marcas" / "index.html").read_text(encoding="utf-8")
-        script = (ROOT / "brand-media-kit.js").read_text(encoding="utf-8")
+        script = (ROOT / "marcas" / "media-kit.js").read_text(encoding="utf-8")
         self.assertIn('id="brand-updated-at"', html)
         self.assertNotIn("Actualizada 16/11/2026", html)
-        self.assertIn("creatorData.generated_at", script)
-        self.assertIn("platformData.updated_at", script)
-        self.assertIn("activityData.updated_at", script)
-        self.assertIn("Math.max(...updateTimes)", script)
+        self.assertIn("../creator-metrics.json", script)
+        self.assertIn("metrics.generated_at", script)
+        self.assertIn("toLocaleString(\"es-AR\")", script)
