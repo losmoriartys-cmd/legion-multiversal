@@ -1,6 +1,13 @@
 const { test, expect } = require('@playwright/test');
 const { execFileSync } = require('node:child_process');
-const { writeFileSync } = require('node:fs');
+const { writeFileSync, existsSync, readFileSync } = require('node:fs');
+const path = require('node:path');
+
+// Cambio visual intencional declarado y revisable en el diff del PR (ver docs/QA_COMUN_CAPITULOS.md).
+const intentionalChangePath = path.join(__dirname, 'intentional-visual-change.json');
+const intentionalVisualChange = existsSync(intentionalChangePath)
+  ? JSON.parse(readFileSync(intentionalChangePath, 'utf8'))
+  : { surfaces: [] };
 
 function comparePngFiles(mainPath, candidatePath) {
   const script = [
@@ -118,6 +125,15 @@ async function compareElement(mainPage, candidatePage, testInfo, viewportName, s
   const candidateBounds = await candidateElement.boundingBox();
   expect(mainBounds, 'La superficie baseline no tiene geometría: ' + surface.name).not.toBeNull();
   expect(candidateBounds, 'La superficie candidata no tiene geometría: ' + surface.name).not.toBeNull();
+  if (intentionalVisualChange.surfaces.includes(surface.name)) {
+    // Cambio intencional: se exige que la superficie exista y tenga geometría, y se adjuntan
+    // ambas capturas como evidencia de revisión, sin exigir igualdad con main.
+    await testInfo.attach(surface.name + '-' + viewportName + '-main', { body: await mainElement.screenshot(), contentType: 'image/png' });
+    await testInfo.attach(surface.name + '-' + viewportName + '-candidato', { body: await candidateElement.screenshot(), contentType: 'image/png' });
+    expect(candidateBounds.width).toBeGreaterThan(0);
+    expect(candidateBounds.height).toBeGreaterThan(0);
+    return;
+  }
   expect(
     {
       width: Math.round(candidateBounds.width * 10) / 10,
