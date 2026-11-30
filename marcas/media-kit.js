@@ -71,7 +71,7 @@
     if (kpis) kpis.innerHTML = values.map(function (item) {
       return '<article class="mk-kpi"><strong>' + esc(fmt(item.value)) + '</strong><span>' + esc(item.label) + '</span></article>';
     }).join("");
-    var updated = document.getElementById("mk-updated");
+    var updated = document.getElementById("brand-updated-at");
     if (updated && metrics.generated_at) {
       var date = new Date(metrics.generated_at);
       updated.textContent = "Fuentes de identidad, catálogo y métricas normalizadas. Última generación de métricas: " +
