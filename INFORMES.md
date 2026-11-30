@@ -4444,3 +4444,12 @@ Los criterios técnicos de BASE-04 quedan cumplidos: política e inventario vers
 - **No probado aún:** Playwright, capturas desktop/mobile, overflow, CLS, accesibilidad dinámica, regresión visual contra `main`, CI y preview.
 - **Pendiente de implementación:** terminar de migrar/compartir componentes de diseño (incluida la familia tipográfica acordada), asegurar el componente de ocho perfiles del sitio principal con expediente y fuente canónica, completar el informe con SHA final y evidencia, y revisar el PR antes de integrar/publicar.
 - **Estado:** avance parcial en rama; no integrado ni desplegado.
+
+
+### Paso 1/5 · Actualización Roster monocromo → color
+
+- Se corrigió la capa compartida para que el acento de cada tarjeta lea `--creator-color`, definido por `creator-colors.css` desde `data/creator-colors.json`; no se inventaron ni redefinieron colores individuales.
+- Las imágenes de tarjetas del Roster principal quedan en escala de grises por defecto y revelan color al hover o foco de teclado. La tarjeta seleccionada mantiene el borde de acento, pero no fuerza la imagen a color.
+- Se preserva `prefers-reduced-motion` (transiciones desactivadas).
+- Commits adicionales: `cce79fd` (acento oficial), `0111b0f` (selección no fuerza color).
+- **Validación pendiente:** los workflows disparados por `cce79fd` están en ejecución; los cambios posteriores también necesitan su propia ejecución. No se declara Playwright ni comparación visual aprobada todavía.
