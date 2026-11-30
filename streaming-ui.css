@@ -336,11 +336,12 @@ article[data-game-id="barfender"] .collab-poster-fallback { display: none; }
 }
 
 /* ---------------- EN VIVO primero ---------------- */
-.executive-home {
+.chapter-panel.executive-home.active {
   display: flex;
   flex-direction: column;
 }
 
-.executive-home > .home-live-strip {
+.chapter-panel.executive-home.active > .home-live-strip {
   order: -1;
+  margin-bottom: 18px;
 }
