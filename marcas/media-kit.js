@@ -1,93 +1,90 @@
 (function () {
   "use strict";
-  var ACCENT = "#7C8DA8";
-  var rows = [], sortKey = "followers", dir = -1;
-  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var fmt = function (n, d) { return n == null ? "—" : Number(n).toLocaleString("es-AR", { maximumFractionDigits: d || 0 }); };
-  var getJson = function (p) { return fetch(p).then(function (r) { if (!r.ok) throw new Error(p); return r.json(); }); };
-  var soft = function (p, fb) { return getJson(p).catch(function () { return fb; }); };
-  function metric(c, s) {
-    var m = ((c && c.metrics) || []).filter(function (x) { return String(x.metric_id).slice(-s.length) === s; })[0];
-    return m && typeof m.value === "number" ? m.value : null;
-  }
-  function renderTable() {
-    var body = document.getElementById("mk-tbody");
-    if (!body) return;
-    var s = rows.slice().sort(function (a, b) {
-      var x = a[sortKey], y = b[sortKey];
-      if (x == null) return 1; if (y == null) return -1;
-      return (x > y ? 1 : x < y ? -1 : 0) * (sortKey === "name" ? -dir : dir);
+  var fmt = function (n) { return Number(n || 0).toLocaleString("es-AR"); };
+  var getJson = function (path) {
+    return fetch(path, { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("No se pudo cargar " + path);
+      return response.json();
     });
-    body.innerHTML = s.map(function (r) {
-      return '<tr><td><span class="mk-dot" style="--c:' + esc(r.color) + '"></span><a href="../#roster/' + esc(r.id) + '">' + esc(r.name) + '</a></td><td class="mk-num">' + fmt(r.followers) +
-        '</td><td class="mk-num">' + fmt(r.avg, 1) + '</td><td class="mk-num">' + fmt(r.spw, 1) + '</td><td>' + esc(r.platform) + '</td></tr>';
-    }).join("");
-  }
-  function renderRoster(roster, cm, col, res, rec) {
-    var box = document.getElementById("mk-roster");
-    if (!box) return;
-    var heroes = roster.heroes || [];
-    var labels = { "pato-oratoris": "PROGRAMACIÓN Y FILOSOFÍA" };
-    box.innerHTML = heroes.map(function (h) {
-      var acc = (h.accounts || []).filter(function (a) { return a.account_type === "creator_channel"; })[0] || (h.accounts || [])[0] || {};
-      var login = String(acc.login || "").toLowerCase();
-      var ch = Object.keys(res.channels || {}).map(function (k) { return res.channels[k]; }).filter(function (c) { return String(c.login).toLowerCase() === login; })[0];
-      var b = [];
-      if (ch && ch.broadcaster_type === "partner") b.push("TWITCH PARTNER"); else if (ch && ch.broadcaster_type === "affiliate") b.push("TWITCH AFILIADO");
-      if (labels[h.id]) b.push(labels[h.id]);
-      var titles = (((rec.channels || {})[h.id] || {}).collaborations || []).map(function (c) { return String(c.title || ""); });
-      if (titles.some(function (t) { return /lurkit/i.test(t); })) b.push("LURKIT");
-      if (titles.some(function (t) { return /keymailer/i.test(t); })) b.push("KEYMAILER");
-      var c = cm.creators && cm.creators[h.id];
-      var yt = String(acc.platform) === "youtube";
-      var d = yt ? [["SUSCRIPTORES", metric(c, ":subscribers"), 0], ["VISTAS", metric(c, ":total_views"), 0]]
-        : [["SEGUIDORES", metric(c, ":followers_total"), 0], ["PROMEDIO", metric(c, ":average_viewers_sampled"), 1]];
-      var color = (col.creators && col.creators[h.id] && col.creators[h.id].color) || ACCENT;
-      var name = h.display_name || h.name;
-      return '<a class="mk-card" style="--c:' + esc(color) + '" href="../#roster/' + esc(h.slug || h.id) + '" aria-label="Abrir expediente de ' + esc(name) + '"><span class="mk-badges">' +
-        b.map(function (x) { return '<span class="mk-badge">' + esc(x) + '</span>'; }).join("") + '</span><img src="../' + esc(h.portrait) + '" alt="Retrato de ' + esc(name) + '" loading="lazy" decoding="async"><span class="mk-card-copy"><strong>' + esc(name) +
-        '</strong><span class="mk-card-data">' + d.map(function (x) { return '<span><small>' + x[0] + '</small><b>' + fmt(x[1], x[2]) + '</b></span>'; }).join("") + '</span></span></a>';
-    }).join("");
-  }
-  function renderBitacora(games, roster) {
-    var box = document.getElementById("mk-bitacora");
-    if (!box) return;
+  };
+  var esc = function (value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  function renderCases(records, roster) {
+    var host = document.getElementById("mk-cases");
+    if (!host) return;
     var names = {};
-    (roster.heroes || []).forEach(function (h) { names[h.id] = h.display_name || h.name; });
-    var items = [];
-    (games.juegos || []).forEach(function (g) { (g.sesiones || []).forEach(function (s) { items.push({ g: g, s: s }); }); });
-    items.sort(function (a, b) { return String(b.s.fecha).localeCompare(String(a.s.fecha)); });
-    box.innerHTML = items.map(function (it) {
-      var g = it.g, s = it.s;
-      var who = (s.participantes || []).map(function (p) { return names[p] || p; }).join(" · ");
-      var links = (s.pov || []).map(function (p) { return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">POV ' + esc(names[p.canal] || p.canal) + ' ↗</a>'; }).join("");
-      if (g.tienda) links += '<a href="' + esc(g.tienda) + '" target="_blank" rel="noopener">Tienda ↗</a>';
-      var d = new Date(s.fecha + "T12:00:00");
-      return '<article class="mk-exp"><img src="' + esc(g.portada || "") + '" alt="Portada de ' + esc(g.nombre) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="mk-exp-body"><p class="mk-eyebrow">' + esc(s.bit) + ' · ' + d.toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" }) + '</p><h3>' + esc(g.nombre) + '</h3><p>' + esc(who) + '</p><p class="mk-links">' + links + '</p></div></article>';
-    }).join("") || '<p class="mk-note">Todavía no hay sesiones registradas.</p>';
-  }
-  Promise.all([getJson("../creator-metrics.json"), soft("../data/creator-colors.json", {}), getJson("../data/roster.json"), soft("../data-resumen.json", {}), soft("../data/creator-records.json", {}), soft("../data/games.json", {})]).then(function (d) {
-    var cm = d[0], col = d[1], roster = d[2];
-    rows = Object.keys(cm.creators || {}).map(function (id) {
-      var c = cm.creators[id], w = (c.growth && c.growth.windows && c.growth.windows["30d"] && c.growth.windows["30d"].metrics) || {};
-      var tw = metric(c, ":followers_total"), yt = metric(c, ":subscribers");
-      return { id: id, name: c.display_name, color: (col.creators && col.creators[id] && col.creators[id].color) || ACCENT,
-        followers: tw != null ? tw : yt, avg: w.average_viewers_sampled != null ? w.average_viewers_sampled : null,
-        spw: w.streams_per_week != null ? w.streams_per_week : null, platform: tw == null && yt != null ? "YouTube (suscriptores)" : "Twitch" };
+    (roster.heroes || []).forEach(function (hero) { names[hero.id] = hero.display_name || hero.name || hero.id; });
+    var cases = new Map();
+    Object.keys(records.channels || {}).forEach(function (creatorId) {
+      ((records.channels[creatorId] || {}).collaboration_results || []).forEach(function (item) {
+        if (!item.case_id) return;
+        if (!cases.has(item.case_id)) cases.set(item.case_id, []);
+        cases.get(item.case_id).push({ creatorId: creatorId, item: item });
+      });
     });
-    renderTable();
-    renderRoster(roster, cm, col, d[3], d[4]);
-    renderBitacora(d[5], roster);
-    var note = document.getElementById("mk-table-note");
-    if (note && cm.generated_at) note.textContent += " Actualizado " + new Date(cm.generated_at).toLocaleString("es-AR") + ".";
-  }).catch(function () {
-    var b = document.getElementById("mk-tbody");
-    if (b) b.innerHTML = '<tr><td colspan="5">No se pudo cargar la tabla. Probá recargar.</td></tr>';
+    if (!cases.size) {
+      host.innerHTML = '<p class="mk-note">No hay experiencias con resultados publicados en este momento.</p>';
+      return;
+    }
+    host.innerHTML = Array.from(cases.values()).map(function (entries) {
+      var first = entries[0].item;
+      var channels = entries.map(function (entry) {
+        var item = entry.item;
+        var metrics = (item.metrics || []).filter(function (metric) {
+          return metric.value !== null && metric.value !== undefined && Number.isFinite(Number(metric.value));
+        });
+        var avg = metrics.find(function (metric) { return metric.key === "average_viewers"; });
+        var peak = metrics.find(function (metric) { return metric.key === "peak_viewers"; });
+        return '<article class="mk-case-channel"><h3>' + esc(names[entry.creatorId] || entry.creatorId) + '</h3><div class="mk-case-metrics">' +
+          (avg ? '<span><strong>' + esc(fmt(avg.value)) + '</strong><small>Promedio · espectadores</small></span>' : '') +
+          (peak ? '<span><strong>' + esc(fmt(peak.value)) + '</strong><small>Pico · espectadores</small></span>' : '') +
+          '</div><p class="mk-note">' + esc(item.format || "Registro individual por canal") + ' · ' + esc(item.verification_status === "creator_reported" ? "Dato declarado por el creador" : "Registro documentado") + '</p></article>';
+      }).join("");
+      return '<div class="mk-case-channel"><p class="mk-eyebrow">' + esc(first.date || "Fecha no indicada") + '</p><h3>' + esc(first.title || "Experiencia documentada") + '</h3><p>' + esc(first.format || "Colaboración registrada") + '</p><p class="mk-note">Los datos siguientes corresponden a cada canal por separado. No representan alcance único ni se suman entre participantes.</p></div>' + channels;
+    }).join("");
+  }
+  Promise.all([
+    getJson("../data/roster.json"),
+    getJson("../data/games.json"),
+    getJson("../creator-metrics.json"),
+    getJson("../data/creator-records.json")
+  ]).then(function (data) {
+    var roster = data[0], games = data[1], metrics = data[2], records = data[3];
+    var heroes = roster.heroes || [];
+    var twitch = 0, youtube = 0;
+    heroes.forEach(function (hero) {
+      (hero.accounts || []).filter(function (account) { return account.account_type === "creator_channel"; }).forEach(function (account) {
+        if (account.platform === "twitch") twitch += 1;
+        if (account.platform === "youtube") youtube += 1;
+      });
+    });
+    var values = [
+      { value: heroes.length, label: "Perfiles del roster" },
+      { value: twitch, label: "Canales Twitch" },
+      { value: youtube, label: "Canales YouTube" },
+      { value: (games.juegos || []).length, label: "Juegos registrados" }
+    ];
+    var kpis = document.getElementById("mk-kpis");
+    if (kpis) kpis.innerHTML = values.map(function (item) {
+      return '<article class="mk-kpi"><strong>' + esc(fmt(item.value)) + '</strong><span>' + esc(item.label) + '</span></article>';
+    }).join("");
+    var updated = document.getElementById("mk-updated");
+    if (updated && metrics.generated_at) {
+      var date = new Date(metrics.generated_at);
+      updated.textContent = "Fuentes de identidad, catálogo y métricas normalizadas. Última generación de métricas: " +
+        (Number.isNaN(date.getTime()) ? "fecha no disponible" : date.toLocaleString("es-AR")) + ".";
+    }
+    var collage = document.getElementById("mk-collage");
+    if (collage) collage.innerHTML = heroes.map(function (hero) {
+      return '<figure><img src="../' + esc(hero.portrait || "") + '" alt="Retrato oficial de ' + esc(hero.display_name || hero.name || "creador") + '" loading="lazy" decoding="async"></figure>';
+    }).join("");
+    renderCases(records, roster);
+  }).catch(function (error) {
+    console.error("No se pudo completar el media kit:", error);
+    var updated = document.getElementById("mk-updated");
+    if (updated) updated.textContent = "No se pudieron actualizar todas las fuentes. Consultá las estadísticas y la metodología del sitio principal.";
   });
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-sort]");
-    if (!b) return;
-    var k = b.getAttribute("data-sort");
-    dir = k === sortKey ? -dir : -1; sortKey = k; renderTable();
-  });
-})();
+}());
