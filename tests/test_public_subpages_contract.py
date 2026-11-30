@@ -10,7 +10,9 @@ class PublicSubpagesContractTests(unittest.TestCase):
         self.assertEqual(html.count("<h1"), 1)
         self.assertIn("window.print()", html)
         self.assertIn("6 + 2", html)
-        self.assertIn("6 integrantes + 2 colaboradores", html)\n        self.assertIn("expedientes individuales", html)\n        self.assertNotIn("Keymailer", html)
+        self.assertIn("6 integrantes + 2 colaboradores", html)
+        self.assertIn("expedientes individuales", html)
+        self.assertNotIn("Keymailer", html)
 
     def test_resources_and_methodology_are_separate_pages(self):
         resources = (ROOT / "recursos" / "index.html").read_text(encoding="utf-8")
