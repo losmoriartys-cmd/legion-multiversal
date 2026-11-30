@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const {openChapter,assertChapterFitsViewport}=require('./helpers/chapter-qa');
-const chapters=[0,1,2,3,11,9,10,8,12,6,13];
+const chapters=[0,1,2,3,11,9,10,12,6,13];
 const viewports=[{name:'desktop-wide',width:1440,height:1000},{name:'desktop',width:1024,height:900},{name:'tablet',width:768,height:1024},{name:'mobile',width:390,height:844},{name:'mobile-small',width:360,height:800}];
 for(const viewport of viewports){
  test('QA común: navegación y overflow de todos los capítulos en '+viewport.name,async({page},testInfo)=>{
@@ -40,11 +40,22 @@ for(const viewport of viewports){
   expect(pageErrors,'Errores JavaScript de página').toEqual([]);
  });
 }
+test('QA común: Alianzas está integrada en Comunidad y conserva el ancla histórica',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/');
+ const community=await openChapter(page,9);
+ await expect(community.locator('#chapter-8')).toBeVisible();
+ await assertChapterFitsViewport(community);
+ await page.evaluate(()=>switchChapter(8,{skipHistory:true}));
+ await expect(page.locator('#chapter-9')).toHaveClass(/active/);
+ await expect(page.locator('#chapter-8')).toBeVisible();
+});
 test('QA común: índice y recorrido de capítulos',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/');
- const actualChapterIds = await page.locator('[id^="chapter-"]').evaluateAll(nodes =>
+ const actualChapterIds = await page.locator('.chapter-panel[id^="chapter-"]').evaluateAll(nodes =>
   nodes.map(node => /^chapter-(\d+)$/.exec(node.id)).filter(Boolean).map(match => Number(match[1])).sort((a,b)=>a-b)
  );
  expect(actualChapterIds, 'La matriz QA debe cubrir todos los paneles chapter-N existentes en index.html').toEqual([...chapters].sort((a,b)=>a-b));
