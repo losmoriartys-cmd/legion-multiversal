@@ -10,7 +10,7 @@ class PublicSubpagesContractTests(unittest.TestCase):
         self.assertEqual(html.count("<h1"), 1)
         self.assertIn("window.print()", html)
         self.assertIn("6 integrantes + 2 colaboradores", html)
-        self.assertIn("expedientes individuales", html)
+        self.assertIn("bitácoras de", html)
         self.assertIn("Keymailer", html)
         self.assertIn('href="../#roster/moriartys"', html)
         self.assertIn('href="../#roster/rod3r1k"', html)
