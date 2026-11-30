@@ -1735,46 +1735,42 @@ function renderRosterSelector() {
     const host = document.getElementById('roster-selector');
     if (!host || !Array.isArray(heroesData) || !heroesData.length) return;
     const safe = escapeStatsHtml;
-    const primaryAccount = hero => (hero.accounts || []).find(account => account.account_type === 'creator_channel') || (hero.accounts || [])[0] || null;
-    const cards = heroesData.map((hero, index) => {
-        const account = primaryAccount(hero);
+    const cardsHtml = heroesData.map((hero, index) => {
+        const account = (hero.accounts || []).find(item => item.account_type === 'creator_channel') || (hero.accounts || [])[0] || null;
+        const platform = account?.platform || (hero.creator_type === 'video_creator' ? 'youtube' : 'twitch');
+        const isVideo = platform === 'youtube';
         const liveStatus = getNormalizedLiveStatus(hero);
         const isLive = liveStatus.state === 'live';
-        const channel = findChannelStats(hero);
-        const brandContext = getRosterBrandContext(hero, channel, account);
-        const isVideo = account?.platform === 'youtube' || hero.creator_type === 'video_creator';
-        const rhythmLabel = isVideo ? 'RITMO: NO APLICA' : 'RITMO: ' + (brandContext.rhythm?.label || 'SIN DATOS SUFICIENTES');
-        const lastActivityDate = brandContext.lastActivity?.date
-            ? new Date(brandContext.lastActivity.date + 'T00:00:00Z').toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', timeZone: 'UTC' })
-            : null;
-        const platformName = String(account?.platform || 'CANAL').toUpperCase();
-        const typeLabel = isVideo ? 'CREADOR DE VIDEO' : hero.creator_type === 'live_streamer' ? 'CREADOR EN DIRECTO' : 'FORMATO POR CONFIRMAR';
-        const games = getMostPlayedGames(hero, channel, findSullyChannel(hero));
-        const gameLabel = games.length ? '<em>🎮 MÁS JUGADO · ' + safe(games[0]) + '</em>' : isVideo ? '<em>CONTENIDO EDUCATIVO</em>' : '';
-        const specialties = (hero.areas || []).filter(Boolean).slice(0, 3);
-        const identity = 'INTEGRANTE DE LA LEGIÓN';
-        const activityBadge = liveStatus.state === 'not_applicable' ? 'CONTENIDO · YOUTUBE' : liveStatus.label;
-        const viewersMetric = isLive ? getNormalizedCreatorMetric(hero, 'current_viewers', 'twitch') : null;
-        const viewersNow = viewersMetric?.state === 'available' && Number.isFinite(Number(viewersMetric.value)) ? Number(viewersMetric.value) : null;
-        const liveBadge = isLive ? '<span class="roster-selector-tile-live">● EN DIRECTO' + (viewersNow !== null ? ' · ' + safe(statsNumber(viewersNow, 0)) + ' VIENDO' : '') + '</span>' : '';
-        const hoursMetric = !isVideo ? getNormalizedCreatorMetric(hero, 'observed_live_hours', 'twitch') : null;
-        const markup = '<button type="button" class="roster-selector-tile comic-roster-card' + (isLive ? ' is-live' : '') + '" data-roster-select="' + index + '" data-creator-id="' + safe(hero.id || hero.slug) + '" data-roster-role="' + safe(hero.role || 'member') + '" aria-label="Abrir expediente de ' + safe(getHeroDisplayName(hero)) + '">' +
-          '<span class="comic-roster-photo">' +
-            (hero.portrait ? '<img src="' + safe(hero.portrait) + '" alt="Fotografía carnet de ' + safe(getHeroDisplayName(hero)) + '" loading="' + (index < 4 ? 'eager' : 'lazy') + '" decoding="async">' : '<span class="roster-selector-no-portrait">' + safe((hero.display_name || hero.name || '?').slice(0, 1)) + '</span>') +
-            '<span class="comic-roster-photo-shade"></span><span class="comic-roster-photo-copy"><small>' + safe(identity) + '</small><strong>' + safe(getHeroDisplayName(hero)) + '</strong>' + gameLabel + '</span>' + liveBadge +
-          '</span>' +
-          '<span class="comic-roster-card-data"><span class="comic-roster-badges"><b class="comic-roster-frequency">' + safe(rhythmLabel) + '</b><b class="comic-roster-activity">' + safe(activityBadge) + '</b><b class="comic-roster-type">' + safe(typeLabel) + '</b></span>' +
-            (lastActivityDate ? '<span class="comic-roster-last-live">ÚLTIMO DIRECTO OBSERVADO: ' + safe(lastActivityDate) + '</span>' : '') +
-            renderRosterBrandSlots(hero, brandContext) +
-            '<span class="comic-roster-games">' + (specialties.length ? specialties.map(item => '<i>' + safe(item) + '</i>').join('') : '<i>Especialidad por confirmar</i>') + '</span>' +
-            (hero.tagline ? '<span class="comic-roster-card-tagline">' + safe(hero.tagline) + '</span>' : '') +
-            (window.LMSocial?.renderSocialIcons ? window.LMSocial.renderSocialIcons(hero) : '') +
-            '<span class="comic-roster-card-footer"><strong>VER PERFIL →</strong></span></span>' +
+        const role = hero.role === 'collaborator' ? 'COLABORADOR' : 'INTEGRANTE';
+        const definitions = isVideo
+            ? [
+                { key: 'subscribers', label: 'SUSCRIPTORES', digits: 0 },
+                { key: 'total_views', label: 'VISTAS', digits: 0 }
+              ]
+            : [
+                { key: 'followers_total', label: 'SEGUIDORES', digits: 0 },
+                { key: 'average_viewers_sampled', label: 'PROMEDIO OBS.', digits: 1 }
+              ];
+        const metrics = definitions.map(definition => {
+            const metric = getNormalizedCreatorMetric(hero, definition.key, platform);
+            const usable = metric && metric.state === 'available' && typeof metric.value === 'number' && Number.isFinite(metric.value);
+            const value = usable ? statsNumber(metric.value, definition.digits) : '—';
+            const capture = metric?.capturedAt ? normalizedMetricCaptureLabel(metric) : 'captura no disponible';
+            const source = metric?.source ? ' · Fuente: ' + metric.source : '';
+            const title = definition.label + ' · ' + (usable ? 'dato vigente' : 'dato no disponible') + ' · Captura: ' + capture + source;
+            return '<span class="lm-roster-metric" title="' + safe(title) + '"><small>' + safe(definition.label) + '</small><strong>' + safe(value) + '</strong></span>';
+        }).join('');
+        const portrait = hero.portrait
+            ? '<img src="' + safe(hero.portrait) + '" alt="Retrato oficial de ' + safe(getHeroDisplayName(hero)) + '" loading="' + (index < 4 ? 'eager' : 'lazy') + '" decoding="async">'
+            : '<span class="roster-selector-no-portrait" role="img" aria-label="Retrato no disponible">' + safe((hero.display_name || hero.name || '?').slice(0, 1)) + '</span>';
+        const liveBadge = isLive ? '<span class="roster-selector-tile-live" aria-label="En directo">● EN VIVO</span>' : '';
+        const roleBadge = '<span class="lm-roster-role">' + role + '</span>';
+        return '<button type="button" class="lm-roster-card roster-selector-tile comic-roster-card' + (isLive ? ' is-live' : '') + '" data-roster-select="' + index + '" data-creator-id="' + safe(hero.id || hero.slug) + '" data-roster-role="' + safe(hero.role || 'member') + '" aria-label="Abrir expediente de ' + safe(getHeroDisplayName(hero)) + '">' +
+            '<span class="comic-roster-photo">' + portrait + '<span class="comic-roster-photo-shade"></span><span class="comic-roster-photo-copy"><strong>' + safe(getHeroDisplayName(hero)) + '</strong></span>' + liveBadge + '</span>' +
+            '<span class="lm-roster-card-info">' + roleBadge + '<span class="lm-roster-card-metrics">' + metrics + '</span></span>' +
         '</button>';
-        return { markup, isLive, index };
-    });
-    const cardsHtml = cards.slice().sort((a, b) => Number(b.isLive) - Number(a.isLive) || a.index - b.index).map(card => card.markup).join('');
-    host.innerHTML = '<div class="comic-roster-heading"><span>ARCHIVO CENTRAL · CAPÍTULO 03</span><h2>LAS PERSONAS DETRÁS DE LA LEGIÓN</h2><p>Ocho identidades. Una misma Legión. Cada carta abre directamente su expediente.</p></div><div class="comic-roster-grid" role="list" aria-label="Los ocho integrantes de Legión Multiversal">' + cardsHtml + '</div>';
+    }).join('');
+    host.innerHTML = '<div class="comic-roster-heading"><span>ARCHIVO CENTRAL · CAPÍTULO 03</span><h2>LAS PERSONAS DETRÁS DE LA LEGIÓN</h2><p>Ocho identidades. Una misma Legión. Cada carnet abre su expediente.</p></div><div class="comic-roster-grid lm-roster-grid" role="list" aria-label="Los ocho perfiles de Legión Multiversal">' + cardsHtml + '</div>';
     host.querySelectorAll('[data-roster-select]').forEach(button => {
         button.addEventListener('click', event => openHeroProfile(Number(button.dataset.rosterSelect), event.currentTarget));
     });
