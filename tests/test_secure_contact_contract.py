@@ -11,7 +11,7 @@ class SecureContactContractTests(unittest.TestCase):
         cls.script = (ROOT / "contact-forms.js").read_text(encoding="utf-8")
         cls.endpoint = (ROOT / "functions" / "api" / "contact.js").read_text(encoding="utf-8")
         cls.brands = (ROOT / "marcas" / "index.html").read_text(encoding="utf-8")
-        cls.media_kit = (ROOT / "brand-media-kit.js").read_text(encoding="utf-8")
+        cls.media_kit = (ROOT / "marcas" / "media-kit.js").read_text(encoding="utf-8")
 
     def test_both_public_forms_use_the_secure_endpoint(self):
         self.assertIn('data-contact-type="creator"', self.html)
@@ -55,19 +55,19 @@ class SecureContactContractTests(unittest.TestCase):
         self.assertIn("origin !== url.origin", self.endpoint)
         self.assertIn('origin !== url.origin', self.endpoint)
 
-    def test_brand_media_kit_reads_channel_metrics_without_aggregating_platforms(self):
-        self.assertIn('id="creator-media-kit"', self.brands)
+    def test_brand_media_kit_uses_structural_counts_and_never_aggregates_audience(self):
+        self.assertIn('id="mk-kpis"', self.brands)
         self.assertIn("creator-metrics.json", self.media_kit)
-        self.assertIn("platform-stats.json", self.media_kit)
-        self.assertIn("../data.json", self.media_kit)
-        self.assertIn("daily_activity", self.media_kit)
-        self.assertIn("daily.slice(-10)", self.media_kit)
-        self.assertIn("average_viewers_sampled", self.media_kit)
-        self.assertIn("followers_total", self.media_kit)
-        self.assertIn("País e idioma de la audiencia: sin datos propios verificables.", self.media_kit)
-        self.assertIn("sin sumar audiencias", self.media_kit)
-        self.assertEqual(self.media_kit.count("ABRIR EXPEDIENTE INDIVIDUAL"), 2)
-        self.assertIn("channel-kit-dossier-link", self.media_kit)
+        self.assertIn("../data/roster.json", self.media_kit)
+        self.assertIn("../data/games.json", self.media_kit)
+        self.assertIn("../data/creator-records.json", self.media_kit)
+        self.assertNotIn("../data.json", self.media_kit)
+        self.assertNotIn("platform-stats.json", self.media_kit)
+        self.assertNotIn("followers_total", self.media_kit)
+        self.assertNotIn("average_viewers_sampled", self.media_kit)
+        self.assertIn("no se suman como alcance conjunto", self.brands)
+        self.assertIn("expedientes individuales", self.brands)
+        self.assertNotIn("creator-media-kit", self.brands)
 
 
 if __name__ == "__main__":
