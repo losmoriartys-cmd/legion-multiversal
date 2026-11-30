@@ -44,7 +44,13 @@
   }
   function renderCover(game){
     const src=safeHttps(game.portada);
-    if(src)return '<div class="arsenal-registry-cover"><img src="'+escapeHtml(src)+'" alt="Portada de '+escapeHtml(game.nombre)+'" loading="lazy" decoding="async"><span>'+escapeHtml(stateLabel(game))+'</span></div>';
+    if(src){
+      const portrait=src.includes('285x380');
+      const landscape=!portrait;
+      const width=portrait?285:(src.includes('minecraft.net')?1920:460);
+      const height=portrait?380:(src.includes('minecraft.net')?1080:215);
+      return '<div class="arsenal-registry-cover"><img src="'+escapeHtml(src)+'" alt="Portada de '+escapeHtml(game.nombre)+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async"><span>'+escapeHtml(stateLabel(game))+'</span></div>';
+    }
     return '<div class="arsenal-registry-cover arsenal-registry-cover-fallback"><span>'+escapeHtml(stateLabel(game))+'</span><strong>'+escapeHtml(game.nombre)+'</strong></div>';
   }
   function renderMetadata(game){
@@ -74,12 +80,13 @@
       }).join('');
       const note=session.resumen||session.nota||'';
       const dateSource=safeHttps(session.fuente_fecha);
+      const archiveLink=game.expediente_comercial?'<a class="arsenal-session-source" href="#barfender-expediente" data-open-commercial="true">ARCHIVO HISTÓRICO · EXP-001 ↗</a>':'';
       return '<article class="arsenal-game-session"><header><strong>'+escapeHtml(session.bit||'SESIÓN')+'</strong><span>'+escapeHtml(formatDate(session.fecha))+'</span></header>'+
         (note?'<p>'+escapeHtml(note)+'</p>':'')+
         (participantHtml?'<h5>PARTICIPANTES</h5>'+participantHtml:'')+
         (povHtml?'<h5>PUNTOS DE VISTA</h5><div class="arsenal-session-links">'+povHtml+'</div>':'')+
         (clipsHtml?'<h5>CLIPS</h5><div class="arsenal-session-links">'+clipsHtml+'</div>':'')+
-        (dateSource?'<a class="arsenal-session-source" href="'+escapeHtml(dateSource)+'" target="_blank" rel="noopener noreferrer">FUENTE DE FECHA ↗</a>':'')+
+        (dateSource?'<a class="arsenal-session-source" href="'+escapeHtml(dateSource)+'" target="_blank" rel="noopener noreferrer">FUENTE DE FECHA ↗</a>':'')+archiveLink+
       '</article>';
     }).join('')+'</div></details>';
   }
