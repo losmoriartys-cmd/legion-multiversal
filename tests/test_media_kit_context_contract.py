@@ -42,7 +42,7 @@ class MediaKitContextContract(unittest.TestCase):
 
     def test_media_kit_script_is_cache_busted(self):
         html = (ROOT / "marcas" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("media-kit.js?v=20261130-summary-2", html)
+        self.assertIn("media-kit.js?v=20261130-summary-3", html)
 
 
 if __name__ == "__main__":
