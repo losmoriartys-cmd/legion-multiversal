@@ -63,9 +63,9 @@ test('el capítulo Roster presenta las ocho cartas juntas y cada una abre su Bit
   for (const creator of creators) {
     const card = page.locator('.comic-roster-card[data-creator-id="' + creator.id + '"]');
     await expect(card).toHaveCount(1);
-    await expect(card).toContainText('VER PERFIL');
+    await expect(card).toHaveAttribute('aria-label', /Abrir expediente/);
     await expect(card).not.toContainText(/Just Chatting|JUEGOS POR DOCUMENTAR/i);
-    await expect(card.locator('.comic-roster-stat')).toHaveCount(3);
+    await expect(card.locator('.lm-roster-metric')).toHaveCount(2);
     const expectedPrimaryMetric = await page.evaluate(creatorId => {
       const hero = heroesData.find(item => item.id === creatorId);
       const account = hero.accounts.find(item => item.account_type === 'creator_channel');
@@ -73,8 +73,8 @@ test('el capítulo Roster presenta las ocho cartas juntas y cada una abre su Bit
       const metric = getNormalizedCreatorMetric(hero, metricKey, account.platform);
       return normalizedMetricValue(metric, account.platform === 'youtube' ? 0 : 1);
     }, creator.id);
-    await expect(card.locator('.comic-roster-stat-audience b')).toHaveText(expectedPrimaryMetric);
-    await expect(card.locator('.comic-roster-brand-slots')).not.toContainText('Seguidores');
+    await expect(card.locator('.lm-roster-metric strong').nth(creator.id === 'pato-oratoris' ? 0 : 1)).toHaveText(expectedPrimaryMetric);
+    await expect(card.locator('.lm-roster-card-metrics')).not.toContainText('Seguidores');
 
     await card.click();
 
