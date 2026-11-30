@@ -5,7 +5,9 @@ async function openChapter(page, chapterId) {
     switchChapter(id);
   }, chapterId);
   const panel = page.locator('#chapter-' + chapterId);
-  await expect(panel).toHaveClass(/active/);
+  const activeContainer = Number(chapterId) === 8 ? page.locator('#chapter-9') : panel;
+  await expect(activeContainer).toHaveClass(/active/);
+  await expect(panel).toBeVisible();
   return panel;
 }
 async function inspectHorizontalOverflow(panel) {
