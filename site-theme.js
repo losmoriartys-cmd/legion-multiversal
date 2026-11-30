@@ -1,7 +1,6 @@
-/* Tema unificado de Legión Multiversal (negro, texto claro, acento #7C8DA8).
+/* Tema unificado de Legión Multiversal: negro editorial, acentos oficiales y lenguaje de cómic preservado.
    Se inyecta en el <head> antes del primer render para evitar el salto de estilos. */
-(function(){"use strict";if(document.getElementById("lm-site-theme"))return;var s=document.createElement("style");s.id="lm-site-theme";s.textContent=`/* Tema unificado de Legión Multiversal: negro, texto claro, acento #7C8DA8.
-   Se carga al final del <head> y reemplaza la estética de cómic por la del media kit. */
+(function(){"use strict";if(document.getElementById("lm-site-theme"))return;var s=document.createElement("style");s.id="lm-site-theme";s.textContent=`/* Tema unificado: superficies oscuras y jerarquía editorial; conserva la identidad de cómic. */
 @font-face{font-family:"Archivo";font-weight:400;font-display:swap;src:url(./fonts/archivo-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-weight:700;font-display:swap;src:url(./fonts/archivo-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-weight:800;font-display:swap;src:url(./fonts/archivo-latin-800-normal.woff2) format("woff2")}
@@ -14,7 +13,7 @@
   --yellow-accent:#7C8DA8;--blue-accent:#7C8DA8;--red-accent:#d05a5a;
   --lm-night:#050506;--lm-panel-raised:#10131a;--lm-ice:#f4f5f8;--lm-cyan:#7C8DA8;--lm-violet:#7C8DA8;--lm-magenta:#7C8DA8;--lm-muted:#9aa3b2;--lm-line:#22262e;
   --ui-surface-border:#22262e;--ui-surface-shadow:none;--ui-focus-ring:#7C8DA8;--ui-muted-text:#9aa3b2;
-  --lm-display:"Archivo",system-ui,sans-serif;--lm-mono:"Space Mono",ui-monospace,monospace;
+  --lm-display:"Barlow Condensed",system-ui,sans-serif;--lm-body:"Inter",system-ui,sans-serif;--lm-comic:"Bangers",cursive;--lm-mono:"Space Mono",ui-monospace,monospace;
 }
 html body{background:#050506!important;background-image:none!important;color:#f4f5f8;font-family:var(--lm-display)}
 html body::before,html body::after{display:none!important}
@@ -22,7 +21,7 @@ html body::before,html body::after{display:none!important}
 body h1,body h2,body h3,body h4,body .comic-title,body .chapter-tag,body .hero-card-info h3,body .premium-panel h3,body .premium-panel h4,
 body .chapter-main-title,body .section-heading h3,body .lm-act-banner h3,body .lm-indicator strong,body .lm-subheading h4,body .lm-act-link strong{
   font-family:var(--lm-display)!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.015em!important;text-shadow:none!important}
-body p,body li,body label,body input,body textarea,body select,body small,body td,body th{font-family:var(--lm-display)}
+body p,body li,body label,body input,body textarea,body select,body small,body td,body th{font-family:var(--lm-body)}
 body .chapter-eyebrow,body .section-kicker,body .premium-kicker,body .stats-methodology summary,body .chapter-cover-meta,body .origin-kicker,
 body .origin-section-heading>span,body .lm-act-kicker,body .lm-act-link span,body .nav-act-label,body .badge-comic,body .hero-click-hint{
   font-family:var(--lm-mono)!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--lm-accent)!important}
@@ -56,6 +55,9 @@ body .lm-roster-card{border-radius:0!important;background:var(--lm-panel)!import
 /* enlaces y foco */
 body a:focus-visible,body button:focus-visible{outline:2px solid var(--lm-accent);outline-offset:2px}
 body ::selection{background:var(--lm-accent);color:#050506}
+/* La tipografía de cómic se reserva para títulos de identidad, no para lectura continua. */
+body .comic-title,body h1.comic-title,body h2.comic-title{font-family:var(--lm-comic)!important;font-weight:400!important;letter-spacing:.02em!important}
+body .chapter-tag,body .chapter-eyebrow,body .section-kicker{font-family:var(--lm-mono)!important}
 @media(prefers-reduced-motion:reduce){body *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 /* navegación principal: siempre visible, sin recortes */
 body header{display:block!important;padding:10px max(18px,calc((100% - 1180px)/2))!important}
