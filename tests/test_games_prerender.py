@@ -1,4 +1,4 @@
-"""Contracts for the static Bitácora and Arsenal HTML fallback."""
+"""Contracts for the single static game catalogue and its nested Bitácora."""
 from __future__ import annotations
 
 import json
@@ -26,57 +26,60 @@ class GamesPrerenderContractTests(unittest.TestCase):
     def test_generated_html_is_synchronized_with_master_json(self):
         result = subprocess.run(
             [sys.executable, "scripts/render_games_prerender.py", "--check"],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            check=False,
+            cwd=ROOT, capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_all_sessions_and_catalog_entries_are_in_initial_html(self):
-        collab = self.block(
-            "<!-- GAMES_PRERENDER:COLLAB:START -->",
-            "<!-- GAMES_PRERENDER:COLLAB:END -->",
-        )
+    def test_one_initial_card_per_game_contains_all_sessions_povs_and_clips(self):
         arsenal = self.block(
             "<!-- GAMES_PRERENDER:ARSENAL:START -->",
             "<!-- GAMES_PRERENDER:ARSENAL:END -->",
         )
         sessions = [session for game in self.games["juegos"] for session in game.get("sesiones", [])]
-        self.assertEqual(collab.count('data-prerendered="true"'), len(sessions))
-        self.assertEqual(collab.count("FUENTE VERIFICADA"), len(sessions))
-        self.assertEqual(collab.count('class="collab-pov-link"'), 14)
-        self.assertEqual(collab.count("<li><a href="), 4)
-        barfender = collab[collab.index('data-collab-session="BIT-011"'):]
-        barfender = barfender[:barfender.index("</article>")]
-        self.assertEqual(barfender.count('class="collab-pov-link"'), 3)
-        self.assertEqual(barfender.count("<li><a href="), 4)
-        self.assertEqual(barfender.count("BarFenderLos4.jpg"), 1)
+        povs = [pov for session in sessions for pov in session.get("pov", [])]
+        clips = [clip for session in sessions for clip in session.get("clips", [])]
         self.assertEqual(arsenal.count('data-prerendered="true"'), len(self.games["juegos"]))
-        self.assertIn('data-collab-ready="prerendered"', self.html)
-        self.assertIn('data-arsenal-ready="prerendered"', self.html)
-        self.assertIn('id="collab-registry-grid" aria-live="polite" aria-busy="false"', self.html)
+        self.assertEqual(arsenal.count('data-session-id="BIT-'), len(sessions))
+        self.assertEqual(arsenal.count('class="arsenal-game-session"'), len(sessions))
+        self.assertEqual(arsenal.count('class="arsenal-session-link"'), len(povs) + len(clips))
+        self.assertEqual(len(povs), 14)
+        self.assertEqual(len(clips), 4)
+        for game in self.games["juegos"]:
+            self.assertEqual(arsenal.count(f'data-game-id="{game["id"]}"'), 1)
+            for session in game.get("sesiones", []):
+                self.assertIn(f'data-session-id="{session["bit"]}"', arsenal)
+        self.assertNotIn('id="collab-games-registry"', self.html)
+        self.assertNotIn('id="collab-registry-grid"', self.html)
+        self.assertNotIn('src="./games-registry.js', self.html)
         self.assertIn('id="arsenal-grid" aria-live="polite" aria-busy="false"', self.html)
+        self.assertIn('data-arsenal-ready="prerendered"', self.html)
 
-    def test_static_summaries_match_current_registry_counts(self):
-        collab = self.block(
-            "<!-- GAMES_PRERENDER:COLLAB_SUMMARY:START -->",
-            "<!-- GAMES_PRERENDER:COLLAB_SUMMARY:END -->",
-        )
-        arsenal = self.block(
+    def test_static_summary_matches_current_registry_counts(self):
+        summary = self.block(
             "<!-- GAMES_PRERENDER:ARSENAL_SUMMARY:START -->",
             "<!-- GAMES_PRERENDER:ARSENAL_SUMMARY:END -->",
         )
-        self.assertEqual([int(value) for value in __import__("re").findall(r"<strong>(\d+)</strong>", collab)], [11, 11, 14, 6])
-        self.assertEqual([int(value) for value in __import__("re").findall(r"<strong>(\d+)</strong>", arsenal)], [18, 11, 7])
-        self.assertNotIn("EXPEDIENTES COMERCIALES", arsenal)
+        sessions = [session for game in self.games["juegos"] for session in game.get("sesiones", [])]
+        documented = sum(bool(game.get("sesiones")) for game in self.games["juegos"])
+        pov_count = sum(len(session.get("pov", [])) for session in sessions)
+        import re
+        self.assertEqual(
+            [int(value) for value in re.findall(r"<strong>(\d+)</strong>", summary)],
+            [len(self.games["juegos"]), documented, len(sessions), pov_count],
+        )
 
-    def test_no_javascript_content_does_not_reintroduce_commercial_classification(self):
-        self.assertIn("ARCHIVO HISTÓRICO · EXP-001", self.html)
-        self.assertIn("«archivo histórico» conserva material de apoyo", self.html)
+    def test_no_public_placeholders_or_commercial_reclassification_are_generated(self):
+        arsenal = self.block(
+            "<!-- GAMES_PRERENDER:ARSENAL:START -->",
+            "<!-- GAMES_PRERENDER:ARSENAL:END -->",
+        )
+        self.assertIn("ARCHIVO HISTÓRICO · EXP-001", arsenal)
+        self.assertNotIn("PORTADA OFICIAL PENDIENTE", arsenal)
+        self.assertNotIn("Descripción pendiente", arsenal)
+        self.assertNotIn("FECHA SIN VERIFICAR", arsenal)
         self.assertNotIn("expediente comercial", self.html.lower())
-        self.assertIn("BarFenderLos4.jpg", self.html)
-        self.assertNotIn("BIT-012", [session["bit"] for game in self.games["juegos"] for session in game.get("sesiones", [])])
+        self.assertIn("CASO COLABORATIVO DOCUMENTADO · N.º 001 · EXP-001", self.html)
+        self.assertNotIn("BIT-012", [session["bit"] for session in [s for game in self.games["juegos"] for s in game.get("sesiones", [])]])
 
 
 if __name__ == "__main__":
