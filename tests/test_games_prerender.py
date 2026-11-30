@@ -65,7 +65,7 @@ class GamesPrerenderContractTests(unittest.TestCase):
         import re
         self.assertEqual(
             [int(value) for value in re.findall(r"<strong>(\d+)</strong>", summary)],
-            [len(self.games["juegos"]), documented, len(sessions), pov_count],
+            [len(self.games["juegos"]), len(sessions), pov_count, len(self.games["juegos"]) - documented],
         )
 
     def test_no_public_placeholders_or_commercial_reclassification_are_generated(self):
