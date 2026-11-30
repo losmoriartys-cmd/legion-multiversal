@@ -109,7 +109,7 @@ def render_session(game: dict, session: dict, names: dict[str, str]) -> str:
         channel = str(clip.get("canal") or "")
         clip_links.append(
             f'<a class="arsenal-session-link" href="{esc(href)}" target="_blank" rel="noopener noreferrer">'
-            f'<span>CLIP · {esc(clip.get("titulo") or "Momento destacado")} · {esc(names.get(channel, channel))}</span>'
+            f'<span>CLIP · {esc(clip.get("titulo") or "Momento destacado")}</span>'
             f'<strong>VER CLIP ↗</strong></a>'
         )
     note = session.get("resumen") or session.get("nota") or ""
@@ -195,10 +195,7 @@ def render_game(game: dict, index: int, names: dict[str, str]) -> str:
         if metadata else ""
     )
     pov_count = sum(len(session.get("pov") or []) for session in sessions)
-    evidence = (
-        f'{len(sessions)} {"sesión" if len(sessions) == 1 else "sesiones"} · {pov_count} POV'
-        if sessions else "Todavía no hay sesiones registradas para este juego."
-    )
+    evidence = f'{len(sessions)} {"sesión" if len(sessions) == 1 else "sesiones"} · {pov_count} POV'
     session_html = (
         f'<details class="arsenal-game-sessions"><summary><span>SESIONES Y POV</span>'
         f'<strong>{len(sessions)} {"SESIÓN" if len(sessions) == 1 else "SESIONES"} · {pov_count} POV</strong>'
