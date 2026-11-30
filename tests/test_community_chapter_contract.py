@@ -26,6 +26,17 @@ class CommunityChapterContractTests(unittest.TestCase):
         self.assertTrue({"2", "6", "10", "11", "12"}.issubset(targets))
         self.assertTrue({"2", "6", "10", "11", "12"}.issubset(chapter_ids))
 
+    def test_alliances_are_nested_in_community_and_old_route_resolves_to_the_same_chapter(self):
+        community = HTML.split('<section id="chapter-9"', 1)[1].split('<section id="chapter-10"', 1)[0]
+        self.assertIn('id="chapter-8" class="chapter-8-alliance community-alliance-content"', community)
+        self.assertIn('id="alliance-title"', community)
+        self.assertIn("CREDENCIALES COLECTIVAS", community)
+        self.assertNotIn('id="chapter-8" class="chapter-panel', community)
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("if (num === 8) num = 9", app)
+        self.assertIn("if (Number(chapterNum) === 8)", app)
+        self.assertIn("SLUG_TO_CHAPTER.alianzas = 9", app)
+
     def test_community_hero_image_has_alt_text(self):
         match = re.search(r'<header class="belonging-hero">(.*?)</header>', HTML, re.S)
         self.assertIsNotNone(match)
