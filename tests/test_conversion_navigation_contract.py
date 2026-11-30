@@ -16,7 +16,7 @@ class ConversionNavigationContractTests(unittest.TestCase):
         expected = (
             ("INICIO", "0"), ("CREADORES", "2"),
             ("JUEGOS Y EXPERIENCIAS", "12"), ("ESTADÍSTICAS", "3"),
-            ("COMUNIDAD", "9"),
+            ("COMUNIDAD Y ALIANZAS", "9"),
         )
         positions = []
         for label, chapter in expected:
