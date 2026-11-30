@@ -410,6 +410,31 @@ test('Roster: ocho cartas, estado monocromo y revelado a color en escritorio y m
       await candidatePage.keyboard.press('Tab');
       await expect.poll(() => firstCard.locator('.comic-roster-photo img').evaluate(node => getComputedStyle(node).filter)).toMatch(/none|grayscale\(0\)/);
 
+      // Contrato del componente compartido: ocho perfiles, IDs canónicos y acento oficial.
+      const sharedCards = candidatePage.locator('#roster-home .lm-roster-card[data-creator-id]');
+      await expect(sharedCards).toHaveCount(8);
+      const cardContract = await sharedCards.evaluateAll(nodes => nodes.map(node => ({
+        id: node.dataset.creatorId,
+        accent: getComputedStyle(node).getPropertyValue('--lm-roster-accent').trim()
+      })));
+      expect(new Set(cardContract.map(item => item.id)).size, 'Los ocho IDs del Roster deben ser únicos.').toBe(8);
+      expect(cardContract.every(item => item.accent), 'Cada tarjeta debe resolver su color desde la paleta oficial.').toBe(true);
+
+      // /marcas consume el mismo componente, el mismo registro y el mismo contrato de color.
+      const marcasPage = await context.newPage();
+      await marcasPage.goto(new URL('/marcas/', candidatePage.url()).href, { waitUntil: 'domcontentloaded' });
+      const marcasCards = marcasPage.locator('#mk-roster .lm-roster-card[data-creator-id]');
+      await expect(marcasCards).toHaveCount(8, { timeout: 30000 });
+      const marcasContract = await marcasCards.evaluateAll(nodes => nodes.map(node => ({
+        id: node.dataset.creatorId,
+        accent: getComputedStyle(node).getPropertyValue('--lm-roster-accent').trim(),
+        image: node.querySelector('img')?.getAttribute('src') || ''
+      })));
+      expect(new Set(marcasContract.map(item => item.id)).size).toBe(8);
+      expect(marcasContract.every(item => item.accent && item.image), 'Media kit: cada perfil debe tener acento oficial e imagen declarada.').toBe(true);
+      const marcasOverflow = await marcasPage.locator('#mk-roster').evaluate(node => node.scrollWidth > node.clientWidth);
+      expect(marcasOverflow, 'El Roster del media kit no debe producir desbordamiento horizontal.').toBe(false);
+
       expect(errors, 'Errores JavaScript durante la comparación visual de Roster').toEqual([]);
     } finally {
       await context.close();
