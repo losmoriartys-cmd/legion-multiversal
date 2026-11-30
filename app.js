@@ -1760,8 +1760,7 @@ function renderRosterSelector() {
             const title = definition.label + ' · ' + (usable ? 'dato vigente' : 'dato no disponible') + ' · Captura: ' + capture + source;
             return '<span class="lm-roster-metric" title="' + safe(title) + '"><small>' + safe(definition.label) + '</small><strong>' + safe(value) + '</strong></span>';
         }).join('');
-        const portrait = hero.portrait
-            ? '<img src="' + safe(hero.portrait) + '" alt="Fotografía carnet de ' + safe(getHeroDisplayName(hero)) + '" loading="' + (index < 4 ? 'eager' : 'lazy') + '" decoding="async">'
+        const portrait = hero.portrait ? '<img src="' + safe(hero.portrait) + '" alt="Fotografía carnet de ' + safe(getHeroDisplayName(hero)) + '" loading="' + (index < 4 ? 'eager' : 'lazy') + '" decoding="async">'
             : '<span class="roster-selector-no-portrait" role="img" aria-label="Retrato no disponible">' + safe((hero.display_name || hero.name || '?').slice(0, 1)) + '</span>';
         const liveBadge = isLive ? '<span class="roster-selector-tile-live" aria-label="En directo">● EN VIVO</span>' : '';
         const roleBadge = '<span class="lm-roster-role">' + role + '</span>';
