@@ -126,4 +126,15 @@ body .comic-roster-card-data :is(.comic-roster-last-live,.roster-v3-next,.roster
 body .roster-v3-metrics{background:transparent!important;border:0!important}
 body .roster-v3-metric :is(b,strong,span,em){color:var(--lm-ink)!important}
 body .roster-v3-metric :is(small,.roster-v3-note,[class*="source"]){color:var(--lm-muted)!important}
+@media(max-width:1100px){
+body header{padding:10px 16px!important}
+body header .primary-navigation{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;max-width:100%!important}
+body header .primary-navigation .nav-act{width:100%!important;max-width:100%!important;min-width:0!important;border-left:0!important;padding-left:0!important;box-sizing:border-box}
+body header .nav-act-items{display:flex!important;flex-wrap:wrap!important;gap:2px 14px!important;max-width:100%!important}
+body header .nav-btn{max-width:100%;white-space:normal;height:auto!important;min-height:0!important;padding:4px 0!important}
+body header .primary-navigation .nav-act{display:block!important;flex:none!important;height:auto!important;min-height:0!important;margin:0!important}
+body header .nav-act-items{height:auto!important;min-height:0!important}
+body header .header-top{flex-wrap:wrap}
+}
+@media(max-width:480px){body #chapter-0 .executive-hero h2,body #chapter-0 h2.comic-title,body #chapter-0 .hero-title{font-size:2rem!important;overflow-wrap:anywhere}body .chapter-panel :is(h2,h3){overflow-wrap:anywhere}}
 `;(document.head||document.documentElement).appendChild(s);})();
