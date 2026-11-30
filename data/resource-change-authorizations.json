@@ -207,6 +207,33 @@
       "to_sha256": "b33e75caafad5b274d9f4651c511054ea3e4d3a54e48bd49cfca2f1070fd41c8",
       "reason": "Reemplazo de la ficha /marcas/ por el media kit con estructura tipo Base44: hero con imagen, tabla de canales, roster en gris con color al pasar, bitácora de experiencias, servicios, contacto y pie de transparencia; acento #7C8DA8.",
       "reference": "Pedido de Demian · media kit /marcas/ v2 (reemplaza el hash de #167, nunca aplicado)"
+    },
+    {
+      "id": "step1-shared-design-index-html-2026-11-30",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "b18ed8b2e8c85197e180c57d31ec8efe1a4c60929074a4f422b1c2792922eb13",
+      "to_sha256": "1ae60de4852d0ba756e86058335c41380b127375a9e4a7dce3ae087174105799",
+      "reason": "Cargar la capa shared-design.css desde el sitio principal como parte del Paso 1/5 de unificación visual y Roster; no autoriza cambios adicionales de contenido, navegación, datos ni recursos.",
+      "reference": "Issue #174 / PR #173 · Fase A · 2026-11-30"
+    },
+    {
+      "id": "step1-shared-design-marcas-index-html-2026-11-30",
+      "path": "marcas/index.html",
+      "action": "update",
+      "from_sha256": "b33e75caafad5b274d9f4651c511054ea3e4d3a54e48bd49cfca2f1070fd41c8",
+      "to_sha256": "76c655153eea256a1113eaed59ea776a07f2c90b93dba5230c9573d98d1225e1",
+      "reason": "Cargar la capa shared-design.css en /marcas para compartir tokens y componentes con el sitio principal; /marcas permanece y no se elimina ni se amplía el alcance.",
+      "reference": "Issue #174 / PR #173 · Fase A · 2026-11-30"
+    },
+    {
+      "id": "step1-shared-design-css-2026-11-30",
+      "path": "shared-design.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "2a70f40142b9edc057da9a0621d3b397034b6dfb2f86a71490ff4a3b255fe470",
+      "reason": "Añadir la capa de diseño compartido del Paso 1/5: tokens, tipografía, superficies, espaciado y utilidades comunes de tarjetas/tablas/estados; sin alterar datos ni imágenes.",
+      "reference": "Issue #174 / PR #173 · Fase A · 2026-11-30"
     }
   ]
 }
