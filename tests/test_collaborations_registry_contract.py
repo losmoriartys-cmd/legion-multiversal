@@ -69,7 +69,8 @@ class CollaborationsRegistryContractTests(unittest.TestCase):
         self.assertEqual(HTML.count('data-game-id="escape-the-backrooms"'), 1)
 
     def test_cover_fallbacks_do_not_repeat_placeholder_art_or_roster_portraits(self):
-        self.assertNotIn("PORTADA OFICIAL PENDIENTE", SCRIPT)
+        catalog = HTML.split("<!-- GAMES_PRERENDER:ARSENAL:START -->", 1)[1].split("<!-- GAMES_PRERENDER:ARSENAL:END -->", 1)[0]
+        self.assertNotIn("PORTADA OFICIAL PENDIENTE", catalog)
         self.assertNotIn("assets/carnet/", SCRIPT)
         self.assertIn("arsenal-registry-cover-fallback", SCRIPT)
         self.assertIn(".arsenal-registry-cover-fallback", CSS)
