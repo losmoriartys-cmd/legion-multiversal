@@ -141,5 +141,5 @@ body .home-live-strip,body .home-live-strip>*{min-width:0;max-width:100%}
 body .home-follow-link{width:auto!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;font-size:.74rem!important}
 body .home-live-strip :is(strong,span,small){overflow-wrap:anywhere}
 body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%!important;white-space:normal!important;box-sizing:border-box!important;letter-spacing:.1em!important}
-@media(max-width:480px){html body #chapter-0 h2{font-size:clamp(1.5rem,7.4vw,2rem)!important;overflow-wrap:anywhere}}
+@media(max-width:480px){html body #chapter-0 .executive-hero-copy h2,html body #chapter-0 h2{font-size:clamp(1.5rem,7.6vw,2.1rem)!important;line-height:1!important;overflow-wrap:normal!important}}
 `;(document.head||document.documentElement).appendChild(s);})();
