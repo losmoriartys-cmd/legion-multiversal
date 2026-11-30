@@ -26,9 +26,11 @@ class CanonicalRosterLayoutTests(unittest.TestCase):
         collaborators = {"pato-oratoris", "habitos"}
         for hero in roster["heroes"]:
             hero["role"] = "member"
+        roster["updated_at"] = "2026-11-17"
         normalized = (json.dumps(roster, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         self.assertEqual(git_blob_sha(normalized), ORIGINAL_GIT_BLOB_SHA)
         current = json.loads(ROSTER.read_text(encoding="utf-8"))
+        self.assertEqual(current["updated_at"], "2026-11-30")
         roles = {hero["id"]: hero["role"] for hero in current["heroes"]}
         self.assertEqual({creator_id for creator_id, role in roles.items() if role == "collaborator"}, collaborators)
         self.assertEqual(sum(role == "member" for role in roles.values()), 6)
