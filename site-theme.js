@@ -142,4 +142,19 @@ body .home-follow-link{width:auto!important;max-width:100%;white-space:normal!im
 body .home-live-strip :is(strong,span,small){overflow-wrap:anywhere}
 body .chapter-tag{font-size:clamp(.68rem,3.4vw,1.05rem)!important;max-width:100%!important;white-space:normal!important;box-sizing:border-box!important;letter-spacing:.1em!important}
 @media(max-width:480px){html body #chapter-0 .executive-hero-copy h2,html body #chapter-0 h2{font-size:clamp(1.5rem,7.6vw,2.1rem)!important;line-height:1!important;overflow-wrap:normal!important}}
+/* carnet del roster: retrato, nombre y 2 datos */
+body .roster-carnet{display:flex!important;flex-direction:column;padding:0!important;text-align:left}
+body .roster-carnet .comic-roster-photo{position:relative;display:block;height:auto!important;min-height:0!important;aspect-ratio:4/5!important;overflow:hidden;padding:0!important;margin:0!important}
+body .roster-carnet .comic-roster-photo img{position:absolute!important;inset:0;padding:0!important;border:0!important;display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 18%!important}
+body .roster-carnet-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+body .roster-carnet-badges b{font-family:var(--lm-mono);font-size:.62rem;letter-spacing:.08em;background:rgba(5,5,6,.88);border:1px solid var(--lm-accent);color:var(--lm-ink);padding:3px 7px;font-weight:700}
+body .roster-carnet-badges b.roster-carnet-live{border-color:var(--lm-ink)}
+body .roster-carnet-copy{display:block;padding:12px 14px 14px;border-top:3px solid var(--creator-color,var(--lm-accent))}
+body .roster-carnet-copy strong{display:block;font-weight:900;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px;color:var(--lm-ink)}
+body .roster-carnet-data{display:flex;gap:18px}
+body .roster-carnet-data small{display:block;font-family:var(--lm-mono);font-size:.6rem;color:var(--lm-muted);letter-spacing:.08em}
+body .roster-carnet-data b{font-size:1.15rem;color:var(--lm-ink)}
+body #chapter-2 .comic-roster-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:1050px){body #chapter-2 .comic-roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:420px){body #chapter-2 .comic-roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}body .roster-carnet-data{gap:10px}body .roster-carnet-data b{font-size:1rem}}
 `;(document.head||document.documentElement).appendChild(s);})();

@@ -248,7 +248,8 @@ test.describe('Auditoría de métricas normalizadas del Roster', () => {
     });
 
     const patoCard = page.locator('.comic-roster-card[data-creator-id="pato-oratoris"]');
-    await expect(patoCard.locator('.comic-roster-activity')).toHaveText('CONTENIDO · YOUTUBE');
+    await expect(patoCard.locator('.roster-carnet-data')).toContainText('SUSCRIPTORES');
+    await expect(patoCard.locator('.roster-carnet-data')).toContainText('56');
     await patoCard.click();
     await expect(page.locator('#hero-profile-page .hero-profile-live')).toHaveText([
       'YOUTUBE · ESTADO NO APLICA',
@@ -270,12 +271,9 @@ test.describe('Auditoría de métricas normalizadas del Roster', () => {
   test('el selector y el expediente consumen el estado y el promedio normalizados', async ({ page }) => {
     await openRosterWithFixture(page);
     const card = page.locator('.comic-roster-card[data-creator-id="moriartys"]');
-    await expect(card.locator('.comic-roster-activity')).toHaveText('EN VIVO');
-    await expect(card.locator('.roster-selector-tile-live')).toContainText('EN DIRECTO');
-    await expect(card.locator('.comic-roster-stat-average b')).toHaveText('10');
-    await expect(card.locator('.comic-roster-brand-slots')).toContainText('Horas en directo');
-    await expect(card.locator('.comic-roster-brand-slots')).toContainText('Directos detectados');
-    await expect(card.locator('.comic-roster-brand-slots')).not.toContainText('Seguidores');
+    await expect(card.locator('.roster-carnet-live')).toContainText('EN DIRECTO');
+    await expect(card.locator('.roster-carnet-data')).toContainText('PROMEDIO');
+    await expect(card.locator('.roster-carnet-data')).toContainText('10');
 
     await card.click();
     await expect(page.locator('#hero-profile-page .hero-profile-live')).toHaveText([
@@ -360,24 +358,17 @@ test.describe('Auditoría de métricas normalizadas del Roster', () => {
 
     const renderedCards = await page.locator('.comic-roster-card').evaluateAll(cards => cards.map(card => ({
       id: card.dataset.creatorId,
-      slots: Array.from(card.querySelectorAll('.comic-roster-stat')).map(slot => ({
-        label: slot.querySelector('span')?.textContent?.trim() || '',
-        value: slot.querySelector('b')?.textContent?.trim() || '',
-        detail: slot.querySelector('small')?.textContent?.trim() || ''
-      }))
+      labels: Array.from(card.querySelectorAll('.roster-carnet-data small')).map(node => node.textContent.trim()),
+      values: Array.from(card.querySelectorAll('.roster-carnet-data b')).map(node => node.textContent.trim())
     })));
     expect(renderedCards).toHaveLength(8);
     renderedCards.forEach(card => {
-      expect(card.slots).toHaveLength(3);
-      card.slots.forEach(slot => {
-        expect(slot.value, card.id + '/' + slot.label).not.toMatch(/^(SIN DATOS|MÉTRICA DESACTUALIZADA|ESTADO SIN ACTUALIZADO)$/);
-        expect(slot.detail, card.id + '/' + slot.label).toContain('captura');
-      });
+      expect(card.values, card.id).toHaveLength(2);
+      card.values.forEach(value => expect(value, card.id).not.toMatch(/^(SIN DATOS|MÉTRICA DESACTUALIZADA|ESTADO SIN ACTUALIZADO)$/));
     });
-    const patoCard = renderedCards.find(card => card.id === 'pato-oratoris');
-    expect(patoCard.slots.map(slot => slot.label)).toEqual(['Suscriptores', 'Visualizaciones', 'Videos publicados']);
+    expect(renderedCards.find(card => card.id === 'pato-oratoris').labels).toEqual(['SUSCRIPTORES', 'VISTAS']);
     renderedCards.filter(card => card.id !== 'pato-oratoris').forEach(card => {
-      expect(card.slots.map(slot => slot.label)).toEqual(['Media de viewers', 'Horas en directo', 'Directos detectados']);
+      expect(card.labels).toEqual(['SEGUIDORES', 'PROMEDIO']);
     });
   });
 

@@ -374,7 +374,7 @@
     count.className = 'roster-v3-count';
     count.setAttribute('aria-live', 'polite');
     count.textContent = 'Mostrando ' + heroes.length + ' de ' + heroes.length;
-    toolbar.append(searchLabel, groupLabel, themeLabel, sortLabel, count);
+    toolbar.append(searchLabel, themeLabel, sortLabel, count);
     const kpis = host.querySelector('.roster-v3-kpis');
     (kpis || host.querySelector('.comic-roster-heading'))?.insertAdjacentElement('afterend', toolbar);
   }
@@ -420,34 +420,23 @@
     const heroes = Array.isArray(heroesData) ? heroesData : [];
     const grid = host?.querySelector('.comic-roster-grid');
     if (!host || !grid || !heroes.length) return;
-    buildKpis(host, heroes);
     const cards = [...grid.querySelectorAll('.comic-roster-card')];
     cards.forEach((card, index) => {
       const hero = heroes.find(item => item.id === card.dataset.creatorId || item.slug === card.dataset.creatorId);
       if (hero) decorateCard(card, hero, index);
     });
-    const sections = [
-      { key: 'formation', title: 'FORMACIÓN', note: 'Integrantes que forman parte del núcleo de la Legión.' },
-      { key: 'collaborators', title: 'COLABORADORES', note: 'Creadores vinculados al proyecto desde sus colaboraciones.' }
-    ];
-    const groupCards = new Map(sections.map(section => [section.key, []]));
-    cards.forEach(card => groupCards.get(card.dataset.rosterGroup || 'formation')?.push(card));
+    const sections = [{ key: 'formation' }];
+    const groupCards = new Map([['formation', cards]]);
     grid.replaceChildren();
     grid.classList.add('roster-v3-groups');
     sections.forEach(section => {
       const wrapper = document.createElement('section');
       wrapper.className = 'roster-v3-group';
       wrapper.dataset.group = section.key;
-      const title = document.createElement('h3');
-      title.textContent = section.title;
-      const note = document.createElement('p');
-      note.textContent = section.note;
-      const count = document.createElement('small');
-      count.className = 'roster-v3-group-count';
       const subgrid = document.createElement('div');
       subgrid.className = 'roster-v3-group-grid';
       groupCards.get(section.key).forEach(card => subgrid.appendChild(card));
-      wrapper.append(title, note, count, subgrid);
+      wrapper.append(subgrid);
       grid.appendChild(wrapper);
     });
     buildControls(host, heroes);
