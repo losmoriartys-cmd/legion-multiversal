@@ -60,32 +60,26 @@ test('las ocho fichas publican solo enlaces sociales confirmados y válidos', as
   }
 });
 
-test('cada tarjeta muestra las tres filas comparables y el estado de ritmo no es una etiqueta de espera', async ({ page }) => {
+test('cada carnet muestra exactamente dos métricas de su fuente canónica', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
   for (const card of await page.locator('.comic-roster-card').all()) {
-    await expect(card.locator('.comic-roster-stat')).toHaveCount(3);
-    await expect(card.locator('.comic-roster-frequency')).not.toContainText('EN SEGUIMIENTO');
+    await expect(card.locator('.lm-roster-metric')).toHaveCount(2);
+    const labels = await card.locator('.lm-roster-metric small').allTextContents();
+    const id = await card.getAttribute('data-creator-id');
+    expect(labels).toEqual(id === 'pato-oratoris' ? ['SUSCRIPTORES', 'VISTAS'] : ['SEGUIDORES', 'PROMEDIO OBS.']);
+    await expect(card).not.toContainText('DIRECCIÓN');
   }
 });
 
-test('las tarjetas priorizan el tagline y muestran solo insignias de redes, sin rangos internos', async ({ page }) => {
+test('los carnets mantienen rol, plataforma y métricas sin enlaces ni rangos internos', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
-  const expectedCounts = {
-    moriartys: 4,
-    rod3r1k: 2,
-    'lady-moriarty': 4,
-    ardipii: 4,
-    akuma: 4,
-    'dave-nexus': 1,
-    'pato-oratoris': 3,
-    habitos: 4
-  };
-  for (const [id, count] of Object.entries(expectedCounts)) {
-    const card = page.locator('.comic-roster-card[data-creator-id="' + id + '"]');
-    await expect(card.locator('.comic-roster-social-badges .soc-icon')).toHaveCount(count);
-    await expect(card.locator('.comic-roster-card-tagline')).not.toBeEmpty();
+  const cards = page.locator('.comic-roster-card');
+  await expect(cards).toHaveCount(8);
+  for (const card of await cards.all()) {
+    await expect(card.locator('.lm-roster-role')).not.toBeEmpty();
+    await expect(card.locator('.lm-roster-metric')).toHaveCount(2);
     await expect(card).not.toContainText('DIRECCIÓN');
     await expect(card.locator('a')).toHaveCount(0);
   }
