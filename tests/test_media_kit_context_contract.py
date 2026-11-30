@@ -27,6 +27,14 @@ class MediaKitContextContract(unittest.TestCase):
         self.assertIn("Canales Twitch", source)
         self.assertIn("Canales YouTube", source)
         self.assertIn("Juegos registrados", source)
+        self.assertIn("roster.updated_at", source)
+        self.assertIn("games.updated_at", source)
+        self.assertIn("Roster · ", source)
+        self.assertIn("Catálogo · ", source)
+        self.assertIn("generated_at", source)
+        self.assertIn("FUENTE · ROSTER · 30/11/2026", html)
+        self.assertIn("FUENTE · CATÁLOGO · 26/11/2026", html)
+        self.assertEqual(html.count('href="../#chapter-3"'), 1)
         self.assertNotIn("<table", html)
         self.assertNotIn("creator-media-kit", html)
         self.assertNotIn("ABRIR EXPEDIENTE INDIVIDUAL", source)
@@ -34,7 +42,7 @@ class MediaKitContextContract(unittest.TestCase):
 
     def test_media_kit_script_is_cache_busted(self):
         html = (ROOT / "marcas" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("media-kit.js?v=20261130-summary-1", html)
+        self.assertIn("media-kit.js?v=20261130-summary-2", html)
 
 
 if __name__ == "__main__":
