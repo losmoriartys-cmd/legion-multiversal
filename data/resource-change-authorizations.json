@@ -234,6 +234,33 @@
       "to_sha256": "2a70f40142b9edc057da9a0621d3b397034b6dfb2f86a71490ff4a3b255fe470",
       "reason": "Añadir la capa de diseño compartido del Paso 1/5: tokens, tipografía, superficies, espaciado y utilidades comunes de tarjetas/tablas/estados; sin alterar datos ni imágenes.",
       "reference": "Issue #174 / PR #173 · Fase A · 2026-11-30"
+    },
+    {
+      "id": "index-html-tema-negro-2026-11-29",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "b18ed8b2e8c85197e180c57d31ec8efe1a4c60929074a4f422b1c2792922eb13",
+      "to_sha256": "35a419ea8f6b6ca0b5cafc0e938e5e3a347c6146b79d9f61850136b1ca5085d2",
+      "reason": "Cargar site-theme.js en el <head>: capa de tema unificado (fondo negro, texto claro, acento #7C8DA8, tipografías Archivo y Space Mono) para todo el sitio, alineada con /marcas/. No modifica textos, métricas ni lógica.",
+      "reference": "Pedido de Demian · unificar estética del sitio con el media kit"
+    },
+    {
+      "id": "step1-shared-design-marcas-index-html-v2-2026-11-30",
+      "path": "marcas/index.html",
+      "action": "update",
+      "from_sha256": "b33e75caafad5b274d9f4651c511054ea3e4d3a54e48bd49cfca2f1070fd41c8",
+      "to_sha256": "6b53d7e29919f32053d7961c1e8b603b94c6ad2ee827e50d93f547a2dc5a64d1",
+      "reason": "Vincular el media kit /marcas al registro oficial de colores y al contrato visual compartido lm-roster-card, conservando sus ocho enlaces a expedientes y el roster canónico.",
+      "reference": "Issue #174 / PR #173 · Paso 1/5 · autorización complementaria de hashes efectivos · 2026-11-30"
+    },
+    {
+      "id": "step1-shared-design-css-v2-2026-11-30",
+      "path": "shared-design.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "1c2bd7d1af710b466cf1f7fef3032ddd64d23bbfda745980331ff7214da90977",
+      "reason": "Completar el contrato compartido lm-roster-card para el sitio y /marcas, resolver los acentos desde creator-colors.css y respetar prefers-reduced-motion.",
+      "reference": "Issue #174 / PR #173 · Paso 1/5 · autorización complementaria de hashes efectivos · 2026-11-30"
     }
   ]
 }
