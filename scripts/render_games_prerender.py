@@ -224,11 +224,11 @@ def render_game(game: dict, index: int, names: dict[str, str]) -> str:
 
 def render_summary(games: dict) -> str:
     catalog = games.get("juegos") or []
-    documented = sum(1 for game in catalog if game.get("sesiones"))
     session_count = sum(len(game.get("sesiones") or []) for game in catalog)
     pov_count = sum(len(session.get("pov") or []) for game in catalog for session in (game.get("sesiones") or []))
-    values = (len(catalog), documented, session_count, pov_count)
-    labels = ("JUEGOS REGISTRADOS", "CON SESIONES", "SESIONES BIT", "POV REGISTRADOS")
+    discovery = sum(1 for game in catalog if not game.get("sesiones"))
+    values = (len(catalog), session_count, pov_count, discovery)
+    labels = ("JUEGOS REGISTRADOS", "SESIONES BIT", "POV REGISTRADOS", "POR DESCUBRIR")
     return "\n".join(f"<article><strong>{value}</strong><span>{label}</span></article>" for value, label in zip(values, labels))
 
 
@@ -264,10 +264,10 @@ def validate_index(source: str, games: dict, roster: dict) -> None:
     sessions = sessions_for(games)
     arsenal = blocks["arsenal"]
     summary_values = [int(value) for value in re.findall(r"<strong>(\d+)</strong>", blocks["arsenal_summary"])]
-    expected_documented = sum(1 for game in catalog if game.get("sesiones"))
     expected_sessions = len(sessions)
     expected_povs = sum(len(session.get("pov") or []) for _, session in sessions)
-    if summary_values != [len(catalog), expected_documented, expected_sessions, expected_povs]:
+    expected_discovery = sum(1 for game in catalog if not game.get("sesiones))
+    if summary_values != [len(catalog), expected_sessions, expected_povs, expected_discovery]:
         raise ValueError("El resumen del catálogo no coincide con games.json.")
     if arsenal.count('data-prerendered="true"') != len(catalog):
         raise ValueError("El número de fichas prerenderizadas no coincide con games.json.")
