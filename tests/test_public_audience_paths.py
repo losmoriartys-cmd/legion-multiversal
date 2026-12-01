@@ -39,6 +39,7 @@ class PublicAudiencePathsContractTests(unittest.TestCase):
         self.assertNotIn("mk-roster", self.brand)
         self.assertNotIn("mk-card", self.brand)
         self.assertNotIn("<script", self.brand)
+
     def test_public_methodology_avoids_internal_filename_inventory(self):
         self.assertNotIn("data.json", self.methodology)
         self.assertNotIn("platform-stats.json", self.methodology)
