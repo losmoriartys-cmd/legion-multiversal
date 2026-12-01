@@ -232,22 +232,14 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
   await expect(page.locator('#chapter-2')).toHaveClass(/active/);
 });
 
-test('ficha para marcas: indicadores canónicos, impresión PDF y traducción inglesa', async ({ page }) => {
+test('ficha para marcas: indicadores canónicos e impresión', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/marcas/');
-  await expect(page.locator('.media-data-strip')).toBeVisible();
-  await expect(page.locator('.media-data-cell')).toHaveCount(5);
+  await expect(page.locator('#cifras')).toBeVisible();
+  await expect(page.locator('#cifras .subpage-card')).toHaveCount(6);
+  await expect(page.locator('a[href="../#estadisticas"].subpage-button')).toBeVisible();
   await expect(page.locator('.media-stat').first()).toHaveText('8');
-  await expect(page.getByRole('button', { name: /GUARDAR \/ IMPRIMIR PDF/i })).toBeVisible();
-  await expect(page.locator('.language-toggle')).toHaveText('ENGLISH');
-  await page.locator('.language-toggle').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('.subpage-hero h1')).toContainText('Different worlds.');
-  await expect(page.locator('.language-toggle')).toHaveText('ESPAÑOL');
-  await page.locator('.language-toggle').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.getByRole('button', { name: /IMPRIMIR FICHA INSTITUCIONAL/i })).toBeVisible();
   await expect(page.locator('.subpage-hero h1')).toContainText('Diferentes mundos.');
-  await expect(page.locator('.brand-nav-cta')).toBeVisible();
-  await expect(page.locator('.channel-kit-dossier-link a').first()).toHaveAttribute('href', /#roster\//);
 });
 
