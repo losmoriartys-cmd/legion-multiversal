@@ -8,7 +8,9 @@ class MediaKitContextContract(unittest.TestCase):
   self.assertIn('"91 / 80"',source)
   self.assertIn("VOD completo",source)
   self.assertIn("no se extrapola a otros canales",source)
- def test_media_kit_script_is_cache_busted(self):
+ def test_lightweight_brand_page_does_not_load_channel_metric_scripts(self):
   html=(ROOT/"marcas/index.html").read_text(encoding="utf-8")
-  self.assertIn("brand-media-kit.js?v=20261116-context-1",html)
+  self.assertNotIn("brand-media-kit.js",html)
+  self.assertNotIn("media-kit.js",html)
+  self.assertNotIn("<script",html)
 if __name__=="__main__":unittest.main()

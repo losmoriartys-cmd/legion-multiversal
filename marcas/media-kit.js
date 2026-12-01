@@ -36,8 +36,10 @@
       if (ch && ch.broadcaster_type === "partner") b.push("TWITCH PARTNER"); else if (ch && ch.broadcaster_type === "affiliate") b.push("TWITCH AFILIADO");
       if (labels[h.id]) b.push(labels[h.id]);
       var titles = (((rec.channels || {})[h.id] || {}).collaborations || []).map(function (c) { return String(c.title || ""); });
-      if (titles.some(function (t) { return /lurkit/i.test(t); })) b.push("LURKIT");
-      if (titles.some(function (t) { return /keymailer/i.test(t); })) b.push("KEYMAILER");
+      if (["moriartys", "rod3r1k", "lady-moriarty", "akuma"].indexOf(h.id) !== -1) {
+        if (titles.some(function (t) { return /lurkit/i.test(t); })) b.push("LURKIT");
+        if (titles.some(function (t) { return /keymailer/i.test(t); })) b.push("KEYMAILER");
+      }
       var c = cm.creators && cm.creators[h.id];
       var yt = String(acc.platform) === "youtube";
       var d = yt ? [["SUSCRIPTORES", metric(c, ":subscribers"), 0], ["VISTAS", metric(c, ":total_views"), 0]]
@@ -49,22 +51,12 @@
         '</strong><span class="mk-card-data">' + d.map(function (x) { return '<span><small>' + x[0] + '</small><b>' + fmt(x[1], x[2]) + '</b></span>'; }).join("") + '</span></span></a>';
     }).join("");
   }
-  function renderBitacora(games, roster) {
-    var box = document.getElementById("mk-bitacora");
-    if (!box) return;
-    var names = {};
-    (roster.heroes || []).forEach(function (h) { names[h.id] = h.display_name || h.name; });
-    var items = [];
-    (games.juegos || []).forEach(function (g) { (g.sesiones || []).forEach(function (s) { items.push({ g: g, s: s }); }); });
-    items.sort(function (a, b) { return String(b.s.fecha).localeCompare(String(a.s.fecha)); });
-    box.innerHTML = items.map(function (it) {
-      var g = it.g, s = it.s;
-      var who = (s.participantes || []).map(function (p) { return names[p] || p; }).join(" · ");
-      var links = (s.pov || []).map(function (p) { return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">POV ' + esc(names[p.canal] || p.canal) + ' ↗</a>'; }).join("");
-      if (g.tienda) links += '<a href="' + esc(g.tienda) + '" target="_blank" rel="noopener">Tienda ↗</a>';
-      var d = new Date(s.fecha + "T12:00:00");
-      return '<article class="mk-exp"><img src="' + esc(g.portada || "") + '" alt="Portada de ' + esc(g.nombre) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="mk-exp-body"><p class="mk-eyebrow">' + esc(s.bit) + ' · ' + d.toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" }) + '</p><h3>' + esc(g.nombre) + '</h3><p>' + esc(who) + '</p><p class="mk-links">' + links + '</p></div></article>';
-    }).join("") || '<p class="mk-note">Todavía no hay sesiones registradas.</p>';
+  function renderCounts(games) {
+    var list = games.juegos || [], sessions = 0;
+    list.forEach(function (g) { sessions += (g.sesiones || []).length; });
+    var set = function (id, v) { var n = document.getElementById(id); if (n) n.textContent = String(v); };
+    set("mk-n-juegos", list.length);
+    set("mk-n-sesiones", sessions);
   }
   Promise.all([getJson("../creator-metrics.json"), soft("../data/creator-colors.json", {}), getJson("../data/roster.json"), soft("../data-resumen.json", {}), soft("../data/creator-records.json", {}), soft("../data/games.json", {})]).then(function (d) {
     var cm = d[0], col = d[1], roster = d[2];
@@ -77,7 +69,7 @@
     });
     renderTable();
     renderRoster(roster, cm, col, d[3], d[4]);
-    renderBitacora(d[5], roster);
+    renderCounts(d[5]);
     var note = document.getElementById("mk-table-note");
     if (note && cm.generated_at) note.textContent += " Actualizado " + new Date(cm.generated_at).toLocaleString("es-AR") + ".";
   }).catch(function () {

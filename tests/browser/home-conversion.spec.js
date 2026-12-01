@@ -118,6 +118,20 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(page.locator('.lm-act-one')).toBeVisible();
     await expect(page.locator('.lm-act-two')).toBeVisible();
     await expect(page.locator('.lm-act-three')).toBeVisible();
+    const actBannerCrops = await page.locator('#chapter-0 .lm-act-banner').evaluateAll(nodes =>
+      nodes.map(node => {
+        const style = getComputedStyle(node, '::before');
+        return {
+          image: style.backgroundImage,
+          position: style.backgroundPosition,
+          size: style.backgroundSize
+        };
+      })
+    );
+    expect(actBannerCrops).toHaveLength(3);
+    expect(actBannerCrops.every(crop => crop.image.includes('banner-legion.jpg'))).toBe(true);
+    expect(actBannerCrops.map(crop => crop.position)).toEqual(['0% 18%', '55% 62%', '100% 40%']);
+    expect(actBannerCrops.every(crop => crop.size === '170%')).toBe(true);
     await expect(page.locator('#lm-roster-rail .lm-roster-card')).toHaveCount(8);
     const rosterCards = page.locator('#lm-roster-rail .lm-roster-card');
     const preservedCardFields = await rosterCards.evaluateAll(cards => cards.map(card => ({
@@ -224,6 +238,8 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
 
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(documentWidth).toBeLessThanOrEqual(viewport.width);
+
+
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -232,22 +248,61 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
   await expect(page.locator('#chapter-2')).toHaveClass(/active/);
 });
 
-test('ficha para marcas: indicadores canónicos, impresión PDF y traducción inglesa', async ({ page }) => {
+test('portada y media kit comparten el nuevo banner de sala retro', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const homeBanner = page.locator('.executive-hero-banner img');
+  await expect(homeBanner).toHaveAttribute('src', 'assets/banner-legion.jpg');
+  await expect.poll(() => homeBanner.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+
   await page.goto('/marcas/');
-  await expect(page.locator('.media-data-strip')).toBeVisible();
-  await expect(page.locator('.media-data-cell')).toHaveCount(5);
-  await expect(page.locator('.media-stat').first()).toHaveText('8');
-  await expect(page.getByRole('button', { name: /GUARDAR \/ IMPRIMIR PDF/i })).toBeVisible();
-  await expect(page.locator('.language-toggle')).toHaveText('ENGLISH');
-  await page.locator('.language-toggle').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('.subpage-hero h1')).toContainText('Different worlds.');
-  await expect(page.locator('.language-toggle')).toHaveText('ESPAÑOL');
-  await page.locator('.language-toggle').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.locator('.subpage-hero h1')).toContainText('Diferentes mundos.');
-  await expect(page.locator('.brand-nav-cta')).toBeVisible();
-  await expect(page.locator('.channel-kit-dossier-link a').first()).toHaveAttribute('href', /#roster\//);
+  const mediaKitBanner = page.locator('.brand-hero-art img');
+  await expect(mediaKitBanner).toHaveAttribute('src', '../assets/banner-legion.jpg');
+  await expect.poll(() => mediaKitBanner.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+});
+
+test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', async ({ page }) => {
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/marcas/');
+    await expect(page).toHaveURL(/\/marcas\/$/);
+    const hero = page.locator('.brand-hero');
+    await expect(hero).toBeVisible();
+    await expect(hero.locator('h1')).toContainText('Diferentes mundos.');
+    const banner = hero.locator('.brand-hero-art img');
+    await expect(banner).toHaveAttribute('src', '../assets/banner-legion.jpg');
+    await expect.poll(() => banner.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+
+    const metrics = page.locator('.brand-metric');
+    await expect(metrics).toHaveCount(4);
+    await expect(metrics.locator('.brand-metric-value')).toHaveText(['8', '18', '11', '14']);
+    await expect(page.locator('.brand-metric-source')).toHaveCount(4);
+    await expect(metrics.nth(0)).toContainText('data/roster.json');
+    await expect(metrics.nth(0)).toContainText('17/11/2026');
+    for (let index = 1; index < 4; index += 1) {
+      await expect(metrics.nth(index)).toContainText('data/games.json');
+      await expect(metrics.nth(index)).toContainText('26/11/2026');
+    }
+
+    await expect(page.locator('.brand-hero .brand-actions a[href="../#chapter-3"]')).toContainText('Ver estadísticas completas');
+    await expect(page.locator('a[href="../#chapter-2"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../#brand-proposal"]')).toContainText('Armar propuesta');
+    await expect(page.locator('.brand-proofline')).toContainText('Los Moriartys, Rod3r1k, Lady Moriarty y Akuma');
+    await expect(page.locator('.brand-proofline')).toContainText('no representan patrocinios ni acuerdos pagos');
+    await expect(page.locator('.brand-proofline')).toHaveCount(1);
+
+    await expect(page.locator('table')).toHaveCount(0);
+    await expect(page.locator('.mk-roster, .mk-card, .channel-kit-card')).toHaveCount(0);
+    await expect(page.locator('script[src]')).toHaveCount(0);
+    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(documentWidth).toBeLessThanOrEqual(viewport.width);
+    const screenshotName = viewport.width === 1280
+      ? 'stage1-marcas-desktop.png'
+      : 'stage1-marcas-mobile.png';
+    await page.screenshot({
+      path: `test-results/${screenshotName}`,
+      fullPage: true
+    });
+  }
 });
 

@@ -55,19 +55,17 @@ class SecureContactContractTests(unittest.TestCase):
         self.assertIn("origin !== url.origin", self.endpoint)
         self.assertIn('origin !== url.origin', self.endpoint)
 
-    def test_brand_media_kit_reads_channel_metrics_without_aggregating_platforms(self):
-        self.assertIn('id="creator-media-kit"', self.brands)
-        self.assertIn("creator-metrics.json", self.media_kit)
-        self.assertIn("platform-stats.json", self.media_kit)
-        self.assertIn("../data.json", self.media_kit)
-        self.assertIn("daily_activity", self.media_kit)
-        self.assertIn("daily.slice(-10)", self.media_kit)
-        self.assertIn("average_viewers_sampled", self.media_kit)
-        self.assertIn("followers_total", self.media_kit)
-        self.assertIn("País e idioma de la audiencia: sin datos propios verificables.", self.media_kit)
-        self.assertIn("sin sumar audiencias", self.media_kit)
-        self.assertEqual(self.media_kit.count("ABRIR EXPEDIENTE INDIVIDUAL"), 2)
-        self.assertIn("channel-kit-dossier-link", self.media_kit)
+    def test_brand_page_is_static_and_routes_details_to_canonical_sections(self):
+        self.assertNotIn('id="creator-media-kit"', self.brands)
+        self.assertNotIn("<script", self.brands)
+        self.assertNotIn("brand-media-kit.js", self.brands)
+        self.assertNotIn("media-kit.js", self.brands)
+        self.assertEqual(self.brands.count('class="brand-metric"'), 4)
+        self.assertEqual(self.brands.count('class="brand-metric-source"'), 4)
+        self.assertIn("../#chapter-3", self.brands)
+        self.assertIn("../#chapter-2", self.brands)
+        self.assertIn('href="../#brand-proposal"', self.brands)
+        self.assertEqual(self.brands.count("Lurkit y Keymailer:"), 1)
 
 
 if __name__ == "__main__":
