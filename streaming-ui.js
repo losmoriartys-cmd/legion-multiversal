@@ -22,10 +22,11 @@
       copy.appendChild(box);
     }
 
-    fetch("./data.json", { cache: "no-store" })
+    fetch("./data-resumen.json", { cache: "no-store" })
       .then(function (response) { return response.json(); })
       .then(function (data) {
-        var channels = Object.keys(data.channels || {}).map(function (key) { return data.channels[key]; });
+        var keys = Array.isArray(data.active_channels) && data.active_channels.length ? data.active_channels : Object.keys(data.channels || {});
+        var channels = keys.map(function (key) { return (data.channels || {})[key]; });
         var live = channels.filter(function (channel) {
           return channel && (channel.live === true || channel.is_live === true || channel.live_status === "live");
         });
