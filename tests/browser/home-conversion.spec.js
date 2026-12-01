@@ -238,6 +238,14 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
 
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(documentWidth).toBeLessThanOrEqual(viewport.width);
+
+    const screenshotName = viewport.width === 1280
+      ? 'stage1-marcas-desktop.png'
+      : 'stage1-marcas-mobile.png';
+    await page.screenshot({
+      path: `test-results/${screenshotName}`,
+      fullPage: true
+    });
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
