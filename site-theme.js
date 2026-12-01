@@ -199,4 +199,5 @@ body #chapter-0 .executive-hero h2,body #chapter-0 h2.comic-title,body #chapter-
 @media(min-width:1101px){body .primary-navigation{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;justify-content:flex-start}body .primary-navigation .nav-act{flex:0 1 auto;min-width:0}body .primary-navigation .nav-act-items,body .primary-navigation .nav-act>div{flex-wrap:nowrap!important;gap:5px!important}body .primary-navigation .nav-btn{padding:8px 9px!important;font-size:.62rem!important;letter-spacing:.04em!important;white-space:nowrap}}
 @media(min-width:901px) and (max-width:1100px){body header .primary-navigation{flex-wrap:wrap!important;overflow-x:visible!important;justify-content:center!important}}
 body header .primary-navigation{scroll-snap-type:none!important}
+@media(max-width:480px){body header .primary-navigation .nav-btn{padding:8px 9px!important;letter-spacing:.03em!important}body header .primary-navigation .nav-act-items{gap:5px!important}}
 `;(document.head||document.documentElement).appendChild(s);})();
