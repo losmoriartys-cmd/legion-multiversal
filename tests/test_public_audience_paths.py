@@ -27,11 +27,18 @@ class PublicAudiencePathsContractTests(unittest.TestCase):
         self.assertIn('name="robots" content="noindex,nofollow"', self.resources)
 
     def test_brand_page_is_slim_and_has_no_credential_duplicates(self):
-        self.assertNotIn("<h2>CREDENCIALES</h2>", self.brand)
-        self.assertNotIn("metricas-table", self.brand)
-        self.assertIn("../#estadisticas", self.brand)
+        self.assertEqual(self.brand.count('class="brand-metric"'), 4)
+        self.assertEqual(self.brand.count('class="brand-metric-source"'), 4)
+        self.assertIn("data/roster.json", self.brand)
+        self.assertIn("data/games.json", self.brand)
+        self.assertIn("../#chapter-3", self.brand)
+        self.assertIn("Los Moriartys, Rod3r1k, Lady Moriarty y Akuma", self.brand)
+        self.assertEqual(self.brand.count("Lurkit y Keymailer:"), 1)
         self.assertNotIn("Lurkit Partner Creator", self.brand)
-
+        self.assertNotIn("<table", self.brand)
+        self.assertNotIn("mk-roster", self.brand)
+        self.assertNotIn("mk-card", self.brand)
+        self.assertNotIn("<script", self.brand)
     def test_public_methodology_avoids_internal_filename_inventory(self):
         self.assertNotIn("data.json", self.methodology)
         self.assertNotIn("platform-stats.json", self.methodology)
