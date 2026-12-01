@@ -56,7 +56,7 @@ class SecureContactContractTests(unittest.TestCase):
         self.assertIn('origin !== url.origin', self.endpoint)
 
     def test_brand_media_kit_reads_channel_metrics_without_aggregating_platforms(self):
-        self.assertIn('id="creator-media-kit"', self.brands)
+        self.assertNotIn('id="creator-media-kit"', self.brands)  # /marcas/ liviano: el detalle vive en Estadísticas
         self.assertIn("creator-metrics.json", self.media_kit)
         self.assertIn("platform-stats.json", self.media_kit)
         self.assertIn("../data.json", self.media_kit)

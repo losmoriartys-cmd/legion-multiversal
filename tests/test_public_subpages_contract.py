@@ -9,8 +9,8 @@ class PublicSubpagesContractTests(unittest.TestCase):
         html = (ROOT / "marcas" / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html.count("<h1"), 1)
         self.assertIn("window.print()", html)
-        self.assertIn("6 + 2", html)
-        self.assertIn("Partner Creator", html)
+        self.assertIn("7 + 1", html)
+        self.assertIn("../#estadisticas", html)
 
     def test_resources_and_methodology_are_separate_pages(self):
         resources = (ROOT / "recursos" / "index.html").read_text(encoding="utf-8")
