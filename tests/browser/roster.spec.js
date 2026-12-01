@@ -70,9 +70,9 @@ test('el capítulo Roster presenta las ocho cartas juntas y cada una abre su Bit
       const account = hero.accounts.find(item => item.account_type === 'creator_channel');
       const metricKey = account.platform === 'youtube' ? 'subscribers' : 'followers_total';
       const metric = getNormalizedCreatorMetric(hero, metricKey, account.platform);
-      // El carnet mantiene ocultas las métricas vencidas: no las presenta como actuales.
-      return metric?.state === 'available' && Number.isFinite(Number(metric.value))
-        ? statsNumber(Number(metric.value), 0)
+      // El carnet mantiene ocultas las métricas vencidas para no presentarlas como actuales.
+      return metric?.state === 'available'
+        ? normalizedMetricValue(metric, 0)
         : '—';
     }, creator.id);
     await expect(card.locator('.roster-carnet-data b').first()).toHaveText(expectedPrimaryMetric);
