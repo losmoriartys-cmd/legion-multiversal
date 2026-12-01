@@ -110,7 +110,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check Pillow
       - name: Auditar dimensiones intrínsecas de imágenes HTML
         run: python scripts/add_image_dimensions.py --check --measure-remotes index.html
-      - name: Verificar candidatos responsive del Hero y preload adaptable
+      - name: Verificar el banner de Inicio, dimensiones intrínsecas y preload
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -118,18 +118,17 @@ jobs:
           import re
 
           html = Path("index.html").read_text(encoding="utf-8")
-          widths = (480, 640, 960, 1280)
-          for width in widths:
-              path = Path(f"image_20261106_124855-{width}.webp")
-              assert path.is_file(), f"Falta el candidato responsive {path.name}."
-              with Image.open(path) as image:
-                  image.load()
-                  assert image.format == "WEBP", f"{path.name} no es WebP."
-                  assert image.width == width, f"{path.name} no tiene el ancho esperado."
-          assert 'src="image_20261106_124855-960.webp"' in html, "El Hero no usa el candidato responsive como fallback."
-          assert 'width="960" height="505"' in html, "Las dimensiones intrínsecas no coinciden con el fallback del Hero."
-          assert all(f"image_20261106_124855-{width}.webp {width}w" in html for width in widths), "Falta un candidato en srcset."
-          assert 'imagesrcset=' in html and 'imagesizes=' in html, "El preload no negocia imágenes responsive."
+          banner = Path("assets/banner-legion.jpg")
+          assert banner.is_file(), "Falta el banner de sala retro."
+          with Image.open(banner) as image:
+              image.load()
+              assert image.format == "JPEG", "El banner de sala retro no es JPEG."
+              assert image.size == (1920, 1080), "Las dimensiones del banner no coinciden con el archivo."
+          assert 'src="assets/banner-legion.jpg"' in html, "El Hero no usa el banner de sala retro."
+          assert 'width="1920" height="1080"' in html, "El Hero no declara las dimensiones intrínsecas reales."
+          assert 'srcset="assets/banner-legion.jpg 1920w"' in html, "El Hero no declara el candidato local disponible."
+          assert 'imagesrcset="assets/banner-legion.jpg 1920w"' in html, "El preload no coincide con el candidato del Hero."
+          assert 'imagesizes="(max-width: 640px) calc(100vw - 64px), (max-width: 900px) calc(100vw - 80px), 1200px"' in html, "El preload no conserva los tamaños útiles del Hero."
           assert 'calc(100vw - 64px)' in html, "El sizes móvil no refleja el ancho útil del Hero."
           assert 'fetchpriority="high"' in html, "El Hero perdió fetchpriority high."
           assert '<style id="critical-home-styles">' in html, "Falta CSS crítico inline para la primera pantalla."
