@@ -254,7 +254,7 @@ test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', 
       await expect(metrics.nth(index)).toContainText('26/11/2026');
     }
 
-    await expect(page.locator('a[href="../#chapter-3"]')).toContainText('Ver estadísticas completas');
+    await expect(page.locator('.brand-hero .brand-actions a[href="../#chapter-3"]')).toContainText('Ver estadísticas completas');
     await expect(page.locator('a[href="../#chapter-2"]').first()).toBeVisible();
     await expect(page.locator('a[href="../#brand-proposal"]')).toContainText('Armar propuesta');
     await expect(page.locator('.brand-proofline')).toContainText('Los Moriartys, Rod3r1k, Lady Moriarty y Akuma');
