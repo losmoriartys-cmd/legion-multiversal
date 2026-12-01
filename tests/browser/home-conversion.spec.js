@@ -118,6 +118,20 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(page.locator('.lm-act-one')).toBeVisible();
     await expect(page.locator('.lm-act-two')).toBeVisible();
     await expect(page.locator('.lm-act-three')).toBeVisible();
+    const actBannerCrops = await page.locator('#chapter-0 .lm-act-banner').evaluateAll(nodes =>
+      nodes.map(node => {
+        const style = getComputedStyle(node, '::before');
+        return {
+          image: style.backgroundImage,
+          position: style.backgroundPosition,
+          size: style.backgroundSize
+        };
+      })
+    );
+    expect(actBannerCrops).toHaveLength(3);
+    expect(actBannerCrops.every(crop => crop.image.includes('banner-legion.jpg'))).toBe(true);
+    expect(actBannerCrops.map(crop => crop.position)).toEqual(['0% 18%', '55% 62%', '100% 40%']);
+    expect(actBannerCrops.every(crop => crop.size === '170%')).toBe(true);
     await expect(page.locator('#lm-roster-rail .lm-roster-card')).toHaveCount(8);
     const rosterCards = page.locator('#lm-roster-rail .lm-roster-card');
     const preservedCardFields = await rosterCards.evaluateAll(cards => cards.map(card => ({
@@ -230,6 +244,19 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
   await page.goto('/');
   await page.locator('#home-editorial-acts [data-open-chapter="2"]').click();
   await expect(page.locator('#chapter-2')).toHaveClass(/active/);
+});
+
+test('portada y media kit comparten el nuevo banner de sala retro', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const homeBanner = page.locator('.executive-hero-banner img');
+  await expect(homeBanner).toHaveAttribute('src', 'assets/banner-legion.jpg');
+  await expect.poll(() => homeBanner.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+
+  await page.goto('/marcas/');
+  const mediaKitBanner = page.locator('.brand-hero-art img');
+  await expect(mediaKitBanner).toHaveAttribute('src', '../assets/banner-legion.jpg');
+  await expect.poll(() => mediaKitBanner.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
 });
 
 test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', async ({ page }) => {
