@@ -254,8 +254,10 @@
       else if (channel && channel.broadcaster_type === "affiliate") out.push("TWITCH AFILIADO");
       const record = ((recordsData.channels || {})[hero.id] || {});
       const titles = list(record.collaborations).map((c) => String(c.title || ""));
-      if (titles.some((t) => /lurkit/i.test(t))) out.push("LURKIT");
-      if (titles.some((t) => /keymailer/i.test(t))) out.push("KEYMAILER");
+      if (["moriartys", "rod3r1k", "lady-moriarty", "akuma"].includes(hero.id)) {
+        if (titles.some((t) => /lurkit/i.test(t))) out.push("LURKIT");
+        if (titles.some((t) => /keymailer/i.test(t))) out.push("KEYMAILER");
+      }
       return out;
     };
     const cards = heroes.map((hero) => {

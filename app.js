@@ -1748,8 +1748,11 @@ function renderRosterSelector() {
         const id = hero.id || hero.slug;
         if (roleLabels[id]) badges.push(roleLabels[id]);
         const titles = ((creatorRecordsData?.channels?.[id]?.collaborations) || []).map(item => String(item?.title || ''));
-        if (titles.some(text => /lurkit/i.test(text))) badges.push('LURKIT');
-        if (titles.some(text => /keymailer/i.test(text))) badges.push('KEYMAILER');
+        // Solo los titulares confirmados por Demian (30/11/2026) muestran credenciales.
+        if (['moriartys', 'rod3r1k', 'lady-moriarty', 'akuma'].includes(id)) {
+            if (titles.some(text => /lurkit/i.test(text))) badges.push('LURKIT');
+            if (titles.some(text => /keymailer/i.test(text))) badges.push('KEYMAILER');
+        }
         return badges;
     };
     const cards = heroesData.map((hero, index) => {
