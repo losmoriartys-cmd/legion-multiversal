@@ -240,7 +240,7 @@ test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', 
     await expect(hero).toBeVisible();
     await expect(hero.locator('h1')).toContainText('Diferentes mundos.');
     const banner = hero.locator('.brand-hero-art img');
-    await expect(banner).toHaveAttribute('src', /assets\\/banner-legion\\.jpg$/);
+    await expect(banner).toHaveAttribute('src', '../assets/banner-legion.jpg');
     await expect.poll(() => banner.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
 
     const metrics = page.locator('.brand-metric');
@@ -267,5 +267,5 @@ test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', 
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(documentWidth).toBeLessThanOrEqual(viewport.width);
   }
-});;
+});
 
