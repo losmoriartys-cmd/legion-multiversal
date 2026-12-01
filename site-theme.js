@@ -200,4 +200,14 @@ body #chapter-0 .executive-hero h2,body #chapter-0 h2.comic-title,body #chapter-
 @media(min-width:901px) and (max-width:1100px){body header .primary-navigation{flex-wrap:wrap!important;overflow-x:visible!important;justify-content:center!important}}
 body header .primary-navigation{scroll-snap-type:none!important}
 @media(max-width:480px){body header .primary-navigation .nav-btn{padding:8px 9px!important;letter-spacing:.03em!important}body header .primary-navigation .nav-act-items{gap:5px!important}}
+/* banners de los tres actos: recortes de la ilustracion de la sala retro */
+body #chapter-0 .lm-act-banner{min-height:clamp(170px,22vw,240px)!important;border-radius:0!important}
+body #chapter-0 .lm-act-banner:before{opacity:1!important;background-image:url(assets/banner-legion.jpg)!important;background-repeat:no-repeat!important;background-size:170%!important}
+body #chapter-0 .lm-act-one .lm-act-banner:before{background-position:0% 18%!important}
+body #chapter-0 .lm-act-two .lm-act-banner:before{background-position:55% 62%!important}
+body #chapter-0 .lm-act-three .lm-act-banner:before{background-position:100% 40%!important}
+body #chapter-0 .lm-act-banner:after{background:linear-gradient(90deg,rgba(5,5,6,.94) 0%,rgba(5,5,6,.78) 50%,rgba(5,5,6,.35) 100%)!important}
+body #chapter-0 .lm-act-banner svg{display:none!important}
+body #chapter-0 .lm-act-banner h3{font-family:Archivo,sans-serif!important;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.8)!important;color:var(--lm-ink)!important}
+body #chapter-0 .lm-act-kicker{color:var(--lm-accent)!important}
 `;(document.head||document.documentElement).appendChild(s);})();
