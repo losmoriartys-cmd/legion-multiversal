@@ -302,3 +302,105 @@ No se inspeccionó la web mediante un navegador gráfico, no se generaron captur
 ### Próximo bloque técnico
 
 El primer cambio de código debe ser el Roster 4×2 con dos cifras compartidas, usando los ocho retratos existentes y los colores canónicos. Debe actualizar conjuntamente `app.js`, los estilos realmente activos, el contrato de datos de roles y las pruebas; no debe limitarse a ocultar elementos por CSS. Después se simplifica `/marcas/` retirando tabla, roster y fichas, y limpiando el JavaScript que los alimenta.
+
+
+## 15. Directiva operativa Legión Multiversal 2.0 — decisión del usuario, 01/12/2026
+
+**Esta sección es la referencia vigente para la evolución 2.0.** Cuando contradiga la estructura anterior de 11 capítulos, las reglas antiguas de presentación del Roster o el alcance previo de credenciales, prevalece esta decisión más reciente. Las reglas generales de seguridad, veracidad, preservación de datos y autorización de la sección 1 siguen vigentes.
+
+### 15.1 Objetivo final
+
+Convertir el sitio en una experiencia unificada de estética negra con seis capítulos, datos sin duplicaciones y una página `/marcas/` liviana que derive a las fuentes completas. No convertirlo en una web corporativa genérica ni perder contenido útil: reorganizar, conservar registros y enlazar desde un único lugar canónico.
+
+### 15.2 Estado declarado por el usuario como ya integrado
+
+Estos estados son el punto de partida declarado en el plan del 01/12/2026; antes de modificar algo, comprobarlos en el `main` vigente y no volver a implementarlos por defecto:
+
+| Cambio | Estado declarado | PR |
+|---|---|---|
+| Nueva página `/marcas/` (media kit) | Integrada | #167, #169, #172 |
+| Tema negro unificado: fondo negro, texto blanco, acento `#7C8DA8`, Archivo + Space Mono | Integrado | #176, #178 |
+| Roster en grilla 4×2, carnets con retrato, nombre y dos datos; sin Formación/Colaboradores | Integrado | #183 |
+| Estadísticas con fichas en color de creador y foto del canal Twitch | Integrado | #186 |
+| Franja EN DIRECTO compacta, menú en una fila y portada visible en primera pantalla | Integrado | #189 |
+| Lurkit y Keymailer atribuidos solo a Los Moriartys, Rod3r1k, Lady Moriarty y Akuma | Integrado | #190 |
+
+No confundir «PR integrada» con «resultado visual/funcional comprobado en producción». Verificar el estado real cuando la tarea lo requiera.
+
+### 15.3 Estructura vigente: seis capítulos
+
+1. **Inicio:** portada con nuevo banner, franja EN DIRECTO, accesos a Roster, Marcas y Sumarme. Integra/resume Inicio + Origen.
+2. **Roster:** ocho carnets iguales, sin rangos ni títulos; expedientes con redes, juegos y clips. Integra Roster + Valores.
+3. **Juegos y experiencias:** una ficha por juego con sesiones, participantes y POV de cada canal. Reúne Colaboraciones + Bitácora + Arsenal + histórico de EN VIVO.
+4. **Estadísticas:** único lugar de tablas y comparativas; fichas con color/foto de cada canal y metodología.
+5. **Comunidad:** concepto conjunto de comunidad y alianzas; cómo sumarse y credenciales de quienes las tienen. Reúne Comunidad + Alianzas + Reclutamiento.
+6. **Para marcas:** conduce a `/marcas/`, que funciona como media kit liviano.
+
+«Soy marca» y el menú comercial deben apuntar a `/marcas/`. EN VIVO permanece como franja/estado dentro de Inicio y el menú, no como capítulo separado. La navegación debe ser fija y compacta, indicar sección activa y adaptarse a móvil con desplazamiento horizontal. Reorganizar no significa borrar registros ni romper enlaces directos sin mapa y pruebas.
+
+### 15.4 Reglas de contenido y fuentes únicas
+
+- Los ocho integrantes se presentan en igualdad: sin rangos, títulos, «Formación» ni «Colaboradores». No separar ni jerarquizar los carnets.
+- Estadísticas es el único capítulo con tablas y comparativas. Fuera de allí, solo cifras puntuales: dos en el carnet y cuatro en `/marcas/`, siempre enlazando a «Ver estadísticas completas».
+- Cada cifra debe tener una única fuente de verdad y fecha. Los textos extensos de medición van a Metodología.
+- No duplicar credenciales, alianzas ni juegos: cada registro completo vive en un solo lugar canónico; el resto enlaza.
+- Lurkit y Keymailer solo se atribuyen a Los Moriartys, Rod3r1k, Lady Moriarty y Akuma. No atribuirlos a Hábitos, Pato, Dave ni Ardipii. No insinuar patrocinio ni acuerdo pago.
+- Pato no hace directos: mostrar «Solo YouTube» en su carnet, nunca un campo vacío ni un directo inventado.
+- Tono humano y empático: comunidad colaborativa, no grupo de apoyo ni dinámica follow x follow.
+- Los colores oficiales de cada creador se usan exclusivamente para su identidad y deben conservarse de forma consistente.
+
+### 15.5 Diseño visual y banners
+
+- Un solo tema en todas las rutas, incluidas Metodología y Recursos: negro, blanco, acento `#7C8DA8`, Archivo + Space Mono y navegación persistente.
+- El nuevo arte de la sala retro con los ocho integrantes reemplaza `banner-grupal.jpg` (que muestra personas que ya no están). Usarlo en portada y `/marcas/`; reutilizar recortes en los tres actos.
+- Los banners de «Quiénes somos», «Lo que hacemos» y «Lo que podemos construir» usan, respectivamente, recortes distintos (izquierda, centro y derecha) de esa ilustración, con el título superpuesto, en lugar del adorno de círculos/cuadrados.
+- Roster: retratos monocromáticos que pasan a color al apuntarlos, con la línea del color oficial de cada creador. En teclado y táctil debe existir una experiencia equivalente accesible.
+- Expediente: barra de redes ancha, estadísticas, juegos y, en la sección 6, los cuatro clips más vistos. Los banners de sesión usan la portada real del juego.
+
+### 15.6 Etapas de implementación y cierre obligatorio
+
+Cada etapa se implementa y valida de forma independiente. No empezar la siguiente hasta cerrar la anterior con evidencia. Las rutas/archivos sensibles (`index.html`, `/marcas/` e imágenes) requieren la autorización de repositorio correspondiente a esa etapa, asociada al hash exacto del archivo final. No reutilizar una autorización para otro contenido/hash.
+
+1. **Banners y `/marcas/` liviano:** autorización y aplicación; nuevo arte y banners de los tres actos/portada; `/marcas/` solo con cuatro cifras, CTA a estadísticas completas y una línea contextual de Lurkit/Keymailer, sin tablas, fichas breves ni credenciales duplicadas.
+2. **Menú de seis capítulos:** navegación compacta/fija, CTA «Soy marca» a `/marcas/` y actos reordenados.
+3. **Comunidad + Alianzas:** capítulo unificado; Lurkit/Keymailer en bitácoras únicamente de Los Moriartys, Rod3r1k, Lady Moriarty y Akuma, con atribución comprobada.
+4. **Juegos y experiencias:** una tarjeta por juego con sesiones, participantes, POV y portada real; integra Colaboraciones, Bitácora y catálogo sin perder histórico.
+5. **Una sola vara de datos:** cifra por fuente y fecha; textos largos a Metodología; Pato como «Solo YouTube».
+6. **Expedientes y subpáginas:** rediseñar expedientes; aplicar el mismo tema a Metodología y Recursos; retirar el archivo de excepción visual para volver a la comparación exacta de pruebas.
+
+### 15.7 Checklist interno obligatorio para cada tarea y etapa
+
+Antes de trabajar:
+- [ ] Leer esta directiva completa y los documentos especializados pertinentes; consultar la bitácora y decisiones más recientes.
+- [ ] Revisar el estado real de `main`, archivos, datos, PRs y pruebas que afecten el alcance. No asumir que el estado declarado sigue vigente.
+- [ ] Identificar el objetivo visible, alcance exacto, dependencias y autorización necesaria. No abrir trabajo administrativo que no desbloquee el resultado.
+- [ ] Comprobar si el cambio ya existe. No rehacer ni duplicar trabajo integrado.
+
+Durante el trabajo:
+- [ ] Respetar las seis secciones, la fuente única de cada dato y las atribuciones exactas.
+- [ ] Preservar contenido histórico, enlaces, navegación, contratos, datos y assets no autorizados para eliminación.
+- [ ] No inventar imágenes, personas, cifras, sesiones, POV, credenciales, patrocinios ni estados.
+- [ ] No ampliar el alcance ni introducir cambios ajenos a la etapa.
+
+Al cerrar cada tarea:
+- [ ] Revisar el diff completo y confirmar que solo contiene los archivos/efectos previstos.
+- [ ] Ejecutar las pruebas pertinentes y CI sobre el SHA exacto; no debilitar pruebas ni tolerancias.
+- [ ] Probar escritorio y móvil con capturas reales; inspeccionar visualmente los artefactos y estados/interacciones relevantes (hover, focus, teclado, táctil, navegación, enlaces y carga de datos).
+- [ ] Verificar no duplicación, fuentes/fechas de cifras, atribución de credenciales y conservación de contenido.
+- [ ] Confirmar que no hay regresiones en rutas, enlaces directos, recarga, Atrás/Adelante, formularios o EN VIVO según el alcance afectado.
+- [ ] Registrar evidencia, SHA, pruebas ejecutadas, resultado y pendientes reales en la documentación/bitácora.
+- [ ] Marcar la etapa como cerrada solo si todos los checks obligatorios pasan. Si alguno no puede ejecutarse, dejarlo explícitamente pendiente; nunca marcarlo en verde por inferencia.
+- [ ] No comenzar la etapa siguiente hasta el cierre anterior y la autorización que corresponda.
+
+El asistente debe ejecutar este checklist como control interno en cada intervención de implementación, revisión o cierre, no esperar a que el usuario lo recuerde. Si el trabajo continúa en otra conversación, volver a leer esta directiva antes de actuar.
+
+### 15.8 Backlog posterior — no bloquea las seis etapas
+
+- Bitácora automática que detecte colaboraciones desde títulos de directos.
+- «Armá tu propuesta»: recomendador para marcas.
+- Versión en inglés y URL propia por capítulo.
+- Accesibilidad, CSP/encabezados, Lighthouse en CI y `og:image` por capítulo.
+- Corregir fecha «27-11» del horario de creadores y revisar el flujo de backup que falla.
+- Decidir si se cierran los PRs antiguos #148 y #149.
+
+**Regla de prioridad:** primero completar las seis etapas de la 2.0. El backlog posterior no debe convertirse en bloqueo ni desplazar la implementación visible, salvo que aparezca un riesgo real de seguridad, pérdida de datos o funcionamiento.
