@@ -239,13 +239,7 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(documentWidth).toBeLessThanOrEqual(viewport.width);
 
-    const screenshotName = viewport.width === 1280
-      ? 'stage1-marcas-desktop.png'
-      : 'stage1-marcas-mobile.png';
-    await page.screenshot({
-      path: `test-results/${screenshotName}`,
-      fullPage: true
-    });
+
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -271,6 +265,7 @@ test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', 
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     await page.goto('/marcas/');
+    await expect(page).toHaveURL(/\/marcas\/$/);
     const hero = page.locator('.brand-hero');
     await expect(hero).toBeVisible();
     await expect(hero.locator('h1')).toContainText('Diferentes mundos.');
@@ -301,6 +296,13 @@ test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', 
     await expect(page.locator('script[src]')).toHaveCount(0);
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(documentWidth).toBeLessThanOrEqual(viewport.width);
+    const screenshotName = viewport.width === 1280
+      ? 'stage1-marcas-desktop.png'
+      : 'stage1-marcas-mobile.png';
+    await page.screenshot({
+      path: `test-results/${screenshotName}`,
+      fullPage: true
+    });
   }
 });
 
