@@ -232,14 +232,40 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
   await expect(page.locator('#chapter-2')).toHaveClass(/active/);
 });
 
-test('ficha para marcas: indicadores canónicos e impresión', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/marcas/');
-  await expect(page.locator('#cifras')).toBeVisible();
-  await expect(page.locator('#cifras .subpage-card')).toHaveCount(6);
-  await expect(page.locator('a[href="../#estadisticas"].subpage-button')).toBeVisible();
-  await expect(page.locator('.media-stat').first()).toHaveText('8');
-  await expect(page.getByRole('button', { name: /IMPRIMIR FICHA INSTITUCIONAL/i })).toBeVisible();
-  await expect(page.locator('.subpage-hero h1')).toContainText('Diferentes mundos.');
-});
+test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', async ({ page }) => {
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/marcas/');
+    const hero = page.locator('.brand-hero');
+    await expect(hero).toBeVisible();
+    await expect(hero.locator('h1')).toContainText('Diferentes mundos.');
+    const banner = hero.locator('.brand-hero-art img');
+    await expect(banner).toHaveAttribute('src', /assets\\/banner-legion\\.jpg$/);
+    await expect.poll(() => banner.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+
+    const metrics = page.locator('.brand-metric');
+    await expect(metrics).toHaveCount(4);
+    await expect(metrics.locator('.brand-metric-value')).toHaveText(['8', '18', '11', '14']);
+    await expect(page.locator('.brand-metric-source')).toHaveCount(4);
+    await expect(metrics.nth(0)).toContainText('data/roster.json');
+    await expect(metrics.nth(0)).toContainText('17/11/2026');
+    for (let index = 1; index < 4; index += 1) {
+      await expect(metrics.nth(index)).toContainText('data/games.json');
+      await expect(metrics.nth(index)).toContainText('26/11/2026');
+    }
+
+    await expect(page.locator('a[href="../#chapter-3"]')).toContainText('Ver estadísticas completas');
+    await expect(page.locator('a[href="../#chapter-2"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../#brand-proposal"]')).toContainText('Armar propuesta');
+    await expect(page.locator('.brand-proofline')).toContainText('Los Moriartys, Rod3r1k, Lady Moriarty y Akuma');
+    await expect(page.locator('.brand-proofline')).toContainText('no representan patrocinios ni acuerdos pagos');
+    await expect(page.locator('.brand-proofline')).toHaveCount(1);
+
+    await expect(page.locator('table')).toHaveCount(0);
+    await expect(page.locator('.mk-roster, .mk-card, .channel-kit-card')).toHaveCount(0);
+    await expect(page.locator('script[src]')).toHaveCount(0);
+    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(documentWidth).toBeLessThanOrEqual(viewport.width);
+  }
+});;
 
