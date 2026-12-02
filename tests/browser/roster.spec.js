@@ -506,3 +506,13 @@ test('la Bitácora móvil conserva el contenido de main y aplica el acento de id
   }
 });
 
+
+
+test('la Semana de la Legión vive en Roster con color y acceso a juegos y experiencias', async ({ page }) => {
+  await page.goto('/#roster');
+  await expect(page.locator('#chapter-2')).toHaveClass(/active/);
+  await expect(page.locator('#chapter-2 #stats-week-grid .stats-week-name')).toHaveCount(8, { timeout: 30000 });
+  await expect(page.locator('#chapter-2 .roster-week-links a').first()).toContainText('JUEGOS Y EXPERIENCIAS');
+  await expect(page.locator('#chapter-2 .lm-chapter-banner')).toBeVisible();
+  await expect(page.locator('#chapter-3 #stats-week-grid')).toHaveCount(0);
+});

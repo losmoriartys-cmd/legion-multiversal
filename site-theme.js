@@ -217,7 +217,7 @@ body header .primary-navigation .nav-btn.active{background:#7C8DA8!important;bor
 body header .primary-navigation .nav-btn-live{position:relative;z-index:0;max-width:100%!important;overflow:hidden!important;white-space:nowrap!important;background:rgba(255,42,42,.16)!important;border-color:#ff5a5a!important;color:#fff!important}
 body header .primary-navigation .nav-btn-live.is-live{animation:none!important;background:#c62a2a!important;box-shadow:0 0 0 2px rgba(255,90,90,.45)!important}
 body header .primary-navigation .nav-btn-live.is-live:before{display:none!important}
-@media(min-width:1320px){body header .primary-navigation .nav-act{flex:0 0 auto!important;width:max-content!important;max-width:none!important}}
+@media(min-width:1101px){body header .primary-navigation .nav-act{flex:0 0 auto!important;width:max-content!important;max-width:none!important}}
 @media(min-width:901px){body header .primary-navigation .nav-act-items{flex-wrap:nowrap!important}}
 @media(max-width:900px){body header .primary-navigation .nav-act-identity{flex:0 0 auto!important;width:min(100%,max-content)!important;max-width:calc(100vw - 46px)!important;box-sizing:border-box}body header .primary-navigation .nav-act-identity .nav-act-items{flex-wrap:wrap!important}}
 body #chapter-0 .lm-act-kicker{color:#e6ecf7!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important;font-weight:700!important}
@@ -227,4 +227,21 @@ body .home-live-strip.lm-live-on strong#home-live-title{font-size:clamp(1.1rem,2
 body .home-live-strip.lm-live-on .executive-button{background:#ff4d4d!important;border-color:#ff4d4d!important;color:#050506!important;font-weight:900!important}
 @keyframes lmLivePulse{0%{box-shadow:0 0 0 0 rgba(255,77,77,.5)}70%{box-shadow:0 0 0 14px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
 @media(prefers-reduced-motion:reduce){body .home-live-strip.lm-live-on{animation:none}}
+body .lm-chapter-banner{position:relative;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:clamp(150px,18vw,220px);margin:0 0 18px;padding:clamp(18px,3vw,34px) clamp(18px,4vw,44px);border-bottom:1px solid rgba(124,141,168,.45);overflow:hidden;background:#050506}
+body .lm-chapter-banner:before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/banner-legion.jpg) no-repeat;background-size:cover;background-position:var(--lm-banner-pos,50% 30%)}
+body .lm-chapter-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,5,6,.92) 0%,rgba(5,5,6,.65) 45%,rgba(5,5,6,.12) 100%)}
+body .lm-chapter-banner .lm-chapter-kicker{display:block!important;position:static!important;margin:0!important;padding:0!important;background:none!important;transform:none!important;font:700 .78rem "Space Mono",monospace!important;letter-spacing:.14em!important;color:#e6ecf7!important;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+body .lm-chapter-banner .lm-chapter-title{display:block!important;position:static!important;margin:0!important;padding:0!important;text-align:left!important;transform:none!important;font:900 clamp(1.7rem,4.4vw,3rem)/1 Archivo,sans-serif!important;text-transform:uppercase;letter-spacing:.01em!important;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+body .lm-chapter-banner{align-items:flex-start!important;text-align:left!important}
+body .lm-chapter-banner p{margin:0!important;max-width:52ch;color:#f4f5f8;font-size:clamp(.9rem,1.6vw,1.05rem);text-shadow:0 1px 8px rgba(0,0,0,.95)}
+body .chapter-panel>.lm-chapter-banner~.chapter-tag{display:none!important}
+.roster-week-section{margin-top:28px}
+.roster-week-links{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 12px}
+.roster-week-links a{color:#7C8DA8;font:700 .8rem "Space Mono",monospace;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid currentColor}
+body .stats-week-name{display:flex!important;align-items:center;gap:10px;border-left:4px solid var(--creator-color,#7C8DA8)}
+body .stats-week-name span{display:flex;flex-direction:column;gap:2px}
+body .stats-week-name small{font-size:.68rem;color:#c9d3e3;font-weight:400}
+body .stats-week-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--creator-color,#7C8DA8);flex:none}
+body .stats-week-cell.is-declared{border-color:var(--creator-color,#7C8DA8)!important;color:#fff!important;background:rgba(124,141,168,.14)!important}
+@media(min-width:1101px) and (max-width:1319px){body header .primary-navigation .nav-btn{font-size:.72rem!important;padding:8px 9px!important;letter-spacing:.02em!important}body header .primary-navigation .nav-act-items{gap:6px!important}body header .primary-navigation{gap:14px!important}}
 `;(document.head||document.documentElement).appendChild(s);})();

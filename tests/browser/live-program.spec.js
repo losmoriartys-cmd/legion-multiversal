@@ -52,7 +52,7 @@ test('sin directos, EN VIVO se convierte en programación con clips, VODs, YouTu
   await expect(page.getByRole('heading', { name: 'LA PROGRAMACIÓN DE LA LEGIÓN' })).toBeVisible();
   await expect(page.locator('.lp-status')).toContainText('NADIE TRANSMITE AHORA');
   await expect(page.locator('.lp-q').first()).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'CUÁNDO VUELVEN' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'CUÁNDO VUELVEN' })).toHaveCount(0);
   await expect(page.locator('.lp-screen-title')).not.toHaveText('');
 
   // Los títulos se muestran tal cual los subió cada streamer.
