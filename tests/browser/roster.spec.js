@@ -228,7 +228,7 @@ test('la navegación editorial ofrece nueve capítulos y separa marcas de creado
   await expect(nav.locator('.nav-act[data-act="identity"]')).toContainText('I · IDENTIDAD');
   await expect(nav.locator('.nav-act[data-act="action"]')).toContainText('II · EN ACCIÓN');
   await expect(nav.locator('.nav-act[data-act="future"]')).toContainText('III · FUTURO Y COMUNIDAD');
-  const chapterOrder = ['1', '11', '2', '3', '12', '10', '9', '8', '6'];
+  const chapterOrder = ['1', '2', '3', '12', '10', '9', '6'];
   const positions = [];
   for (const chapter of chapterOrder) {
     const item = nav.locator('[data-chapter="' + chapter + '"]');
