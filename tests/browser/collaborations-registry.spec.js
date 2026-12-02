@@ -114,7 +114,7 @@ test('la ficha organiza resumen, jugaron, POV, clips y números en pestañas acc
   const tabs=card.locator('[role="tab"]');
   await expect(tabs).toHaveCount(5);
   await expect(tabs.first()).toHaveAttribute('aria-selected','true');
-  await expect(card.locator('.collab-empty-state').first()).toContainText('pendiente');
+  await expect(card.locator('.collab-empty-state').first()).toContainText(/Todavía no hay|no hay/);
   await tabs.nth(2).click();
   await expect(card.locator('.collab-pov-link').first()).toBeVisible();
   await tabs.nth(2).press('ArrowRight');
