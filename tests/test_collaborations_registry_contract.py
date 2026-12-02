@@ -64,7 +64,8 @@ class CollaborationsRegistryContractTests(unittest.TestCase):
         self.assertEqual(backrooms[0]["sesiones"][0]["bit"], "BIT-001")
 
     def test_cover_and_avatar_fallbacks_do_not_repeat_placeholder_art(self):
-        self.assertIn("ARTE OFICIAL PENDIENTE", SCRIPT)
+        self.assertNotIn("ARTE OFICIAL PENDIENTE", SCRIPT)
+        self.assertIn("collab-poster-fallback", SCRIPT)
         self.assertNotIn("assets/carnet/", SCRIPT)
         self.assertIn("collab-avatar-fallback", SCRIPT)
         self.assertIn("profile_image_url", SCRIPT)

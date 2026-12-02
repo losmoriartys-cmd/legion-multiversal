@@ -70,7 +70,7 @@
     const sessions=game.sesiones||[];
     const description=game.descripcion
       ?'<p class="arsenal-registry-description">'+escapeHtml(game.descripcion)+'</p>'
-      :'<p class="arsenal-registry-description is-unverified">Descripción pendiente de completar con información oficial.</p>';
+      :'';
     const source=safeHttps(game.fuente_jugadores);
     const sourceLink=source?'<a class="arsenal-player-source" href="'+escapeHtml(source)+'" target="_blank" rel="noopener noreferrer">FUENTE DE JUGADORES ↗</a>':'';
     const povCount=sessions.reduce((sum,session)=>sum+(session.pov||[]).length,0);

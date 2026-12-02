@@ -57,7 +57,7 @@
     const image = safeHttps(game.portada);
     const art = image
       ? '<img src="' + escapeHtml(image) + '" alt="Portada de ' + escapeHtml(game.nombre) + '" loading="lazy" decoding="async">'
-      : '<span class="collab-poster-fallback" aria-hidden="true">ARTE OFICIAL PENDIENTE</span>';
+      : '<span class="collab-poster-fallback" aria-hidden="true">' + escapeHtml(((game.categorias || [])[0] || 'JUEGO DE LA LEGIÓN').toUpperCase()) + '</span>';
     return '<div class="collab-poster' + (image ? '' : ' collab-poster-pending') + '">' + art +
       '<div class="collab-poster-top"><span class="collab-bit-id">' + escapeHtml(session.bit) + '</span><span class="collab-session-date">' + dateLabel + '</span></div>' +
       '<div class="collab-poster-bottom"><h4>' + escapeHtml(game.nombre) + '</h4><div class="collab-session-categories">' + categories + '</div></div></div>';
@@ -387,3 +387,20 @@
   }
   window.gamesRegistryReady = loadRegistry();
 })();
+
+// Si la portada oficial no carga, el cartel pasa a un póster tipográfico (sin texto de espera).
+document.addEventListener('error', function (event) {
+  var img = event.target;
+  if (!img || img.tagName !== 'IMG' || !img.closest) return;
+  var poster = img.closest('.collab-poster');
+  if (!poster || poster.classList.contains('collab-poster-pending')) return;
+  var card = poster.closest('[data-game-id]');
+  var category = card && card.querySelector('.collab-session-categories span');
+  var label = document.createElement('span');
+  label.className = 'collab-poster-fallback';
+  label.setAttribute('aria-hidden', 'true');
+  label.textContent = (category ? category.textContent : 'JUEGO DE LA LEGIÓN').toUpperCase();
+  img.style.display = 'none';
+  poster.classList.add('collab-poster-pending');
+  poster.insertBefore(label, poster.firstChild);
+}, true);
