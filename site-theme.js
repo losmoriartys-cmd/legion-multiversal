@@ -218,7 +218,13 @@ body header .primary-navigation .nav-btn-live{position:relative;z-index:0;max-wi
 body header .primary-navigation .nav-btn-live.is-live{animation:none!important;background:#c62a2a!important;box-shadow:0 0 0 2px rgba(255,90,90,.45)!important}
 body header .primary-navigation .nav-btn-live.is-live:before{display:none!important}
 @media(min-width:1320px){body header .primary-navigation .nav-act{flex:0 0 auto!important;width:max-content!important;max-width:none!important}}
-body header .primary-navigation .nav-act-items{flex-wrap:nowrap!important}
+@media(min-width:901px){body header .primary-navigation .nav-act-items{flex-wrap:nowrap!important}}
+@media(max-width:900px){body header .primary-navigation .nav-act-identity{flex:0 0 auto!important;width:min(100%,max-content)!important;max-width:calc(100vw - 46px)!important;box-sizing:border-box}body header .primary-navigation .nav-act-identity .nav-act-items{flex-wrap:wrap!important}}
 body #chapter-0 .lm-act-kicker{color:#e6ecf7!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important;font-weight:700!important}
 body #chapter-0 .lm-act-banner p{text-shadow:0 1px 8px rgba(0,0,0,.95)!important;color:#f4f5f8!important}
+body .home-live-strip.lm-live-on{border:2px solid #ff4d4d!important;border-left:8px solid #ff4d4d!important;background:linear-gradient(90deg,rgba(255,60,60,.22),rgba(5,5,6,.96) 55%)!important;box-shadow:0 0 0 0 rgba(255,77,77,.5);animation:lmLivePulse 2.4s ease-out infinite}
+body .home-live-strip.lm-live-on strong#home-live-title{font-size:clamp(1.1rem,2vw,1.5rem)!important;color:#fff!important;letter-spacing:.03em}
+body .home-live-strip.lm-live-on .executive-button{background:#ff4d4d!important;border-color:#ff4d4d!important;color:#050506!important;font-weight:900!important}
+@keyframes lmLivePulse{0%{box-shadow:0 0 0 0 rgba(255,77,77,.5)}70%{box-shadow:0 0 0 14px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+@media(prefers-reduced-motion:reduce){body .home-live-strip.lm-live-on{animation:none}}
 `;(document.head||document.documentElement).appendChild(s);})();

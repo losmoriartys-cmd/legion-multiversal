@@ -100,26 +100,25 @@
     '<span class="lm-act-kicker">ACTO I · IDENTIDAD</span><h3 id="lm-act-one-title">QUIÉNES SOMOS</h3>',
     '<p>Una historia compartida, ocho identidades y una misma decisión: conservar lo que nos hace distintos mientras construimos algo en común.</p></div>',
     '<div class="lm-act-links">',
-    '<a class="lm-act-link" href="#origen" data-open-chapter="1"><span>01 · EL COMIENZO</span><strong>ORIGEN</strong><small>De las primeras partidas a la idea de una Legión.</small></a>',
-    '<a class="lm-act-link" href="#quienes-somos" data-open-chapter="11"><span>02 · LO QUE NOS UNE</span><strong>VALORES</strong><small>La forma de jugar, crear y convivir que elegimos sostener.</small></a>',
-    '<a class="lm-act-link" href="#roster" data-open-chapter="2"><span>03 · LAS IDENTIDADES</span><strong>ROSTER</strong><small>Conocé a cada integrante y abrí su expediente individual.</small></a></div>',
+    '<a class="lm-act-link" href="#origen" data-open-chapter="1"><span>01 · ORIGEN Y VALORES</span><strong>QUIÉNES SOMOS</strong><small>De las primeras partidas a la Legión: la historia y la forma de convivir que elegimos.</small></a>',
+    '<a class="lm-act-link" href="#roster" data-open-chapter="2"><span>02 · LAS PERSONAS</span><strong>ROSTER</strong><small>Ocho integrantes, su semana y su expediente individual.</small></a>',
+    '<a class="lm-act-link" href="#estadisticas" data-open-chapter="3"><span>03 · DATOS Y CONTEXTO</span><strong>ESTADÍSTICAS</strong><small>Indicadores por canal, plataforma, fuente y período.</small></a>',
+    '<a class="lm-act-link" href="#colaboraciones" data-open-chapter="12"><span>04 · JUEGOS Y SESIONES</span><strong>JUEGOS Y EXPERIENCIAS</strong><small>Una ficha por juego con sesiones, participantes y POV.</small></a></div>',
     '</section>',
     '<section class="lm-act lm-act-two" aria-labelledby="lm-act-two-title"><div class="lm-act-banner">',
     '<span class="lm-act-kicker">ACTO II · EN ACCIÓN</span><h3 id="lm-act-two-title">LO QUE HACEMOS</h3>',
     '<p>La actividad toma forma en directos, partidas compartidas, registros audiovisuales y datos con fecha y fuente. El motivo gráfico es una cuadrícula neutra: no representa crecimiento ni ranking.</p>',
     actTwoSvg + '</div><div class="lm-act-links">',
-    '<a class="lm-act-link" href="#estadisticas" data-open-chapter="3"><span>04 · DATOS Y CONTEXTO</span><strong>ESTADÍSTICAS</strong><small>Indicadores por canal, plataforma, fuente y período.</small></a>',
-    '<a class="lm-act-link" href="#en-vivo" data-open-chapter="10"><span>05 · ENCUENTRO EN DIRECTO</span><strong>EN VIVO <b class="lm-act-live" data-act-live hidden role="status"></b></strong><small>Consultá el estado de transmisión capturado por el colector.</small></a>',
-    '<a class="lm-act-link" href="#colaboraciones" data-open-chapter="12"><span>06 · ARCHIVO COMPARTIDO</span><strong>COLABORACIONES Y BITÁCORA</strong><small>Juegos, sesiones, POV y experiencias documentadas.</small></a></div>',
+    '<a class="lm-act-link" href="#en-vivo" data-open-chapter="10"><span>05 · ENCUENTRO EN DIRECTO</span><strong>EN VIVO <b class="lm-act-live" data-act-live hidden role="status"></b></strong><small>Quién transmite ahora y cuándo vuelven, según el último registro.</small></a>',
+    '<a class="lm-act-link" href="#comunidad" data-open-chapter="9"><span>06 · PARTICIPAR Y CONECTAR</span><strong>COMUNIDAD Y ALIANZAS</strong><small>Actividades, encuentros, credenciales y vínculos confirmados.</small></a></div>',
     '<div class="lm-log-area"><div class="lm-subheading"><h4>ÚLTIMAS ENTRADAS DE BITÁCORA</h4><p>Sesiones registradas · enlaces originales por canal</p></div>',
     '<div class="lm-log-grid" id="lm-session-log">Consultando el registro maestro de sesiones…</div></div></section>',
     '<section class="lm-act lm-act-three" aria-labelledby="lm-act-three-title"><div class="lm-act-banner">',
     '<span class="lm-act-kicker">ACTO III · FUTURO Y COMUNIDAD</span><h3 id="lm-act-three-title">LO QUE PODEMOS CONSTRUIR</h3>',
     '<p>La Legión crece cuando aparecen nuevas ideas, vínculos y personas.</p></div>',
     '<div class="lm-act-links">',
-    '<a class="lm-act-link" href="#comunidad" data-open-chapter="9"><span>07 · PARTICIPAR</span><strong>COMUNIDAD</strong><small>Actividades, encuentros y propuestas para quienes nos acompañan.</small></a>',
-    '<a class="lm-act-link" href="#alianzas" data-open-chapter="8"><span>08 · CONECTAR</span><strong>ALIANZAS</strong><small>Credenciales, vínculos confirmados y oportunidades por conversar.</small></a>',
-    '<a class="lm-act-link" href="#reclutamiento" data-open-chapter="6"><span>09 · SUMAR UNA VOZ</span><strong>RECLUTAMIENTO</strong><small>Conocé el proceso y presentá una propuesta de incorporación.</small></a></div>',
+    '<a class="lm-act-link" href="./marcas/"><span>07 · COLABORAR</span><strong>PARA MARCAS</strong><small>Formatos, entregables y cifras con fuente para quienes quieren trabajar con nosotros.</small></a>',
+    '<a class="lm-act-link" href="#reclutamiento" data-open-chapter="6"><span>08 · SUMAR UNA VOZ</span><strong>SÚMATE</strong><small>Conocé el proceso y presentá una propuesta de incorporación.</small></a></div>',
     '<div class="lm-recruitment-scene"><p class="lm-recruitment-note">No buscamos personajes intercambiables ni completar una cantidad fija. Cada incorporación se conversa desde la identidad, la afinidad y el aporte que puede hacer a la comunidad.</p>',
     '</div><div class="lm-act-annex"><span>ARCHIVO COMPLEMENTARIO · MAPA DE CONEXIONES</span><a href="#mapa" data-open-chapter="13">EXPLORAR EL MAPA MULTIVERSAL →</a></div></section>',
     '</section>'
@@ -141,9 +140,9 @@
     const chapterButton = (number) => primaryNavigation.querySelector('[data-chapter="' + number + '"]');
     const brandButton = primaryNavigation.querySelector('a[href="./marcas/"], a[href="marcas/"]');
     const acts = [
-      { key:"identity", label:"I · IDENTIDAD", aria:"Acto I: Identidad", controls:[chapterButton("1"),chapterButton("11"),chapterButton("2")] },
-      { key:"action", label:"II · EN ACCIÓN", aria:"Acto II: En acción", controls:[chapterButton("3"),chapterButton("12"),chapterButton("10")] },
-      { key:"future", label:"III · FUTURO Y COMUNIDAD", aria:"Acto III: Futuro y comunidad", controls:[chapterButton("9"),chapterButton("8"),brandButton,chapterButton("6")] }
+      { key:"identity", label:"I · IDENTIDAD", aria:"Acto I: Identidad", controls:[chapterButton("1"),chapterButton("2"),chapterButton("3"),chapterButton("12")] },
+      { key:"action", label:"II · EN ACCIÓN", aria:"Acto II: En acción", controls:[chapterButton("10"),chapterButton("9")] },
+      { key:"future", label:"III · FUTURO Y COMUNIDAD", aria:"Acto III: Futuro y comunidad", controls:[brandButton,chapterButton("6")] }
     ];
     acts.forEach((act) => {
       const group = document.createElement("div");
