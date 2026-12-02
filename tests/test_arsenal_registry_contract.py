@@ -70,7 +70,7 @@ class ArsenalRegistryContractTests(unittest.TestCase):
     def test_missing_cover_and_player_data_are_not_invented(self):
         self.assertIn("game.portada", SCRIPT)
         self.assertIn("game.jugadores", SCRIPT)
-        self.assertIn("PORTADA OFICIAL PENDIENTE", SCRIPT)
+        self.assertNotIn("PORTADA OFICIAL PENDIENTE", SCRIPT)
         self.assertIn("cantidad sin verificar", SCRIPT)
         self.assertIn(".arsenal-registry-cover-fallback", CSS)
 
