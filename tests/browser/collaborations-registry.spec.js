@@ -73,9 +73,10 @@ test('filtros por texto, categoría y creador reducen los expedientes',async({pa
   await expect(cards).toHaveCount(11);
 });
 
-test('cada sesión permite volver al Arsenal por el ID canónico del juego',async({page})=>{
+test('las sesiones ya no repiten el juego en el catálogo',async({page})=>{
   const card=page.locator('[data-game-id="escape-the-backrooms"]');
-  await expect(card.locator('[data-open-arsenal="escape-the-backrooms"]')).toHaveAttribute('href','#arsenal-game-escape-the-backrooms');
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('[data-open-arsenal]')).toHaveCount(0);
   await expect(page.locator('#barfender-expediente')).toBeVisible();
   await expect(page.locator('#barfender-expediente')).toContainText('EXP-001');
 });

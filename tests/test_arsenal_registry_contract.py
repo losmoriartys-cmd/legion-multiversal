@@ -51,7 +51,7 @@ class ArsenalRegistryContractTests(unittest.TestCase):
 
     def test_cross_navigation_uses_canonical_ids(self):
         self.assertIn("session.bit.toLowerCase()", COLLAB_SCRIPT)
-        self.assertIn("data-open-arsenal", COLLAB_SCRIPT)
+        self.assertNotIn("data-open-arsenal=", COLLAB_SCRIPT.split("revealCatalogCard")[0])
         self.assertIn("data-open-bit", SCRIPT)
         self.assertIn("arsenal-game-", SCRIPT)
         self.assertIn("afterEnter:revealBit", SCRIPT)
