@@ -201,13 +201,24 @@ body #chapter-0 .executive-hero h2,body #chapter-0 h2.comic-title,body #chapter-
 body header .primary-navigation{scroll-snap-type:none!important}
 @media(max-width:480px){body header .primary-navigation .nav-btn{padding:8px 9px!important;letter-spacing:.03em!important}body header .primary-navigation .nav-act-items{gap:5px!important}}
 /* banners de los tres actos: recortes de la ilustracion de la sala retro */
-body #chapter-0 .lm-act-banner{min-height:clamp(170px,22vw,240px)!important;border-radius:0!important}
-body #chapter-0 .lm-act-banner:before{opacity:1!important;background-image:url(assets/banner-legion.jpg)!important;background-repeat:no-repeat!important;background-size:170%!important}
-body #chapter-0 .lm-act-one .lm-act-banner:before{background-position:0% 18%!important}
-body #chapter-0 .lm-act-two .lm-act-banner:before{background-position:55% 62%!important}
-body #chapter-0 .lm-act-three .lm-act-banner:before{background-position:100% 40%!important}
-body #chapter-0 .lm-act-banner:after{background:linear-gradient(90deg,rgba(5,5,6,.94) 0%,rgba(5,5,6,.78) 50%,rgba(5,5,6,.35) 100%)!important}
+body #chapter-0 .lm-act-banner{min-height:clamp(210px,27vw,300px)!important;border-radius:0!important}
+body #chapter-0 .lm-act-banner:before{opacity:1!important;background-image:url(assets/banner-legion.jpg)!important;background-repeat:no-repeat!important;background-size:cover!important}
+body #chapter-0 .lm-act-one .lm-act-banner:before{background-position:50% 0%!important}
+body #chapter-0 .lm-act-two .lm-act-banner:before{background-position:50% 42%!important}
+body #chapter-0 .lm-act-three .lm-act-banner:before{background-position:100% 30%!important;background-size:135%!important}
+body #chapter-0 .lm-act-banner:after{background:linear-gradient(90deg,rgba(5,5,6,.9) 0%,rgba(5,5,6,.6) 40%,rgba(5,5,6,.05) 72%)!important}
 body #chapter-0 .lm-act-banner svg{display:none!important}
 body #chapter-0 .lm-act-banner h3{font-family:Archivo,sans-serif!important;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.8)!important;color:var(--lm-ink)!important}
 body #chapter-0 .lm-act-kicker{color:var(--lm-accent)!important}
+
+body header .primary-navigation .nav-act-label{color:#c9d3e3!important;font-size:.72rem!important;letter-spacing:.12em!important;font-weight:700!important}
+body header .primary-navigation .nav-btn{color:#f4f5f8!important;font-weight:700!important;letter-spacing:.04em!important;border-color:rgba(201,211,227,.45)!important}
+body header .primary-navigation .nav-btn.active{background:#7C8DA8!important;border-color:#7C8DA8!important;color:#050506!important}
+body header .primary-navigation .nav-btn-live{position:relative;z-index:0;max-width:100%!important;overflow:hidden!important;white-space:nowrap!important;background:rgba(255,42,42,.16)!important;border-color:#ff5a5a!important;color:#fff!important}
+body header .primary-navigation .nav-btn-live.is-live{animation:none!important;background:#c62a2a!important;box-shadow:0 0 0 2px rgba(255,90,90,.45)!important}
+body header .primary-navigation .nav-btn-live.is-live:before{display:none!important}
+@media(min-width:1320px){body header .primary-navigation .nav-act{flex:0 0 auto!important;width:max-content!important;max-width:none!important}}
+body header .primary-navigation .nav-act-items{flex-wrap:nowrap!important}
+body #chapter-0 .lm-act-kicker{color:#e6ecf7!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important;font-weight:700!important}
+body #chapter-0 .lm-act-banner p{text-shadow:0 1px 8px rgba(0,0,0,.95)!important;color:#f4f5f8!important}
 `;(document.head||document.documentElement).appendChild(s);})();

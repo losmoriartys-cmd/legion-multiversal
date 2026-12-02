@@ -103,8 +103,7 @@
     '<a class="lm-act-link" href="#origen" data-open-chapter="1"><span>01 · EL COMIENZO</span><strong>ORIGEN</strong><small>De las primeras partidas a la idea de una Legión.</small></a>',
     '<a class="lm-act-link" href="#quienes-somos" data-open-chapter="11"><span>02 · LO QUE NOS UNE</span><strong>VALORES</strong><small>La forma de jugar, crear y convivir que elegimos sostener.</small></a>',
     '<a class="lm-act-link" href="#roster" data-open-chapter="2"><span>03 · LAS IDENTIDADES</span><strong>ROSTER</strong><small>Conocé a cada integrante y abrí su expediente individual.</small></a></div>',
-    '<div class="lm-portrait-area"><div class="lm-subheading"><h4>LOS OCHO EXPEDIENTES</h4><p>Retratos oficiales · color de identidad · acceso directo al perfil</p></div>',
-    '<div class="lm-roster-rail" id="lm-roster-rail" aria-label="Retratos de los ocho perfiles">Cargando identidades desde el registro oficial…</div></div></section>',
+    '</section>',
     '<section class="lm-act lm-act-two" aria-labelledby="lm-act-two-title"><div class="lm-act-banner">',
     '<span class="lm-act-kicker">ACTO II · EN ACCIÓN</span><h3 id="lm-act-two-title">LO QUE HACEMOS</h3>',
     '<p>La actividad toma forma en directos, partidas compartidas, registros audiovisuales y datos con fecha y fuente. El motivo gráfico es una cuadrícula neutra: no representa crecimiento ni ranking.</p>',
@@ -116,13 +115,13 @@
     '<div class="lm-log-grid" id="lm-session-log">Consultando el registro maestro de sesiones…</div></div></section>',
     '<section class="lm-act lm-act-three" aria-labelledby="lm-act-three-title"><div class="lm-act-banner">',
     '<span class="lm-act-kicker">ACTO III · FUTURO Y COMUNIDAD</span><h3 id="lm-act-three-title">LO QUE PODEMOS CONSTRUIR</h3>',
-    '<p>La Legión crece cuando aparecen nuevas ideas, vínculos y personas. Las siluetas representan posibilidades abiertas; no indican cupos ni vacantes predeterminadas.</p></div>',
+    '<p>La Legión crece cuando aparecen nuevas ideas, vínculos y personas.</p></div>',
     '<div class="lm-act-links">',
     '<a class="lm-act-link" href="#comunidad" data-open-chapter="9"><span>07 · PARTICIPAR</span><strong>COMUNIDAD</strong><small>Actividades, encuentros y propuestas para quienes nos acompañan.</small></a>',
     '<a class="lm-act-link" href="#alianzas" data-open-chapter="8"><span>08 · CONECTAR</span><strong>ALIANZAS</strong><small>Credenciales, vínculos confirmados y oportunidades por conversar.</small></a>',
     '<a class="lm-act-link" href="#reclutamiento" data-open-chapter="6"><span>09 · SUMAR UNA VOZ</span><strong>RECLUTAMIENTO</strong><small>Conocé el proceso y presentá una propuesta de incorporación.</small></a></div>',
     '<div class="lm-recruitment-scene"><p class="lm-recruitment-note">No buscamos personajes intercambiables ni completar una cantidad fija. Cada incorporación se conversa desde la identidad, la afinidad y el aporte que puede hacer a la comunidad.</p>',
-    actThreeSvg + '</div><div class="lm-act-annex"><span>ARCHIVO COMPLEMENTARIO · MAPA DE CONEXIONES</span><a href="#mapa" data-open-chapter="13">EXPLORAR EL MAPA MULTIVERSAL →</a></div></section>',
+    '</div><div class="lm-act-annex"><span>ARCHIVO COMPLEMENTARIO · MAPA DE CONEXIONES</span><a href="#mapa" data-open-chapter="13">EXPLORAR EL MAPA MULTIVERSAL →</a></div></section>',
     '</section>'
   ].join("");
 
@@ -291,7 +290,7 @@
         '</strong><small>' + identity + '</small><small>' + esc(platforms) + '</small>' +
         (metricMarkup ? '<span class="lm-roster-data">' + metricMarkup + '</span>' : '') + '</span></a>';
     });
-    rail.innerHTML = cards.join("");
+    if (rail) rail.innerHTML = cards.join("");
 
     const names = Object.fromEntries(heroes.map((hero) => [hero.id, hero.display_name || hero.name]));
     const latestEntries = sessions
@@ -318,7 +317,7 @@
       const node = $('[data-indicator="' + key + '"]', editorial);
       if (node) node.textContent = "—";
     });
-    $("#lm-roster-rail", editorial).textContent = "No se pudo cargar el registro de identidades.";
+    if ($("#lm-roster-rail", editorial)) $("#lm-roster-rail", editorial).textContent = "No se pudo cargar el registro de identidades.";
     $("#lm-session-log", editorial).textContent = "No se pudo consultar la Bitácora en este momento.";
   });
 })();
