@@ -142,7 +142,7 @@
       : emptyState('Sin números verificados para esta sesión. Un número solo se publica con fuente y fecha de captura.');
     const tabs = [
       ['resumen', 'RESUMEN', sessionArt + '<h5 class="collab-panel-title">LO QUE PASÓ EN ' + escapeHtml(game.nombre.toUpperCase()) + '</h5>' +
-        (session.resumen ? '<p class="collab-summary">' + escapeHtml(session.resumen) + '</p>' : emptyState('Resumen pendiente de redacción.')) +
+        (session.resumen ? '<p class="collab-summary">' + escapeHtml(session.resumen) + '</p>' : '') +
         (moments ? '<h5 class="collab-panel-title">MOMENTOS</h5><ol class="collab-moment-list">' + moments + '</ol>' : '') + note],
       ['jugaron', 'JUGARON · ' + (session.participantes || []).length, '<ul class="collab-participant-list" aria-label="Participantes de ' + escapeHtml(game.nombre) + '">' + participants + '</ul>'],
       ['povs', 'POV · ' + povTotal, '<div class="collab-pov-list" aria-label="Puntos de vista registrados de ' + escapeHtml(game.nombre) + '">' + povs + '</div>'],

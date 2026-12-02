@@ -43,7 +43,7 @@
   function renderCover(game){
     const src=safeHttps(game.portada);
     if(src)return '<div class="arsenal-registry-cover"><img src="'+escapeHtml(src)+'" alt="Arte de '+escapeHtml(game.nombre)+'" loading="lazy" decoding="async"><span>'+escapeHtml(stateLabel(game))+'</span></div>';
-    return '<div class="arsenal-registry-cover arsenal-registry-cover-fallback"><span>'+escapeHtml(stateLabel(game))+'</span><strong>'+escapeHtml(game.nombre)+'</strong><small>PORTADA OFICIAL PENDIENTE</small></div>';
+    return '<div class="arsenal-registry-cover arsenal-registry-cover-fallback"><span>'+escapeHtml(stateLabel(game))+'</span><strong>'+escapeHtml(game.nombre)+'</strong></div>';
   }
   function renderMetadata(game){
     const values=[];

@@ -129,7 +129,7 @@ def render_collab_session(game: dict, session: dict, names: dict[str, str]) -> s
     cover = ""
     poster_art = (
         f'<img src="{esc(cover)}" alt="Portada de {title}" loading="lazy" decoding="async">'
-        if cover else '<span class="collab-poster-fallback">ARTE OFICIAL PENDIENTE</span>'
+        if cover else f'<span class="collab-poster-fallback">{esc(((game.get("categorias") or ["JUEGO DE LA LEGIÓN"])[0]).upper())}</span>'
     )
     date_source = safe_url(session.get("fuente_fecha"), {"twitch.tv"})
     date_text = date_label(session.get("fecha")) if date_source else "FECHA SIN VERIFICAR"
@@ -145,7 +145,7 @@ def render_collab_session(game: dict, session: dict, names: dict[str, str]) -> s
             f'alt="Imagen de la sesión de {title}" loading="lazy" decoding="async" width="2048" height="1152">'
             f'<figcaption>UNA SESIÓN · PUNTOS DE VISTA DE LA LEGIÓN</figcaption></figure>'
         )
-    summary = session.get("resumen") or session.get("nota") or "Resumen editorial pendiente de completar."
+    summary = session.get("resumen") or session.get("nota") or ""
     numbers = session.get("numeros") or {}
     number_parts = []
     if numbers.get("duracion_vod_s") is not None:
@@ -177,8 +177,8 @@ def render_collab_session(game: dict, session: dict, names: dict[str, str]) -> s
         links.append(f'<a class="collab-store-link" href="{esc(store)}" target="_blank" rel="noopener noreferrer">FICHA OFICIAL ↗</a>')
     if game.get("expediente_comercial"):
         links.append('<a class="collab-store-link" href="#barfender-expediente">ARCHIVO HISTÓRICO · EXP-001 →</a>')
-    pov_html = "<ul>" + "".join(pov_items) + "</ul>" if pov_items else "<p>POV públicos pendientes de registrar.</p>"
-    clips_html = "<ul>" + "".join(clip_items) + "</ul>" if clip_items else "<p>Clips destacados pendientes de registrar.</p>"
+    pov_html = "<ul>" + "".join(pov_items) + "</ul>" if pov_items else ""
+    clips_html = "<ul>" + "".join(clip_items) + "</ul>" if clip_items else ""
     return (
         f'<article class="collab-session-card collab-prerendered-card" id="{esc(session["bit"].lower())}" '
         f'data-collab-session="{bit}" data-game-id="{game_id}" data-prerendered="true">'
@@ -189,9 +189,9 @@ def render_collab_session(game: dict, session: dict, names: dict[str, str]) -> s
         f'<details class="collab-ficha"><summary><span>ABRIR FICHA</span><span class="collab-ficha-close">CERRAR FICHA</span></summary>'
         f'<div class="collab-session-content"><div class="collab-game-meta"><span class="collab-game-meta-item">{player_label}</span>'
         f'<span class="collab-game-meta-item">{esc(game.get("modalidad") or "Modalidad sin verificar")}</span></div>'
-        f'{session_image}<p class="collab-session-note">{esc(summary)}</p>{numbers_html}'
+        f'{session_image}{(chr(60) + "p class=" + chr(34) + "collab-session-note" + chr(34) + ">" + esc(summary) + "</p>") if summary else ""}{numbers_html}'
         f'<h5>JUGARON</h5><ul class="collab-prerender-participants">{"".join(participant_items)}</ul>'
-        f'<h5>POV DISPONIBLES</h5>{pov_html}{moments_html}<h5>CLIPS DESTACADOS</h5>{clips_html}'
+        f'{"<h5>POV DISPONIBLES</h5>" + pov_html if pov_html else ""}{moments_html}{"<h5>CLIPS DESTACADOS</h5>" + clips_html if clips_html else ""}'
         f'<div class="collab-session-actions">{"".join(links)}</div></div></details></article>'
     )
 
@@ -216,10 +216,11 @@ def render_arsenal_game(game: dict, index: int) -> str:
     cover_html = (
         f'<div class="arsenal-registry-cover"><img src="{esc(cover)}" alt="Arte de {title}" loading="lazy" decoding="async"><span>{label}</span></div>'
         if cover else
-        f'<div class="arsenal-registry-cover arsenal-registry-cover-fallback"><span>{label}</span><strong>{title}</strong><small>PORTADA OFICIAL PENDIENTE</small></div>'
+        f'<div class="arsenal-registry-cover arsenal-registry-cover-fallback"><span>{label}</span><strong>{title}</strong></div>'
     )
     categories = "".join(f'<span class="arsenal-category-chip">{esc(item)}</span>' for item in (game.get("categorias") or []))
-    description = esc(game.get("descripcion") or "Descripción pendiente de completar con información oficial.")
+    description = esc(game.get("descripcion") or "")
+    description_html = f'<p class="arsenal-registry-description">{description}</p>' if description else ""
     metadata = []
     if game.get("plataformas"):
         metadata.append("Plataforma · " + ", ".join(str(item) for item in game["plataformas"]))
@@ -258,7 +259,7 @@ def render_arsenal_game(game: dict, index: int) -> str:
         f'data-arsenal-state="{state}" data-prerendered="true">'
         f'{cover_html}<div class="arsenal-registry-card-body"><div class="premium-kicker">MISIÓN {index + 1:02d} · {label}</div>'
         f'<h3>{title}</h3><div class="arsenal-registry-categories">{categories}</div>'
-        f'<p class="arsenal-registry-description">{description}</p><ul class="arsenal-registry-meta">{meta_html}</ul>'
+        f'{description_html}<ul class="arsenal-registry-meta">{meta_html}</ul>'
         f'<div class="arsenal-registry-evidence"><span>{esc(evidence)}</span></div>'
         f'<div class="arsenal-registry-links">{"".join(links)}</div></div></article>'
     )
