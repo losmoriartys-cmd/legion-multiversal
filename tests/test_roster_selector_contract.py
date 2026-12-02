@@ -277,9 +277,7 @@ class RosterComicCardsContractTests(unittest.TestCase):
 
     def test_roster_is_chapter_three_after_who_we_are(self):
         nav = self.html[self.html.index('<nav class="primary-navigation"'):self.html.index('</nav>', self.html.index('<nav class="primary-navigation"'))]
-        self.assertLess(nav.index('data-chapter="11"'), nav.index('data-chapter="2"'))
-        self.assertLess(nav.index('data-chapter="1"'), nav.index('data-chapter="11"'))
-        self.assertIn('>ORIGEN</button>', nav)
+        self.assertLess(nav.index('data-chapter="1"'), nav.index('data-chapter="2"'))
         self.assertIn('>QUIÉNES SOMOS</button>', nav)
         self.assertIn('>ROSTER</button>', nav)
         for label in (

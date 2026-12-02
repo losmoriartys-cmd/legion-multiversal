@@ -2867,7 +2867,7 @@ function printHeroDossier(){
             if (Number(chapterNum) === 2) add('epic-programs', loadEpicCreatorPrograms);
 
             // Las credenciales externas solo se consultan al entrar en Alianzas.
-            if (Number(chapterNum) === 8) {
+            if ([8, 9].includes(Number(chapterNum))) {
                 add('epic-programs', loadEpicCreatorPrograms);
                 add('partner-metrics', loadPartnerMetrics);
                 add('platform-stats', loadPlatformStatsData);
@@ -2926,6 +2926,17 @@ function printHeroDossier(){
         }
         window.chapterFromHash = chapterFromHash;
         function switchChapter(chapterNum, options = {}) {
+            // Quiénes somos vive dentro de Identidad y Alianzas dentro de Comunidad.
+            if (Number(chapterNum) === 11 || Number(chapterNum) === 8) {
+                const mergedId = 'chapter-' + Number(chapterNum);
+                const previousAfterEnter = options.afterEnter;
+                chapterNum = Number(chapterNum) === 11 ? 1 : 9;
+                options = Object.assign({}, options, { afterEnter: panelNode => {
+                    const target = document.getElementById(mergedId);
+                    if (target) target.scrollIntoView({ block: 'start', behavior: 'auto' });
+                    if (typeof previousAfterEnter === 'function') previousAfterEnter(panelNode);
+                } });
+            }
             // Arsenal se fusionó con Colaboraciones: los enlaces viejos al capítulo 5 llevan al catálogo.
             if (Number(chapterNum) === 5) {
                 chapterNum = 12;

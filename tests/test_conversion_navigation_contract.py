@@ -14,12 +14,12 @@ class ConversionNavigationContractTests(unittest.TestCase):
     def test_primary_navigation_separates_brands_and_creator_recruitment(self):
         nav = self.html.split('<nav class="primary-navigation"', 1)[1].split("</nav>", 1)[0]
         expected = (
-            ("ORIGEN", "1"), ("QUIÉNES SOMOS", "11"), ("ROSTER", "2"),
-            ("ESTADÍSTICAS", "3"), ("COMUNIDAD", "9"), ("ALIANZAS", "8"),
-            ("COLABORACIONES", "12"), ("EN VIVO", "10"),
+            ("QUIÉNES SOMOS", "1"), ("ROSTER", "2"),
+            ("ESTADÍSTICAS", "3"), ("COMUNIDAD", "9"),
+            ("JUEGOS Y EXPERIENCIAS", "12"), ("EN VIVO", "10"),
             ("SUMATE", "6"),
         )
-        self.assertEqual(nav.count('data-chapter='), 9)
+        self.assertEqual(nav.count('data-chapter='), 7)
         positions = []
         for label, chapter in expected:
             self.assertIn(f'data-chapter="{chapter}"', nav)
@@ -29,9 +29,9 @@ class ConversionNavigationContractTests(unittest.TestCase):
         self.assertIn('href="./marcas/"', nav)
         self.assertIn("PARA MARCAS", nav)
         self.assertIn("setRecruitmentMode('creator')", nav)
-        self.assertIn('onclick="switchChapter(11)"', self.html)
+        self.assertNotIn('data-chapter="11"', nav)
+        self.assertNotIn('data-chapter="8"', nav)
         self.assertIn('onclick="switchChapter(9)"', self.html)
-        self.assertIn('onclick="switchChapter(8)"', self.html)
         self.assertIn('onclick="switchChapter(12)"', self.html)
         markup_without_styles = re.sub(r"<style\b[^>]*>.*?</style>", "", self.html, flags=re.IGNORECASE | re.DOTALL)
         self.assertNotIn("secondary-navigation", markup_without_styles)
@@ -111,7 +111,7 @@ class ConversionNavigationContractTests(unittest.TestCase):
         self.assertNotIn("await loadRosterData()", initialization)
         self.assertNotIn("loadTwitchClipsData()", initialization)
         self.assertIn("DOMContentLoaded", app)
-        self.assertIn("if (Number(chapterNum) === 8)", app)
+        self.assertIn("if ([8, 9].includes(Number(chapterNum)))", app)
         self.assertIn("if (Number(chapterNum) === 9)", app)
         self.assertIn("add('twitch-clips', loadTwitchClipsData)", app)
         self.assertIn("await loadResourceOnce('creator-records', loadCreatorRecords)", app)
