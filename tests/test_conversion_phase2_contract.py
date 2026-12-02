@@ -56,7 +56,7 @@ class ConversionPhase2Contract(unittest.TestCase):
         arsenal_js = (ROOT / "arsenal-registry.js").read_text(encoding="utf-8")
         self.assertIn("setRecruitmentMode", self.js)
         self.assertIn('id="arsenal-search"', arsenal)
-        self.assertIn('id="arsenal-status-filter"', arsenal)
+        self.assertNotIn('id="arsenal-status-filter"', arsenal)
         self.assertIn('id="arsenal-category-filter"', arsenal)
         self.assertIn('id="arsenal-players-filter"', arsenal)
         self.assertIn("function filtered()", arsenal_js)
@@ -72,7 +72,7 @@ class ConversionPhase2Contract(unittest.TestCase):
         games = registry["juegos"]
         sessions = [session for game in games for session in game["sesiones"]]
         povs = [pov for session in sessions for pov in session["pov"]]
-        self.assertIn("18 JUEGOS", arsenal)
+        self.assertIn("7 JUEGOS POR DESCUBRIR", arsenal)
         self.assertIn('id="arsenal-grid"', arsenal)
         self.assertIn('data-arsenal-ready="prerendered"', arsenal)
         self.assertEqual(len(games), 18)

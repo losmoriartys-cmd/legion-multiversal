@@ -13,6 +13,7 @@
   const resetButton=document.getElementById('arsenal-reset-filters');
   if(!root||!grid||!status||!summary)return;
   let games=[];
+  let allGames=[];
   let visibleGames=[];
   function escapeHtml(value){
     return String(value===null||value===undefined?'':value).replace(/[&<>"']/g,function(ch){
@@ -88,7 +89,7 @@
   }
   function filtered(){
     const query=normalize(search.value);
-    const state=stateFilter.value;
+    const state=stateFilter?stateFilter.value:'all';
     const category=categoryFilter.value;
     const minPlayers=playersFilter.value==='all'?null:Number(playersFilter.value);
     return games.filter(game=>{
@@ -101,10 +102,10 @@
     });
   }
   function renderSummary(){
-    const documented=games.filter(game=>(game.sesiones||[]).length>0).length;
-    const discovery=games.filter(game=>stateOf(game)==='discovery').length;
-    const bitCount=games.reduce((sum,game)=>sum+(game.sesiones||[]).length,0);
-    summary.innerHTML='<article><strong>'+games.length+'</strong><span>JUEGOS ÚNICOS</span></article>'+
+    const documented=allGames.filter(game=>(game.sesiones||[]).length>0).length;
+    const discovery=allGames.filter(game=>stateOf(game)==='discovery').length;
+    const bitCount=allGames.reduce((sum,game)=>sum+(game.sesiones||[]).length,0);
+    summary.innerHTML='<article><strong>'+allGames.length+'</strong><span>JUEGOS ÚNICOS</span></article>'+
       '<article><strong>'+documented+'</strong><span>CON SESIÓN BIT · '+bitCount+' SESIONES</span></article>'+
       '<article><strong>'+discovery+'</strong><span>POR DESCUBRIR</span></article>'+
       '';
@@ -116,7 +117,7 @@
       '<div class="arsenal-registry-empty"><strong>NO HAY JUEGOS CON ESOS FILTROS.</strong><p>Probá otra categoría, cantidad de jugadores o búsqueda.</p></div>';
     grid.dataset.loaded='true';
     grid.setAttribute('aria-busy','false');
-    status.textContent=visibleGames.length+(visibleGames.length===1?' juego visible.':' juegos visibles.')+' · '+visibleGames.filter(game=>stateOf(game)==='documented').length+' con Bitácora.';
+    status.textContent=visibleGames.length+(visibleGames.length===1?' juego visible.':' juegos visibles.')+' · los que ya jugamos están en sus sesiones, arriba.';
   }
   function roulette(){
     if(!visibleGames.length){rouletteResult.textContent='No hay juegos visibles para sortear. Cambiá o limpiá los filtros.';return;}
@@ -124,7 +125,7 @@
     rouletteResult.innerHTML='<span class="arsenal-roulette-result-label">MISIÓN SELECCIONADA</span><strong>'+escapeHtml(winner.nombre)+'</strong><span>'+escapeHtml((winner.categorias||[]).join(' · '))+'</span><button type="button" data-roulette-open="'+escapeHtml(winner.id)+'">ABRIR ESTA FICHA →</button>';
   }
   function reset(){
-    search.value='';stateFilter.value='all';categoryFilter.value='all';playersFilter.value='all';render();
+    search.value='';if(stateFilter)stateFilter.value='all';categoryFilter.value='all';playersFilter.value='all';render();
     rouletteResult.textContent='La próxima aventura puede estar en cualquier universo.';
   }
   async function load(){
@@ -139,7 +140,7 @@
         payload=await response.json();
       }
       if(!payload||!Array.isArray(payload.juegos)||!payload.juegos.length)throw new Error('games.json no contiene juegos.');
-      games=payload.juegos;populateCategories();renderSummary();render();
+      allGames=payload.juegos;games=allGames.filter(game=>!(game.sesiones||[]).length);populateCategories();renderSummary();render();
       root.dataset.arsenalReady='true';root.setAttribute('aria-busy','false');return games.length;
     }catch(error){
       console.error('No se pudo cargar el Arsenal compartido:',error);
@@ -156,7 +157,7 @@
       document.getElementById('arsenal-retry')?.addEventListener('click',load);return null;
     }
   }
-  [search,stateFilter,categoryFilter,playersFilter].forEach(control=>control.addEventListener(control===search?'input':'change',render));
+  [search,stateFilter,categoryFilter,playersFilter].filter(Boolean).forEach(control=>control.addEventListener(control===search?'input':'change',render));
   rouletteButton.addEventListener('click',roulette);
   resetButton.addEventListener('click',reset);
   function scrollToRegistryTarget(target){

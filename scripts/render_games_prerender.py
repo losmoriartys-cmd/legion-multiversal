@@ -281,7 +281,7 @@ def generated_blocks(games: dict, roster: dict) -> dict[str, str]:
         "collab_summary": render_collab_summary(games),
         "collab": "\n".join(render_collab_session(game, session, names) for game, session in entries),
         "arsenal_summary": render_arsenal_summary(games),
-        "arsenal": "\n".join(render_arsenal_game(game, index) for index, game in enumerate(games.get("juegos") or [])),
+        "arsenal": "\n".join(render_arsenal_game(game, index) for index, game in enumerate([item for item in (games.get("juegos") or []) if not item.get("sesiones")])),
     }
 
 

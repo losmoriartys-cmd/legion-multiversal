@@ -198,7 +198,6 @@
     const store = safeHttps(game.tienda);
     const note = session.nota ? '<p class="collab-session-note">' + escapeHtml(session.nota) + '</p>' : '';
     const dateLabel = session.fecha ? escapeHtml(formatSessionDate(session.fecha)) : 'FECHA SIN VERIFICAR';
-    const catalogLink = '<a class="collab-arsenal-link" href="#arsenal-game-' + escapeHtml(game.id) + '" data-open-arsenal="' + escapeHtml(game.id) + '">VER EN EL CATÁLOGO →</a>';
     const storeLink = store ? '<a class="collab-store-link" href="' + escapeHtml(store) + '" target="_blank" rel="noopener noreferrer">FICHA OFICIAL ↗</a>' : '';
     const archiveLink = game.expediente_comercial ? '<a class="collab-store-link" href="#barfender-expediente">ARCHIVO HISTÓRICO · ' + escapeHtml(game.expediente_comercial) + ' ↗</a>' : '';
     const povTotal = (session.pov || []).length;
@@ -210,7 +209,7 @@
       '<div class="collab-session-content">' +
       '<div class="collab-game-meta">' + players + '<span class="collab-game-meta-item">' + escapeHtml(game.modalidad || 'Modalidad sin verificar') + '</span></div>' +
       renderFichaTabs(entry, participants, povs, povTotal, note) +
-      '<div class="collab-session-actions">' + catalogLink + storeLink + archiveLink + '</div></div></details></article>';
+      '<div class="collab-session-actions">' + storeLink + archiveLink + '</div></div></details></article>';
   }
   function renderTimeline() {
     const target = document.getElementById('collab-timeline');

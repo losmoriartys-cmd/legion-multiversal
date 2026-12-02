@@ -52,7 +52,7 @@ class GamesPrerenderContractTests(unittest.TestCase):
         self.assertEqual(barfender.count('class="collab-pov-link"'), 3)
         self.assertEqual(barfender.count("<li><a href="), 4)
         self.assertEqual(barfender.count("BarFenderLos4.jpg"), 1)
-        self.assertEqual(arsenal.count('data-prerendered="true"'), len(self.games["juegos"]))
+        self.assertEqual(arsenal.count('data-prerendered="true"'), len([game for game in self.games["juegos"] if not game.get("sesiones")]))
         self.assertIn('data-collab-ready="prerendered"', self.html)
         self.assertIn('data-arsenal-ready="prerendered"', self.html)
         self.assertIn('id="collab-registry-grid" aria-live="polite" aria-busy="false"', self.html)
@@ -73,7 +73,6 @@ class GamesPrerenderContractTests(unittest.TestCase):
 
     def test_no_javascript_content_does_not_reintroduce_commercial_classification(self):
         self.assertIn("ARCHIVO HISTÓRICO · EXP-001", self.html)
-        self.assertIn("«archivo histórico» conserva material de apoyo", self.html)
         self.assertNotIn("expediente comercial", self.html.lower())
         self.assertIn("BarFenderLos4.jpg", self.html)
         self.assertNotIn("BIT-012", [session["bit"] for game in self.games["juegos"] for session in game.get("sesiones", [])])
