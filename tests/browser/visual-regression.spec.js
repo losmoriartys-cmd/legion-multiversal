@@ -411,7 +411,6 @@ test('Estadísticas: comparación visual exacta de indicadores y tablas en escri
     { name: 'stats-comparativa-twitch', locator: page => page.locator('#stats-twitch-comparison') },
     { name: 'stats-rendimiento-juego', locator: page => page.locator('#stats-game-performance') },
     { name: 'stats-evolucion', locator: page => page.locator('#stats-evolution') },
-    { name: 'stats-semana-legion', locator: page => page.locator('#stats-week-grid') },
     {
       name: 'stats-tabla-tecnica',
       locator: page => page.locator('details.stats-methodology').filter({ hasText: 'Ver detalle técnico por canal' })

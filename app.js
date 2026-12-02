@@ -1049,6 +1049,8 @@ function statsCreatorSchedule(hero){
  return String(hero?.schedule||'Sin horario declarado');
 }
 function statsRenderChannelDirectory(channels,isFresh){
+ window.__lmStatsChannels=channels;
+ if(typeof statsRenderWeek==='function')statsRenderWeek();
  const host=document.getElementById('stats-channel-grid');
  if(!host)return;
  let rows=channels.slice();
@@ -1158,14 +1160,19 @@ function statsRenderWeek(){
   {match:/lunes a viernes 21:00/i,days:{0:'21:00',1:'21:00',2:'21:00',3:'21:00',4:'21:00'}},
   {match:/lunes a sábado/i,days:{0:'Mañana / tarde',1:'Mañana / tarde',2:'Mañana / tarde',3:'Mañana / tarde',4:'Mañana / tarde',5:'Mañana / tarde'}}
  ];
+ const weekChannels={};(window.__lmStatsChannels||[]).forEach(channel=>{const owner=statsCreatorForLogin(channel.login);if(owner)weekChannels[owner.id]=channel;});
  const header='<div class="stats-week-name-head">INTEGRANTE</div>'+days.map(day=>'<div class="stats-week-day-head">'+day+'</div>').join('');
  const rows=scheduleRows.map(({hero,schedule})=>{
   const map={};declared.forEach(rule=>{if(rule.match.test(schedule))Object.assign(map,rule.days);});
   const isVariable=/1 a 2 veces|sin horario fijo/i.test(schedule);
   const isNoSchedule=/sin directos|sin directos programados/i.test(schedule);
-  return '<div class="stats-week-name">'+escapeStatsHtml(hero.display_name||hero.name)+'</div>'+days.map((day,index)=>{
+  const weekChannel=weekChannels[hero.id];
+  const weekImage=weekChannel&&weekChannel.profile_image_url?'<img class="stats-week-avatar" src="'+escapeStatsHtml(weekChannel.profile_image_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':'';
+  const weekNext=weekChannel&&window.LMSchedule?window.LMSchedule.next(weekChannel):null;
+  const weekNextLine=weekNext&&weekNext.label?'<small>Próximo en Twitch · '+escapeStatsHtml(weekNext.label)+'</small>':'';
+  return '<div class="stats-week-name" data-creator-id="'+escapeStatsHtml(hero.id)+'">'+weekImage+'<span><b>'+escapeStatsHtml(hero.display_name||hero.name)+'</b>'+weekNextLine+'</span></div>'+days.map((day,index)=>{
    const value=map[index];
-   if(value)return '<div class="stats-week-cell is-declared">'+escapeStatsHtml(value)+'</div>';
+   if(value)return '<div class="stats-week-cell is-declared" data-creator-id="'+escapeStatsHtml(hero.id)+'">'+escapeStatsHtml(value)+'</div>';
    if(isVariable)return '<div class="stats-week-cell is-variable">Variable</div>';
    if(isNoSchedule)return '<div class="stats-week-cell is-none">—</div>';
    return '<div class="stats-week-cell is-none">—</div>';

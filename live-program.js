@@ -280,7 +280,7 @@
     host.innerHTML =
       statusBanner(lastCtx, model) +
       '<section class="lp-stage" aria-label="Pantalla principal"><div class="lp-stage-main">' + stage + '</div>' + queueList(model) + '</section>' +
-      channelChips(model) + rails(model) + schedule(model) +
+      channelChips(model) + rails(model) +
       '<footer class="lp-footer"><div><strong>¿TE ENGANCHASTE CON ALGUIEN?</strong><span>Seguilo en su canal: cada creador tiene su propio ritmo, y entre todos hacemos que siempre haya algo para mirar.</span></div><button type="button" class="lp-btn is-primary" data-lp="roster">VER EL ROSTER →</button></footer>';
   }
 

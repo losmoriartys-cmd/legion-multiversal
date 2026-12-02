@@ -320,3 +320,39 @@
     $("#lm-session-log", editorial).textContent = "No se pudo consultar la Bitácora en este momento.";
   });
 })();
+(function chapterBanners() {
+  "use strict";
+  // Cada capítulo principal abre con un recorte propio de la ilustración compartida.
+  var banners = [
+    { id: 1, kicker: "CAPÍTULO 01 · IDENTIDAD", title: "QUIÉNES SOMOS", text: "Origen, valores y la forma de convivir que elegimos.", pos: "50% 0%" },
+    { id: 2, kicker: "CAPÍTULO 02 · IDENTIDAD", title: "ROSTER", text: "Ocho integrantes iguales, con su semana y su expediente.", pos: "50% 42%" },
+    { id: 3, kicker: "CAPÍTULO 03 · IDENTIDAD", title: "ESTADÍSTICAS", text: "Cada cifra con su fuente y su fecha.", pos: "100% 30%" },
+    { id: 12, kicker: "CAPÍTULO 04 · IDENTIDAD", title: "JUEGOS Y EXPERIENCIAS", text: "Sesiones, participantes y el punto de vista de cada canal.", pos: "20% 60%" },
+    { id: 10, kicker: "CAPÍTULO 05 · EN ACCIÓN", title: "EN VIVO", text: "Quién transmite ahora y qué sigue.", pos: "80% 10%" },
+    { id: 9, kicker: "CAPÍTULO 06 · EN ACCIÓN", title: "COMUNIDAD Y ALIANZAS", text: "Cómo participar y con quién nos conectamos.", pos: "30% 25%" },
+    { id: 6, kicker: "CAPÍTULO 07 · FUTURO Y COMUNIDAD", title: "SÚMATE", text: "Cómo es el proceso de incorporación.", pos: "70% 55%" }
+  ];
+  function install() {
+    banners.forEach(function (item) {
+      var panel = document.getElementById("chapter-" + item.id);
+      if (!panel || panel.querySelector(":scope > .lm-chapter-banner")) return;
+      var header = document.createElement("header");
+      header.className = "lm-chapter-banner";
+      header.style.setProperty("--lm-banner-pos", item.pos);
+      var kicker = document.createElement("span");
+      kicker.className = "lm-chapter-kicker";
+      kicker.textContent = item.kicker;
+      var title = document.createElement("strong");
+      title.className = "lm-chapter-title";
+      title.textContent = item.title;
+      var text = document.createElement("p");
+      text.textContent = item.text;
+      header.appendChild(kicker);
+      header.appendChild(title);
+      header.appendChild(text);
+      panel.insertBefore(header, panel.firstChild);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install);
+  else install();
+})();
