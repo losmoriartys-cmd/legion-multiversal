@@ -324,13 +324,13 @@
   "use strict";
   // Cada capítulo principal abre con un recorte propio de la ilustración compartida.
   var banners = [
-    { id: 1, kicker: "CAPÍTULO 01 · IDENTIDAD", title: "QUIÉNES SOMOS", text: "Origen, valores y la forma de convivir que elegimos.", pos: "50% 0%" },
-    { id: 2, kicker: "CAPÍTULO 02 · IDENTIDAD", title: "ROSTER", text: "Ocho integrantes iguales, con su semana y su expediente.", pos: "50% 42%" },
-    { id: 3, kicker: "CAPÍTULO 03 · IDENTIDAD", title: "ESTADÍSTICAS", text: "Cada cifra con su fuente y su fecha.", pos: "100% 30%" },
-    { id: 12, kicker: "CAPÍTULO 04 · IDENTIDAD", title: "JUEGOS Y EXPERIENCIAS", text: "Sesiones, participantes y el punto de vista de cada canal.", pos: "20% 60%" },
-    { id: 10, kicker: "CAPÍTULO 05 · EN ACCIÓN", title: "EN VIVO", text: "Quién transmite ahora y qué sigue.", pos: "80% 10%" },
-    { id: 9, kicker: "CAPÍTULO 06 · EN ACCIÓN", title: "COMUNIDAD Y ALIANZAS", text: "Cómo participar y con quién nos conectamos.", pos: "30% 25%" },
-    { id: 6, kicker: "CAPÍTULO 07 · FUTURO Y COMUNIDAD", title: "SÚMATE", text: "Cómo es el proceso de incorporación.", pos: "70% 55%" }
+    { id: 1, kicker: "CAPÍTULO 01 · IDENTIDAD", title: "QUIÉNES SOMOS", text: "Origen, valores y la forma de convivir que elegimos.", pos: "50% 30%", img: "image_20261107_184546.jpg" },
+    { id: 2, kicker: "CAPÍTULO 02 · IDENTIDAD", title: "ROSTER", text: "Ocho integrantes iguales, con su semana y su expediente.", pos: "50% 55%", img: "image_20261112_151833.jpg" },
+    { id: 3, kicker: "CAPÍTULO 03 · IDENTIDAD", title: "ESTADÍSTICAS", text: "Cada cifra con su fuente y su fecha.", pos: "50% 40%", img: "Demi%26Rod.jpg" },
+    { id: 12, kicker: "CAPÍTULO 04 · IDENTIDAD", title: "JUEGOS Y EXPERIENCIAS", text: "Sesiones, participantes y el punto de vista de cada canal.", pos: "50% 60%", img: "image_20261112_151833-volver-a-ropa-humana-con-guios-geek-8090-para-todo-ahora-con-estos-mismos-pers.jpg" },
+    { id: 10, kicker: "CAPÍTULO 05 · EN ACCIÓN", title: "EN VIVO", text: "Quién transmite ahora y qué sigue.", pos: "50% 35%", img: "stream4.jpg" },
+    { id: 9, kicker: "CAPÍTULO 06 · EN ACCIÓN", title: "COMUNIDAD Y ALIANZAS", text: "Cómo participar y con quién nos conectamos.", pos: "50% 88%", img: "image_20261107_184951-si-que-tenga-referencias-y-el-titutlo-del-juego-ba.jpg" },
+    { id: 6, kicker: "CAPÍTULO 07 · FUTURO Y COMUNIDAD", title: "SÚMATE", text: "Cómo es el proceso de incorporación.", pos: "50% 65%", img: "BarFenderLos4.jpg" }
   ];
   function install() {
     banners.forEach(function (item) {
@@ -339,6 +339,7 @@
       var header = document.createElement("header");
       header.className = "lm-chapter-banner";
       header.style.setProperty("--lm-banner-pos", item.pos);
+      if (item.img) header.style.setProperty("--lm-banner-img", 'url("' + item.img + '")');
       var kicker = document.createElement("span");
       kicker.className = "lm-chapter-kicker";
       kicker.textContent = item.kicker;

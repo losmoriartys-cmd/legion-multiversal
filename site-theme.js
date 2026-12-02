@@ -204,8 +204,8 @@ body header .primary-navigation{scroll-snap-type:none!important}
 body #chapter-0 .lm-act-banner{min-height:clamp(210px,27vw,300px)!important;border-radius:0!important}
 body #chapter-0 .lm-act-banner:before{opacity:1!important;background-image:url(assets/banner-legion.jpg)!important;background-repeat:no-repeat!important;background-size:cover!important}
 body #chapter-0 .lm-act-one .lm-act-banner:before{background-position:50% 0%!important}
-body #chapter-0 .lm-act-two .lm-act-banner:before{background-position:50% 42%!important}
-body #chapter-0 .lm-act-three .lm-act-banner:before{background-position:100% 30%!important;background-size:135%!important}
+body #chapter-0 .lm-act-two .lm-act-banner:before{background-image:url(image_20261106_125112.jpg)!important;background-position:50% 100%!important}
+body #chapter-0 .lm-act-three .lm-act-banner:before{background-image:url(image_20261106_124855.jpg)!important;background-position:50% 90%!important}
 body #chapter-0 .lm-act-banner:after{background:linear-gradient(90deg,rgba(5,5,6,.9) 0%,rgba(5,5,6,.6) 40%,rgba(5,5,6,.05) 72%)!important}
 body #chapter-0 .lm-act-banner svg{display:none!important}
 body #chapter-0 .lm-act-banner h3{font-family:Archivo,sans-serif!important;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.8)!important;color:var(--lm-ink)!important}
@@ -228,10 +228,11 @@ body .home-live-strip.lm-live-on .executive-button{background:#ff4d4d!important;
 @keyframes lmLivePulse{0%{box-shadow:0 0 0 0 rgba(255,77,77,.5)}70%{box-shadow:0 0 0 14px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
 @media(prefers-reduced-motion:reduce){body .home-live-strip.lm-live-on{animation:none}}
 body .lm-chapter-banner{position:relative;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:clamp(150px,18vw,220px);margin:0 0 18px;padding:clamp(18px,3vw,34px) clamp(18px,4vw,44px);border-bottom:1px solid rgba(124,141,168,.45);overflow:hidden;background:#050506}
-body .lm-chapter-banner:before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/banner-legion.jpg) no-repeat;background-size:cover;background-position:var(--lm-banner-pos,50% 30%)}
-body .lm-chapter-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,5,6,.92) 0%,rgba(5,5,6,.65) 45%,rgba(5,5,6,.12) 100%)}
+body .lm-chapter-banner:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--lm-banner-img,url(assets/banner-legion.jpg)) no-repeat;background-size:cover;background-position:var(--lm-banner-pos,50% 30%)}
+body .lm-chapter-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,5,6,.96) 0%,rgba(5,5,6,.82) 45%,rgba(5,5,6,.2) 100%)}
 body .lm-chapter-banner .lm-chapter-kicker{display:block!important;position:static!important;margin:0!important;padding:0!important;background:none!important;transform:none!important;font:700 .78rem "Space Mono",monospace!important;letter-spacing:.14em!important;color:#e6ecf7!important;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 body .lm-chapter-banner .lm-chapter-title{display:block!important;position:static!important;margin:0!important;padding:0!important;text-align:left!important;transform:none!important;font:900 clamp(1.7rem,4.4vw,3rem)/1 Archivo,sans-serif!important;text-transform:uppercase;letter-spacing:.01em!important;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+body .lm-chapter-banner .lm-chapter-title{text-shadow:0 2px 14px rgba(0,0,0,.95)!important}
 body .lm-chapter-banner{align-items:flex-start!important;text-align:left!important}
 body .lm-chapter-banner p{margin:0!important;max-width:52ch;color:#f4f5f8;font-size:clamp(.9rem,1.6vw,1.05rem);text-shadow:0 1px 8px rgba(0,0,0,.95)}
 body .chapter-panel>.lm-chapter-banner~.chapter-tag{display:none!important}
@@ -249,4 +250,9 @@ body #chapter-12 .collab-registry-summary strong,body #chapter-12 .collab-catalo
 body #chapter-12 .collab-cover-stamp,body #chapter-12 .collab-registry-stamp,body #chapter-12 .collab-timeline-title,body #chapter-12 .collab-panel-title,body #chapter-12 .collab-log-status,body #chapter-12 .collab-next-stamp,body #chapter-12 .campaign-edition,body #chapter-12 .collab-moment-time{color:#c9d3e3!important}
 body #chapter-12 .collab-poster-pending{background:linear-gradient(135deg,#0d1118 0%,#161c28 55%,#0a0d13 100%)!important;position:relative}
 body #chapter-12 .collab-poster-pending .collab-poster-fallback{position:absolute!important;top:34%;left:12px;right:12px;text-align:left;color:rgba(124,141,168,.55)!important;font:900 clamp(1.4rem,3.2vw,2.2rem)/1 Archivo,sans-serif!important;letter-spacing:.02em!important;z-index:0}
+body #chapter-12 .collab-cover{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr)!important;gap:clamp(20px,3vw,40px);align-items:center}
+body #chapter-12 .collab-cover h2{font-size:clamp(2rem,4.6vw,3.4rem)!important}
+body #chapter-12 .collab-cover-art{max-width:320px;justify-self:end;transform:none!important;padding:6px!important}
+body #chapter-12 .collab-cover-art img{max-height:200px!important;object-fit:cover!important}
+@media(max-width:900px){body #chapter-12 .collab-cover{grid-template-columns:minmax(0,1fr)!important}body #chapter-12 .collab-cover-art{justify-self:start;max-width:100%}}
 `;(document.head||document.documentElement).appendChild(s);})();
