@@ -87,6 +87,33 @@
     try { await api("DELETE", null, "?id=" + encodeURIComponent(state.editingId)); await load(); resetForm(); }
     catch (error) { setStatus("No se pudo archivar", error.message); }
   });
+  $("resolve-twitch").addEventListener("click", async () => {
+    const login = $("twitch-login").value.trim();
+    $("twitch-result").textContent = "Consultando Twitch Helix…";
+    try {
+      const response = await fetch("/api/admin/twitch", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ login }), cache: "no-store"
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "No se pudo resolver el canal.");
+      const profile = JSON.parse($("profile-json").value || "{}");
+      profile.accounts = Array.isArray(profile.accounts) ? profile.accounts : [];
+      const index = profile.accounts.findIndex((account) => account.platform === "twitch" &&
+        String(account.login || account.handle || "").toLowerCase() === result.account.login.toLowerCase());
+      if (index >= 0) profile.accounts[index] = result.account;
+      else profile.accounts.push(result.account);
+      profile.platforms = [...new Set([...(profile.platforms || []), "twitch"])];
+      profile.twitch = result.account.url;
+      profile.socials = { ...(profile.socials || {}), twitch: result.account.url };
+      $("profile-json").value = JSON.stringify(profile, null, 2);
+      $("twitch-login").value = result.account.login;
+      $("twitch-result").textContent = "Canal validado: " + result.channel.display_name + " · ID " + result.channel.id + ". Guardá el perfil para conservar el vínculo.";
+    } catch (error) {
+      $("twitch-result").textContent = error.message;
+    }
+  });
+
   $("new-profile").addEventListener("click", resetForm);
   $("cancel").addEventListener("click", resetForm);
   $("refresh").addEventListener("click", () => load().catch((error) => setStatus("Error de conexión", error.message)));
