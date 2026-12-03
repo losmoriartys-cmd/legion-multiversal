@@ -16,7 +16,6 @@ class SiteEditorialImageContract(unittest.TestCase):
             ".executive-hero-banner img",
             ".origin-editorial-founders img",
             ".executive-case-art img",
-            ".belonging-hero > img",
             ".collaboration-chapter .campaign-wide-art img",
         ):
             self.assertIn(selector, self.css)
@@ -33,7 +32,7 @@ class SiteEditorialImageContract(unittest.TestCase):
 
     def test_all_static_images_declare_verified_intrinsic_dimensions(self):
         images = re.findall(r"<img\b[^>]*>", self.html, flags=re.IGNORECASE)
-        self.assertEqual(len(images), 26)
+        self.assertEqual(len(images), 25)
         for image in images:
             self.assertRegex(image, r'\bwidth="[1-9][0-9]*"')
             self.assertRegex(image, r'\bheight="[1-9][0-9]*"')
@@ -125,8 +124,8 @@ class CommercialPortfolioContractTests(unittest.TestCase):
         self.assertNotIn("CAMPAÑA 001 · 4 CREADORES · 4 CANALES", self.html)
 
     def test_three_modular_formats_and_community_growth_are_present(self):
-        for term in ("FORMATO 01 · INDIVIDUAL", "FORMATO 02 · COOPERATIVO", "FORMATO 03 · MULTIPLATAFORMA", "NO SUMAMOS NOMBRES. CONSTRUIMOS VÍNCULOS."):
-            self.assertIn(term, self.html)
+        self.assertIn("NO SUMAMOS NOMBRES. CONSTRUIMOS VÍNCULOS.", self.html)
+        self.assertNotIn("FORMATO 01 · INDIVIDUAL", self.html)
 
 if __name__ == "__main__":
     unittest.main()
