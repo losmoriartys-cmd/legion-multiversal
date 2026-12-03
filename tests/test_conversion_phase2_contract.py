@@ -28,9 +28,9 @@ class ConversionPhase2Contract(unittest.TestCase):
         self.assertIn("closeLiveDrawer()", self.js)
 
     def test_market_benchmark_and_activation_tabs(self):
-        self.assertIn("BENCHMARK DE INDUSTRIA", self.html)
-        self.assertIn("TIEMPO DE EJECUCIÓN", self.html)
-        self.assertIn("selectAllianceModelTab", self.js)
+        # El contexto regional y los formatos comerciales ya no viven en Comunidad y Alianzas.
+        self.assertNotIn("BENCHMARK DE INDUSTRIA", self.html)
+        self.assertNotIn("TIEMPO DE EJECUCIÓN", self.html)
 
     def test_barfender_continuity_and_clip_metadata(self):
         self.assertIn("SEGUNDA NOCHE · 11 NOV 2026", self.html)

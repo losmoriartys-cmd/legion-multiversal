@@ -131,7 +131,7 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     expect(actBannerCrops).toHaveLength(3);
     expect(new Set(actBannerCrops.map(crop => crop.image)).size).toBe(3);
     expect(actBannerCrops[0].image).toContain('banner-legion.jpg');
-    expect(actBannerCrops.map(crop => crop.position)).toEqual(['50% 0%', '50% 100%', '50% 90%']);
+    expect(actBannerCrops.map(crop => crop.position)).toEqual(['50% 0%', '50% 100%', '50% 55%']);
     expect(actBannerCrops.map(crop => crop.size)).toEqual(['cover', 'cover', 'cover']);
     // El roster de la portada se retiró: duplicaba al capítulo Roster.
     await expect(page.locator('#lm-roster-rail')).toHaveCount(0);

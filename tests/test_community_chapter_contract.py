@@ -9,8 +9,8 @@ HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 class CommunityChapterContractTests(unittest.TestCase):
     def test_community_chapter_has_one_accessible_entry(self):
         self.assertEqual(HTML.count('id="chapter-9"'), 1)
-        self.assertIn('aria-labelledby="belonging-intro-title"', HTML)
-        self.assertIn('id="belonging-intro-title"', HTML)
+        self.assertIn('aria-labelledby="belonging-growth-title"', HTML)
+        self.assertIn('id="belonging-growth-title"', HTML)
 
     def test_community_participation_principles_are_present(self):
         for phrase in (
@@ -26,10 +26,11 @@ class CommunityChapterContractTests(unittest.TestCase):
         self.assertTrue({"2", "6", "10", "11", "12"}.issubset(targets))
         self.assertTrue({"2", "6", "10", "11", "12"}.issubset(chapter_ids))
 
-    def test_community_hero_image_has_alt_text(self):
+    def test_community_hero_is_text_only_because_the_banner_carries_the_image(self):
         match = re.search(r'<header class="belonging-hero">(.*?)</header>', HTML, re.S)
         self.assertIsNotNone(match)
-        self.assertRegex(match.group(1), r'<img[^>]+alt="[^"]+"')
+        self.assertNotIn("<img", match.group(1))
+        self.assertIn("HAY UN LUGAR", match.group(1))
 
 
 if __name__ == "__main__":
