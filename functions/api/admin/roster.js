@@ -82,6 +82,7 @@ async function saveProfile({ request, env, data }, updating) {
   const profile = payload?.profile;
   if (!validProfile(profile)) return json({ error: "El perfil debe incluir ID, slug, nombre, identidad, cuentas y enlaces válidos." }, 422);
   const section = normalizeSection(payload.section);
+  profile.role = section === "collaborator" ? "collaborator" : "member";
   const status = ["active", "paused", "archived"].includes(payload.public_status) ? payload.public_status : "active";
   const sortOrder = Number.isInteger(payload.sort_order) ? payload.sort_order : 0;
   const now = Date.now();
@@ -123,15 +124,17 @@ async function saveProfile({ request, env, data }, updating) {
       statements.push(db.prepare(`
         INSERT INTO creator_accounts
           (account_id, creator_id, platform, account_type, handle, platform_login, canonical_url,
-           ownership, account_status, collection_mode, created_at_ms, updated_at_ms)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ownership, account_status, collection_mode, provider_account_id, created_at_ms, updated_at_ms)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(platform, handle) DO UPDATE SET
           creator_id = excluded.creator_id, account_type = excluded.account_type,
           platform_login = excluded.platform_login, canonical_url = excluded.canonical_url,
           ownership = excluded.ownership, account_status = excluded.account_status,
-          collection_mode = excluded.collection_mode, updated_at_ms = excluded.updated_at_ms
+          collection_mode = excluded.collection_mode, provider_account_id = excluded.provider_account_id,
+          updated_at_ms = excluded.updated_at_ms
+        WHERE creator_accounts.creator_id = excluded.creator_id
       `).bind(accountId, profile.id, account.platform, accountType, handle,
-        account.login || null, url, ownership, accountStatus, mode, now, now));
+        account.login || null, url, ownership, accountStatus, mode, account.provider_account_id || null, now, now));
     }
     if (statements.length) await db.batch(statements);
     await recordAudit(db, data?.rosterAdmin, updating ? "profile.updated" : "profile.created", profile.id, "success", { section });
