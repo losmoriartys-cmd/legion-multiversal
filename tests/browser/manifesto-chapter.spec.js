@@ -8,10 +8,8 @@ test('Quiénes somos presenta historia, valores, prácticas y recorrido de incor
   const chapter = page.locator('#chapter-11');
   await expect(page.locator('#chapter-1')).toHaveClass(/active/);
   await expect(chapter.locator('.manifesto-values-grid [role="listitem"]')).toHaveCount(6);
-  await expect(chapter.locator('.manifesto-history-line li')).toHaveCount(4);
-  await expect(chapter.locator('.manifesto-onboarding-grid article')).toHaveCount(3);
-  await expect(chapter.getByText('LO QUE OFRECEMOS')).toBeVisible();
-  await expect(chapter.getByText('LO QUE NO PROMETEMOS')).toBeVisible();
+  await expect(chapter.locator('.manifesto-people, .manifesto-offer, .manifesto-onboarding')).toHaveCount(0);
+  await expect(page.locator('#chapter-6 .manifesto-onboarding-grid article')).toHaveCount(3);
   const tabs = chapter.getByRole('tab');
   await expect(tabs).toHaveCount(3);
   await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
@@ -34,7 +32,6 @@ test('Quiénes somos se adapta a móvil y conserva controles con reduced motion'
   await page.goto('/');
   await page.evaluate(() => switchChapter(11));
   const chapter = page.locator('#chapter-11');
-  await expect(chapter.locator('.manifesto-history-line li')).toHaveCount(4);
   await expect(chapter.getByRole('tab', { name: /DURANTE/ })).toBeVisible();
   const overflow = await chapter.evaluate(el => {
     const bounds = el.getBoundingClientRect();
