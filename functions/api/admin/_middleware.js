@@ -35,11 +35,6 @@ async function validateAccessJwt(token, env) {
   if (!Number.isFinite(claims.exp) || claims.exp <= now) throw new Error("Sesión vencida.");
   if (claims.nbf && claims.nbf > now + 60) throw new Error("Token todavía no válido.");
 
-  const allowlist = String(env.ROSTER_ADMIN_EMAILS || "")
-    .split(",").map((email) => email.trim().toLowerCase()).filter(Boolean);
-  const email = String(claims.email || "").trim().toLowerCase();
-  if (!email || !allowlist.includes(email)) throw new Error("Usuario sin autorización de administración.");
-
   const response = await fetch(issuer + "/cdn-cgi/access/certs", {
     headers: { accept: "application/json" },
     cf: { cacheTtl: 300, cacheEverything: true }
@@ -59,6 +54,11 @@ async function validateAccessJwt(token, env) {
     new TextEncoder().encode(parts[0] + "." + parts[1])
   );
   if (!valid) throw new Error("Firma JWT inválida.");
+
+  const allowlist = String(env.ROSTER_ADMIN_EMAILS || "")
+    .split(",").map((value) => value.trim().toLowerCase()).filter(Boolean);
+  const email = String(claims.email || "").trim().toLowerCase();
+  if (!email || !allowlist.includes(email)) throw new Error("Usuario sin autorización de administración.");
   return { email, subject: String(claims.sub || "") };
 }
 
