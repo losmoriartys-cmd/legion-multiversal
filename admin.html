@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Administración del Roster · Legión Multiversal</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a href="./" class="back-link">← Volver al sitio</a>
+      <p class="eyebrow">LEGIÓN MULTIVERSAL · CONTROL EDITORIAL</p>
+      <h1>Administrador del Roster</h1>
+      <p>Gestioná perfiles, cuentas y su ubicación en los listados públicos. Los cambios se guardan en D1.</p>
+    </header>
+    <section class="toolbar" aria-label="Acciones del roster">
+      <div><strong id="status" role="status">Comprobando sesión y conexión…</strong><small id="summary">Los cambios no se publican hasta conectar el lector público con D1.</small></div>
+      <div class="actions">
+        <button id="refresh" type="button" class="button secondary">Actualizar</button>
+        <button id="new-profile" type="button" class="button">Nuevo perfil</button>
+        <button id="import" type="button" class="button secondary">Importar los 8 perfiles</button>
+      </div>
+    </section>
+    <div class="admin-grid">
+      <section class="roster-list" aria-label="Perfiles guardados">
+        <h2>Perfiles en D1</h2>
+        <div id="profiles"><p class="empty">Cargando perfiles…</p></div>
+      </section>
+      <section class="editor" aria-label="Editor de perfil">
+        <h2 id="editor-title">Editor de perfil</h2>
+        <form id="profile-form">
+          <label>ID estable<input id="profile-id" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" autocomplete="off"></label>
+          <label>Slug público<input id="profile-slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" autocomplete="off"></label>
+          <div class="two-col">
+            <label>Nombre visible<input id="display-name" required></label>
+            <label>Sección<select id="section"><option value="main">Integrante principal</option><option value="collaborator">Colaborador</option></select></label>
+          </div>
+          <label>Estado público<select id="public-status"><option value="active">Activo</option><option value="paused">Pausado</option><option value="archived">Archivado</option></select></label>
+          <div class="twitch-lookup">
+            <label for="twitch-login">Vincular canal Twitch</label>
+            <div class="twitch-lookup-row"><input id="twitch-login" placeholder="usuario_twitch" autocomplete="off"><button id="resolve-twitch" class="button secondary" type="button">Consultar Twitch</button></div>
+            <small id="twitch-result" class="hint">La consulta se realiza en el servidor con credenciales privadas.</small>
+          </div>
+          <label>Perfil completo (JSON)<textarea id="profile-json" rows="18" spellcheck="false" required></textarea></label>
+          <p class="hint">El JSON conserva todos los campos editoriales actuales: biografía, imagen, redes, bitácora, agenda, cuentas y datos de personaje. Al editar, mantené el ID estable.</p>
+          <div class="actions">
+            <button class="button" type="submit">Guardar perfil</button>
+            <button class="button secondary" id="cancel" type="button">Cancelar</button>
+            <button class="button danger" id="archive" type="button">Archivar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <footer>Acceso restringido por Cloudflare Access. Cada cambio administrativo queda registrado.</footer>
+  </main>
+  <script src="admin.js" defer></script>
+</body>
+</html>
