@@ -273,7 +273,7 @@ class RosterComicCardsContractTests(unittest.TestCase):
         self.assertNotIn('id="roster-container"', self.html)
         self.assertNotIn('class="roster-tools"', self.html)
         self.assertNotIn('class="roster-product-nav"', self.html)
-        self.assertIn("ARCHIVO CENTRAL · CAPÍTULO 03", self.app)
+        self.assertNotIn("ARCHIVO CENTRAL · CAPÍTULO 03", self.app)
 
     def test_roster_is_chapter_three_after_who_we_are(self):
         nav = self.html[self.html.index('<nav class="primary-navigation"'):self.html.index('</nav>', self.html.index('<nav class="primary-navigation"'))]

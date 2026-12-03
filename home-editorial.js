@@ -235,6 +235,53 @@
         }) + " · Métricas públicas y catálogo; no equivale a analítica privada."
       : "Actualización de fuentes: no disponible en esta captura.";
 
+    // Franja «Esta semana en la Legión»: última sesión documentada y próximos directos publicados.
+    (function weekStrip() {
+      const slot = $('[data-indicator-updated]', editorial);
+      if (!slot || $(".lm-week-strip", editorial)) return;
+      const dayLabel = (iso) => new Date(iso + "T12:00:00-03:00").toLocaleDateString("es-AR", { day:"numeric", month:"long", timeZone:"America/Argentina/Buenos_Aires" });
+      const lastEntry = sessions.filter((e) => e.session.fecha).sort((a, b) => String(b.session.fecha).localeCompare(String(a.session.fecha)))[0];
+      const strip = document.createElement("section");
+      strip.className = "lm-week-strip";
+      strip.setAttribute("aria-label", "Esta semana en la Legión");
+      const tile = (kicker, title, text, chapter, linkText) => {
+        const box = document.createElement("article");
+        const k = document.createElement("span"); k.textContent = kicker;
+        const h = document.createElement("strong"); h.textContent = title;
+        const p = document.createElement("p"); p.textContent = text;
+        box.append(k, h, p);
+        if (chapter) {
+          const b = document.createElement("button");
+          b.type = "button"; b.textContent = linkText;
+          b.addEventListener("click", () => switchChapter(chapter));
+          box.appendChild(b);
+        }
+        return box;
+      };
+      if (lastEntry) {
+        const ageDays = (Date.now() - Date.parse(lastEntry.session.fecha + "T12:00:00-03:00")) / 86400000;
+        const povs = list(lastEntry.session.pov).length;
+        strip.appendChild(tile(
+          ageDays <= 7 ? "ESTA SEMANA · SESIÓN" : "ÚLTIMA SESIÓN DOCUMENTADA",
+          lastEntry.game.nombre || lastEntry.game.titulo || "Juego de la Legión",
+          dayLabel(lastEntry.session.fecha) + " · " + list(lastEntry.session.participantes).length + " participantes" + (povs ? " · " + povs + " POV" : ""),
+          12, "VER LA SESIÓN →"
+        ));
+      }
+      const channels = Object.values(activityData.channels || {});
+      const slots = window.LMSchedule ? channels.map((channel) => {
+        const slot = window.LMSchedule.next(channel);
+        return slot && slot.date ? { name: channel.display_name || channel.login, slot } : null;
+      }).filter(Boolean).sort((a, b) => a.slot.date - b.slot.date).slice(0, 3) : [];
+      strip.appendChild(tile(
+        "PRÓXIMOS DIRECTOS",
+        slots.length ? slots[0].name + " · " + slots[0].slot.label : "Sin horarios publicados",
+        slots.length > 1 ? "Después: " + slots.slice(1).map((item) => item.name + " · " + item.slot.label).join(" · ") : "Los horarios son los publicados por cada canal en Twitch.",
+        2, "VER LA SEMANA DE LA LEGIÓN →"
+      ));
+      slot.insertAdjacentElement("afterend", strip);
+    })();
+
     const colorMap = colorData.creators || {};
     const rail = $("#lm-roster-rail", editorial);
     const metricOf = (id, suffix) => {

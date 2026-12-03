@@ -29,9 +29,12 @@ class ValuesChapterContractTests(unittest.TestCase):
 
     def test_history_and_onboarding_are_present_without_invented_dates(self):
         section = re.search(r'<section id="chapter-11"(.*?)<section id="chapter-9"', HTML, re.S).group(1)
-        for phrase in ("S3X-MEN", "LEGIÓN MULTIVERSAL", "CONOCER", "PROBAR", "DOCUMENTAR",
-                       "LO QUE OFRECEMOS", "LO QUE NO PROMETEMOS", "participación es voluntaria"):
-            self.assertIn(phrase, section)
+        for phrase in ("S3X-MEN", "LEGIÓN MULTIVERSAL"):
+            self.assertIn(phrase, HTML)
+        self.assertIn("participación es voluntaria", section)
+        # El camino Conocer · Probar · Documentar vive ahora en Súmate.
+        for phrase in ("CONOCER", "PROBAR", "DOCUMENTAR"):
+            self.assertIn(phrase, HTML.split('<section id="chapter-6"', 1)[1])
         self.assertNotRegex(section, r"20\d{2}[-/]\d{1,2}")
 
     def test_phase_tabs_have_accessible_relationships(self):

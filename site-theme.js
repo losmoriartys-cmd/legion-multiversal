@@ -260,4 +260,11 @@ body .lm-chapter-banner:after{opacity:1!important;top:0!important;right:0!import
 body .lm-chapter-banner .lm-chapter-kicker{color:#c9d3e3!important;text-shadow:0 1px 8px rgba(0,0,0,.95)!important;line-height:1.2!important}
 body .lm-chapter-banner .lm-chapter-title{line-height:1.02!important}
 body #chapter-6.recruitment-chapter{max-width:none!important;margin-left:0!important;margin-right:0!important}
+body .lm-week-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 0}
+body .lm-week-strip article{display:flex;flex-direction:column;gap:6px;padding:16px 18px;background:#0b0c10;border:1px solid rgba(124,141,168,.4);border-left:3px solid #7C8DA8;border-radius:6px}
+body .lm-week-strip span{font:700 .72rem "Space Mono",monospace;letter-spacing:.14em;color:#c9d3e3}
+body .lm-week-strip strong{font:900 clamp(1.05rem,2vw,1.4rem)/1.1 Archivo,sans-serif;color:#fff;text-transform:uppercase}
+body .lm-week-strip p{margin:0;color:#c9d3e3;font-size:.92rem}
+body .lm-week-strip button{align-self:flex-start;margin-top:4px;padding:8px 12px;background:#7C8DA8;color:#050506;border:0;border-radius:4px;font:900 .74rem Archivo,sans-serif;letter-spacing:.06em;cursor:pointer}
+@media(max-width:700px){body .lm-week-strip{grid-template-columns:minmax(0,1fr)}}
 `;(document.head||document.documentElement).appendChild(s);})();
