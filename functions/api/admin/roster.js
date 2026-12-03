@@ -90,14 +90,15 @@ async function saveProfile({ request, env, data }, updating) {
 
   try {
     if (updating) {
-      const existing = await db.prepare("SELECT creator_id FROM creators WHERE creator_id = ?").bind(profile.id).first();
+      const existing = await db.prepare("SELECT creator_id, sort_order FROM creators WHERE creator_id = ?").bind(profile.id).first();
       if (!existing) return json({ error: "No existe un perfil con ese ID." }, 404);
+      const preservedSortOrder = Number.isInteger(payload.sort_order) ? payload.sort_order : Number(existing.sort_order || 0);
       await db.prepare(`
         UPDATE creators SET slug = ?, display_name = ?, identity_scope = ?, represented_people_json = ?,
           public_status = ?, roster_section = ?, profile_json = ?, sort_order = ?, updated_at_ms = ?
         WHERE creator_id = ?
       `).bind(profile.slug, profile.display_name, profile.identity_scope,
-        JSON.stringify(profile.represented_people || []), status, section, JSON.stringify(profile), sortOrder, now, profile.id).run();
+        JSON.stringify(profile.represented_people || []), status, section, JSON.stringify(profile), preservedSortOrder, now, profile.id).run();
     } else {
       await db.prepare(`
         INSERT INTO creators
@@ -121,6 +122,8 @@ async function saveProfile({ request, env, data }, updating) {
         ? account.collection.mode : "manual_link_only";
       const url = String(account.url || "");
       if (!url.startsWith("https://")) continue;
+      const collision = await db.prepare("SELECT creator_id FROM creator_accounts WHERE platform = ? AND handle = ? AND creator_id <> ?").bind(account.platform, handle, profile.id).first();
+      if (collision) return json({ error: "La cuenta " + handle + " ya está vinculada a otro perfil." }, 409);
       statements.push(db.prepare(`
         INSERT INTO creator_accounts
           (account_id, creator_id, platform, account_type, handle, platform_login, canonical_url,
