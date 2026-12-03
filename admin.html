@@ -38,6 +38,11 @@
             <label>Sección<select id="section"><option value="main">Integrante principal</option><option value="collaborator">Colaborador</option></select></label>
           </div>
           <label>Estado público<select id="public-status"><option value="active">Activo</option><option value="paused">Pausado</option><option value="archived">Archivado</option></select></label>
+          <div class="twitch-lookup">
+            <label for="twitch-login">Vincular canal Twitch</label>
+            <div class="twitch-lookup-row"><input id="twitch-login" placeholder="usuario_twitch" autocomplete="off"><button id="resolve-twitch" class="button secondary" type="button">Consultar Twitch</button></div>
+            <small id="twitch-result" class="hint">La consulta se realiza en el servidor con credenciales privadas.</small>
+          </div>
           <label>Perfil completo (JSON)<textarea id="profile-json" rows="18" spellcheck="false" required></textarea></label>
           <p class="hint">El JSON conserva todos los campos editoriales actuales: biografía, imagen, redes, bitácora, agenda, cuentas y datos de personaje. Al editar, mantené el ID estable.</p>
           <div class="actions">
