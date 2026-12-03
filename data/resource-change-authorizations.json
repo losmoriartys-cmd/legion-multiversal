@@ -486,6 +486,24 @@
       "to_sha256": "b1c02796c59ae5dd409462e92e51cc4127d6fe022e8b6f0a55149be1e62a1be9",
       "reason": "Quiénes somos sin repeticiones: se retiran la lista de personas (vive en Roster), la segunda línea de tiempo y el bloque ofrecemos/no prometemos; el camino Conocer-Probar-Documentar pasa a Súmate.",
       "reference": "Autorización expresa del titular en la conversación · 2026-12-03"
+    },
+    {
+      "id": "roster-admin-html-2026-12-03",
+      "path": "admin.html",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "8cdcb1630987dcb1e5622bf0c2e999e881b5d76916f0064d52106aaed618a8ff",
+      "reason": "Crear la interfaz privada de administración del Roster para listar, crear, editar y archivar perfiles, con acceso previsto bajo Cloudflare Access; no se publica en navegación pública.",
+      "reference": "PR #217 · autorización expresa del titular en la conversación · fase A"
+    },
+    {
+      "id": "roster-admin-css-2026-12-03",
+      "path": "admin.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "de42490d3d895ab12276ca867b7ecc0aa44cc4e135e90464d6dd4b5e8533603d",
+      "reason": "Añadir estilos responsive de la interfaz privada del administrador del Roster, separados del CSS público del sitio.",
+      "reference": "PR #217 · autorización expresa del titular en la conversación · fase A"
     }
   ]
 }
