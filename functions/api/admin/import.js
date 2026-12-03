@@ -29,7 +29,9 @@ export async function onRequestPost({ request, env, data }) {
     if (!profile?.id || !profile?.slug || !profile?.display_name || !Array.isArray(profile.accounts)) {
       return json({ error: "La fuente contiene un perfil incompleto. No se importó nada." }, 422);
     }
-    const section = profile.role === "collaborator" ? "collaborator" : "main";
+    const collaboratorIds = new Set(["habitos", "pato-oratoris"]);
+    const section = profile.role === "collaborator" || collaboratorIds.has(profile.id) ? "collaborator" : "main";
+    profile.role = section === "collaborator" ? "collaborator" : "member";
     statements.push(db.prepare(`
       INSERT INTO creators
         (creator_id, slug, display_name, identity_scope, represented_people_json, public_status,
