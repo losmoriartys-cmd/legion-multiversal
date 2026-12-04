@@ -24,7 +24,6 @@ test('la navegación y los capítulos principales no fuerzan scroll horizontal e
 
 test('EN VIVO ofrece salida directa en móviles que no admiten el ancho mínimo del reproductor Twitch', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/');
   await page.route('**/data-resumen.json*', route => route.fulfill({
     status: 200, contentType: 'application/json',
     body: JSON.stringify({
@@ -34,6 +33,7 @@ test('EN VIVO ofrece salida directa en móviles que no admiten el ancho mínimo 
       channels:{ther0d3r1k:{login:'ther0d3r1k',display_name:'TheR0D3R1K',twitch_url:'https://twitch.tv/ther0d3r1k',live:true,current_viewers:31,current_game:'BarFender',current_title:'Probando el canal',last_status_at:new Date().toISOString(),updated_at:new Date().toISOString()}}
     })
   }));
+  await page.goto('/');
   await page.locator('.nav-btn-live[data-chapter="10"]').click();
   await expect(page.locator('.lp-live-card')).toHaveCount(1);
   await expect(page.locator('.lp-live-card a.lp-btn.is-primary')).toContainText('VER EN TWITCH');
