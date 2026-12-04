@@ -315,7 +315,10 @@
       }
       sessions = games.flatMap(function (game) {
         return (game.sesiones || []).map(function (session) { return { game: game, session: session }; });
-      }).sort(function (a, b) { return a.session.bit.localeCompare(b.session.bit, 'en', { numeric: true }); });
+      }).sort(function (a, b) {
+        const byDate = String(b.session.fecha || '').localeCompare(String(a.session.fecha || ''));
+        return byDate || b.session.bit.localeCompare(a.session.bit, 'en', { numeric: true });
+      });
       if (!sessions.length) throw new Error('El registro no contiene sesiones BIT documentadas.');
       populateFilters();
       renderSummary();
