@@ -71,6 +71,17 @@ a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .brand-footer a{color:var(--ink)}
 @media(max-width:760px){.brand-nav{align-items:flex-start;flex-direction:column;gap:8px;padding:11px 16px}.brand-nav-links{width:100%;overflow-x:auto;gap:18px;padding:3px 0 6px}.brand-nav-links a{flex-shrink:0}.brand-hero{min-height:580px;min-height:70svh;padding:76px 0 62px}.brand-hero-art img{object-position:58% center}.brand-hero:after{background:linear-gradient(90deg,rgba(5,5,6,.98),rgba(5,5,6,.72)),linear-gradient(0deg,var(--bg),transparent 34%)}.brand-shell{width:calc(100% - 32px)}.brand-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-metric{padding:20px 16px}.brand-metric:nth-child(2){border-right:0}.brand-metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.brand-services{grid-template-columns:1fr;gap:18px}.brand-contact{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+@page{margin:14mm}
+html,body{background:#fff!important;color:#111!important}
+.brand-hero-art,.brand-actions,nav,header,.brand-footer,.brand-contact .brand-button{display:none!important}
+.brand-hero{min-height:0!important;padding:0 0 8px!important;overflow:visible!important}
+.brand-hero:after{display:none!important}
+.brand-hero h1{font-size:2.2rem!important}
+*{color:#111!important;background:transparent!important;box-shadow:none!important;border-color:#bbb!important}
+a{text-decoration:none}
+.brand-section{padding:10px 0!important;break-inside:avoid}
+}
 </style>
 </head>
 <body class="media-kit">
@@ -113,7 +124,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <p>Lurkit y Keymailer: los accesos registrados corresponden únicamente a Los Moriartys, Rod3r1k, Lady Moriarty y Akuma; no representan patrocinios ni acuerdos pagos.</p>
 <p>Los indicadores describen registros disponibles. No prometemos ventas, conversiones ni retorno que no estén respaldados por evidencia.</p>
 </div>
-<p class="brand-section-lead" style="margin-top:18px">Las mediciones de audiencia y sus limitaciones se explican en la <a href="../metodologia/">metodología pública</a>; las comparativas completas viven en Estadísticas.</p>
+<p class="brand-section-lead" style="margin-top:18px">Para guardar esta página como PDF, usá Imprimir (Ctrl o Cmd + P) y elegí «Guardar como PDF»: la versión impresa va en blanco y negro, sin menú. Las mediciones de audiencia y sus limitaciones se explican en la <a href="../metodologia/">metodología pública</a>; las comparativas completas viven en Estadísticas.</p>
 </section>
 <section class="brand-section brand-shell" id="servicios" aria-labelledby="brand-services-title">
 <p class="brand-section-kicker">FORMATOS POSIBLES</p>
