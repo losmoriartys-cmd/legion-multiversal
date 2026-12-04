@@ -12,6 +12,17 @@ from d1_api import D1Client
 
 
 
+
+class CloudflareAccessServiceAuthTests(unittest.TestCase):
+    def test_service_token_requires_both_credentials(self):
+        from verify_d1_preview import service_auth_headers
+        headers=service_auth_headers("client-id","client-secret")
+        self.assertEqual(headers["CF-Access-Client-Id"],"client-id")
+        self.assertEqual(headers["CF-Access-Client-Secret"],"client-secret")
+        with self.assertRaises(ValueError):
+            service_auth_headers("client-id","")
+
+
 class D1ParameterAndImportTests(unittest.TestCase):
 
     def test_initial_import_is_idempotent_when_new_profiles_exist(self):
