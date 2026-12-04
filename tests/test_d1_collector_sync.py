@@ -7,6 +7,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 from sync_roster_from_d1 import build_roster_payload
 from sync_twitch_snapshots_d1 import pending_snapshots,timestamp_ms
 from update_stats import is_collectible_twitch_account
+from d1_api import D1Client
 
 
 
