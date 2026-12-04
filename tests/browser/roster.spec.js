@@ -26,6 +26,14 @@ function comparePngFiles(mainPath, candidatePath) {
 }
 
 test.beforeEach(async ({ context }) => {
+  // El servidor estático de Playwright no ejecuta Pages Functions. Simular D1
+  // no configurado con un 503 real permite comprobar el fallback al roster JSON
+  // sin generar un falso error de consola por un endpoint inexistente (404).
+  await context.route('**/api/roster', route => route.fulfill({
+    status: 503,
+    contentType: 'application/json',
+    body: JSON.stringify({ error: 'Roster database unavailable.' })
+  }));
   await context.route('**/api/contact', route => route.fulfill({
     status: 200,
     contentType: 'application/json',
