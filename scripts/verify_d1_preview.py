@@ -68,8 +68,8 @@ def validate_public_payload(payload: dict[str, Any], expected_ids: set[str]) -> 
     if set(ids) != expected_ids or len(ids) != len(expected_ids):
         raise ValueError("GET /api/roster no coincide con los ocho perfiles leídos de D1.")
     sections = [str(hero.get("roster_section") or "main") for hero in heroes]
-    if sections.count("main") != EXPECTED_MAIN or sections.count("collaborator") != EXPECTED_COLLABORATORS:
-        raise ValueError("La API pública no conserva la separación 6 integrantes / 2 colaboradores.")
+    if sections.count("main") < EXPECTED_MAIN or sections.count("collaborator") < EXPECTED_COLLABORATORS:
+        raise ValueError("La API pública no conserva los ocho perfiles canónicos (6 principales y 2 colaboradores).")
 
 
 def fetch_public_roster(base_url: str) -> dict[str, Any]:
