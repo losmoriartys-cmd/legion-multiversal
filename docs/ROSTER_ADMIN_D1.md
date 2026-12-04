@@ -35,23 +35,20 @@ Las variables de Twitch son secretos del servidor. No incluirlas en `admin.js`, 
 
 ## Sincronización del colector Twitch con D1 (Preview)
 
-La integración usa la API REST de D1 desde GitHub Actions; no expone credenciales en el navegador ni crea un endpoint de escritura público.
+La integración se ejecuta desde GitHub Actions y nunca publica los datos del runner en Git. Las credenciales no se exponen al navegador.
 
-1. Aplicar las tres migraciones en orden. D1 aplica las restricciones de claves foráneas por defecto; la 0001 no debe intentar cambiar `PRAGMA foreign_keys` dentro de una transacción D1.
-2. En GitHub, crear el entorno **`preview`** y configurar estos secrets:
-   - `CLOUDFLARE_API_TOKEN`: token con permisos D1 Read y D1 Write para la cuenta de la base Preview.
-   - `CLOUDFLARE_ACCOUNT_ID`: identificador de la cuenta Cloudflare.
-   - `ROSTER_D1_DATABASE_ID`: UUID de la base D1 Preview enlazada como `ROSTER_DB` en Pages Preview.
+1. Crear el entorno GitHub Actions **`preview`** y agregar sus secrets:
+   - `CLOUDFLARE_API_TOKEN`: token limitado a la cuenta Cloudflare, con permisos D1 Read y D1 Write.
+   - `CLOUDFLARE_ACCOUNT_ID`: ID de la cuenta Cloudflare.
+   - `ROSTER_D1_DATABASE_ID`: UUID de la base exclusiva de Preview.
    - `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`: credenciales de la aplicación Twitch.
-   - `TWITCH_FOLLOWERS_REFRESH_TOKEN` y `TWITCH_FOLLOWERS_TOKEN_KEY`: opcionales para consultar el total público de seguidores.
-3. En GitHub, crear el entorno **`preview`** y cargar sus secrets. Definir la variable de repositorio `ROSTER_D1_PREVIEW_ENABLED=true`. El workflow se dispara al cambiar los archivos del colector en la rama `feature/roster-admin-d1-twitch-v2` y también admite ejecución manual desde esa rama.
-4. El workflow lee el roster activo desde D1, lo materializa temporalmente en el runner, ejecuta el colector existente y sincroniza estado e histórico a D1. El JSON temporal no se commitea ni se publica.
-5. El primer ciclo realiza el backfill del histórico disponible en `data.json`; los ciclos posteriores incorporan solo muestras posteriores a la última persistida. La clave `(account_id, sampled_at_ms)` hace idempotente la operación.
-6. Cobertura y métricas se validan antes de escribir D1. Este workflow no hace commit ni push, no modifica `main` y no publica datos en producción.
+2. Crear la variable de repositorio **`ROSTER_D1_PREVIEW_ENABLED=true`**. Sin ella el workflow termina como `skipped` antes de contactar D1. Ejecutarlo manualmente desde `feature/roster-admin-d1-twitch-v2` o dejar que el cambio de archivos del colector lo dispare cuando la variable esté habilitada.
+3. El workflow genera en el runner una configuración Wrangler temporal apuntada al UUID de Preview y ejecuta `wrangler d1 migrations apply`. Wrangler aplica `0001`, `0002` y `0003` en orden y registra el historial de migraciones; la configuración temporal se elimina al terminar.
+4. Ejecuta `scripts/import_initial_roster_d1.py`: si D1 está vacío importa los ocho perfiles y sus cuentas en una sola operación (seis integrantes principales, dos colaboradores y siete canales Twitch públicos). Si ya contiene los ocho perfiles y cuentas exactos, no vuelve a importarlos. Si detecta un conjunto distinto o parcial, se detiene sin sobrescribir.
+5. Materializa los perfiles activos desde D1 dentro del runner, ejecuta el colector Twitch existente, conserva las muestras históricas disponibles en `data.json` y sincroniza los nuevos estados y capturas a D1. La clave `(account_id, sampled_at_ms)` evita duplicados y la tabla conserva 180 días.
+6. Verifica las tres migraciones registradas, los ocho perfiles, las siete cuentas Twitch, estado e histórico por canal, la última ejecución exitosa del colector y que `GET /api/roster` devuelve los mismos IDs y secciones que D1.
 
-El workflow solo ejecuta su job cuando la rama es `feature/roster-admin-d1-twitch-v2` y `ROSTER_D1_PREVIEW_ENABLED=true`. Si falta la variable, queda omitido sin contactar D1. La integración del colector programado de producción queda separada hasta completar Preview y autorizar el cambio de producción.
-
-La variable `ROSTER_D1_PREVIEW_ENABLED=true` se configura como **Repository variable** de GitHub. Los secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ROSTER_D1_DATABASE_ID`, `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET` se cargan en el entorno GitHub Actions `preview`; los dos secretos opcionales del refresh de seguidores solo se agregan si se van a usar.
+El workflow solo ejecuta su job en la rama `feature/roster-admin-d1-twitch-v2` cuando `ROSTER_D1_PREVIEW_ENABLED=true`. No modifica `main`, no hace commit/push de datos ni toca Production. La integración programada de Production queda separada hasta completar Preview y autorizar expresamente ese cambio.
 
 ## Operación
 
@@ -63,7 +60,7 @@ La variable `ROSTER_D1_PREVIEW_ENABLED=true` se configura como **Repository vari
 
 ## Límites conocidos / siguiente integración
 
-La consulta Helix valida y resuelve el canal Twitch; el panel conserva el ID de proveedor al guardar el perfil. El workflow `Roster D1 Preview Collector` materializa el roster activo desde D1 en el runner antes de ejecutar `update_stats.py` y vuelve a sincronizar estados e histórico a D1. Esta ruta se valida únicamente en Preview; no activa el colector programado de Production.
+La consulta Helix valida y resuelve el canal Twitch; el panel conserva el ID de proveedor al guardar el perfil. La primera ejecución de Preview importa el roster canónico sólo si D1 está vacío; las siguientes ejecuciones no reemplazan perfiles existentes.
 
 El sitio público solo leerá D1 cuando el binding esté instalado y la migración/importación se hayan completado. Hasta entonces, seguirá leyendo el JSON estático, sin perder los ocho perfiles.
 
@@ -74,7 +71,7 @@ El sitio público solo leerá D1 cuando el binding esté instalado y la migraci�
 - [ ] Migraciones 0001, 0002 y 0003 aplicadas en orden.
 - [ ] Access protege página y endpoints administrativos.
 - [ ] Prueba de rechazo 401/403.
-- [ ] Importación inicial informa 8 perfiles: 6 principales y 2 colaboradores.
+- [ ] Importación inicial informa 8 perfiles y sus cuentas: 6 integrantes principales, 2 colaboradores y 7 canales Twitch.
 - [ ] Prueba de alta/edición/archivo y consulta de Twitch.
 - [ ] Sitio público muestra ambas secciones y abre los ocho expedientes.
 - [ ] Colector periódico sincronizado con D1 y validado antes de activar altas nuevas en producción.
