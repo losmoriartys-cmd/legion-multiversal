@@ -22,6 +22,11 @@ class PublicAudiencePathsContractTests(unittest.TestCase):
         self.assertIn('href="https://discord.gg/SJaYktjHnJ"', community)
         self.assertIn('rel="noopener noreferrer"', community)
 
+    def test_each_game_has_its_own_shareable_link(self):
+        self.assertIn("async function openGameFromHash()", self.app)
+        self.assertIn("window.addEventListener('hashchange'", self.app)
+        self.assertIn("' | Legión Multiversal'", self.app)
+
     def test_brand_page_states_response_time(self):
         self.assertIn("entre 48 y 72 horas", self.brand)
 
@@ -67,10 +72,9 @@ class PublicAudiencePathsContractTests(unittest.TestCase):
         self.assertIn("aproximadamente 90 minutos", case)
         self.assertIn("1 h 14 min cada uno", case)
         self.assertIn("no una medición de duración total ni una suma de tiempo", case)
-        self.assertIn("VOD 01 · LOS MORIARTYS", case)
-        self.assertIn("VOD 02 · LADY MORIARTY01", case)
-        self.assertIn("VOD 03 · TheR0D3R1K", case)
-        self.assertIn("no se localizó un VOD público", case)
+        self.assertNotIn("VOD 01 · LOS MORIARTYS", case)
+        self.assertIn("POV · LOS MORIARTYS", case.split("data-collab-session=\"BIT-011\"", 1)[1].split("</article>", 1)[0])
+        self.assertIn("no hay VOD público verificado", case)
 
 
 if __name__ == "__main__":

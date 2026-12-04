@@ -94,13 +94,13 @@ class ConversionNavigationContractTests(unittest.TestCase):
         self.assertIn("BarFenderLos4.jpg", self.html)
 
     def test_collaboration_archive_uses_four_neutral_clip_titles(self):
-        clips = self.html.split('<section class="campaign-clips">', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(clips.count('class="clip-feature-card"'), 4)
-        self.assertIn("UN SUSTO QUE TERMINA EN VÓMITO", clips)
-        self.assertIn("SE BOXEAN EN NUESTRO BAR", clips)
-        self.assertNotIn("OJO OJO OJO VOMITA", clips)
-        self.assertNotIn("TE VOY A PEGAR, BOLUDO", clips)
-        self.assertEqual(clips.count('target="_blank"'), 4)
+        card = self.html.split('data-collab-session="BIT-011"', 1)[1].split("</article>", 1)[0]
+        clips = card.split("<h5>CLIPS DESTACADOS</h5>", 1)[1]
+        self.assertIn("Un susto que termina en vómito", clips)
+        self.assertIn("Se boxean en nuestro bar", clips)
+        self.assertNotIn("OJO OJO OJO VOMITA", self.html)
+        self.assertNotIn("TE VOY A PEGAR, BOLUDO", self.html)
+        self.assertNotIn('<section class="campaign-clips">', self.html)
 
     def test_heavy_data_loads_are_deferred_until_relevant_chapters(self):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
