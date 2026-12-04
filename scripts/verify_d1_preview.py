@@ -72,9 +72,20 @@ def validate_public_payload(payload: dict[str, Any], expected_ids: set[str]) -> 
         raise ValueError("La API pública no conserva los ocho perfiles canónicos (6 principales y 2 colaboradores).")
 
 
-def fetch_public_roster(base_url: str) -> dict[str, Any]:
+def service_auth_headers(client_id: str, client_secret: str) -> dict[str, str]:
+    if not client_id.strip() or not client_secret.strip():
+        raise ValueError("Faltan CF_ACCESS_CLIENT_ID y CF_ACCESS_CLIENT_SECRET para consultar Preview protegido.")
+    return {
+        "CF-Access-Client-Id": client_id.strip(),
+        "CF-Access-Client-Secret": client_secret.strip(),
+    }
+
+
+def fetch_public_roster(base_url: str, client_id: str, client_secret: str) -> dict[str, Any]:
     url = base_url.rstrip("/") + "/api/roster"
-    request = urllib.request.Request(url, headers={"Accept": "application/json", "Cache-Control": "no-cache"})
+    headers = {"Accept": "application/json", "Cache-Control": "no-cache"}
+    headers.update(service_auth_headers(client_id, client_secret))
+    request = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             if response.status != 200:
@@ -89,7 +100,7 @@ def fetch_public_roster(base_url: str) -> dict[str, Any]:
     return payload
 
 
-def verify(client: D1Client, data: dict[str, Any], preview_url: str) -> dict[str, int]:
+def verify(client: D1Client, data: dict[str, Any], preview_url: str, access_client_id: str, access_client_secret: str) -> dict[str, int]:
     migration_rows = client.query("SELECT name FROM d1_migrations")
     applied = {str(row.get("name") or "") for row in migration_rows}
     missing_migrations = sorted(REQUIRED_MIGRATIONS - applied)
@@ -166,7 +177,7 @@ def verify(client: D1Client, data: dict[str, Any], preview_url: str) -> dict[str
             or int(latest.get("failed_accounts") or 0) != 0):
         raise ValueError("La última ejecución del colector no terminó correctamente para todos los canales.")
 
-    public_payload = fetch_public_roster(preview_url)
+    public_payload = fetch_public_roster(preview_url, access_client_id, access_client_secret)
     validate_public_payload(public_payload, expected_ids)
     return {
         "profiles": len(expected_ids),
@@ -183,7 +194,9 @@ def main() -> None:
     preview_url = os.environ.get("ROSTER_PREVIEW_URL", "").strip()
     if not preview_url:
         raise ValueError("Falta ROSTER_PREVIEW_URL para probar la API pública de Preview.")
-    result = verify(D1Client.from_env(), data, preview_url)
+    access_client_id = os.environ.get("CF_ACCESS_CLIENT_ID", "").strip()
+    access_client_secret = os.environ.get("CF_ACCESS_CLIENT_SECRET", "").strip()
+    result = verify(D1Client.from_env(), data, preview_url, access_client_id, access_client_secret)
     print(
         "D1 Preview verificado: {profiles} perfiles ({main} principales, {collaborators} colaboradores), "
         "{twitch_accounts} canales Twitch y {snapshot_rows} capturas históricas; GET /api/roster coincide con D1."
