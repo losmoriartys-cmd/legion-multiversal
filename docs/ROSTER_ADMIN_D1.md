@@ -15,13 +15,10 @@ Se conservan los ocho expedientes. La narrativa institucional actual identifica 
 
 ## Requisitos de Cloudflare
 
-No se debe desplegar ni ejecutar la migración hasta confirmar qué proyecto sirve producción. La documentación del repositorio todavía contiene referencias contradictorias entre Cloudflare Pages y GitHub Pages.
+La configuración de esta etapa es exclusivamente para el entorno Preview de Cloudflare Pages. No se crea ni enlaza D1 en Production.
 
-Cuando se confirme Cloudflare Pages:
-
-1. Confirmar que el proyecto Pages está conectado al repositorio y a la rama de producción acordada.
-2. Crear una base D1 para Preview y configurar el binding **`ROSTER_DB`** en ese entorno.
-3. Aplicar las migraciones en orden: `0001_roster_platform.sql`, `0002_roster_admin.sql` y `0003_twitch_collector_sync.sql`.
+1. En Cloudflare Dashboard, abrir **Workers & Pages → legion-multiversal → Settings → Bindings** y agregar un binding D1 con nombre **`ROSTER_DB`**, seleccionando la base de Preview y guardando el binding solo para el entorno Preview. Después del cambio, redeployar Preview para que el binding llegue a Functions.
+2. Aplicar las migraciones en orden: `0001_roster_platform.sql`, `0002_roster_admin.sql` y `0003_twitch_collector_sync.sql`. Usar Wrangler contra la base de Preview y revisar `d1_migrations` para confirmar las tres entradas; no pegar SQL a mano si se quiere mantener el historial de migraciones.
 4. Crear una aplicación de Cloudflare Access para proteger las rutas `/admin.html*` y `/api/admin/*`.
 5. Configurar una política Allow para las identidades administrativas autorizadas.
 6. Añadir estas variables/secrets en Pages Functions:
@@ -39,19 +36,19 @@ Las variables de Twitch son secretos del servidor. No incluirlas en `admin.js`, 
 
 La integración usa la API REST de D1 desde GitHub Actions; no expone credenciales en el navegador ni crea un endpoint de escritura público.
 
-1. Aplicar `migrations/0003_twitch_collector_sync.sql` después de 0001 y 0002. Crea `twitch_channel_snapshots` para el histórico y `twitch_channel_states` para el último estado de cada canal.
+1. Aplicar las tres migraciones en orden. D1 aplica las restricciones de claves foráneas por defecto; la 0001 no debe intentar cambiar `PRAGMA foreign_keys` dentro de una transacción D1.
 2. En GitHub, crear el entorno **`preview`** y configurar estos secrets:
    - `CLOUDFLARE_API_TOKEN`: token con permisos D1 Read y D1 Write para la cuenta de la base Preview.
    - `CLOUDFLARE_ACCOUNT_ID`: identificador de la cuenta Cloudflare.
    - `ROSTER_D1_DATABASE_ID`: UUID de la base D1 Preview enlazada como `ROSTER_DB` en Pages Preview.
    - `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`: credenciales de la aplicación Twitch.
    - `TWITCH_FOLLOWERS_REFRESH_TOKEN` y `TWITCH_FOLLOWERS_TOKEN_KEY`: opcionales para consultar el total público de seguidores.
-3. Ejecutar manualmente **Roster D1 Preview Collector** seleccionando la rama `feature/roster-admin-d1-twitch-v2`.
+3. En GitHub, crear el entorno **`preview`** y cargar sus secrets. Definir la variable de repositorio `ROSTER_D1_PREVIEW_ENABLED=true`. El workflow se dispara al cambiar los archivos del colector en la rama `feature/roster-admin-d1-twitch-v2` y también admite ejecución manual desde esa rama.
 4. El workflow lee el roster activo desde D1, lo materializa temporalmente en el runner, ejecuta el colector existente y sincroniza estado e histórico a D1. El JSON temporal no se commitea ni se publica.
 5. El primer ciclo realiza el backfill del histórico disponible en `data.json`; los ciclos posteriores incorporan solo muestras posteriores a la última persistida. La clave `(account_id, sampled_at_ms)` hace idempotente la operación.
 6. Cobertura y métricas se validan antes de escribir D1. Este workflow no hace commit ni push, no modifica `main` y no publica datos en producción.
 
-El workflow es manual y solo admite la rama de implementación. La integración del colector programado de producción queda separada hasta completar Preview y autorizar el cambio de producción.
+El workflow solo ejecuta su job cuando la rama es `feature/roster-admin-d1-twitch-v2` y `ROSTER_D1_PREVIEW_ENABLED=true`. Si falta la variable, queda omitido sin contactar D1. La integración del colector programado de producción queda separada hasta completar Preview y autorizar el cambio de producción.
 
 ## Operación
 
@@ -63,7 +60,7 @@ El workflow es manual y solo admite la rama de implementación. La integración 
 
 ## Límites conocidos / siguiente integración
 
-La consulta Helix de esta etapa valida y resuelve el canal Twitch y almacena su ID de proveedor. El colector histórico actual de GitHub Actions todavía toma su inventario desde los archivos versionados del repositorio. Antes de prometer que los canales agregados desde el panel entrarán automáticamente en el muestreo periódico, hay que conectar ese colector con el roster D1 (o implementar una sincronización segura D1 → registro del colector) y verificar cuál será el origen real de producción.
+La consulta Helix valida y resuelve el canal Twitch; el panel conserva el ID de proveedor al guardar el perfil. El workflow `Roster D1 Preview Collector` materializa el roster activo desde D1 en el runner antes de ejecutar `update_stats.py` y vuelve a sincronizar estados e histórico a D1. Esta ruta se valida únicamente en Preview; no activa el colector programado de Production.
 
 El sitio público solo leerá D1 cuando el binding esté instalado y la migración/importación se hayan completado. Hasta entonces, seguirá leyendo el JSON estático, sin perder los ocho perfiles.
 
