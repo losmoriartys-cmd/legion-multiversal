@@ -136,10 +136,10 @@ def import_initial_roster(client: D1Client, payload: dict[str, Any]) -> dict[str
             "sql": """INSERT INTO creator_accounts
                 (account_id,creator_id,platform,account_type,handle,platform_login,canonical_url,
                  ownership,account_status,collection_mode,provider_account_id,created_at_ms,updated_at_ms)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                VALUES (?,?,?,?,?,NULLIF(?, ''),?,?,?,?,NULLIF(?, ''),?,?)""",
             "params": [row["account_id"], row["creator_id"], row["platform"], row["account_type"],
-                       row["handle"], row["platform_login"], row["canonical_url"], row["ownership"],
-                       row["account_status"], row["collection_mode"], row["provider_account_id"], now, now],
+                       row["handle"], row["platform_login"] or "", row["canonical_url"], row["ownership"],
+                       row["account_status"], row["collection_mode"], row["provider_account_id"] or "", now, now],
         })
     client.batch(statements)
     client.query("""INSERT INTO audit_events
