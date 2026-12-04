@@ -78,27 +78,25 @@ class ConversionPhase2Contract(unittest.TestCase):
         self.assertNotIn("El historial de campañas y accesos se retiró", arsenal)
 
     def test_barfender_vod_durations_are_not_added_as_watch_time(self):
-        self.assertIn("3 VOD DE ~1 H 14 MIN", self.html)
+        self.assertNotIn('<section class="campaign-vods">', self.html)
         self.assertNotIn("3 H 43 MIN 35 S", self.html)
         self.assertIn("PANEL OFICIAL DE TWITCH", self.html)
         self.assertIn("Promedio 10,7 · pico 21", self.html)
         self.assertNotIn("Promedio observado: 10,5", self.html)
 
-    def test_featured_clips_use_verified_titles_and_thumbnails(self):
-        clips = self.html.split('<section class="campaign-clips">', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(clips.count('class="clip-feature-card"'), 4)
-        self.assertEqual(clips.count('class="clip-preview-image"'), 4)
+    def test_featured_clips_live_only_in_the_session_card(self):
+        card = self.html.split('data-collab-session="BIT-011"', 1)[1].split("</article>", 1)[0]
         for title in (
-            "UN SUSTO QUE TERMINA EN VÓMITO",
-            "SE BOXEAN EN NUESTRO BAR",
-            "BUSCAN EMPLEADO PARA EL BAR",
-            "LE PEGA A HARRY POTTER",
+            "Un susto que termina en vómito",
+            "Se boxean en nuestro bar",
+            "Buscan empleado para el bar",
+            "Le pega a Harry Potter",
         ):
-            self.assertIn(title, clips)
-
+            self.assertEqual(self.html.lower().count(title.lower()), 1)
+            self.assertIn(title, card)
 
     def test_barfender_summary_card_has_four_metrics_and_collapsed_reading(self):
-        case = self.html.split('<div class="campaign-case-index">', 1)[1].split('<section class="campaign-vods">', 1)[0]
+        case = self.html.split('<div class="campaign-case-index">', 1)[1].split('<section class="campaign-brand-value">', 1)[0]
         self.assertEqual(case.count("<article><strong>"), 4)
         self.assertIn('<details class="barfender-reading">', case)
         self.assertIn("CÓMO LEER ESTOS DATOS", case)
