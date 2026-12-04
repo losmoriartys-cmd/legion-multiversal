@@ -19,7 +19,7 @@ La configuración de esta etapa es exclusivamente para el entorno Preview de Clo
 
 1. Crear una base D1 independiente llamada `legion-multiversal-roster-preview` desde Cloudflare Dashboard → **Workers & Pages → D1 SQL Database**. No reutilizar una base de Production.
 2. En **Workers & Pages → legion-multiversal → Settings → Bindings**, agregar el binding D1 **`ROSTER_DB`**, seleccionar la base nueva y asignarlo solo a **Preview**. Guardar y redeployar Preview para que el binding llegue a Pages Functions.
-3. Aplicar las migraciones `0001_roster_platform.sql`, `0002_roster_admin.sql` y `0003_twitch_collector_sync.sql`, en ese orden, usando Wrangler contra el ID/nombre de esa base Preview. Confirmar las tres entradas en `d1_migrations`.
+3. Las migraciones se aplican desde GitHub Actions mediante Wrangler cuando se habilita y ejecuta el workflow de Preview. No ejecutar manualmente una segunda vez ni usar Production.
 4. Crear una aplicación Self-hosted de Cloudflare Access para el hostname del Preview de la rama `feature-roster-admin-d1-twit-tral.legion-multiversal.pages.dev`, protegiendo `/admin.html*` y `/api/admin/*`.
 5. Crear una política **Allow** limitada a las identidades administrativas autorizadas y dejar denegado el resto.
 6. En **Pages → Settings → Variables and Secrets → Preview**, configurar:
@@ -28,7 +28,7 @@ La configuración de esta etapa es exclusivamente para el entorno Preview de Clo
    - `ROSTER_ADMIN_EMAILS`: lista separada por comas de los correos que podrán administrar el Roster.
    - `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`: credenciales de la aplicación Twitch; el secreto siempre como secret.
 7. Redeployar Preview y probar primero 401 sin sesión y 403 para una identidad autenticada que no esté en la allowlist.
-8. Abrir `/admin.html` con la identidad autorizada, comprobar la conexión a D1 y ejecutar una sola vez **Importar perfiles**. Debe devolver 8 perfiles: 6 integrantes principales y 2 colaboradores. La importación rechaza D1 si ya contiene registros.
+8. Abrir `/admin.html` con la identidad autorizada y comprobar la conexión. La importación inicial se realiza automáticamente desde el workflow después de aplicar las migraciones; la acción del panel queda como alternativa manual solo si la base sigue vacía.
 
 Las variables de Twitch son secretos del servidor. No incluirlas en `admin.js`, HTML, JSON público ni repositorio.
 
@@ -42,7 +42,7 @@ La integración se ejecuta desde GitHub Actions y nunca publica los datos del ru
    - `CLOUDFLARE_ACCOUNT_ID`: ID de la cuenta Cloudflare.
    - `ROSTER_D1_DATABASE_ID`: UUID de la base exclusiva de Preview.
    - `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`: credenciales de la aplicación Twitch.
-2. Crear la variable de repositorio **`ROSTER_D1_PREVIEW_ENABLED=true`**. Sin ella el workflow termina como `skipped` antes de contactar D1. Ejecutarlo manualmente desde `feature/roster-admin-d1-twitch-v2` o dejar que el cambio de archivos del colector lo dispare cuando la variable esté habilitada.
+2. Crear la variable de repositorio **`ROSTER_D1_PREVIEW_ENABLED=true`** solo después de cargar los secrets y comprobar el binding. Sin ella el workflow termina como `skipped` antes de contactar D1. Ejecutarlo manualmente desde `feature/roster-admin-d1-twitch-v2`; los cambios del colector también lo disparan mientras la variable permanezca habilitada.
 3. El workflow genera en el runner una configuración Wrangler temporal apuntada al UUID de Preview y ejecuta `wrangler d1 migrations apply`. Wrangler aplica `0001`, `0002` y `0003` en orden y registra el historial de migraciones; la configuración temporal se elimina al terminar.
 4. Ejecuta `scripts/import_initial_roster_d1.py`: si D1 está vacío importa los ocho perfiles y sus cuentas en una sola operación (seis integrantes principales, dos colaboradores y siete canales Twitch públicos). Si ya contiene los ocho perfiles y sus cuentas canónicas, no vuelve a importarlos ni altera perfiles adicionales creados luego. Si detecta un conjunto inicial parcial o incompatible, se detiene sin sobrescribir.
 5. Materializa los perfiles activos desde D1 dentro del runner, ejecuta el colector Twitch existente, conserva las muestras históricas disponibles en `data.json` y sincroniza los nuevos estados y capturas a D1. La clave `(account_id, sampled_at_ms)` evita duplicados y la tabla conserva 180 días.
