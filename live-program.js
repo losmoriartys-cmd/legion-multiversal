@@ -90,7 +90,7 @@
     const act = ctx.activity || {};
     return [
       model.liveList.map((person) => person.login + ':' + (person.liveState.channel.current_viewers == null ? '' : person.liveState.channel.current_viewers)).join(','),
-      act.updated_at ? 'a' : 'n',
+      act.updated_at || 'n',
       model.people.length,
       ctx.clips ? 'c' : 'n',
       ctx.platform ? 'p' : 'n'
@@ -122,27 +122,49 @@
   }
 
   function liveStage(model) {
-    const watching = model.liveList.find((person) => person.login === state.watching) || model.liveList[0];
-    const channel = watching.liveState.channel;
-    const viewers = Number.isFinite(Number(channel.current_viewers)) && channel.current_viewers !== null ? fmtViews(channel.current_viewers) + ' VIENDO' : '';
-    const title = channel.current_title || channel.current_game || 'En directo';
     const parent = parentHost();
-    const canEmbed = Boolean(parent && watching.login);
-    let screen;
-    if (state.playing && canEmbed) {
-      screen = '<iframe class="lp-embed" src="https://player.twitch.tv/?channel=' + encodeURIComponent(watching.login) + '&parent=' + encodeURIComponent(parent) + '&autoplay=true&muted=false" allowfullscreen title="Transmisión de ' + esc(watching.name) + ' en Twitch"></iframe>';
-    } else {
-      screen = thumb(watching.img, watching.img, 'lp-screen-img') + '<div class="lp-screen-shade"></div>' +
-        '<div class="lp-screen-top"><span class="lp-badge is-live"><span class="lp-dot lp-pulse"></span>EN DIRECTO' + (viewers ? ' · ' + esc(viewers) : '') + '</span></div>' +
-        '<div class="lp-screen-bottom"><span class="lp-eyebrow">' + esc(watching.name) + (channel.current_game ? ' · ' + esc(channel.current_game) : '') + '</span><h2 class="lp-screen-title">' + esc(title) + '</h2></div>';
-    }
-    const controls = '<div class="lp-controls">' +
-      (canEmbed ? '<button type="button" class="lp-btn is-primary" data-lp="play">' + (state.playing ? '■ VOLVER A LA PORTADA' : '▶ MIRAR ACÁ') + '</button>' : '') +
-      '<a class="lp-btn" href="' + esc(safeUrl(watching.liveState.url) || ('https://twitch.tv/' + encodeURIComponent(watching.login))) + '" target="_blank" rel="noopener">ABRIR EN TWITCH ↗</a></div>';
+    const availableWidth = host && typeof host.getBoundingClientRect === 'function' ? host.getBoundingClientRect().width : 0;
+    const canEmbed = Boolean(parent && availableWidth >= 400);
+    const cards = model.liveList.map((person) => {
+      const channel = person.liveState.channel;
+      const login = /^[a-z0-9_]{1,25}$/i.test(person.login || '') ? person.login : '';
+      const active = Boolean(state.playing && state.watching === login && canEmbed);
+      const viewers = channel.current_viewers !== null && channel.current_viewers !== undefined && Number.isFinite(Number(channel.current_viewers))
+        ? fmtViews(channel.current_viewers) + ' espectadores' : '';
+      const meta = [channel.current_game, viewers].filter(Boolean).join(' · ');
+      const title = channel.current_title || channel.current_game || 'En directo';
+      const url = safeUrl(person.liveState.url) || (login ? 'https://twitch.tv/' + encodeURIComponent(login) : 'https://www.twitch.tv/');
+      let screen;
+      if (active) {
+        const src = 'https://player.twitch.tv/?channel=' + encodeURIComponent(login) + '&parent=' + encodeURIComponent(parent) + '&autoplay=true&muted=true';
+        screen = '<div class="lp-live-player"><iframe class="lp-embed" src="' + esc(src)
+          + '" width="100%" height="300" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"'
+          + ' allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen'
+          + ' title="Transmisión en directo de ' + esc(person.name) + '"></iframe></div>';
+      } else {
+        screen = '<div class="lp-live-player lp-live-preview">' + thumb(person.img, person.img, 'lp-live-poster-img')
+          + '<div class="lp-live-poster-shade"></div><div class="lp-live-poster-copy">'
+          + '<span class="lp-badge is-live"><span class="lp-dot lp-pulse"></span>EN DIRECTO</span>'
+          + '<strong>' + esc(title) + '</strong><span>' + esc(meta || person.name) + '</span></div></div>';
+      }
+      const action = active
+        ? '<button type="button" class="lp-btn is-ghost" data-lp="stop-live">■ DETENER REPRODUCTOR</button>'
+        : (canEmbed
+          ? '<button type="button" class="lp-btn is-primary" data-lp="watch" data-login="' + esc(login) + '">▶ REPRODUCIR ACÁ</button>'
+          : '<a class="lp-btn is-primary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">VER EN TWITCH ↗</a>');
+      return '<article class="lp-live-card" aria-label="Directo de ' + esc(person.name) + '">'
+        + '<header class="lp-live-card-head"><div><span class="lp-live-card-kicker">EN DIRECTO AHORA</span><h3>' + esc(person.name) + '</h3><p>' + esc(meta || 'Transmisión en curso') + '</p></div>'
+        + '<span class="lp-live-indicator"><span class="lp-dot lp-pulse"></span>LIVE</span></header>'
+        + screen + '<div class="lp-live-card-foot"><strong>' + esc(title) + '</strong><div class="lp-controls">' + action
+        + '<a class="lp-btn is-ghost" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">ABRIR CANAL ↗</a></div></div></article>';
+    }).join('');
     const note = canEmbed
-      ? 'Se abre en esta pantalla. Si tu navegador bloquea el reproductor, usá “Abrir en Twitch”.'
-      : 'El reproductor integrado necesita el sitio publicado; abrí el directo en Twitch.';
-    return '<div class="lp-screen">' + screen + '</div>' + controls + '<p class="lp-note">' + esc(note) + '</p>';
+      ? 'Los reproductores se cargan solo cuando elegís ver un canal. Arrancan silenciados para evitar audio inesperado; podés activar el sonido desde Twitch.'
+      : 'En esta pantalla el reproductor oficial no dispone de los 400 × 300 px mínimos que exige Twitch. El canal sigue disponible con apertura directa.';
+    return '<section class="lp-live-panel" aria-label="Canales de la Legión en directo">'
+      + '<div class="lp-section-head is-stack"><h2>DIRECTOS DE LA LEGIÓN</h2><p>' + model.liveList.length
+      + (model.liveList.length === 1 ? ' canal está' : ' canales están') + ' transmitiendo ahora. Elegí un reproductor para verlo acá.</p></div>'
+      + '<div class="lp-live-grid">' + cards + '</div><p class="lp-note">' + esc(note) + '</p></section>';
   }
 
   function clipStage(model) {
@@ -298,7 +320,19 @@
     const target = event.target.closest('[data-lp]');
     if (!target || !host.contains(target)) return;
     const action = target.dataset.lp;
-    if (action === 'play') { state.playing = !state.playing; paint(); }
+    if (action === 'watch') {
+      const login = target.dataset.login;
+      const model = buildModel(lastCtx);
+      if (model.liveList.some((person) => person.login === login) && host.getBoundingClientRect().width >= 400) {
+        state.watching = login;
+        state.archive = null;
+        state.showingClip = false;
+        state.playing = true;
+        paint();
+      }
+    }
+    else if (action === 'stop-live') { state.playing = false; paint(); }
+    else if (action === 'play') { state.playing = !state.playing; paint(); }
     else if (action === 'prev') step(-1);
     else if (action === 'next') step(1);
     else if (action === 'clip') { state.clipId = target.dataset.id; state.archive = null; state.showingClip = true; state.playing = false; paint(); }
