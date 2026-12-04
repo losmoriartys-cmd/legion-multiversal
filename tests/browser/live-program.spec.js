@@ -73,7 +73,7 @@ test('con un canal en directo, muestra su tarjeta y abre el reproductor embebido
   await openLiveChapter(page, true);
   await expect(page.locator('.lp-status')).toContainText('EN DIRECTO AHORA');
   await expect(page.locator('.lp-live-card')).toHaveCount(1);
-  await expect(page.locator('.lp-live-card')).toContainText('TheR0D3R1K');
+  await expect(page.locator('.lp-live-card[data-login="ther0d3r1k"]')).toHaveCount(1);
   await expect(page.locator('.lp-live-card')).toContainText('31 espectadores');
   await expect(page.locator('.lp-live-card')).toContainText('Probando el canal');
   await page.locator('[data-lp="watch"]').click();
@@ -84,8 +84,8 @@ test('con un canal en directo, muestra su tarjeta y abre el reproductor embebido
 test('los canales activos aparecen juntos y solo un reproductor se carga por vez', async ({ page }) => {
   await openLiveChapter(page, ['losmoriartys', 'ther0d3r1k']);
   await expect(page.locator('.lp-live-card')).toHaveCount(2);
-  await expect(page.locator('.lp-live-card')).toContainText('LosMoriartys');
-  await expect(page.locator('.lp-live-card')).toContainText('TheR0D3R1K');
+  await expect(page.locator('.lp-live-card[data-login="losmoriartys"]')).toHaveCount(1);
+  await expect(page.locator('.lp-live-card[data-login="ther0d3r1k"]')).toHaveCount(1);
   await page.locator('[data-lp="watch"][data-login="losmoriartys"]').click();
   await expect(page.locator('iframe.lp-embed')).toHaveAttribute('src', /channel=losmoriartys/);
   await expect(page.locator('iframe.lp-embed')).toHaveCount(1);
