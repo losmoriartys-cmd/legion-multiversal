@@ -531,6 +531,33 @@
       "to_sha256": "3f256fbfcf94e4efab439d0d9bc931464868f95a546468c994be9cfd791b4427",
       "reason": "Las tarjetas de sesiones de Colaboraciones pasan a orden cronológico, la más reciente primero (bloque prerenderizado).",
       "reference": "Autorización expresa del titular en la conversación · 2026-12-03 (ordenar por fecha)"
+    },
+    {
+      "id": "legion-live-embed-index-html-2026-12-04",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "3f256fbfcf94e4efab439d0d9bc931464868f95a546468c994be9cfd791b4427",
+      "to_sha256": "daa3cd237ef917488cbe60b7ed364f37b61b6ff93955645d3f8ffaf1a3073298",
+      "reason": "Cargar la capa mobile-first.css desde la portada para aplicar navegación táctil, anchos fluidos y ajustes responsive compartidos; no altera contenido, capítulos, datos, imágenes ni destinos de navegación.",
+      "reference": "PR #217 · solicitud expresa del titular · integración EN VIVO embebido y Mobile First · 2026-12-04"
+    },
+    {
+      "id": "legion-live-embed-css-2026-12-04",
+      "path": "live-program.css",
+      "action": "update",
+      "from_sha256": "df55bce70daf9644339ed3abc58214e3f24d3ab5575a1d740a6e6e684b4bff83",
+      "to_sha256": "d7333a12ade14bf5742f31d6bff24979ca5becbbb09d14b98318967b80645bbb",
+      "reason": "Añadir tarjetas responsive para varios canales Twitch activos, sus estados visuales y el contenedor del reproductor embebido cargado bajo demanda; conserva el modo archivo cuando no hay directos.",
+      "reference": "PR #217 · solicitud expresa del titular · canales EN VIVO embebidos · 2026-12-04"
+    },
+    {
+      "id": "legion-mobile-first-css-2026-12-04",
+      "path": "mobile-first.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "5847944c059c3b64980cec7adf09e82daf728f1d393f120ca630fd71c2c2b270",
+      "reason": "Crear la capa responsive compartida con prioridad móvil: navegación horizontal táctil, targets mínimos, contenedores fluidos, capítulos y controles adaptados a pantallas estrechas, y respeto por movimiento reducido.",
+      "reference": "PR #217 · solicitud expresa del titular · adaptación Mobile First · 2026-12-04"
     }
   ]
 }
