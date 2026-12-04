@@ -88,9 +88,19 @@
 
   function signature(ctx, model) {
     const act = ctx.activity || {};
+    const channelState = model.people.map((person) => {
+      const channel = person.liveState && person.liveState.channel || {};
+      return [
+        person.login || '',
+        person.liveState && person.liveState.fresh ? 'fresh' : 'stale',
+        channel.live ? 'live' : 'offline',
+        channel.current_viewers == null ? '' : channel.current_viewers,
+        channel.current_game || '',
+        channel.current_title || ''
+      ].join(':');
+    }).join(',');
     return [
-      model.liveList.map((person) => person.login + ':' + (person.liveState.channel.current_viewers == null ? '' : person.liveState.channel.current_viewers)).join(','),
-      act.updated_at || 'n',
+      channelState,
       model.people.length,
       ctx.clips ? 'c' : 'n',
       ctx.platform ? 'p' : 'n'
