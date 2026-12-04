@@ -9,6 +9,29 @@ from sync_twitch_snapshots_d1 import pending_snapshots,timestamp_ms
 from update_stats import is_collectible_twitch_account
 
 
+
+class D1PreviewVerificationTests(unittest.TestCase):
+    def test_accepts_expected_roster_sections_accounts_and_history(self):
+        from verify_d1_preview import validate_initial_roster, validate_account_logins, validate_channel_history
+        rows=[{"creator_id":"member-{}".format(i),"roster_section":"main"} for i in range(6)]
+        rows += [{"creator_id":"collab-{}".format(i),"roster_section":"collaborator"} for i in range(2)]
+        ids=validate_initial_roster(rows)
+        self.assertEqual(len(ids),8)
+        expected={"alpha","beta"}
+        validate_account_logins([{"login":"alpha"},{"login":"beta"}],expected)
+        total=validate_channel_history(expected,[{"login":"alpha"},{"login":"beta"}],
+            [{"login":"alpha","sample_count":10},{"login":"beta","sample_count":20}])
+        self.assertEqual(total,30)
+
+    def test_rejects_incomplete_roster_and_historical_samples(self):
+        from verify_d1_preview import validate_initial_roster, validate_channel_history
+        with self.assertRaises(ValueError):
+            validate_initial_roster([{"creator_id":"only-one","roster_section":"main"}])
+        with self.assertRaises(ValueError):
+            validate_channel_history({"alpha","beta"},[{"login":"alpha"}],
+                [{"login":"alpha","sample_count":1}])
+
+
 class D1MigrationCompatibilityTests(unittest.TestCase):
     def test_initial_migration_does_not_toggle_foreign_keys_in_d1_transaction(self):
         migration = (ROOT / "migrations" / "0001_roster_platform.sql").read_text(encoding="utf-8")
