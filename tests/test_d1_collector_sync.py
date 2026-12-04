@@ -12,7 +12,7 @@ from update_stats import is_collectible_twitch_account
 class D1MigrationCompatibilityTests(unittest.TestCase):
     def test_initial_migration_does_not_toggle_foreign_keys_in_d1_transaction(self):
         migration = (ROOT / "migrations" / "0001_roster_platform.sql").read_text(encoding="utf-8")
-        self.assertNotRegex(migration, r"(?im)^\\s*PRAGMA\\s+foreign_keys\\s*=")
+        self.assertNotRegex(migration, r"(?im)^\s*PRAGMA\s+foreign_keys\s*=")
 
 class D1RosterMaterializationTests(unittest.TestCase):
     def test_d1_roster_preserves_profile_and_account_metadata(self):
