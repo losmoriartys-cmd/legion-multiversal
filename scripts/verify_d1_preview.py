@@ -96,13 +96,35 @@ def verify(client: D1Client, data: dict[str, Any], preview_url: str) -> dict[str
     if missing_migrations:
         raise ValueError("Faltan migraciones registradas por Wrangler: " + ", ".join(missing_migrations))
 
-    creator_rows = client.query("""
-        SELECT creator_id, roster_section
+    all_creator_rows = client.query("""
+        SELECT creator_id, roster_section, public_status
         FROM creators
-        WHERE public_status = 'active'
         ORDER BY creator_id
     """)
-    expected_ids = validate_initial_roster(creator_rows)
+    source_ids = {
+        str(profile.get("id") or "")
+        for profile in (data.get("roster_seed") or [])
+        if isinstance(profile, dict)
+    }
+    if not source_ids:
+        roster_path = Path(__file__).resolve().parents[1] / "data" / "roster.json"
+        with roster_path.open("r", encoding="utf-8") as handle:
+            seed_payload = json.load(handle)
+        source_ids = {str(profile.get("id") or "") for profile in seed_payload.get("heroes", [])}
+    seed_rows = [row for row in all_creator_rows if str(row.get("creator_id") or "") in source_ids]
+    if len(source_ids) != EXPECTED_PROFILES or len(seed_rows) != EXPECTED_PROFILES:
+        raise ValueError("D1 no conserva los ocho perfiles canónicos iniciales.")
+    seed_sections = [str(row.get("roster_section") or "main") for row in seed_rows]
+    if seed_sections.count("main") != EXPECTED_MAIN or seed_sections.count("collaborator") != EXPECTED_COLLABORATORS:
+        raise ValueError("Los ocho perfiles canónicos no conservan la separación 6/2.")
+    expected_ids = {
+        str(row.get("creator_id") or "")
+        for row in all_creator_rows
+        if row.get("public_status") == "active"
+    }
+    creator_rows = [row for row in all_creator_rows if row.get("public_status") == "active"]
+    if not expected_ids:
+        raise ValueError("D1 no contiene perfiles activos para publicar.")
     expected_logins = {str(login).strip().lower() for login in data.get("active_channels") or []}
     if not expected_logins:
         raise ValueError("data.json no declara canales Twitch activos.")
