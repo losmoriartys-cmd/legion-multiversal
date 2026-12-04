@@ -107,14 +107,15 @@ def import_initial_roster(client: D1Client, payload: dict[str, Any]) -> dict[str
     if current:
         current_ids = {str(row.get("creator_id") or "") for row in current}
         sections = [str(row.get("roster_section") or "main") for row in current]
-        if (current_ids != expected_ids or len(current) != 8
-                or sections.count("main") != 6 or sections.count("collaborator") != 2):
+        if (not expected_ids.issubset(current_ids)
+                or any(str(row.get("roster_section") or "main") != next(seed["roster_section"] for seed in profile_rows if seed["creator_id"] == row.get("creator_id"))
+                       for row in current if row.get("creator_id") in expected_ids)):
             raise ValueError("D1 ya contiene datos que no coinciden exactamente con el Roster canónico; no se modificó nada.")
         current_accounts = client.query("SELECT platform, handle FROM creator_accounts")
         current_keys = {(str(row.get("platform") or ""), str(row.get("handle") or "").casefold())
                         for row in current_accounts}
         expected_keys = {(row["platform"], row["handle"].casefold()) for row in account_rows}
-        if current_keys != expected_keys:
+        if not expected_keys.issubset(current_keys):
             raise ValueError("D1 ya contiene cuentas distintas al Roster canónico; no se modificó nada.")
         return {"profiles": 8, "accounts": len(account_rows), "imported": False}
 
