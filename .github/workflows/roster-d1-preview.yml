@@ -8,6 +8,7 @@ on:
     paths:
       - 'update_stats.py'
       - 'scripts/d1_api.py'
+      - 'scripts/import_initial_roster_d1.py'
       - 'scripts/sync_roster_from_d1.py'
       - 'scripts/sync_twitch_snapshots_d1.py'
       - 'scripts/verify_d1_preview.py'
@@ -42,6 +43,41 @@ jobs:
         run: python -m pip install 'cryptography>=42,<47' -r requirements-data-contracts.txt
       - name: Ejecutar pruebas unitarias
         run: python -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Configurar Node.js para Wrangler
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar configuración temporal de Wrangler solo para D1 Preview
+        env:
+          ROSTER_D1_DATABASE_ID: ${{ secrets.ROSTER_D1_DATABASE_ID }}
+        run: |
+          python - <<'PY'
+          import os, re
+          database_id = os.environ["ROSTER_D1_DATABASE_ID"].strip()
+          if not re.fullmatch(r"[0-9a-fA-F-]{36}", database_id):
+              raise SystemExit("ROSTER_D1_DATABASE_ID no tiene formato UUID.")
+          with open("wrangler.preview.generated.toml", "w", encoding="utf-8") as handle:
+              handle.write('name = "legion-multiversal-roster-preview"\\n')
+              handle.write('compatibility_date = "2026-12-04"\\n')
+              handle.write('[[d1_databases]]\\n')
+              handle.write('binding = "ROSTER_DB"\\n')
+              handle.write('database_name = "legion-multiversal-roster-preview"\\n')
+              handle.write('database_id = "' + database_id + '"\\n')
+              handle.write('migrations_dir = "migrations"\\n')
+          PY
+      - name: Aplicar migraciones 0001, 0002 y 0003 a la base D1 Preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 d1 migrations apply legion-multiversal-roster-preview --remote --config wrangler.preview.generated.toml
+      - name: Importar los ocho perfiles iniciales sin reemplazar registros
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ROSTER_D1_DATABASE_ID: ${{ secrets.ROSTER_D1_DATABASE_ID }}
+        run: python scripts/import_initial_roster_d1.py
+
       - name: Materializar roster activo desde D1 Preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -81,5 +117,8 @@ jobs:
           ROSTER_PREVIEW_URL: https://feature-roster-admin-d1-twit-tral.legion-multiversal.pages.dev
         run: python scripts/verify_d1_preview.py
 
-      - name: Verificar que los cambios de datos quedan solo en el runner
-        run: git status --short
+      - name: Eliminar configuración temporal y comprobar que los datos no se publicaron
+        if: always()
+        run: |
+          rm -f wrangler.preview.generated.toml
+          git status --short
