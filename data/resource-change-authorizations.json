@@ -567,6 +567,15 @@
       "to_sha256": "2fd8b9a729024d176ae7bc66a5c86f68a9b87949f6500b274906fb49c4fe4cf9",
       "reason": "Asegurar que cada botón del menú principal tenga un área táctil efectiva de 44 px en móvil. Playwright observó 35 px pese al min-height declarado; esta regla fuerza display flex y una caja de 44 px sin cambiar contenido, orden ni destinos de navegación.",
       "reference": "PR #217 · corrección detectada por Playwright en la validación Mobile First · 2026-12-04"
+    },
+    {
+      "id": "legion2-barfender-ficha-unica-index-20261204",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "3f256fbfcf94e4efab439d0d9bc931464868f95a546468c994be9cfd791b4427",
+      "to_sha256": "265f1f44dfce5983594e1376653bc83d754bae68111a2e8a35a4744de7cff539",
+      "reason": "BarFender queda en una sola ficha: se retiran del expediente EXP-001 las imágenes, los VOD y los clips que repetían la sesión BIT-011; se conservan los números por canal, los aprendizajes y la segunda noche.",
+      "reference": "Autorización expresa del titular en la conversación · 2026-12-04 (fusionar BIT-011 y EXP-001)"
     }
   ]
 }
