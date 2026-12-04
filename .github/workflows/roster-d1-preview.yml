@@ -118,6 +118,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ROSTER_D1_DATABASE_ID: ${{ secrets.ROSTER_D1_DATABASE_ID }}
           ROSTER_PREVIEW_URL: https://feature-roster-admin-d1-twit-tral.legion-multiversal.pages.dev
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: python scripts/verify_d1_preview.py
 
       - name: Eliminar configuración temporal y comprobar que los datos no se publicaron
