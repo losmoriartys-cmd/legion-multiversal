@@ -1927,12 +1927,19 @@ function renderHeroTimeline(hero,record){
   const rank=x=>{const at=HERO_TIMELINE_ORDER.indexOf(x.item.type);return at<0?HERO_TIMELINE_ORDER.length:at;};
   return rank(a)-rank(b)||String(a.item.date||'').localeCompare(String(b.item.date||''))||a.order-b.order;
  }).map(x=>x.item);
+ const sessionEntries=entries.filter(item=>item.type==='expediente');
+ if(sessionEntries.length){
+  const at=entries.indexOf(sessionEntries[0]);
+  const rest=entries.filter(item=>item.type!=='expediente');
+  rest.splice(Math.min(at,rest.length),0,{type:'expediente',title:'Sus sesiones y POV',text:'Las sesiones documentadas con sus POV y clips viven en un solo lugar: Juegos y experiencias.',sessionsLink:true});
+  entries.length=0;entries.push(...rest);
+ }
  if(!entries.length)return '<p class="hero-profile-empty">La bitácora de este perfil todavía no tiene entradas.</p>';
  return '<ol class="hero-timeline">'+entries.map(item=>{
   const type=HERO_TIMELINE_ORDER.includes(item.type)?item.type:'canal';
   const date=formatHeroTimelineDate(item.date);
   const linkLabel=item.credentialLink?(String(item.title||'').toLowerCase().includes('acceso a keys')?'ABRIR PLATAFORMA ↗':'Fuente ↗'):'VER VOD ↗';
-  return '<li class="hero-timeline-item is-'+type+'"><span class="hero-timeline-dot" aria-hidden="true"></span><div class="hero-timeline-card"><small>'+HERO_TIMELINE_LABELS[type]+(date?' · '+safe(date):'')+'</small><strong>'+safe(item.title)+'</strong>'+(item.text?'<p>'+safe(item.text)+'</p>':'')+(item.url?'<a href="'+safe(item.url)+'" target="_blank" rel="noopener noreferrer">'+linkLabel+'</a>':'')+(item.source?'<em>Fuente: '+safe(item.source)+'</em>':'')+'</div></li>';
+  return '<li class="hero-timeline-item is-'+type+'"><span class="hero-timeline-dot" aria-hidden="true"></span><div class="hero-timeline-card"><small>'+HERO_TIMELINE_LABELS[type]+(date?' · '+safe(date):'')+'</small><strong>'+safe(item.title)+'</strong>'+(item.text?'<p>'+safe(item.text)+'</p>':'')+(item.sessionsLink?'<button type="button" class="hero-timeline-sessions-link" onclick="switchChapter(12)">VER SESIONES Y POV →</button>':'')+(item.url?'<a href="'+safe(item.url)+'" target="_blank" rel="noopener noreferrer">'+linkLabel+'</a>':'')+(item.source?'<em>Fuente: '+safe(item.source)+'</em>':'')+'</div></li>';
  }).join('')+'</ol>';
 }
 function renderHeroGrowthTrend(points,title,unit,sourceLabel){
