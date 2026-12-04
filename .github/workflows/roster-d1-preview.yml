@@ -1,3 +1,4 @@
+      - 'migrations/0003_twitch_collector_sync.sql'
 name: Roster D1 Preview Collector
 # Este flujo solo lee/escribe la D1 de Preview y permanece apagado sin habilitación explícita.
 
@@ -12,7 +13,6 @@ on:
       - 'scripts/sync_roster_from_d1.py'
       - 'scripts/sync_twitch_snapshots_d1.py'
       - 'scripts/verify_d1_preview.py'
-      - 'migrations/0003_twitch_collector_sync.sql'
       - 'tests/test_d1_collector_sync.py'
       - '.github/workflows/roster-d1-preview.yml'
   workflow_dispatch:
@@ -57,14 +57,17 @@ jobs:
           database_id = os.environ["ROSTER_D1_DATABASE_ID"].strip()
           if not re.fullmatch(r"[0-9a-fA-F-]{36}", database_id):
               raise SystemExit("ROSTER_D1_DATABASE_ID no tiene formato UUID.")
+          lines = [
+              'name = "legion-multiversal-roster-preview"',
+              'compatibility_date = "2026-12-04"',
+              '[[d1_databases]]',
+              'binding = "ROSTER_DB"',
+              'database_name = "legion-multiversal-roster-preview"',
+              'database_id = "' + database_id + '"',
+              'migrations_dir = "migrations"',
+          ]
           with open("wrangler.preview.generated.toml", "w", encoding="utf-8") as handle:
-              handle.write('name = "legion-multiversal-roster-preview"\\n')
-              handle.write('compatibility_date = "2026-12-04"\\n')
-              handle.write('[[d1_databases]]\\n')
-              handle.write('binding = "ROSTER_DB"\\n')
-              handle.write('database_name = "legion-multiversal-roster-preview"\\n')
-              handle.write('database_id = "' + database_id + '"\\n')
-              handle.write('migrations_dir = "migrations"\\n')
+              handle.write("\n".join(lines) + "\n")
           PY
       - name: Aplicar migraciones 0001, 0002 y 0003 a la base D1 Preview
         env:
