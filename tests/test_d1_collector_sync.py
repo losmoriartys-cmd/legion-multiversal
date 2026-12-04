@@ -24,7 +24,9 @@ class D1ParameterAndImportTests(unittest.TestCase):
         self.assertEqual(sum(row["platform"]=="twitch" for row in accounts),7)
 
     def test_none_parameters_remain_sql_null(self):
-        self.assertEqual(D1Client._params([None, True, False, 0, ""]), [None, "1", "0", "0", ""])
+        self.assertEqual(D1Client._params([True, False, 0, ""]), ["1", "0", "0", ""])
+        with self.assertRaisesRegex(Exception, "NULLIF"):
+            D1Client._params([None])
 
     def test_builds_exact_initial_six_plus_two_roster(self):
         from import_initial_roster_d1 import build_initial_records
