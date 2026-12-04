@@ -32,7 +32,7 @@ class D1Client:
         result=[]
         for value in values or []:
             if isinstance(value,bool): result.append("1" if value else "0")
-            elif value is None: result.append(None)
+            elif value is None: raise D1Error('Usá NULLIF(?, \'\') para representar SQL NULL en la API REST de D1.')
             else: result.append(str(value))
         return result
 
