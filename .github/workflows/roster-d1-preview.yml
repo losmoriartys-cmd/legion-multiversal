@@ -88,8 +88,6 @@ jobs:
         env:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-          TWITCH_FOLLOWERS_REFRESH_TOKEN: ${{ secrets.TWITCH_FOLLOWERS_REFRESH_TOKEN }}
-          TWITCH_FOLLOWERS_TOKEN_KEY: ${{ secrets.TWITCH_FOLLOWERS_TOKEN_KEY }}
         run: python update_stats.py
       - name: Generar resumen para Portada
         run: python scripts/build_twitch_summary.py
