@@ -420,3 +420,86 @@ article[data-game-id="barfender"] .collab-poster-fallback { display: none; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Header compacto: los ocho accesos en una sola fila */
+@media (min-width: 901px) {
+  body header .primary-navigation {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px 6px;
+    padding-top: 2px;
+  }
+
+  body header .primary-navigation .nav-act {
+    display: contents !important;
+  }
+
+  body header .primary-navigation .nav-act-label {
+    display: none !important;
+  }
+
+  body header .primary-navigation .nav-act-items {
+    display: contents !important;
+  }
+
+  body header .primary-navigation .nav-btn {
+    padding: 7px 10px !important;
+    font-size: .7rem !important;
+    letter-spacing: .09em !important;
+  }
+}
+
+/* EN VIVO sin transmisiones: barra fina en lugar de bloque alto */
+.executive-home .home-live-strip:not(.lm-live-on) {
+  margin: 10px clamp(14px, 3vw, 34px) 4px;
+  padding: 12px clamp(14px, 2.4vw, 20px);
+  border-radius: 12px;
+  gap: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
+}
+
+.executive-home .home-live-strip:not(.lm-live-on)::before {
+  content: none;
+}
+
+.executive-home .home-live-strip:not(.lm-live-on) strong#home-live-title {
+  font-size: .56rem;
+  letter-spacing: .24em;
+}
+
+.executive-home .home-live-strip:not(.lm-live-on) #home-live-status {
+  margin-top: 3px;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.executive-home .home-live-strip:not(.lm-live-on) #home-live-updated {
+  margin-top: 2px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: .62rem;
+}
+
+.executive-home .home-live-strip:not(.lm-live-on) .home-follow-link {
+  display: none;
+}
+
+.executive-home .home-live-strip:not(.lm-live-on) .executive-button {
+  padding: 9px 16px;
+  font-size: .68rem;
+}
+
+@media (max-width: 640px) {
+  .executive-home .home-live-strip:not(.lm-live-on) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .executive-home .home-live-strip:not(.lm-live-on) #home-live-updated {
+    white-space: normal;
+  }
+}
