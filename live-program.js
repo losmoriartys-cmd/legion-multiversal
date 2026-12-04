@@ -163,8 +163,8 @@
           ? '<button type="button" class="lp-btn is-primary" data-lp="watch" data-login="' + esc(login) + '">▶ REPRODUCIR ACÁ</button>'
           : '<a class="lp-btn is-primary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">VER EN TWITCH ↗</a>');
       return '<article class="lp-live-card" aria-label="Directo de ' + esc(person.name) + '">'
-        + '<header class="lp-live-card-head"><div><span class="lp-live-card-kicker">EN DIRECTO AHORA</span><h3>' + esc(person.name) + '</h3><p>' + esc(meta || 'Transmisión en curso') + '</p></div>'
-        + '<span class="lp-live-indicator"><span class="lp-dot lp-pulse"></span>LIVE</span></header>'
+        + '<div class="lp-live-card-head"><div><span class="lp-live-card-kicker">EN DIRECTO AHORA</span><h3>' + esc(person.name) + '</h3><p>' + esc(meta || 'Transmisión en curso') + '</p></div>'
+        + '<span class="lp-live-indicator"><span class="lp-dot lp-pulse"></span>LIVE</span></div>'
         + screen + '<div class="lp-live-card-foot"><strong>' + esc(title) + '</strong><div class="lp-controls">' + action
         + '<a class="lp-btn is-ghost" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">ABRIR CANAL ↗</a></div></div></article>';
     }).join('');
