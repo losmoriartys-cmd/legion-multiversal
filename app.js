@@ -57,7 +57,6 @@ function renderRosterLoadError(error) {
             await loadRosterData();
             await loadResourceOnce('creator-records', loadCreatorRecords);
             renderRoster();
-            renderMultiverseMap();
             restoreHeroProfileFromHash();
         } catch (retryError) {
             retry.disabled = false;
@@ -961,16 +960,6 @@ async function openLiveDrawer(){
  const link=document.getElementById('live-open-channel');
  if(link){link.href='#en-vivo';link.textContent='ABRIR DIRECTORIO DE CANALES ↗';link.onclick=()=>{closeLiveDrawer();switchChapter(10);};}
 }
-function openMultiverseMap(){switchChapter(13);}
-function updateMissionHeader(){
- const count=document.getElementById('mission-progress-count'),trigger=document.getElementById('mission-progress-trigger');
- if(!count||!communityPlaybook)return;
- const missions=communityPlaybook.missions||[],state=readLegionProgress();
- const progressFor=key=>key==='profiles'?state.profiles.length:key==='chapters'?state.chapters.length:key==='bitacora'?Number(state.bitacora):key==='live'?Number(state.live):0;
- const complete=missions.filter(m=>{const target=m.target==='roster_total'?Math.max(1,heroesData.length):Math.max(1,Number(m.target)||1);return progressFor(m.progress_key)>=target;}).length;
- count.textContent=complete+'/'+missions.length;
- if(trigger){trigger.setAttribute('aria-label','Abrir Mapa Multiversal: '+complete+' de '+missions.length+' misiones completadas');trigger.hidden=missions.length===0;}
-}
 function selectAllianceModelTab(key){
  ['individual','multichannel','platform'].forEach(id=>{
   const panel=document.getElementById('alliance-model-'+id),tab=document.getElementById('alliance-tab-'+id),active=id===key;
@@ -1361,7 +1350,6 @@ async function loadPartnerMetrics(){
  }catch(e){body.innerHTML='<tr><td colspan="7">Métricas temporalmente no disponibles.</td></tr>';}
 }
 
-let communityPlaybook = null;
 let legionProgressFallback = { profiles: [], chapters: [], bitacora: false, live: false };
 const LEGION_PROGRESS_KEY = 'legion-multiversal-exploration-v1';
 function readLegionProgress() {
@@ -1388,53 +1376,6 @@ function recordLegionProgress(type, value) {
     if (type === 'live') state.live = true;
     if (type === 'chapter' && String(value) === '10') state.live = true;
     saveLegionProgress(state);
-    renderCommunityProgress();
-}
-function renderMultiverseMap() {
-    const host = document.getElementById('multiverse-map');
-    if (!host || !heroesData.length) return;
-    const makeNode = (hero, index) => '<button type="button" class="multiverse-node" onclick="openMappedHero(' + index + ')" aria-label="Abrir expediente de ' + escapeStatsHtml(getHeroDisplayName(hero)) + '"><span class="multiverse-node-number">N.º ' + escapeStatsHtml(hero.cardNumber || 'S/N') + '</span><strong>' + escapeStatsHtml(getHeroDisplayName(hero)) + '</strong><span class="multiverse-node-role">' + 'INTEGRANTE DE LA LEGIÓN' + '</span><span class="multiverse-node-areas">' + (hero.areas || []).slice(0,3).map(area => '<i>' + escapeStatsHtml(area) + '</i>').join('') + '</span><em>ABRIR EXPEDIENTE ↗</em></button>';
-    const top = heroesData.slice(0,4).map(makeNode).join('');
-    const bottom = heroesData.slice(4).map((hero,index) => makeNode(hero,index+4)).join('');
-    host.innerHTML = '<div class="multiverse-map-canvas"><svg class="multiverse-connections" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">' + [125,375,625,875].map(x => '<line x1="500" y1="310" x2="' + x + '" y2="105"></line><line x1="500" y1="310" x2="' + x + '" y2="515"></line>').join('') + '</svg><div class="multiverse-node-row">' + top + '</div><div class="multiverse-core"><span>LM</span><strong>NEXUS CENTRAL</strong><small>' + heroesData.length + ' UNIVERSOS CONECTADOS</small></div><div class="multiverse-node-row">' + bottom + '</div></div>';
-}
-function openMappedHero(index) {
-    switchChapter(2);
-    window.lastHeroProfileTrigger = null;
-    openHeroProfile(index, null);
-}
-async function loadCommunityPlaybook() {
-    try {
-        const response = await fetch('community-playbook.json', { cache: 'no-store' });
-        if (!response.ok) throw new Error('No se pudo leer community-playbook.json');
-        communityPlaybook = await response.json();
-        renderCommunityProgress();
-    } catch (error) {
-        const missions = document.getElementById('community-missions');
-        const achievements = document.getElementById('community-achievements');
-        if (missions) missions.innerHTML = '<p class="stats-note">Las misiones no están disponibles temporalmente.</p>';
-        if (achievements) achievements.innerHTML = '<p class="stats-note">Las insignias no están disponibles temporalmente.</p>';
-    }
-}
-function renderCommunityProgress() {
-    if (!communityPlaybook) return;
-    const state = readLegionProgress();
-    const progressFor = key => key === 'profiles' ? state.profiles.length : key === 'chapters' ? state.chapters.length : key === 'bitacora' ? Number(state.bitacora) : key === 'live' ? Number(state.live) : 0;
-    const missionsHost = document.getElementById('community-missions');
-    if (missionsHost) missionsHost.innerHTML = (communityPlaybook.missions || []).map(mission => {
-        const value = progressFor(mission.progress_key);
-        const target = mission.target === 'roster_total' ? Math.max(1, heroesData.length) : Math.max(1, Number(mission.target) || 1);
-        const percent = Math.min(100, value / target * 100);
-        const complete = value >= target;
-        return '<article class="community-mission' + (complete ? ' is-complete' : '') + '"><div class="community-mission-top"><span>' + escapeStatsHtml(mission.category || 'MISIÓN') + '</span><b>' + (complete ? 'COMPLETADA' : 'EN CURSO') + '</b></div><h4>' + escapeStatsHtml(mission.title) + '</h4><p>' + escapeStatsHtml(mission.description) + '</p><div class="community-progress-track" role="progressbar" aria-label="' + escapeStatsHtml(mission.title) + '" aria-valuemin="0" aria-valuemax="' + target + '" aria-valuenow="' + Math.min(value,target) + '"><i style="width:' + percent.toFixed(1) + '%"></i></div><small>' + Math.min(value,target) + ' / ' + target + ' · ' + escapeStatsHtml(mission.progress_label || 'progreso') + '</small></article>';
-    }).join('');
-    updateMissionHeader();
-    const achievementsHost = document.getElementById('community-achievements');
-    if (achievementsHost) achievementsHost.innerHTML = (communityPlaybook.achievements || []).map(achievement => {
-        const achievementTarget = achievement.target === 'roster_total' ? Math.max(1, heroesData.length) : Number(achievement.target || 1);
-        const unlocked = progressFor(achievement.progress_key) >= achievementTarget;
-        return '<article class="community-achievement' + (unlocked ? ' is-unlocked' : ' is-locked') + '"><span class="achievement-seal">' + (unlocked ? '✦' : '◇') + '</span><div><small>' + (unlocked ? 'INSIGNIA DESBLOQUEADA' : 'INSIGNIA POR DESCUBRIR') + '</small><h4>' + escapeStatsHtml(achievement.title) + '</h4><p>' + escapeStatsHtml(achievement.description) + '</p></div></article>';
-    }).join('');
 }
 function getRosterFilteredEntries() {
     const search = (document.getElementById('roster-search')?.value || '').trim().toLocaleLowerCase('es');
@@ -2835,8 +2776,7 @@ function printHeroDossier(){
                     await loadResourceOnce('creator-records', loadCreatorRecords);
                     renderRoster();
                     renderStatsPlatformDirectory();
-                    renderMultiverseMap();
-                    restoreHeroProfileFromHash();
+                            restoreHeroProfileFromHash();
                 } catch (error) {
                     renderRosterLoadError(error);
                     throw error;
@@ -2852,7 +2792,7 @@ function printHeroDossier(){
             if ([0, 10].includes(Number(chapterNum))) add('twitch-summary', loadHomeTwitchSummary);
 
             // Roster, estadísticas y mapa comparten las fuentes de perfiles y métricas.
-            if ([2, 3, 13].includes(Number(chapterNum))) {
+            if ([2, 3].includes(Number(chapterNum))) {
                 const rosterReady = ensureRosterResources();
                 jobs.push(rosterReady);
                 // Las fichas de Estadísticas necesitan identidad, roles y horarios del roster.
@@ -2884,12 +2824,11 @@ function printHeroDossier(){
 
             // Noticias y playbook se descargan al abrir Comunidad.
             if (Number(chapterNum) === 9) {
-                jobs.push(ensureRosterResources().then(() => loadResourceOnce('community-playbook', loadCommunityPlaybook)));
-                add('legion-news', loadLegionNews);
+                                add('legion-news', loadLegionNews);
             }
 
             return Promise.allSettled(jobs).then(results => {
-                if ([2, 3, 13].includes(Number(chapterNum)) && Array.isArray(heroesData) && heroesData.length) refreshRosterMetricsViews();
+                if ([2, 3].includes(Number(chapterNum)) && Array.isArray(heroesData) && heroesData.length) refreshRosterMetricsViews();
                 if (Number(chapterNum) === 10) renderLiveProgram();
                 return results;
             });
@@ -2920,7 +2859,7 @@ function printHeroDossier(){
         document.addEventListener('keydown', () => { void ensureGlobalChapterStyles(); }, { once: true, capture: true });
 
         // Anclajes por nombre (#roster, #estadisticas…). Los #chapter-N viejos siguen funcionando como alias.
-        const CHAPTER_SLUGS = { 1: 'origen', 11: 'quienes-somos', 2: 'roster', 3: 'estadisticas', 12: 'colaboraciones', 10: 'en-vivo', 9: 'comunidad', 8: 'alianzas', 6: 'reclutamiento', 13: 'mapa' };
+        const CHAPTER_SLUGS = { 1: 'origen', 11: 'quienes-somos', 2: 'roster', 3: 'estadisticas', 12: 'colaboraciones', 10: 'en-vivo', 9: 'comunidad', 8: 'alianzas', 6: 'reclutamiento' };
         const SLUG_TO_CHAPTER = Object.fromEntries(Object.entries(CHAPTER_SLUGS).map(([num, slug]) => [slug, Number(num)]));
         SLUG_TO_CHAPTER.arsenal = 12;
         function chapterFromHash(hash) {
@@ -3047,7 +2986,6 @@ function printHeroDossier(){
             const initialNumber = initialChapter ? Number(initialChapter.id.replace('chapter-', '')) : 0;
             if (initialChapter) renderChapterPager(initialNumber);
             loadChapterResources(initialNumber);
-            loadResourceOnce('community-playbook', loadCommunityPlaybook);
             if (hash.startsWith('#roster') || hash.startsWith('#expediente-')) loadChapterResources(2);
             if (initialChapter) recordLegionProgress('chapter', String(initialNumber));
             window.setInterval(() => {

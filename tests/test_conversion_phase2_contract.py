@@ -62,10 +62,6 @@ class ConversionPhase2Contract(unittest.TestCase):
         self.assertIn("function filtered()", arsenal_js)
         self.assertIn("function stateOf(game)", arsenal_js)
 
-    def test_mission_progress_is_discoverable(self):
-        self.assertIn("mission-progress-trigger", self.html)
-        self.assertIn("updateMissionHeader", self.js)
-
     def test_arsenal_count_matches_the_shared_master_registry(self):
         arsenal = self.html.split('id="collab-catalog"', 1)[1].split('id="barfender-expediente"', 1)[0]
         registry = json.loads((ROOT / "data" / "games.json").read_text(encoding="utf-8"))
