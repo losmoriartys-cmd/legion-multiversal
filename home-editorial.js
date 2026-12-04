@@ -120,7 +120,7 @@
     '<a class="lm-act-link" href="./marcas/"><span>07 · COLABORAR</span><strong>PARA MARCAS</strong><small>Formatos, entregables y cifras con fuente para quienes quieren trabajar con nosotros.</small></a>',
     '<a class="lm-act-link" href="#reclutamiento" data-open-chapter="6"><span>08 · SUMAR UNA VOZ</span><strong>SÚMATE</strong><small>Conocé el proceso y presentá una propuesta de incorporación.</small></a></div>',
     '<div class="lm-recruitment-scene"><p class="lm-recruitment-note">No buscamos personajes intercambiables ni completar una cantidad fija. Cada incorporación se conversa desde la identidad, la afinidad y el aporte que puede hacer a la comunidad.</p>',
-    '</div><div class="lm-act-annex"><span>ARCHIVO COMPLEMENTARIO · MAPA DE CONEXIONES</span><a href="#mapa" data-open-chapter="13">EXPLORAR EL MAPA MULTIVERSAL →</a></div></section>',
+    '</div></section>',
     '</section>'
   ].join("");
 

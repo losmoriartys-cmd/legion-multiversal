@@ -14,11 +14,16 @@ class PublicAudiencePathsContractTests(unittest.TestCase):
         cls.resources = (ROOT / "recursos/index.html").read_text(encoding="utf-8")
         cls.css = (ROOT / "public-audience-paths.css").read_text(encoding="utf-8")
 
-    def test_mission_progress_is_hidden_until_real_data_arrives(self):
-        trigger = self.home.split('id="mission-progress-trigger"', 1)[1].split(">", 1)[0]
-        self.assertIn("hidden", trigger)
-        self.assertIn("trigger.hidden=missions.length===0", self.app)
-        self.assertNotIn('id="mission-progress-count">0/0', self.home)
+    def test_multiverse_map_is_retired_and_discord_is_in_community(self):
+        for token in ('id="mission-progress-trigger"', 'id="chapter-13"', "openMultiverseMap", 'id="multiverse-map"'):
+            self.assertNotIn(token, self.home)
+        self.assertNotIn("renderMultiverseMap", self.app)
+        community = self.home.split('id="chapter-9"', 1)[1].split('id="chapter-8"', 1)[0]
+        self.assertIn('href="https://discord.gg/SJaYktjHnJ"', community)
+        self.assertIn('rel="noopener noreferrer"', community)
+
+    def test_brand_page_states_response_time(self):
+        self.assertIn("entre 48 y 72 horas", self.brand)
 
     def test_internal_resources_are_not_linked_from_public_navigation(self):
         self.assertNotIn('href="./recursos/"', self.home)
