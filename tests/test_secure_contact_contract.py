@@ -22,8 +22,13 @@ class SecureContactContractTests(unittest.TestCase):
         self.assertEqual(self.html.count('method="post" action="/api/contact"'), 2)
         self.assertNotIn("mailto:", self.html)
         self.assertIn('id="creator-email"', self.html)
-        self.assertEqual(self.html.count("Plazo estimado de respuesta: hasta 5 días hábiles."), 2)
-        self.assertEqual(self.html.count("no se publica en el sitio"), 2)
+        self.assertEqual(self.html.count("Plazo estimado de respuesta: hasta 5 días hábiles."), 1)
+        self.assertEqual(self.html.count("Tiempo de respuesta: entre 48 y 72 horas"), 1)
+        self.assertEqual(self.html.count("Privacidad: usamos los datos que cargás solo para responder"), 2)
+        self.assertEqual(self.html.count("Si querés que los borremos"), 2)
+        self.assertNotIn("Streams Charts se incorpora", self.html)
+        self.assertNotIn("se obtienen de platform-stats.json", self.html)
+        self.assertEqual(self.html.count("No se publican en el sitio"), 2)
 
     def test_submission_requires_turnstile_and_server_delivery(self):
         self.assertIn("TURNSTILE_SECRET_KEY", self.endpoint)
