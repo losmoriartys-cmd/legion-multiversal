@@ -558,6 +558,15 @@
       "to_sha256": "5847944c059c3b64980cec7adf09e82daf728f1d393f120ca630fd71c2c2b270",
       "reason": "Crear la capa responsive compartida con prioridad móvil: navegación horizontal táctil, targets mínimos, contenedores fluidos, capítulos y controles adaptados a pantallas estrechas, y respeto por movimiento reducido.",
       "reference": "PR #217 · solicitud expresa del titular · adaptación Mobile First · 2026-12-04"
+    },
+    {
+      "id": "legion-mobile-first-nav-touch-target-2026-12-04",
+      "path": "mobile-first.css",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "2fd8b9a729024d176ae7bc66a5c86f68a9b87949f6500b274906fb49c4fe4cf9",
+      "reason": "Asegurar que cada botón del menú principal tenga un área táctil efectiva de 44 px en móvil. Playwright observó 35 px pese al min-height declarado; esta regla fuerza display flex y una caja de 44 px sin cambiar contenido, orden ni destinos de navegación.",
+      "reference": "PR #217 · corrección detectada por Playwright en la validación Mobile First · 2026-12-04"
     }
   ]
 }
