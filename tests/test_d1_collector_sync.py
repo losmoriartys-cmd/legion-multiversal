@@ -10,6 +10,21 @@ from update_stats import is_collectible_twitch_account
 
 
 
+
+class D1ParameterAndImportTests(unittest.TestCase):
+    def test_none_parameters_remain_sql_null(self):
+        self.assertEqual(D1Client._params([None, True, False, 0, ""]), [None, "1", "0", "0", ""])
+
+    def test_builds_exact_initial_six_plus_two_roster(self):
+        from import_initial_roster_d1 import build_initial_records
+        payload=json.loads((ROOT / "data" / "roster.json").read_text(encoding="utf-8"))
+        creators,accounts=build_initial_records(payload)
+        self.assertEqual(len(creators),8)
+        self.assertEqual(sum(row["roster_section"]=="main" for row in creators),6)
+        self.assertEqual(sum(row["roster_section"]=="collaborator" for row in creators),2)
+        self.assertEqual(sum(row["platform"]=="twitch" and row["account_type"]=="creator_channel" and row["collection_mode"]=="public_app_token" for row in accounts),7)
+        self.assertTrue(any(row["platform"]=="youtube" and row["creator_id"]=="pato-oratoris" for row in accounts))
+
 class D1PreviewVerificationTests(unittest.TestCase):
     def test_accepts_expected_roster_sections_accounts_and_history(self):
         from verify_d1_preview import validate_initial_roster, validate_account_logins, validate_channel_history
