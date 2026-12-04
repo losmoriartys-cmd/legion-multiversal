@@ -60,3 +60,15 @@ pre,code { max-width:100%; overflow-wrap:anywhere; }
   .lp-card-img{width:56px;height:56px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lp-pulse{animation:none}}
+
+/* Los controles del menú principal conservan un área táctil real de 44 px. */
+@media(max-width:760px){
+  header .primary-navigation .nav-btn{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    height:44px!important;
+    min-height:44px!important;
+    box-sizing:border-box!important;
+  }
+}
