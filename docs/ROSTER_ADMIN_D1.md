@@ -20,15 +20,17 @@ La configuración de esta etapa es exclusivamente para el entorno Preview de Clo
 1. Crear una base D1 independiente llamada `legion-multiversal-roster-preview` desde Cloudflare Dashboard → **Workers & Pages → D1 SQL Database**. No reutilizar una base de Production.
 2. En **Workers & Pages → legion-multiversal → Settings → Bindings**, agregar el binding D1 **`ROSTER_DB`**, seleccionar la base nueva y asignarlo solo a **Preview**. Guardar y redeployar Preview para que el binding llegue a Pages Functions.
 3. Las migraciones se aplican desde GitHub Actions mediante Wrangler cuando se habilita y ejecuta el workflow de Preview. No ejecutar manualmente una segunda vez ni usar Production.
-4. Crear una aplicación Self-hosted de Cloudflare Access para el hostname del Preview de la rama `feature-roster-admin-d1-twit-tral.legion-multiversal.pages.dev`, protegiendo `/admin.html*` y `/api/admin/*`.
-5. Crear una política **Allow** limitada a las identidades administrativas autorizadas y dejar denegado el resto.
-6. En **Pages → Settings → Variables and Secrets → Preview**, configurar:
+4. En **Workers & Pages → legion-multiversal → Settings → General**, activar **Enable access policy** para los deployment previews. Esta opción protege los previews; no cambia el tráfico de Production.
+5. Abrir la aplicación Access creada por Pages y agregar una política **Allow** para el correo administrativo. El acceso queda denegado por defecto para el resto.
+6. Crear un Service Token en **Zero Trust → Access controls → Service credentials → Service Tokens** con nombre `legion-roster-preview-ci`. Agregar una política **Service Auth** para ese token a la aplicación de Preview. El token solo se usa desde GitHub Actions para verificar `GET /api/roster`; no se expone en HTML ni en el navegador.
+7. En **Pages → Settings → Variables and Secrets → Preview**, configurar:
    - `CF_ACCESS_TEAM_DOMAIN`: dominio del equipo Access sin protocolo.
    - `CF_ACCESS_AUD`: Audience (AUD) de la aplicación Access.
-   - `ROSTER_ADMIN_EMAILS`: lista separada por comas de los correos que podrán administrar el Roster.
+   - `ROSTER_ADMIN_EMAILS`: lista separada por comas de los correos que podrán administrar el Roster; debe coincidir con la política Allow.
    - `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`: credenciales de la aplicación Twitch; el secreto siempre como secret.
-7. Redeployar Preview y probar primero 401 sin sesión y 403 para una identidad autenticada que no esté en la allowlist.
-8. Abrir `/admin.html` con la identidad autorizada y comprobar la conexión. La importación inicial se realiza automáticamente desde el workflow después de aplicar las migraciones; la acción del panel queda como alternativa manual solo si la base sigue vacía.
+8. En el entorno GitHub Actions `preview`, guardar `CF_ACCESS_CLIENT_ID` y `CF_ACCESS_CLIENT_SECRET` del Service Token junto con los secrets de D1/Twitch.
+9. Redeployar Preview y probar 401 sin JWT en los endpoints administrativos y 403 para una identidad autenticada que no figure en `ROSTER_ADMIN_EMAILS`.
+10. Abrir `/admin.html` con la identidad autorizada y comprobar la conexión. La importación inicial se realiza automáticamente desde el workflow después de aplicar las migraciones; la acción del panel queda como alternativa manual solo si la base sigue vacía.
 
 Las variables de Twitch son secretos del servidor. No incluirlas en `admin.js`, HTML, JSON público ni repositorio.
 
@@ -42,6 +44,7 @@ La integración se ejecuta desde GitHub Actions y nunca publica los datos del ru
    - `CLOUDFLARE_ACCOUNT_ID`: ID de la cuenta Cloudflare.
    - `ROSTER_D1_DATABASE_ID`: UUID de la base exclusiva de Preview.
    - `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`: credenciales de la aplicación Twitch.
+   - `CF_ACCESS_CLIENT_ID` y `CF_ACCESS_CLIENT_SECRET`: Service Token asociado a la política Service Auth del Preview.
 2. Crear la variable de repositorio **`ROSTER_D1_PREVIEW_ENABLED=true`** solo después de cargar los secrets y comprobar el binding. Sin ella el workflow termina como `skipped` antes de contactar D1. Ejecutarlo manualmente desde `feature/roster-admin-d1-twitch-v2`; los cambios del colector también lo disparan mientras la variable permanezca habilitada.
 3. El workflow genera en el runner una configuración Wrangler temporal apuntada al UUID de Preview y ejecuta `wrangler d1 migrations apply`. Wrangler aplica `0001`, `0002` y `0003` en orden y registra el historial de migraciones; la configuración temporal se elimina al terminar.
 4. Ejecuta `scripts/import_initial_roster_d1.py`: si D1 está vacío importa los ocho perfiles y sus cuentas en una sola operación (seis integrantes principales, dos colaboradores y siete canales Twitch públicos). Si ya contiene los ocho perfiles y sus cuentas canónicas, no vuelve a importarlos ni altera perfiles adicionales creados luego. Si detecta un conjunto inicial parcial o incompatible, se detiene sin sobrescribir.
