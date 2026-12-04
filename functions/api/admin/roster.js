@@ -33,21 +33,21 @@ async function readBody(request) {
 }
 
 async function recordAudit(db, actor, action, resourceId, outcome, metadata = {}) {
-  await db.prepare(\`
+  await db.prepare(`
     INSERT INTO audit_events
       (audit_event_id, actor_subject, actor_role, action, resource_type, resource_id, outcome, created_at_ms, metadata_json)
     VALUES (?, ?, 'administrator', ?, 'creator', ?, ?, ?, ?)
-  \`).bind(crypto.randomUUID(), actor?.email || "unknown", action, resourceId, outcome, Date.now(), JSON.stringify(metadata)).run();
+  `).bind(crypto.randomUUID(), actor?.email || "unknown", action, resourceId, outcome, Date.now(), JSON.stringify(metadata)).run();
 }
 
 export async function onRequestGet({ env }) {
   if (!env.ROSTER_DB) return json({ error: "Falta configurar el binding ROSTER_DB de D1." }, 503);
-  const result = await env.ROSTER_DB.prepare(\`
+  const result = await env.ROSTER_DB.prepare(`
     SELECT creator_id, slug, display_name, identity_scope, public_status,
            roster_section, profile_json, sort_order, created_at_ms, updated_at_ms
     FROM creators
     ORDER BY roster_section, sort_order, display_name COLLATE NOCASE
-  \`).all();
+  `).all();
   const items = (result.results || []).map((row) => {
     let profile = {};
     try { profile = JSON.parse(row.profile_json || "{}"); } catch { profile = {}; }
@@ -94,19 +94,19 @@ async function saveProfile({ request, env, data }, updating) {
       const existing = await db.prepare("SELECT creator_id, sort_order FROM creators WHERE creator_id = ?").bind(profile.id).first();
       if (!existing) return json({ error: "No existe un perfil con ese ID." }, 404);
       const preservedSortOrder = Number.isInteger(payload.sort_order) ? payload.sort_order : Number(existing.sort_order || 0);
-      creatorStatement = db.prepare(\`
+      creatorStatement = db.prepare(`
         UPDATE creators SET slug = ?, display_name = ?, identity_scope = ?, represented_people_json = ?,
           public_status = ?, roster_section = ?, profile_json = ?, sort_order = ?, updated_at_ms = ?
         WHERE creator_id = ?
-      \`).bind(profile.slug, profile.display_name, profile.identity_scope,
+      `).bind(profile.slug, profile.display_name, profile.identity_scope,
         JSON.stringify(profile.represented_people || []), status, section, JSON.stringify(profile), preservedSortOrder, now, profile.id);
     } else {
-      creatorStatement = db.prepare(\`
+      creatorStatement = db.prepare(`
         INSERT INTO creators
           (creator_id, slug, display_name, identity_scope, represented_people_json, public_status,
            roster_section, profile_json, sort_order, created_at_ms, updated_at_ms)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      \`).bind(profile.id, profile.slug, profile.display_name, profile.identity_scope,
+      `).bind(profile.id, profile.slug, profile.display_name, profile.identity_scope,
         JSON.stringify(profile.represented_people || []), status, section, JSON.stringify(profile), sortOrder, now, now);
     }
 
@@ -125,7 +125,7 @@ async function saveProfile({ request, env, data }, updating) {
       if (!url.startsWith("https://")) continue;
       const collision = await db.prepare("SELECT creator_id FROM creator_accounts WHERE platform = ? AND handle = ? AND creator_id <> ?").bind(account.platform, handle, profile.id).first();
       if (collision) return json({ error: "La cuenta " + handle + " ya está vinculada a otro perfil." }, 409);
-      accountStatements.push(db.prepare(\`
+      accountStatements.push(db.prepare(`
         INSERT INTO creator_accounts
           (account_id, creator_id, platform, account_type, handle, platform_login, canonical_url,
            ownership, account_status, collection_mode, provider_account_id, created_at_ms, updated_at_ms)
@@ -137,7 +137,7 @@ async function saveProfile({ request, env, data }, updating) {
           collection_mode = excluded.collection_mode, provider_account_id = excluded.provider_account_id,
           updated_at_ms = excluded.updated_at_ms
         WHERE creator_accounts.creator_id = excluded.creator_id
-      \`).bind(accountId, profile.id, account.platform, accountType, handle,
+      `).bind(accountId, profile.id, account.platform, accountType, handle,
         account.login || null, url, ownership, accountStatus, mode, account.provider_account_id || null, now, now));
     }
 
