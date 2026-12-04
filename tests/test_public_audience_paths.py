@@ -22,6 +22,11 @@ class PublicAudiencePathsContractTests(unittest.TestCase):
         self.assertIn('href="https://discord.gg/SJaYktjHnJ"', community)
         self.assertIn('rel="noopener noreferrer"', community)
 
+    def test_each_game_has_its_own_shareable_link(self):
+        self.assertIn("async function openGameFromHash()", self.app)
+        self.assertIn("window.addEventListener('hashchange'", self.app)
+        self.assertIn("' | Legión Multiversal'", self.app)
+
     def test_brand_page_states_response_time(self):
         self.assertIn("entre 48 y 72 horas", self.brand)
 

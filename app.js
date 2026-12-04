@@ -2980,6 +2980,42 @@ function printHeroDossier(){
                 }
             }
         }
+        const GAME_LINK_BASE_TITLE = document.title;
+        let gameLinkIds = null;
+        async function loadGameLinkIds() {
+            if (gameLinkIds) return gameLinkIds;
+            try {
+                const response = await fetch('data/games.json', { cache: 'no-cache' });
+                const data = await response.json();
+                gameLinkIds = new Map((data.juegos || []).map(game => [String(game.id), game.nombre || game.id]));
+            } catch (error) {
+                gameLinkIds = new Map();
+            }
+            return gameLinkIds;
+        }
+        // Enlace propio por juego: #among-us abre la ficha del juego en Juegos y experiencias.
+        async function openGameFromHash() {
+            const slug = decodeURIComponent((location.hash || '').replace(/^#/, '')).split(/[/?]/)[0];
+            if (!/^[a-z0-9-]{2,60}$/.test(slug) || document.getElementById(slug)) return false;
+            const games = await loadGameLinkIds();
+            if (!games.has(slug)) return false;
+            switchChapter(12, { skipHistory: true });
+            for (let attempt = 0; attempt < 24; attempt++) {
+                const card = document.querySelector('#chapter-12 [data-game-id="' + slug + '"]');
+                if (card) {
+                    const ficha = card.querySelector('details.collab-ficha');
+                    if (ficha) ficha.open = true;
+                    await new Promise(resolve => setTimeout(resolve, 400));
+                    card.scrollIntoView({ block: 'start' });
+                    document.title = games.get(slug) + ' | Legión Multiversal';
+                    return true;
+                }
+                await new Promise(resolve => setTimeout(resolve, 250));
+            }
+            return false;
+        }
+        window.openGameFromHash = openGameFromHash;
+        window.addEventListener('hashchange', () => { openGameFromHash(); });
         const rosterContainer = document.getElementById('roster-container');
         function initializeLegionApp() {
             const hash = location.hash || '';
@@ -2989,6 +3025,7 @@ function printHeroDossier(){
             } else if (hashChapter !== null && document.getElementById('chapter-' + hashChapter)) {
                 switchChapter(hashChapter, { skipHistory: true });
             }
+            openGameFromHash();
             const initialChapter = document.querySelector('.chapter-panel.active');
             const initialNumber = initialChapter ? Number(initialChapter.id.replace('chapter-', '')) : 0;
             if (initialChapter) renderChapterPager(initialNumber);
