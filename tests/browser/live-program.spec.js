@@ -77,7 +77,7 @@ test('con un canal en directo, muestra su tarjeta y abre el reproductor embebido
   await expect(page.locator('.lp-live-card')).toContainText('31 espectadores');
   await expect(page.locator('.lp-live-card')).toContainText('Probando el canal');
   await page.locator('[data-lp="watch"]').click();
-  await expect(page.locator('iframe.lp-embed')).toHaveAttribute('src', /player\\.twitch\\.tv\\/\\?channel=ther0d3r1k/);
+  await expect(page.locator('iframe.lp-embed')).toHaveAttribute('src', /player\.twitch\.tv\/\?channel=ther0d3r1k/);
   await expect(page.locator('iframe.lp-embed')).toHaveAttribute('loading', 'lazy');
 });
 
