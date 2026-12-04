@@ -34,6 +34,7 @@ def build(data: dict) -> dict:
             "stream_started_at": channel.get("stream_started_at"),
             "last_status_at": channel.get("last_status_at"),
             "updated_at": channel.get("updated_at"),
+            "window": channel.get("window"),
             "schedule": {
                 "status": schedule.get("status", "unavailable"),
                 "captured_at": schedule.get("captured_at"),
