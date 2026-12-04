@@ -1,6 +1,17 @@
 name: Roster D1 Preview Collector
 
 on:
+  push:
+    branches:
+      - feature/roster-admin-d1-twitch-v2
+    paths:
+      - 'update_stats.py'
+      - 'scripts/d1_api.py'
+      - 'scripts/sync_roster_from_d1.py'
+      - 'scripts/sync_twitch_snapshots_d1.py'
+      - 'migrations/0003_twitch_collector_sync.sql'
+      - 'tests/test_d1_collector_sync.py'
+      - '.github/workflows/roster-d1-preview.yml'
   workflow_dispatch:
 
 permissions:
@@ -12,7 +23,7 @@ concurrency:
 
 jobs:
   collect-and-verify:
-    if: github.ref == 'refs/heads/feature/roster-admin-d1-twitch-v2'
+    if: ${{ github.ref == 'refs/heads/feature/roster-admin-d1-twitch-v2' && vars.ROSTER_D1_PREVIEW_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     environment: preview
     timeout-minutes: 15
