@@ -26,6 +26,18 @@ function comparePngFiles(mainPath, candidatePath) {
 }
 
 test.beforeEach(async ({ context }) => {
+  // El servidor estático de Playwright no ejecuta Pages Functions. Responder
+  // con el roster canónico permite probar la carga real de las ocho fichas sin
+  // introducir un 503 de infraestructura en la consola del navegador.
+  const rosterPayload = JSON.parse(readFileSync(
+    nodePath.join(__dirname, '../../data/roster.json'),
+    'utf8'
+  ));
+  await context.route('**/api/roster', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify(rosterPayload)
+  }));
   await context.route('**/api/contact', route => route.fulfill({
     status: 200,
     contentType: 'application/json',

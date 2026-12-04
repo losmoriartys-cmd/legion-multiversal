@@ -1,0 +1,51 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+from sync_roster_from_d1 import build_roster_payload
+from sync_twitch_snapshots_d1 import pending_snapshots,timestamp_ms
+from update_stats import is_collectible_twitch_account
+
+class D1RosterMaterializationTests(unittest.TestCase):
+    def test_d1_roster_preserves_profile_and_account_metadata(self):
+        static={"schema_version":2,"identity_model_version":1,"name_registry":{"aliases":[]},"heroes":[]}
+        creators=[{"creator_id":"habitos","slug":"habitos","display_name":"HABITOS",
+          "identity_scope":"individual_creator","public_status":"active","roster_section":"collaborator",
+          "sort_order":7,"profile_json":json.dumps({"bio":"Texto conservado","accounts":[
+            {"platform":"twitch","handle":"habitos_atomicos","collection":{"collector":"update_stats.py"}}]})}]
+        accounts=[{"creator_id":"habitos","platform":"twitch","account_type":"creator_channel",
+          "handle":"habitos_atomicos","platform_login":"habitos_atomicos",
+          "canonical_url":"https://twitch.tv/habitos_atomicos","ownership":"individual",
+          "account_status":"confirmed","collection_mode":"public_app_token","provider_account_id":"123"}]
+        payload=build_roster_payload(creators,accounts,static);hero=payload["heroes"][0]
+        self.assertEqual(hero["role"],"collaborator")
+        self.assertEqual(hero["bio"],"Texto conservado")
+        self.assertEqual(hero["accounts"][0]["collection"]["collector"],"update_stats.py")
+        self.assertEqual(hero["accounts"][0]["provider_account_id"],"123")
+
+    def test_empty_d1_roster_is_rejected(self):
+        with self.assertRaises(ValueError):build_roster_payload([],[],{"heroes":[]})
+
+class D1SnapshotTests(unittest.TestCase):
+    def test_timestamp_uses_epoch_milliseconds_and_requires_timezone(self):
+        self.assertEqual(timestamp_ms("2026-12-04T00:00:00Z"),1796342400000)
+        with self.assertRaises(ValueError):timestamp_ms("2026-12-04T00:00:00")
+
+    def test_backfill_only_selects_snapshots_after_latest_persisted(self):
+        values=[{"sampled_at":"2026-12-01T00:00:00Z"},{"sampled_at":"2026-12-03T00:00:00Z"},
+                {"sampled_at":"2026-12-02T00:00:00Z"}]
+        pending=pending_snapshots(values,timestamp_ms("2026-12-01T12:00:00Z"))
+        self.assertEqual([x["sampled_at"] for x in pending],["2026-12-02T00:00:00Z","2026-12-03T00:00:00Z"])
+
+class CollectorAccountEligibilityTests(unittest.TestCase):
+    def test_only_registered_public_twitch_accounts_are_sampled(self):
+        base={"platform":"twitch","account_type":"creator_channel","status":"registered",
+              "collection":{"mode":"public_app_token"}}
+        self.assertTrue(is_collectible_twitch_account(base))
+        self.assertFalse(is_collectible_twitch_account({**base,"status":"revoked"}))
+        self.assertFalse(is_collectible_twitch_account({**base,"collection":{"mode":"manual_link_only"}}))
+        self.assertFalse(is_collectible_twitch_account({**base,"account_type":"social_profile"}))
+
+if __name__=="__main__":unittest.main()

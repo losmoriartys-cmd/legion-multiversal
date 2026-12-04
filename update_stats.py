@@ -13,6 +13,21 @@ ROSTER_FILE = "data/roster.json"
 WINDOW_DAYS = 30
 HISTORY_DAYS = 180
 
+def is_collectible_twitch_account(account):
+    """Only collect active Twitch creator channels explicitly enabled for public app-token reads."""
+    if not isinstance(account, dict):
+        return False
+    if account.get("platform") != "twitch" or account.get("account_type") != "creator_channel":
+        return False
+    status = account.get("status")
+    if status and status not in {"registered", "confirmed"}:
+        return False
+    mode = (account.get("collection") or {}).get("mode")
+    if mode and mode != "public_app_token":
+        return False
+    return True
+
+
 def load_active_channels():
     """Lee los canales Twitch desde el modelo de identidad; evita una lista duplicada."""
     with open(ROSTER_FILE, "r", encoding="utf-8") as handle:
@@ -20,8 +35,13 @@ def load_active_channels():
     logins = []
     for hero in roster.get("heroes", []):
         accounts = hero.get("accounts") or []
-        twitch_accounts = [a for a in accounts if a.get("platform") == "twitch" and a.get("account_type") == "creator_channel"]
-        if not twitch_accounts and hero.get("twitch"):
+        has_twitch_creator_account = any(
+            isinstance(account, dict) and account.get("platform") == "twitch"
+            and account.get("account_type") == "creator_channel"
+            for account in accounts
+        )
+        twitch_accounts = [a for a in accounts if is_collectible_twitch_account(a)]
+        if not has_twitch_creator_account and hero.get("twitch"):
             legacy_login = urllib.parse.urlparse(hero["twitch"]).path.strip("/").split("/")[0].lower()
             if legacy_login:
                 logins.append(legacy_login)
