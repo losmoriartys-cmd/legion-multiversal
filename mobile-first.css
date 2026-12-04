@@ -1,0 +1,74 @@
+/* Legión Multiversal · base responsive con prioridad móvil */
+:root { --lm-page-gutter: clamp(12px, 2.8vw, 22px); --lm-touch-target: 44px; }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:12px; }
+body { min-width:320px; overflow-x:clip; }
+main { width:min(100%,1300px); min-width:0; }
+main,main *, .chapter-panel,.chapter-panel * { min-width:0; }
+img,picture,video,canvas,svg,iframe { max-width:100%; }
+img,video { height:auto; }
+button,input,select,textarea { max-width:100%; font:inherit; }
+pre,code { max-width:100%; overflow-wrap:anywhere; }
+.chapter-panel { scroll-margin-top:12px; }
+
+@media(max-width:760px){
+  header{gap:6px;padding:6px 10px}
+  header .header-top{min-height:44px;gap:8px}
+  .logo-container{gap:8px}
+  .header-brand-emblem{width:42px;height:42px;flex:0 0 42px}
+  .title-group{min-width:0}
+  .title-group h1{font-size:clamp(1.08rem,4.4vw,1.55rem);line-height:1;letter-spacing:1px}
+  .title-group p{font-size:.58rem;line-height:1.25;letter-spacing:.05em}
+  .sound-toggle{min-height:var(--lm-touch-target);padding:8px 10px}
+  header .primary-navigation{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:7px;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:thin;padding:3px 2px 9px}
+  header .primary-navigation .nav-btn{flex:0 0 auto;min-height:var(--lm-touch-target);padding:9px 12px;font-size:.84rem;scroll-snap-align:start}
+  main{margin:14px auto;padding:0 10px}
+  .chapter-panel{padding:56px 12px 16px;border-width:2px;box-shadow:4px 4px 0 #000;overflow:clip}
+  .chapter-tag{top:8px;left:10px;max-width:calc(100% - 20px);padding:4px 10px;font-size:clamp(1rem,3.8vw,1.25rem);line-height:1}
+  .executive-home{padding:10px}
+  .executive-hero{min-height:max(420px,72svh);padding:10px}
+  .executive-hero-copy{padding:14px}
+  .executive-hero h2{max-width:12ch;font-size:clamp(2.25rem,10.5vw,3.8rem)}
+  .executive-lead{font-size:1rem;line-height:1.48}
+  .executive-hero-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+  .executive-button{width:100%;min-height:48px;justify-content:center;text-align:center}
+  .chapter-panel :is(button,input,select,textarea,summary){min-height:var(--lm-touch-target)}
+  .live-program{gap:18px;margin:16px 0 6px}
+  .lp-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .lp-stage-main,.lp-queue{width:100%;min-width:0}
+  .lp-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .lp-controls .lp-btn{width:100%;min-height:48px}
+  .lp-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:4px 4px 12px}
+  .lp-chip{flex:0 0 auto;min-height:64px;scroll-snap-align:start}
+  .lp-whens{grid-template-columns:minmax(0,1fr)}
+  .lp-live-grid{grid-template-columns:minmax(0,1fr)}
+  .lp-live-card .lp-controls{display:grid;grid-template-columns:minmax(0,1fr)}
+  .lp-live-card .lp-btn{width:100%;min-height:48px}
+  .lp-footer{align-items:stretch;flex-direction:column;padding:16px}
+  .lp-footer .lp-btn{width:100%}
+  .lp-queue-list{max-height:360px}
+  .lp-card{align-items:flex-start;gap:10px;width:100%}
+  .lp-card-text{overflow-wrap:anywhere}
+  .lp-card-cta{display:none}
+}
+@media(max-width:380px){
+  header{padding-inline:8px}
+  .header-brand-emblem{width:36px;height:36px;flex-basis:36px}
+  .title-group h1{font-size:1.08rem}
+  .sound-toggle{padding-inline:8px}
+  main{padding-inline:8px}
+  .chapter-panel{padding-inline:9px}
+  .lp-card-img{width:56px;height:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lp-pulse{animation:none}}
+
+/* Los controles del menú principal conservan un área táctil real de 44 px. */
+@media(max-width:760px){
+  header .primary-navigation .nav-btn{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    height:44px!important;
+    min-height:44px!important;
+    box-sizing:border-box!important;
+  }
+}

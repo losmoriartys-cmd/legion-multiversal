@@ -6,12 +6,18 @@ let epicCreatorPrograms = null;
 async function loadRosterData() {
     const sharedJson = window.LegionCreatorProfiles && window.LegionCreatorProfiles.sharedJson;
     let payload;
-    if (sharedJson) {
-        payload = await sharedJson('./data/roster.json');
-    } else {
-        const response = await fetch('./data/roster.json', { cache: 'no-store' });
-        if (!response.ok) throw new Error('No se pudo cargar data/roster.json (' + response.status + ').');
-        payload = await response.json();
+    try {
+        const liveResponse = await fetch('./api/roster', { cache: 'no-store' });
+        if (!liveResponse.ok) throw new Error('D1 no disponible');
+        payload = await liveResponse.json();
+    } catch (liveError) {
+        if (sharedJson) {
+            payload = await sharedJson('./data/roster.json');
+        } else {
+            const response = await fetch('./data/roster.json', { cache: 'no-store' });
+            if (!response.ok) throw new Error('No se pudo cargar data/roster.json (' + response.status + ').');
+            payload = await response.json();
+        }
     }
     if (!payload || !Array.isArray(payload.heroes) || payload.heroes.length === 0) {
         throw new Error('data/roster.json no contiene integrantes válidos.');
@@ -1726,8 +1732,15 @@ function renderRosterSelector() {
         '</button>';
         return { markup, isLive, index };
     });
-    const cardsHtml = cards.slice().sort((a, b) => a.index - b.index).map(card => card.markup).join('');
-    host.innerHTML = '<div class="comic-roster-heading"><p>Elegí una carta para abrir su expediente.</p></div><div class="comic-roster-grid" role="list" aria-label="Los ocho integrantes de Legión Multiversal">' + cardsHtml + '</div>';
+    const ordered = cards.slice().sort((a, b) => a.index - b.index);
+    const mainCards = ordered.filter(card => heroesData[card.index].roster_section !== 'collaborator');
+    const collaboratorCards = ordered.filter(card => heroesData[card.index].roster_section === 'collaborator');
+    const renderGroup = (title, description, items, label) => items.length
+        ? '<section class="roster-public-group" aria-label="' + safe(label) + '"><header class="roster-public-group-heading"><h3>' + safe(title) + '</h3><p>' + safe(description) + '</p></header><div class="comic-roster-grid" role="list" aria-label="' + safe(label) + '">' + items.map(card => card.markup).join('') + '</div></section>'
+        : '';
+    host.innerHTML = '<div class="comic-roster-heading"><p>Elegí una carta para abrir su expediente.</p></div>' +
+        renderGroup('INTEGRANTES PRINCIPALES', 'La formación central de la Legión.', mainCards, 'Integrantes principales') +
+        renderGroup('COLABORADORES', 'Creadores que participan y colaboran con la Legión.', collaboratorCards, 'Colaboradores');
     host.querySelectorAll('[data-roster-select]').forEach(button => {
         button.addEventListener('click', event => openHeroProfile(Number(button.dataset.rosterSelect), event.currentTarget));
     });

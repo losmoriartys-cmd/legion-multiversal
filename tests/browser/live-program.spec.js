@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 function activityFixture(live = false) {
   const now = new Date().toISOString();
   const logins = ['losmoriartys', 'ther0d3r1k'];
+  const liveLogins = Array.isArray(live) ? live : (live ? ['ther0d3r1k'] : []);
   const channels = Object.fromEntries(logins.map(login => [login, {
     login,
     display_name: login === 'ther0d3r1k' ? 'TheR0D3R1K' : 'LosMoriartys',
@@ -11,11 +12,11 @@ function activityFixture(live = false) {
     followers_total: 0,
     followers_captured_at: now,
     followers_status: 'fresh',
-    live: live && login === 'ther0d3r1k',
-    current_viewers: live && login === 'ther0d3r1k' ? 31 : null,
-    current_game: live && login === 'ther0d3r1k' ? 'BarFender' : null,
-    current_title: live && login === 'ther0d3r1k' ? 'Probando el canal' : null,
-    stream_started_at: live && login === 'ther0d3r1k' ? now : null,
+    live: liveLogins.includes(login),
+    current_viewers: liveLogins.includes(login) ? 31 : null,
+    current_game: liveLogins.includes(login) ? 'BarFender' : null,
+    current_title: liveLogins.includes(login) ? 'Probando el canal' : null,
+    stream_started_at: liveLogins.includes(login) ? now : null,
     last_status_at: now,
     updated_at: now,
     schedule: { status: 'not_published', captured_at: now, segments: [] }
@@ -68,13 +69,29 @@ test('sin directos, EN VIVO se convierte en programación con clips, VODs, YouTu
   await expect(page.locator('iframe.lp-embed')).toHaveAttribute('src', /clips\.twitch\.tv\/embed\?clip=/);
 });
 
-test('con un canal en directo, la señal principal cambia al creador activo y muestra espectadores', async ({ page }) => {
+test('con un canal en directo, muestra su tarjeta y abre el reproductor embebido al elegirlo', async ({ page }) => {
   await openLiveChapter(page, true);
   await expect(page.locator('.lp-status')).toContainText('EN DIRECTO AHORA');
-  await expect(page.locator('.lp-badge.is-live')).toContainText('31');
-  await expect(page.locator('.lp-screen-title')).toContainText('Probando el canal');
-  await page.locator('[data-lp="play"]').click();
+  await expect(page.locator('.lp-live-card')).toHaveCount(1);
+  await expect(page.locator('.lp-live-card[data-login="ther0d3r1k"]')).toHaveCount(1);
+  await expect(page.locator('.lp-live-card')).toContainText('31 espectadores');
+  await expect(page.locator('.lp-live-card')).toContainText('Probando el canal');
+  await page.locator('[data-lp="watch"]').click();
   await expect(page.locator('iframe.lp-embed')).toHaveAttribute('src', /player\.twitch\.tv\/\?channel=ther0d3r1k/);
+  await expect(page.locator('iframe.lp-embed')).toHaveAttribute('loading', 'lazy');
+});
+
+test('los canales activos aparecen juntos y solo un reproductor se carga por vez', async ({ page }) => {
+  await openLiveChapter(page, ['losmoriartys', 'ther0d3r1k']);
+  await expect(page.locator('.lp-live-card')).toHaveCount(2);
+  await expect(page.locator('.lp-live-card[data-login="losmoriartys"]')).toHaveCount(1);
+  await expect(page.locator('.lp-live-card[data-login="ther0d3r1k"]')).toHaveCount(1);
+  await page.locator('[data-lp="watch"][data-login="losmoriartys"]').click();
+  await expect(page.locator('iframe.lp-embed')).toHaveAttribute('src', /channel=losmoriartys/);
+  await expect(page.locator('iframe.lp-embed')).toHaveCount(1);
+  await page.locator('[data-lp="watch"][data-login="ther0d3r1k"]').click();
+  await expect(page.locator('iframe.lp-embed')).toHaveAttribute('src', /channel=ther0d3r1k/);
+  await expect(page.locator('iframe.lp-embed')).toHaveCount(1);
 });
 
 

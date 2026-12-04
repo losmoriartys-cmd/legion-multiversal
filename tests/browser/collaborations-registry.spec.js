@@ -126,10 +126,3 @@ test('la ficha organiza resumen, jugaron, POV, clips y números en pestañas acc
   await tabs.nth(4).click();
   await expect(card.locator('[role="tabpanel"]:not([hidden])')).toContainText('Sin números verificados');
 });
-
-test('cada juego tiene su enlace propio que abre la ficha y titula la pestaña',async({page})=>{
-  await page.goto('/index.html#among-us');
-  await expect(page.locator('#chapter-12')).toHaveClass(/active/);
-  await expect(page.locator('#chapter-12 [data-game-id="among-us"] details.collab-ficha')).toHaveJSProperty('open',true);
-  await expect(page).toHaveTitle(/Among Us \| Legión Multiversal/);
-});

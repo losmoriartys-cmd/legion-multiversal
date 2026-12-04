@@ -1,9 +1,10 @@
--- Roster Integral / Cloudflare D1 preparation
--- This migration is intentionally NOT wired to production or executed by CI.
+-- Roster Integral / Cloudflare D1 schema.
+-- Preview-only until the database is explicitly bound and migrated; never run against Production.
 -- All timestamps are UTC epoch milliseconds. OAuth token material must be
 -- authenticated-encrypted by the Worker before insertion into oauth_credentials.
 
-PRAGMA foreign_keys = ON;
+-- D1 enforces foreign keys by default; changing PRAGMA foreign_keys inside
+-- its implicit migration transaction is not supported.
 
 CREATE TABLE IF NOT EXISTS creators (
   creator_id TEXT PRIMARY KEY,
