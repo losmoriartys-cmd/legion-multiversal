@@ -17,17 +17,18 @@ Se conservan los ocho expedientes. La narrativa institucional actual identifica 
 
 La configuración de esta etapa es exclusivamente para el entorno Preview de Cloudflare Pages. No se crea ni enlaza D1 en Production.
 
-1. En Cloudflare Dashboard, abrir **Workers & Pages → legion-multiversal → Settings → Bindings** y agregar un binding D1 con nombre **`ROSTER_DB`**, seleccionando la base de Preview y guardando el binding solo para el entorno Preview. Después del cambio, redeployar Preview para que el binding llegue a Functions.
-2. Aplicar las migraciones en orden: `0001_roster_platform.sql`, `0002_roster_admin.sql` y `0003_twitch_collector_sync.sql`. Usar Wrangler contra la base de Preview y revisar `d1_migrations` para confirmar las tres entradas; no pegar SQL a mano si se quiere mantener el historial de migraciones.
-4. Crear una aplicación de Cloudflare Access para proteger las rutas `/admin.html*` y `/api/admin/*`.
-5. Configurar una política Allow para las identidades administrativas autorizadas.
-6. Añadir estas variables/secrets en Pages Functions:
-   - `CF_ACCESS_TEAM_DOMAIN`: dominio del equipo Access, por ejemplo `equipo.cloudflareaccess.com` (sin protocolo).
+1. Crear una base D1 independiente llamada `legion-multiversal-roster-preview` desde Cloudflare Dashboard → **Workers & Pages → D1 SQL Database**. No reutilizar una base de Production.
+2. En **Workers & Pages → legion-multiversal → Settings → Bindings**, agregar el binding D1 **`ROSTER_DB`**, seleccionar la base nueva y asignarlo solo a **Preview**. Guardar y redeployar Preview para que el binding llegue a Pages Functions.
+3. Aplicar las migraciones `0001_roster_platform.sql`, `0002_roster_admin.sql` y `0003_twitch_collector_sync.sql`, en ese orden, usando Wrangler contra el ID/nombre de esa base Preview. Confirmar las tres entradas en `d1_migrations`.
+4. Crear una aplicación Self-hosted de Cloudflare Access para el hostname del Preview de la rama `feature-roster-admin-d1-twit-tral.legion-multiversal.pages.dev`, protegiendo `/admin.html*` y `/api/admin/*`.
+5. Crear una política **Allow** limitada a las identidades administrativas autorizadas y dejar denegado el resto.
+6. En **Pages → Settings → Variables and Secrets → Preview**, configurar:
+   - `CF_ACCESS_TEAM_DOMAIN`: dominio del equipo Access sin protocolo.
    - `CF_ACCESS_AUD`: Audience (AUD) de la aplicación Access.
-   - `ROSTER_ADMIN_EMAILS`: lista separada por comas de correos autorizados.
-   - `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`: secretos de la aplicación Twitch.
-7. Desplegar Functions y verificar primero que una identidad no autorizada reciba 403 y que una sesión sin JWT reciba 401.
-8. Abrir `/admin.html`, confirmar la conexión a D1 e iniciar la importación de los ocho perfiles.
+   - `ROSTER_ADMIN_EMAILS`: lista separada por comas de los correos que podrán administrar el Roster.
+   - `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`: credenciales de la aplicación Twitch; el secreto siempre como secret.
+7. Redeployar Preview y probar primero 401 sin sesión y 403 para una identidad autenticada que no esté en la allowlist.
+8. Abrir `/admin.html` con la identidad autorizada, comprobar la conexión a D1 y ejecutar una sola vez **Importar perfiles**. Debe devolver 8 perfiles: 6 integrantes principales y 2 colaboradores. La importación rechaza D1 si ya contiene registros.
 
 Las variables de Twitch son secretos del servidor. No incluirlas en `admin.js`, HTML, JSON público ni repositorio.
 
@@ -49,6 +50,8 @@ La integración usa la API REST de D1 desde GitHub Actions; no expone credencial
 6. Cobertura y métricas se validan antes de escribir D1. Este workflow no hace commit ni push, no modifica `main` y no publica datos en producción.
 
 El workflow solo ejecuta su job cuando la rama es `feature/roster-admin-d1-twitch-v2` y `ROSTER_D1_PREVIEW_ENABLED=true`. Si falta la variable, queda omitido sin contactar D1. La integración del colector programado de producción queda separada hasta completar Preview y autorizar el cambio de producción.
+
+La variable `ROSTER_D1_PREVIEW_ENABLED=true` se configura como **Repository variable** de GitHub. Los secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ROSTER_D1_DATABASE_ID`, `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET` se cargan en el entorno GitHub Actions `preview`; los dos secretos opcionales del refresh de seguidores solo se agregan si se van a usar.
 
 ## Operación
 
