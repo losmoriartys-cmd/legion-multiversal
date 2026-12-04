@@ -275,4 +275,16 @@ body .impact-hero-mark{border:1px solid #7C8DA8!important;box-shadow:none!import
 body .impact-hero-mark span{font:900 3.4rem/.9 Archivo,sans-serif!important;color:#fff!important}
 body .impact-hero-mark small{color:#c9d3e3!important;font-family:"Space Mono",monospace!important}
 body #chapter-3 .impact-hero-mark{display:none!important}
+body .executive-credential-strip article{background:#0b0c10!important;border:1px solid rgba(124,141,168,.4)!important;border-top:2px solid #7C8DA8!important;border-radius:6px!important;box-shadow:none!important}
+body .executive-credential-strip strong{color:#fff!important;font:900 .95rem/1.2 Archivo,sans-serif!important;letter-spacing:.04em!important}
+body .executive-credential-strip span{color:#c9d3e3!important;font-family:Archivo,sans-serif!important}
+body #chapter-12 .collab-cover{grid-template-columns:minmax(0,1fr)!important}
+body #chapter-12 .collab-cover-art,body #chapter-12 .collab-cover-stamp,body #chapter-12 .collab-principles{display:none!important}
+body .chapter-pager-button,body .chapter-pager-index,body .roster-v3-toolbar,body .supplementary-return,body .collab-store-link,body .collab-bitacora-link,body .lp-q,body .lp-card,body .lp-status,body .lp-queue,body .lp-btn:not(.is-primary){background:#0b0c10!important;border-color:rgba(124,141,168,.4)!important;box-shadow:none!important}
+body .collab-cover,body .collab-registry,body .alliance-credential,body .alliance-contact,body .alliance-stamp,body .stats-game-tag,body .stats-channel-card{border-color:rgba(124,141,168,.4)!important}
+body .roster-v3-count{color:#c9d3e3!important}
+body .lp-badge,body .lp-chip,body .lp-btn{background:#7C8DA8!important;color:#080a0e!important;border-color:#7C8DA8!important}
+body .lp-card-tag{color:#c9d3e3!important}
+body .epic-code-copy{border-color:#7C8DA8!important;color:#fff!important}
+body .alliance-stamp{color:#c9d3e3!important}
 `;(document.head||document.documentElement).appendChild(s);})();
