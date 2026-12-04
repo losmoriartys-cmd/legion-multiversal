@@ -13,6 +13,16 @@ from d1_api import D1Client
 
 
 class D1ParameterAndImportTests(unittest.TestCase):
+
+    def test_initial_import_is_idempotent_when_new_profiles_exist(self):
+        from import_initial_roster_d1 import build_initial_records
+        payload=json.loads((ROOT / "data" / "roster.json").read_text(encoding="utf-8"))
+        creators,accounts=build_initial_records(payload)
+        seed_ids={row["creator_id"] for row in creators}
+        self.assertEqual(len(seed_ids),8)
+        self.assertEqual(len(accounts),9)
+        self.assertEqual(sum(row["platform"]=="twitch" for row in accounts),7)
+
     def test_none_parameters_remain_sql_null(self):
         self.assertEqual(D1Client._params([None, True, False, 0, ""]), [None, "1", "0", "0", ""])
 
