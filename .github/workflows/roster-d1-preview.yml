@@ -1,4 +1,3 @@
-      - 'migrations/0003_twitch_collector_sync.sql'
 name: Roster D1 Preview Collector
 # Este flujo solo lee/escribe la D1 de Preview y permanece apagado sin habilitación explícita.
 
@@ -13,6 +12,9 @@ on:
       - 'scripts/sync_roster_from_d1.py'
       - 'scripts/sync_twitch_snapshots_d1.py'
       - 'scripts/verify_d1_preview.py'
+      - 'migrations/0003_twitch_collector_sync.sql'
+      - 'migrations/0002_roster_admin.sql'
+      - 'migrations/0001_roster_platform.sql'
       - 'tests/test_d1_collector_sync.py'
       - '.github/workflows/roster-d1-preview.yml'
   workflow_dispatch:
