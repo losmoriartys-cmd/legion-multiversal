@@ -14,6 +14,8 @@ test('Capítulo 07 muestra las once sesiones desde el registro maestro',async({p
   await expect(page.locator('#collab-registry-summary')).toContainText('6');
   await expect(page.locator('#collab-registry-status')).toContainText('11 sesiones visibles');
   await expect(cards.filter({hasText:'BIT-001'}).first()).toContainText('Escape the Backrooms');
+  await expect(cards.first()).toHaveAttribute('data-collab-session','BIT-006');
+  await expect(cards.last()).toHaveAttribute('data-collab-session','BIT-004');
   await expect(page.locator('#collab-registry-grid a.collab-pov-link')).toHaveCount(14);
 });
 

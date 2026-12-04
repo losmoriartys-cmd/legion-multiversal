@@ -79,7 +79,9 @@ def sessions_for(games: dict) -> list[tuple[dict, dict]]:
             if not BIT_RE.fullmatch(str(session.get("bit") or "")):
                 raise ValueError(f"Identificador BIT inválido: {session.get('bit')!r}")
             entries.append((game, session))
-    return sorted(entries, key=lambda item: item[1]["bit"])
+    # Más reciente primero; el BIT desempata para mantener un orden estable.
+    by_bit = sorted(entries, key=lambda item: item[1]["bit"], reverse=True)
+    return sorted(by_bit, key=lambda item: str(item[1].get("fecha") or ""), reverse=True)
 
 
 def render_collab_session(game: dict, session: dict, names: dict[str, str]) -> str:
