@@ -267,4 +267,12 @@ body .lm-week-strip strong{font:900 clamp(1.05rem,2vw,1.4rem)/1.1 Archivo,sans-s
 body .lm-week-strip p{margin:0;color:#c9d3e3;font-size:.92rem}
 body .lm-week-strip button{align-self:flex-start;margin-top:4px;padding:8px 12px;background:#7C8DA8;color:#050506;border:0;border-radius:4px;font:900 .74rem Archivo,sans-serif;letter-spacing:.06em;cursor:pointer}
 @media(max-width:700px){body .lm-week-strip{grid-template-columns:minmax(0,1fr)}}
-.hero-timeline-sessions-link{justify-self:start;margin-top:8px;padding:8px 12px;border:1px solid #7C8DA8;background:#7C8DA8;color:#080a0e;font-family:var(--lm-mono);font-size:.72rem;font-weight:700;letter-spacing:.06em;cursor:pointer;border-radius:0}.hero-timeline-sessions-link:hover{background:#fff}`;(document.head||document.documentElement).appendChild(s);})();
+.hero-timeline-sessions-link{justify-self:start;margin-top:8px;padding:8px 12px;border:1px solid #7C8DA8;background:#7C8DA8;color:#080a0e;font-family:var(--lm-mono);font-size:.72rem;font-weight:700;letter-spacing:.06em;cursor:pointer;border-radius:0}.hero-timeline-sessions-link:hover{background:#fff}body .lm-week-strip{grid-column:1/-1!important;width:100%!important;max-width:none!important;box-sizing:border-box}
+body #chapter-transition{background:#000!important}
+body #chapter-transition::before{opacity:.06!important}
+body #chapter-transition::after{font:900 clamp(1.6rem,5vw,3.6rem)/1.1 Archivo,sans-serif!important;color:#fff!important;text-shadow:none!important;letter-spacing:.02em!important;text-transform:uppercase;border-top:2px solid #7C8DA8!important;border-bottom:2px solid #7C8DA8!important}
+body .impact-hero-mark{border:1px solid #7C8DA8!important;box-shadow:none!important;border-radius:6px!important;background:transparent!important}
+body .impact-hero-mark span{font:900 3.4rem/.9 Archivo,sans-serif!important;color:#fff!important}
+body .impact-hero-mark small{color:#c9d3e3!important;font-family:"Space Mono",monospace!important}
+body #chapter-3 .impact-hero-mark{display:none!important}
+`;(document.head||document.documentElement).appendChild(s);})();
