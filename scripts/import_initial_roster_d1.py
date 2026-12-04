@@ -106,11 +106,11 @@ def import_initial_roster(client: D1Client, payload: dict[str, Any]) -> dict[str
 
     if current:
         current_ids = {str(row.get("creator_id") or "") for row in current}
-        sections = [str(row.get("roster_section") or "main") for row in current]
+        expected_sections = {row["creator_id"]: row["roster_section"] for row in profile_rows}
         if (not expected_ids.issubset(current_ids)
-                or any(str(row.get("roster_section") or "main") != next(seed["roster_section"] for seed in profile_rows if seed["creator_id"] == row.get("creator_id"))
+                or any(str(row.get("roster_section") or "main") != expected_sections[str(row.get("creator_id"))]
                        for row in current if row.get("creator_id") in expected_ids)):
-            raise ValueError("D1 ya contiene datos que no coinciden exactamente con el Roster canónico; no se modificó nada.")
+            raise ValueError("D1 contiene un conjunto inicial parcial o incompatible; no se modificó nada.")
         current_accounts = client.query("SELECT platform, handle FROM creator_accounts")
         current_keys = {(str(row.get("platform") or ""), str(row.get("handle") or "").casefold())
                         for row in current_accounts}
