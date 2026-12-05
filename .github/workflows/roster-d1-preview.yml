@@ -82,7 +82,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 d1 migrations apply legion-multiversal-roster-preview --remote --config wrangler.preview.generated.toml
-        if: ${{ inputs.import_initial_roster == true }}
       - name: Importar los ocho perfiles iniciales sin reemplazar registros
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -128,6 +127,7 @@ jobs:
 
         if: ${{ inputs.import_initial_roster == true }}
       - name: Verificar migraciones, roster, Twitch, histórico y lectura pública desde D1 Preview
+        if: ${{ inputs.import_initial_roster == true }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
