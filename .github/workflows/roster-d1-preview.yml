@@ -18,6 +18,12 @@ on:
       - 'tests/test_d1_collector_sync.py'
       - '.github/workflows/roster-d1-preview.yml'
   workflow_dispatch:
+    inputs:
+      import_initial_roster:
+        description: "Importar los ocho perfiles actuales después de inicializar D1"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -76,6 +82,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 d1 migrations apply legion-multiversal-roster-preview --remote --config wrangler.preview.generated.toml
+        if: ${{ inputs.import_initial_roster == true }}
       - name: Importar los ocho perfiles iniciales sin reemplazar registros
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -83,28 +90,35 @@ jobs:
           ROSTER_D1_DATABASE_ID: ${{ secrets.ROSTER_D1_DATABASE_ID }}
         run: python scripts/import_initial_roster_d1.py
 
+        if: ${{ inputs.import_initial_roster == true }}
       - name: Materializar roster activo desde D1 Preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ROSTER_D1_DATABASE_ID: ${{ secrets.ROSTER_D1_DATABASE_ID }}
         run: python scripts/sync_roster_from_d1.py
+        if: ${{ inputs.import_initial_roster == true }}
       - name: Consultar Twitch con el roster D1
         env:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
         run: python update_stats.py
+        if: ${{ inputs.import_initial_roster == true }}
       - name: Generar resumen para Portada
         run: python scripts/build_twitch_summary.py
+        if: ${{ inputs.import_initial_roster == true }}
       - name: Verificar cobertura de canales Twitch
         run: |
           python -c "import json; from pathlib import Path; d=json.loads(Path('data.json').read_text(encoding='utf-8')); expected=set(d.get('active_channels', [])); c=d.get('collection', {}); covered=set(c.get('sampled_channels', [])) | set(c.get('skipped_channels', [])); missing=[x for x in expected if x not in d.get('channels', {}) or not d['channels'][x].get('last_status_at') or not d['channels'][x].get('updated_at')]; assert expected and c.get('status_complete') and c.get('coverage_complete') and covered == expected and not missing, 'Cobertura incompleta: ' + ', '.join(missing); print('Cobertura completa para {} canales.'.format(len(expected)))"
+        if: ${{ inputs.import_initial_roster == true }}
       - name: Validar actividad del Roster
         run: python scripts/validate_roster_data.py --check-activity
+        if: ${{ inputs.import_initial_roster == true }}
       - name: Generar y validar métricas normalizadas
         run: |
           python scripts/build_creator_metrics.py
           python scripts/validate_creator_metrics.py
+        if: ${{ inputs.import_initial_roster == true }}
       - name: Sincronizar estado e histórico de Twitch a D1 Preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -112,6 +126,7 @@ jobs:
           ROSTER_D1_DATABASE_ID: ${{ secrets.ROSTER_D1_DATABASE_ID }}
         run: python scripts/sync_twitch_snapshots_d1.py
 
+        if: ${{ inputs.import_initial_roster == true }}
       - name: Verificar migraciones, roster, Twitch, histórico y lectura pública desde D1 Preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
