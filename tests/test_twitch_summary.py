@@ -58,7 +58,7 @@ class TwitchSummaryTests(unittest.TestCase):
         self.assertEqual(channel["followers_total"], 123)
         self.assertNotIn("snapshots", channel)
         self.assertNotIn("followers_history", channel)
-        self.assertNotIn("window", channel)
+        self.assertEqual(channel["window"], {"samples_total": 527})
 
     def test_summary_rejects_missing_active_channel(self):
         summary = build_twitch_summary.build(self.source)
