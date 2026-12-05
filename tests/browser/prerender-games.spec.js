@@ -6,8 +6,8 @@ test('Bitácora y Arsenal entregan sus fichas iniciales sin JavaScript',async({b
   await page.goto('/');
   await expect(page.locator('#collab-registry-grid [data-prerendered="true"]')).toHaveCount(13);
   await expect(page.locator('#arsenal-grid [data-prerendered="true"]')).toHaveCount(7);
-  await expect(page.locator('#collab-registry-summary strong')).toHaveText(['11','11','14','6']);
-  await expect(page.locator('#arsenal-registry-summary strong')).toHaveText(['18','11','7']);
+  await expect(page.locator('#collab-registry-summary strong')).toHaveText(['12','13','16','6']);
+  await expect(page.locator('#arsenal-registry-summary strong')).toHaveText(['19','12','7']);
   await expect(page.locator('#collab-registry-status')).toContainText('Contenido HTML disponible');
   await expect(page.locator('#arsenal-registry-status')).toContainText('Catálogo HTML disponible');
   await expect(page.locator('.collab-registry-controls')).toBeHidden();
