@@ -290,7 +290,7 @@ body .epic-code-copy{border-color:#7C8DA8!important;color:#fff!important}
 body .alliance-stamp{color:#c9d3e3!important}
 
 /* banners de capítulo estilo "Capítulo 04": foto grande, kicker amarillo con raya, titular Bangers */
-body .lm-chapter-banner{min-height:clamp(260px,26vw,340px)!important;justify-content:center!important;border-bottom:3px solid #FFD700!important}
+body .lm-chapter-banner{min-height:clamp(300px,31vw,420px)!important;justify-content:center!important;border-bottom:3px solid #FFD700!important}
 body .lm-chapter-banner:after{background:linear-gradient(90deg,rgba(5,5,6,.82) 0%,rgba(5,5,6,.55) 42%,rgba(5,5,6,.05) 80%)!important}
 body .lm-chapter-banner .lm-chapter-kicker{color:#FFD700!important;font:700 .8rem "Barlow Condensed","Roboto Condensed",Archivo,sans-serif!important;letter-spacing:.16em!important;display:flex!important;align-items:center;gap:12px}
 body .lm-chapter-banner .lm-chapter-kicker:before{content:"";width:48px;height:2px;background:#FFD700;flex:none}
@@ -315,4 +315,8 @@ body #chapter-0 .executive-hero-art.executive-hero-banner img{filter:none!import
 body #chapter-0 .executive-hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,5,6,.88) 0%,rgba(5,5,6,.6) 38%,rgba(5,5,6,.05) 72%),linear-gradient(0deg,rgba(5,5,6,.7) 0%,rgba(5,5,6,0) 35%)}
 body #chapter-0 .executive-hero-copy{position:relative;z-index:2;background:transparent!important;border:0!important;box-shadow:none!important;max-width:min(620px,92%)!important;padding:clamp(14px,2.4vw,32px) clamp(16px,4vw,56px)!important}
 body #chapter-0 .executive-hero-index{z-index:2}
+/* una ficha por juego: un capítulo por noche */
+body .collab-chapter{border-top:1px solid rgba(255,215,0,.35);margin-top:14px;padding-top:12px}
+body .collab-chapter:first-of-type{border-top:0;margin-top:0;padding-top:0}
+body .collab-chapter-title{color:#FFD700!important;font:400 1.5rem/1 Bangers,"Roboto Condensed",sans-serif!important;letter-spacing:.04em;margin:0 0 8px!important}
 `;(document.head||document.documentElement).appendChild(s);})();

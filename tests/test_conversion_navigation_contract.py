@@ -84,7 +84,7 @@ class ConversionNavigationContractTests(unittest.TestCase):
         self.assertIn('class="executive-credential-strip"', self.html)
         self.assertIn("TWITCH PARTNER", self.html)
         self.assertIn("PARTNER CREATOR", self.html)
-        self.assertIn("8 CAMPAÑAS", self.html)
+        self.assertIn("15 Y 10 CAMPAÑAS", self.html)
         self.assertIn("1 EXPERIENCIA MULTICANAL", self.html)
         self.assertIn(".executive-credential-strip", self.css)
 
