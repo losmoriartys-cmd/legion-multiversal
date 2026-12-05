@@ -20,9 +20,9 @@ class ArsenalRegistryContractTests(unittest.TestCase):
 
     def test_catalog_summary_matches_the_master_registry(self):
         sessions = [session for game in GAMES["juegos"] for session in game["sesiones"]]
-        self.assertEqual(len(GAMES["juegos"]), 18)
-        self.assertEqual(len(sessions), 11)
-        self.assertEqual(sum(len(session["pov"]) for session in sessions), 14)
+        self.assertEqual(len(GAMES["juegos"]), 19)
+        self.assertEqual(len(sessions), 13)
+        self.assertEqual(sum(len(session["pov"]) for session in sessions), 16)
         self.assertIn("renderSummary", SCRIPT)
 
     def test_escape_the_backrooms_replaces_the_old_duplicate_title_and_store(self):

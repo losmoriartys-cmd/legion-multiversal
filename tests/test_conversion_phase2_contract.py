@@ -35,7 +35,7 @@ class ConversionPhase2Contract(unittest.TestCase):
     def test_barfender_continuity_and_clip_metadata(self):
         self.assertIn("SEGUNDA NOCHE · 11 NOV 2026", self.html)
         self.assertIn("SIN VOD PÚBLICO", self.html)
-        self.assertIn("no genera BIT-012", self.html)
+        self.assertIn("no genera una sesión BIT", self.html)
         self.assertIn("APRENDIZAJES DE LA COLABORACIÓN", self.html)
         self.assertNotIn("VALOR PARA MARCAS Y PUBLISHERS", self.html)
         self.assertNotIn("DURACIÓN NO REGISTRADA", self.html)
@@ -71,9 +71,9 @@ class ConversionPhase2Contract(unittest.TestCase):
         self.assertIn("7 JUEGOS POR DESCUBRIR", arsenal)
         self.assertIn('id="arsenal-grid"', arsenal)
         self.assertIn('data-arsenal-ready="prerendered"', arsenal)
-        self.assertEqual(len(games), 18)
-        self.assertEqual(len(sessions), 11)
-        self.assertEqual(len(povs), 14)
+        self.assertEqual(len(games), 19)
+        self.assertEqual(len(sessions), 13)
+        self.assertEqual(len(povs), 16)
         self.assertNotIn("11. BarFender", arsenal)
         self.assertNotIn("El historial de campañas y accesos se retiró", arsenal)
 

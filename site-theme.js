@@ -6,6 +6,7 @@
 @font-face{font-family:"Archivo";font-weight:700;font-display:swap;src:url(./fonts/archivo-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-weight:800;font-display:swap;src:url(./fonts/archivo-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-weight:900;font-display:swap;src:url(./fonts/archivo-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Bangers";font-weight:400;font-display:swap;src:url(./fonts/bangers-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(./fonts/space-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Mono";font-weight:700;font-display:swap;src:url(./fonts/space-mono-latin-700-normal.woff2) format("woff2")}
 :root{
@@ -287,4 +288,24 @@ body .lp-badge,body .lp-chip,body .lp-btn{background:#7C8DA8!important;color:#08
 body .lp-card-tag{color:#c9d3e3!important}
 body .epic-code-copy{border-color:#7C8DA8!important;color:#fff!important}
 body .alliance-stamp{color:#c9d3e3!important}
+
+/* banners de capítulo estilo "Capítulo 04": foto grande, kicker amarillo con raya, titular Bangers */
+body .lm-chapter-banner{min-height:clamp(260px,26vw,340px)!important;justify-content:center!important;border-bottom:3px solid #FFD700!important}
+body .lm-chapter-banner:after{background:linear-gradient(90deg,rgba(5,5,6,.82) 0%,rgba(5,5,6,.55) 42%,rgba(5,5,6,.05) 80%)!important}
+body .lm-chapter-banner .lm-chapter-kicker{color:#FFD700!important;font:700 .8rem "Barlow Condensed","Roboto Condensed",Archivo,sans-serif!important;letter-spacing:.16em!important;display:flex!important;align-items:center;gap:12px}
+body .lm-chapter-banner .lm-chapter-kicker:before{content:"";width:48px;height:2px;background:#FFD700;flex:none}
+body .chapter-panel .lm-chapter-banner .lm-chapter-title,body .lm-chapter-banner h2.lm-chapter-title{font:400 clamp(2.6rem,7vw,5.2rem)/.98 Bangers,"Roboto Condensed",Impact,sans-serif!important;letter-spacing:.01em!important;max-width:14ch;transform:skew(-4deg)!important;margin:4px 0 6px!important}
+body .lm-chapter-banner p{max-width:46ch}
+/* menú de navegación con color */
+body header .nav-act-title,body header .primary-navigation [class*="act-label"]{color:#FFD700!important}
+body header .primary-navigation .nav-act .nav-btn{font-family:"Roboto Condensed",Archivo,sans-serif!important;font-size:.82rem!important;letter-spacing:.05em!important;color:#f4f5f8!important;background:rgba(255,215,0,.07)!important;border:1px solid rgba(255,215,0,.35)!important;padding:6px 10px!important}
+body header .primary-navigation .nav-act .nav-btn:hover,body header .primary-navigation .nav-act .nav-btn:focus-visible{background:#FFD700!important;color:#050506!important;border-color:#FFD700!important}
+body header .primary-navigation .nav-act .nav-btn.active{background:#FFD700!important;color:#050506!important;border-color:#FFD700!important;box-shadow:0 0 14px rgba(255,215,0,.35)!important}
+body header .primary-navigation .nav-act .nav-btn-live{background:rgba(208,90,90,.18)!important;border-color:#d05a5a!important}
+body header .logo-container h1,body header h1{font-family:Bangers,"Roboto Condensed",sans-serif!important;font-weight:400!important;letter-spacing:.04em!important;color:#FFD700!important}
+/* portada: titular de cómic, segunda mitad en amarillo, botón principal amarillo */
+body #chapter-0 .executive-hero h2,body #chapter-0 h2.comic-title,body #chapter-0 .hero-title{font:400 clamp(3rem,7.5vw,6rem)/.95 Bangers,"Roboto Condensed",Impact,sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase;transform:skew(-4deg)}
+body #chapter-0 .executive-hero h2 :is(em,span,mark,strong),body #chapter-0 .hero-title :is(em,span,mark,strong){color:#FFD700!important}
+body #chapter-0 .executive-hero-copy .executive-kicker,body #chapter-0 .executive-hero-copy [class*="kicker"]{color:#FFD700!important}
+body #chapter-0 .executive-hero-actions a:first-child{background:#FFD700!important;border-color:#FFD700!important;color:#050506!important}
 `;(document.head||document.documentElement).appendChild(s);})();

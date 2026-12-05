@@ -45,7 +45,7 @@ class GamesPrerenderContractTests(unittest.TestCase):
         sessions = [session for game in self.games["juegos"] for session in game.get("sesiones", [])]
         self.assertEqual(collab.count('data-prerendered="true"'), len(sessions))
         self.assertEqual(collab.count("FUENTE VERIFICADA"), len(sessions))
-        self.assertEqual(collab.count('class="collab-pov-link"'), 14)
+        self.assertEqual(collab.count('class="collab-pov-link"'), 16)
         self.assertEqual(collab.count("<li><a href="), 4)
         barfender = collab[collab.index('data-collab-session="BIT-011"'):]
         barfender = barfender[:barfender.index("</article>")]
@@ -67,15 +67,14 @@ class GamesPrerenderContractTests(unittest.TestCase):
             "<!-- GAMES_PRERENDER:ARSENAL_SUMMARY:START -->",
             "<!-- GAMES_PRERENDER:ARSENAL_SUMMARY:END -->",
         )
-        self.assertEqual([int(value) for value in __import__("re").findall(r"<strong>(\d+)</strong>", collab)], [11, 11, 14, 6])
-        self.assertEqual([int(value) for value in __import__("re").findall(r"<strong>(\d+)</strong>", arsenal)], [18, 11, 7])
+        self.assertEqual([int(value) for value in __import__("re").findall(r"<strong>(\d+)</strong>", collab)], [12, 13, 16, 6])
+        self.assertEqual([int(value) for value in __import__("re").findall(r"<strong>(\d+)</strong>", arsenal)], [19, 12, 7])
         self.assertNotIn("EXPEDIENTES COMERCIALES", arsenal)
 
     def test_no_javascript_content_does_not_reintroduce_commercial_classification(self):
         self.assertIn("ARCHIVO HISTÓRICO · EXP-001", self.html)
         self.assertNotIn("expediente comercial", self.html.lower())
         self.assertIn("BarFenderLos4.jpg", self.html)
-        self.assertNotIn("BIT-012", [session["bit"] for game in self.games["juegos"] for session in game.get("sesiones", [])])
 
 
 if __name__ == "__main__":
