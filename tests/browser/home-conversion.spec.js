@@ -87,7 +87,9 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(navigation.locator('.nav-act[data-act="future"] [data-chapter]').first()).toHaveAttribute('data-chapter', '6');
     await expect(navigation.locator('.nav-act[data-act="future"] a[href="./marcas/"]')).toBeVisible();
     const navigationBounds = await navigation.boundingBox();
-    const identityBounds = await navigation.locator('.nav-act[data-act="identity"]').boundingBox();
+    const identityAct = navigation.locator('.nav-act[data-act="identity"]');
+    // En escritorio el grupo usa display: contents y no tiene caja propia: se mide su primer botón.
+    const identityBounds = (await identityAct.boundingBox()) || (await identityAct.locator('[data-chapter]').first().boundingBox());
     expect(navigationBounds).not.toBeNull();
     expect(identityBounds).not.toBeNull();
     // Playwright boundingBox() returns x/width (not DOMRect left/right).
