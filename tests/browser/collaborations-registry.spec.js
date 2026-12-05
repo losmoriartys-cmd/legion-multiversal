@@ -9,8 +9,8 @@ test.beforeEach(async({page})=>{
 test('Capítulo 07 muestra las trece sesiones desde el registro maestro',async({page})=>{
   const cards=page.locator('#collab-registry-grid [data-collab-session]');
   await expect(cards).toHaveCount(13);
-  await expect(page.locator('#collab-registry-summary')).toContainText('11');
-  await expect(page.locator('#collab-registry-summary')).toContainText('14');
+  await expect(page.locator('#collab-registry-summary')).toContainText('12');
+  await expect(page.locator('#collab-registry-summary')).toContainText('16');
   await expect(page.locator('#collab-registry-summary')).toContainText('6');
   await expect(page.locator('#collab-registry-status')).toContainText('13 sesiones visibles');
   await expect(cards.filter({hasText:'BIT-001'}).first()).toContainText('Escape the Backrooms');
