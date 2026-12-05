@@ -319,4 +319,38 @@ body #chapter-0 .executive-hero-index{z-index:2}
 body .collab-chapter{border-top:1px solid rgba(255,215,0,.35);margin-top:14px;padding-top:12px}
 body .collab-chapter:first-of-type{border-top:0;margin-top:0;padding-top:0}
 body .collab-chapter-title{color:#FFD700!important;font:400 1.5rem/1 Bangers,"Roboto Condensed",sans-serif!important;letter-spacing:.04em;margin:0 0 8px!important}
+/* redes del perfil: dos filas de dos */
+body .hero-profile-socials .social-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+body .hero-profile-socials .social-links .soc{width:auto!important;min-width:0;padding:6px 8px!important;font-size:.72rem!important;gap:6px}
+/* portadas completas: la imagen entera arriba y el título abajo, sin recortar */
+body #chapter-12 .collab-poster{aspect-ratio:4/3!important;background:#080e18!important}
+body #chapter-12 .collab-poster img{inset:0 0 auto 0!important;height:68%!important;object-fit:contain!important;object-position:center!important;background:#05080d}
+body #chapter-12 .collab-poster:after{background:linear-gradient(180deg,rgba(4,8,15,.35) 0,rgba(4,8,15,0) 18%,rgba(4,8,15,0) 62%,rgba(4,8,15,.96) 100%)!important}
+/* marca más visible: emblema y nombre grandes */
+body header .logo-container{gap:16px!important}
+body header .logo-container .header-brand-emblem{width:88px!important;height:88px!important;max-width:none!important;flex:none}
+body header .logo-container h1{font-size:clamp(2rem,3.6vw,3rem)!important;line-height:.95!important;letter-spacing:.03em!important}
+body header .logo-container p{font-size:.72rem!important;color:#c9d3e3!important}
+@media(max-width:640px){body header .logo-container .header-brand-emblem{width:52px!important;height:52px!important}body header .logo-container h1{font-size:1.5rem!important}body header .logo-container p{font-size:.58rem!important}}
+body #chapter-2 .lm-chapter-banner{min-height:clamp(380px,40vw,520px)!important}
+/* Alianzas: tablas y cifras grandes */
+body .alliance-table-wrap{overflow-x:auto;margin:14px 0}
+body .alliance-table{width:100%;border-collapse:collapse;background:rgba(12,16,24,.9);border:1px solid rgba(255,215,0,.25)}
+body .alliance-table th,body .alliance-table td{padding:14px 16px;text-align:left;vertical-align:middle;border-bottom:1px solid rgba(124,141,168,.25);font-size:.95rem;line-height:1.4}
+body .alliance-table thead th{color:#FFD700;font:700 .75rem "Roboto Condensed",Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,215,0,.06)}
+body .alliance-table tbody th{font:400 1.6rem/1 Bangers,"Roboto Condensed",sans-serif;color:#FFD700;letter-spacing:.04em;white-space:nowrap}
+body .alliance-table td strong{color:#fff}
+body .alliance-table .chapter-cta{white-space:nowrap}
+body .alliance-figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+body .alliance-figures article{padding:18px 16px;background:rgba(12,16,24,.9);border:1px solid rgba(255,215,0,.3);border-top:3px solid #FFD700}
+body .alliance-figures strong{display:block;font:400 clamp(2.4rem,5vw,3.6rem)/1 Bangers,"Roboto Condensed",sans-serif;color:#FFD700;letter-spacing:.02em}
+body .alliance-figures span{display:block;margin-top:6px;font:700 .8rem "Roboto Condensed",Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+body .alliance-figures small{display:block;margin-top:4px;color:#aeb8c9;font-size:.8rem}
+@media(max-width:760px){body .alliance-figures{grid-template-columns:repeat(2,minmax(0,1fr))}body .alliance-table th,body .alliance-table td{padding:10px;font-size:.85rem}}
+/* Semana de la Legión: horarios legibles */
+body .stats-week-cell{min-height:64px!important;border-radius:6px!important}
+body .stats-week-cell:not(.is-declared){opacity:.45}
+body .stats-week-cell.is-declared{background:color-mix(in srgb,var(--creator-color,#7C8DA8) 24%,#0b0f17)!important;font-size:clamp(.78rem,1.5vw,1.05rem)!important;line-height:1.15;text-align:center;font-weight:800!important;letter-spacing:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--creator-color,#7C8DA8) 70%,transparent)}
+body .stats-week-name b{font:400 1.3rem/1 Bangers,"Roboto Condensed",sans-serif!important;letter-spacing:.04em}
+body .stats-week-day-head,body .stats-week-name-head{color:#FFD700!important;font:700 .8rem "Roboto Condensed",Archivo,sans-serif!important;letter-spacing:.14em}
 `;(document.head||document.documentElement).appendChild(s);})();
