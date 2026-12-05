@@ -36,9 +36,9 @@ class CollaborationsRegistryContractTests(unittest.TestCase):
 
     def test_all_documented_sessions_come_from_one_master_catalog(self):
         sessions = [session for game in GAMES["juegos"] for session in game["sesiones"]]
-        self.assertEqual(len(sessions), 11)
-        self.assertEqual(sum(len(session["pov"]) for session in sessions), 14)
-        self.assertEqual(len({session["bit"] for session in sessions}), 11)
+        self.assertEqual(len(sessions), 13)
+        self.assertEqual(sum(len(session["pov"]) for session in sessions), 16)
+        self.assertEqual(len({session["bit"] for session in sessions}), 13)
         self.assertIn("games.json", SCRIPT)
 
     def test_among_us_keeps_participants_separate_from_pov_channels(self):

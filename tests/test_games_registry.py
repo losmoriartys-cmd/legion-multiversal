@@ -26,7 +26,7 @@ class GamesRegistryTests(unittest.TestCase):
     def test_catalog_has_one_entry_per_unique_game(self):
         games = GAMES["juegos"]
         ids = [game["id"] for game in games]
-        self.assertEqual(len(games), 18)
+        self.assertEqual(len(games), 19)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_backrooms_alias_is_merged_into_escape_the_backrooms(self):
@@ -41,9 +41,9 @@ class GamesRegistryTests(unittest.TestCase):
     def test_ten_bit_sessions_and_eleven_povs_are_kept(self):
         sessions = [session for game in GAMES["juegos"] for session in game["sesiones"]]
         povs = [pov for session in sessions for pov in session["pov"]]
-        self.assertEqual(len(sessions), 11)
-        self.assertEqual(len(povs), 14)
-        self.assertEqual({session["bit"] for session in sessions}, {f"BIT-{n:03d}" for n in range(1, 12)})
+        self.assertEqual(len(sessions), 13)
+        self.assertEqual(len(povs), 16)
+        self.assertEqual({session["bit"] for session in sessions}, {f"BIT-{n:03d}" for n in range(1, 14)})
 
     def test_capture_metrics_reject_impossible_calendar_dates(self):
         bad = copy.deepcopy(GAMES)

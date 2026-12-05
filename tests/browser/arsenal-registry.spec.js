@@ -11,8 +11,8 @@ test('el catálogo muestra solo los 7 juegos por descubrir; los jugados viven en
   const cards=page.locator('#arsenal-grid [data-arsenal-game]');
   await expect(cards).toHaveCount(7);
   await expect(page.locator('#arsenal-registry-status')).toContainText('7 juegos visibles');
-  await expect(page.locator('#arsenal-registry-summary')).toContainText('18');
-  await expect(page.locator('#arsenal-registry-summary')).toContainText('11');
+  await expect(page.locator('#arsenal-registry-summary')).toContainText('19');
+  await expect(page.locator('#arsenal-registry-summary')).toContainText('12');
   await expect(page.locator('#arsenal-registry-summary')).toContainText('7');
   await expect(page.locator('#arsenal-status-filter')).toHaveCount(0);
   await expect(page.locator('#arsenal-game-escape-the-backrooms')).toHaveCount(0);
@@ -21,8 +21,11 @@ test('el catálogo muestra solo los 7 juegos por descubrir; los jugados viven en
 
 test('cada juego aparece una sola vez entre sesiones y catálogo',async({page})=>{
   await page.evaluate(()=>window.gamesRegistryReady);
-  const ids=await page.locator('#collab-registry-grid [data-game-id], #arsenal-grid [data-game-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.gameId));
-  expect(new Set(ids).size).toBe(ids.length);
+  const played=await page.locator('#collab-registry-grid [data-game-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.gameId));
+  const pending=await page.locator('#arsenal-grid [data-game-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.gameId));
+  // Un juego con varias noches (Marvel Rivals) repite su id entre sesiones, pero nunca entra al catálogo.
+  expect(new Set(pending).size).toBe(pending.length);
+  expect(pending.filter(id=>played.includes(id))).toEqual([]);
   await expect(page.locator('#arsenal-grid')).not.toContainText('Backrooms: Escape Together');
 });
 
