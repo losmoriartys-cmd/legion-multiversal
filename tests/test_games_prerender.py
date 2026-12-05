@@ -43,7 +43,10 @@ class GamesPrerenderContractTests(unittest.TestCase):
             "<!-- GAMES_PRERENDER:ARSENAL:END -->",
         )
         sessions = [session for game in self.games["juegos"] for session in game.get("sesiones", [])]
-        self.assertEqual(collab.count('data-prerendered="true"'), len(sessions))
+        # Una ficha por juego: las noches repetidas son capítulos dentro de la misma ficha.
+        games_with_sessions = [game for game in self.games["juegos"] if game.get("sesiones")]
+        self.assertEqual(collab.count('data-prerendered="true"'), len(games_with_sessions))
+        self.assertEqual(collab.count('class="collab-chapter"'), 2)
         self.assertEqual(collab.count("FUENTE VERIFICADA"), len(sessions))
         self.assertEqual(collab.count('class="collab-pov-link"'), 16)
         self.assertEqual(collab.count("<li><a href="), 4)

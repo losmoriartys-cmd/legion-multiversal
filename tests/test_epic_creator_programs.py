@@ -43,8 +43,10 @@ class EpicCreatorProgramsContractTests(unittest.TestCase):
         self.assertIn("No representa una consulta automática", creator["verification_note"])
 
     def test_alliance_codes_are_rendered_from_central_mounts(self):
-        self.assertIn('id="epic-creator-programs-collective"', self.index)
-        self.assertIn('id="epic-creator-programs-rod3r1k"', self.index)
+        # Alianzas ya no repite los códigos: viven en el perfil de cada creador.
+        self.assertNotIn('id="epic-creator-programs-collective"', self.index)
+        self.assertNotIn('id="epic-creator-programs-rod3r1k"', self.index)
+        self.assertIn("data-epic-profile-code", self.app)
         self.assertNotIn("dc2236199d3c4fc88932c290ad87be97", self.index)
         self.assertNotIn("TheR0d3R1k</strong>", self.index)
         self.assertIn("renderEpicCreatorPrograms()", self.app)

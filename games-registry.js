@@ -185,31 +185,71 @@
     activateTab(tabs[index]);
   });
 
+  function sessionParts(game, session) {
+    const povChannels = new Set((session.pov || []).map(function (pov) { return pov.canal; }).filter(Boolean));
+    const participantIds = session.participantes || [];
+    return {
+      povChannels: povChannels,
+      participantIds: participantIds,
+      participants: participantIds.map(function (id) { return renderParticipant(id, povChannels); }).join(''),
+      povs: (session.pov || []).map(renderPov).join(''),
+      povTotal: (session.pov || []).length,
+      note: session.nota ? '<p class="collab-session-note">' + escapeHtml(session.nota) + '</p>' : ''
+    };
+  }
   function renderSession(entry) {
     const game = entry.game;
     const session = entry.session;
-    const povChannels = new Set((session.pov || []).map(function (pov) { return pov.canal; }).filter(Boolean));
-    const participantIds = session.participantes || [];
-    const participants = participantIds.map(function (id) { return renderParticipant(id, povChannels); }).join('');
-    const stack = participantIds.slice(0, 6).map(function (id) { return '<li>' + avatarMarkup(id, creators.get(id), povChannels.has(id)) + '</li>'; }).join('');
-    const povs = (session.pov || []).map(renderPov).join('');
+    // Un juego jugado en varias noches es UNA ficha con un capítulo por noche.
+    const chapters = (entry.chapters && entry.chapters.length > 1) ? entry.chapters : [session];
+    const multi = chapters.length > 1;
+    const partsList = chapters.map(function (item) { return sessionParts(game, item); });
+    const povChannels = new Set();
+    const participantSet = [];
+    let povTotal = 0;
+    partsList.forEach(function (part) {
+      part.povChannels.forEach(function (id) { povChannels.add(id); });
+      part.participantIds.forEach(function (id) { if (participantSet.indexOf(id) === -1) participantSet.push(id); });
+      povTotal += part.povTotal;
+    });
+    const stack = participantSet.slice(0, 6).map(function (id) { return '<li>' + avatarMarkup(id, creators.get(id), povChannels.has(id)) + '</li>'; }).join('');
     const categories = (game.categorias || []).map(function (category) { return '<span class="collab-category-chip">' + escapeHtml(category) + '</span>'; }).join('');
     const players = game.jugadores ? '<span class="collab-game-meta-item">JUGADORES · ' + escapeHtml(game.jugadores.min) + '–' + escapeHtml(game.jugadores.max) + '</span>' : '';
     const store = safeHttps(game.tienda);
-    const note = session.nota ? '<p class="collab-session-note">' + escapeHtml(session.nota) + '</p>' : '';
     const dateLabel = session.fecha ? escapeHtml(formatSessionDate(session.fecha)) : 'FECHA SIN VERIFICAR';
     const storeLink = store ? '<a class="collab-store-link" href="' + escapeHtml(store) + '" target="_blank" rel="noopener noreferrer">FICHA OFICIAL ↗</a>' : '';
     const archiveLink = game.expediente_comercial ? '<a class="collab-store-link" href="#barfender-expediente">ARCHIVO HISTÓRICO · ' + escapeHtml(game.expediente_comercial) + ' ↗</a>' : '';
-    const povTotal = (session.pov || []).length;
-    return '<article class="collab-session-card" id="' + escapeHtml(session.bit.toLowerCase()) + '" data-collab-session="' + escapeHtml(session.bit) + '" data-game-id="' + escapeHtml(game.id) + '">' +
-      gamePoster(game, session, dateLabel, categories) +
+    const body = chapters.map(function (item, index) {
+      const part = partsList[index];
+      const tabs = renderFichaTabs({ game: game, session: item }, part.participants, part.povs, part.povTotal, part.note);
+      if (!multi) return tabs;
+      const when = item.fecha ? formatSessionDate(item.fecha) : 'FECHA SIN VERIFICAR';
+      return '<section class="collab-chapter" id="' + escapeHtml(item.bit.toLowerCase()) + '"><h5 class="collab-chapter-title">CAPÍTULO ' + (index + 1) + ' · ' + escapeHtml(when) + ' · ' + escapeHtml(item.bit) + '</h5>' + tabs + '</section>';
+    }).join('');
+    const posterSession = multi ? Object.assign({}, session, { bit: chapters.length + ' CAPÍTULOS' }) : session;
+    return '<article class="collab-session-card" id="' + escapeHtml((multi ? 'juego-' + game.id : session.bit.toLowerCase())) + '" data-collab-session="' + escapeHtml(session.bit) + '" data-game-id="' + escapeHtml(game.id) + '"' + (multi ? ' data-collab-chapters="' + chapters.length + '"' : '') + '>' +
+      gamePoster(game, posterSession, dateLabel, categories) +
       '<div class="collab-card-strip"><ul class="collab-avatar-stack" aria-hidden="true">' + stack + '</ul>' +
-      '<span class="collab-card-count">' + participantIds.length + ' JUGARON · ' + povTotal + (povTotal === 1 ? ' POV' : ' POV') + '</span></div>' +
+      '<span class="collab-card-count">' + participantSet.length + ' JUGARON · ' + povTotal + ' POV</span></div>' +
       '<details class="collab-ficha"><summary><span>ABRIR FICHA</span><span class="collab-ficha-close">CERRAR FICHA</span></summary>' +
       '<div class="collab-session-content">' +
       '<div class="collab-game-meta">' + players + '<span class="collab-game-meta-item">' + escapeHtml(game.modalidad || 'Modalidad sin verificar') + '</span></div>' +
-      renderFichaTabs(entry, participants, povs, povTotal, note) +
+      body +
       '<div class="collab-session-actions">' + storeLink + archiveLink + '</div></div></details></article>';
+  }
+  function groupByGame(entries) {
+    const groups = [];
+    const index = new Map();
+    entries.forEach(function (entry) {
+      let group = index.get(entry.game.id);
+      if (!group) { group = { game: entry.game, session: entry.session, chapters: [] }; index.set(entry.game.id, group); groups.push(group); }
+      group.chapters.push(entry.session);
+    });
+    groups.forEach(function (group) {
+      group.chapters.sort(function (x, y) { return String(x.fecha || '').localeCompare(String(y.fecha || '')) || x.bit.localeCompare(y.bit); });
+      group.session = group.chapters[group.chapters.length - 1];
+    });
+    return groups;
   }
   function renderTimeline() {
     const target = document.getElementById('collab-timeline');
@@ -257,7 +297,7 @@
   function render() {
     if (!games.length && grid.querySelector('[data-prerendered="true"]')) return;
     const visible = filteredSessions();
-    grid.innerHTML = visible.length ? visible.map(renderSession).join('') :
+    grid.innerHTML = visible.length ? groupByGame(visible).map(renderSession).join('') :
       '<div class="collab-registry-empty"><strong>NO ENCONTRAMOS SESIONES CON ESOS FILTROS.</strong><p>Probá con otra palabra, categoría o creador.</p><button type="button" id="collab-reset-filters">LIMPIAR FILTROS</button></div>';
     grid.dataset.loaded = 'true';
     grid.setAttribute('aria-busy', 'false');

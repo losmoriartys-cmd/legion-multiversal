@@ -198,6 +198,55 @@ def render_collab_session(game: dict, session: dict, names: dict[str, str]) -> s
     )
 
 
+def render_collab_game(game: dict, sessions: list[dict], names: dict[str, str]) -> str:
+    """Una ficha por juego: si se jugó en varias noches, cada noche es un capítulo."""
+    latest = sessions[0]  # sessions_for ordena de la más reciente a la más antigua
+    if len(sessions) == 1:
+        return render_collab_session(game, latest, names)
+    chapters = sorted(sessions, key=lambda item: (str(item.get("fecha") or ""), item["bit"]))
+    content_re = re.compile(r'<div class="collab-session-content">.*?(?=<div class="collab-session-actions">)', re.S)
+    meta_re = re.compile(r'<div class="collab-game-meta">.*?</div>', re.S)
+    sections = []
+    participants: list[str] = []
+    pov_total = 0
+    for number, chapter in enumerate(chapters, start=1):
+        html = render_collab_session(game, chapter, names)
+        inner = content_re.search(html).group(0)
+        inner = meta_re.sub("", inner.replace('<div class="collab-session-content">', "", 1), count=1)
+        when = date_label(chapter.get("fecha")) if chapter.get("fecha") else "FECHA SIN VERIFICAR"
+        source = safe_url(chapter.get("fuente_fecha"), {"twitch.tv"})
+        source_link = (
+            f' · <a class="collab-session-date" href="{esc(source)}" target="_blank" rel="noopener noreferrer">FUENTE VERIFICADA ↗</a>'
+            if source else ""
+        )
+        sections.append(
+            f'<section class="collab-chapter" id="{esc(chapter["bit"].lower())}"><h5 class="collab-chapter-title">'
+            f'CAPÍTULO {number} · {esc(when)} · {esc(chapter["bit"])}{source_link}</h5>{inner}</section>'
+        )
+        for person in chapter.get("participantes") or []:
+            if person not in participants:
+                participants.append(person)
+        pov_total += len(chapter.get("pov") or [])
+    base = render_collab_session(game, latest, names)
+    game_id = esc(game.get("id") or "")
+    base = base.replace(f'id="{esc(latest["bit"].lower())}"', f'id="juego-{game_id}"', 1)
+    base = base.replace(f'data-game-id="{game_id}"', f'data-game-id="{game_id}" data-collab-chapters="{len(chapters)}"', 1)
+    base = base.replace(f'<span class="collab-bit-id">{esc(latest["bit"])}</span>', f'<span class="collab-bit-id">{len(chapters)} CAPÍTULOS</span>', 1)
+    base = re.sub(r'<span class="collab-card-count">.*?</span>', f'<span class="collab-card-count">{len(participants)} JUGARON · {pov_total} POV</span>', base, count=1)
+    latest_date = date_label(latest.get("fecha")) if latest.get("fecha") else "FECHA SIN VERIFICAR"
+    base = re.sub(r'<a class="collab-session-date"[^>]*>.*?</a>', f'<span class="collab-session-date">{esc(latest_date)}</span>', base, count=1)
+    head = content_re.search(base).group(0)
+    meta = meta_re.search(head).group(0)
+    return base.replace(head, '<div class="collab-session-content">' + meta + "".join(sections), 1)
+
+
+def group_sessions(entries: list[tuple[dict, dict]]) -> list[tuple[dict, list[dict]]]:
+    groups: dict[str, tuple[dict, list[dict]]] = {}
+    for game, session in entries:
+        groups.setdefault(str(game.get("id")), (game, []))[1].append(session)
+    return list(groups.values())
+
+
 def render_collab_summary(games: dict) -> str:
     entries = sessions_for(games)
     played = len({game.get("id") for game, _ in entries})
@@ -281,7 +330,7 @@ def generated_blocks(games: dict, roster: dict) -> dict[str, str]:
     entries = sessions_for(games)
     return {
         "collab_summary": render_collab_summary(games),
-        "collab": "\n".join(render_collab_session(game, session, names) for game, session in entries),
+        "collab": "\n".join(render_collab_game(game, sessions, names) for game, sessions in group_sessions(entries)),
         "arsenal_summary": render_arsenal_summary(games),
         "arsenal": "\n".join(render_arsenal_game(game, index) for index, game in enumerate([item for item in (games.get("juegos") or []) if not item.get("sesiones")])),
     }

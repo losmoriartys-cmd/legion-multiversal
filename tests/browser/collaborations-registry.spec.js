@@ -8,7 +8,7 @@ test.beforeEach(async({page})=>{
 
 test('Capítulo 07 muestra las trece sesiones desde el registro maestro',async({page})=>{
   const cards=page.locator('#collab-registry-grid [data-collab-session]');
-  await expect(cards).toHaveCount(13);
+  await expect(cards).toHaveCount(12);
   await expect(page.locator('#collab-registry-summary')).toContainText('12');
   await expect(page.locator('#collab-registry-summary')).toContainText('16');
   await expect(page.locator('#collab-registry-summary')).toContainText('6');
@@ -72,7 +72,7 @@ test('filtros por texto, categoría y creador reducen los expedientes',async({pa
   await page.locator('#collab-search').fill('');
   await page.locator('#collab-category').selectOption('all');
   await page.locator('#collab-creator').selectOption('all');
-  await expect(cards).toHaveCount(13);
+  await expect(cards).toHaveCount(12);
 });
 
 test('las sesiones ya no repiten el juego en el catálogo',async({page})=>{
