@@ -304,15 +304,15 @@ body header .primary-navigation .nav-act .nav-btn.active{background:#FFD700!impo
 body header .primary-navigation .nav-act .nav-btn-live{background:rgba(208,90,90,.18)!important;border-color:#d05a5a!important}
 body header .logo-container h1,body header h1{font-family:Bangers,"Roboto Condensed",sans-serif!important;font-weight:400!important;letter-spacing:.04em!important;color:#FFD700!important}
 /* portada: titular de cómic, segunda mitad en amarillo, botón principal amarillo */
-body #chapter-0 .executive-hero h2,body #chapter-0 h2.comic-title,body #chapter-0 .hero-title{font:400 clamp(3rem,7.5vw,6rem)/.95 Bangers,"Roboto Condensed",Impact,sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase;transform:skew(-4deg)}
+body #chapter-0 .executive-hero h2,body #chapter-0 h2.comic-title,body #chapter-0 .hero-title{font:400 clamp(2.3rem,5.2vw,4.4rem)/.95 Bangers,"Roboto Condensed",Impact,sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase;transform:skew(-4deg)}
 body #chapter-0 .executive-hero h2 :is(em,span,mark,strong),body #chapter-0 .hero-title :is(em,span,mark,strong){color:#FFD700!important}
 body #chapter-0 .executive-hero-copy .executive-kicker,body #chapter-0 .executive-hero-copy [class*="kicker"]{color:#FFD700!important}
 body #chapter-0 .executive-hero-actions a:first-child{background:#FFD700!important;border-color:#FFD700!important;color:#050506!important}
 /* portada a pantalla completa: foto del grupo a sangre y texto encima */
-body #chapter-0 .executive-hero{position:relative;overflow:hidden;min-height:clamp(520px,62vw,700px)!important;display:flex!important;align-items:center;background:#050506!important;border:0!important}
+body #chapter-0 .executive-hero{position:relative;overflow:hidden;min-height:0!important;display:flex!important;align-items:center;background:#050506!important;border:0!important}
 body #chapter-0 .executive-hero-art.executive-hero-banner{opacity:1!important;z-index:0!important}
 body #chapter-0 .executive-hero-art.executive-hero-banner img{filter:none!important;object-position:center 30%!important}
 body #chapter-0 .executive-hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,5,6,.88) 0%,rgba(5,5,6,.6) 38%,rgba(5,5,6,.05) 72%),linear-gradient(0deg,rgba(5,5,6,.7) 0%,rgba(5,5,6,0) 35%)}
-body #chapter-0 .executive-hero-copy{position:relative;z-index:2;background:transparent!important;border:0!important;box-shadow:none!important;max-width:min(620px,92%)!important;padding:clamp(24px,5vw,64px)!important}
+body #chapter-0 .executive-hero-copy{position:relative;z-index:2;background:transparent!important;border:0!important;box-shadow:none!important;max-width:min(620px,92%)!important;padding:clamp(14px,2.4vw,32px) clamp(16px,4vw,56px)!important}
 body #chapter-0 .executive-hero-index{z-index:2}
 `;(document.head||document.documentElement).appendChild(s);})();
