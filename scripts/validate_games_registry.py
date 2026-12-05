@@ -25,6 +25,7 @@ SESSION_KEYS = {"bit", "fecha", "fuente_fecha", "participantes", "pov", "nota"}
 OPTIONAL_SESSION_KEYS = {"resumen", "clips", "numeros", "momentos", "imagen"}
 CLIP_KEYS = {"titulo", "canal", "url"}
 NUMBERS_KEYS = {"duracion_vod_s", "vistas_vod", "fuente", "capturado"}
+NUMBERS_OPTIONAL = {"promedio_espectadores", "maximo_espectadores"}
 MOMENT_KEYS = {"t", "texto", "canal"}
 POV_KEYS = {"canal", "url"}
 
@@ -76,11 +77,11 @@ def validate_ficha_fields(label: str, bit: str, session: dict, twitch_ids: set) 
                     seen.add(url)
     numeros = session.get("numeros")
     if numeros is not None:
-        if not isinstance(numeros, dict) or set(numeros) != NUMBERS_KEYS:
+        if not isinstance(numeros, dict) or not (NUMBERS_KEYS <= set(numeros) <= NUMBERS_KEYS | NUMBERS_OPTIONAL):
             errors.append(f"{where}: numeros requiere exactamente {sorted(NUMBERS_KEYS)} o null.")
         else:
-            for key in ("duracion_vod_s", "vistas_vod"):
-                value = numeros[key]
+            for key in ("duracion_vod_s", "vistas_vod", "promedio_espectadores", "maximo_espectadores"):
+                value = numeros.get(key)
                 if value is not None and (not isinstance(value, int) or isinstance(value, bool) or value < 0):
                     errors.append(f"{where}: numeros.{key} debe ser entero >= 0 o null.")
             if not isinstance(numeros["fuente"], str) or not numeros["fuente"].strip():

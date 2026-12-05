@@ -136,9 +136,11 @@
     const sessionArt = session.imagen ? '<figure class="campaign-editorial-art collab-session-art"><img src="' + escapeHtml(session.imagen) + '" alt="Imagen de la sesión de ' + escapeHtml(game.nombre) + '" loading="lazy" decoding="async" width="2048" height="1152"><figcaption>UNA SESIÓN · PUNTOS DE VISTA DE LA LEGIÓN</figcaption></figure>' : '';
     const numeros = session.numeros;
     const duration = numeros ? formatDuration(numeros.duracion_vod_s) : null;
-    const views = numeros && Number.isFinite(numeros.vistas_vod) ? Number(numeros.vistas_vod).toLocaleString('es-AR') : null;
-    const numbersBody = numeros && (duration || views)
-      ? '<dl class="collab-numbers"><div><dt>DURACIÓN DEL VOD</dt><dd>' + (duration || '—') + '</dd></div><div><dt>VISTAS DEL VOD</dt><dd>' + (views || '—') + '</dd></div></dl><p class="collab-numbers-source">Fuente: ' + escapeHtml(numeros.fuente) + ' · capturado el ' + escapeHtml(formatSessionDate(numeros.capturado)) + '</p>'
+    const fmt = function (value) { return Number.isFinite(value) ? Number(value).toLocaleString('es-AR') : null; };
+    const average = numeros ? fmt(numeros.promedio_espectadores) : null;
+    const peak = numeros ? fmt(numeros.maximo_espectadores) : null;
+    const numbersBody = numeros && (duration || average || peak)
+      ? '<dl class="collab-numbers"><div><dt>DURACIÓN DEL VOD</dt><dd>' + (duration || '—') + '</dd></div><div><dt>PROMEDIO DE ESPECTADORES</dt><dd>' + (average || 'Sin dato') + '</dd></div><div><dt>MÁXIMO DE ESPECTADORES</dt><dd>' + (peak || 'Sin dato') + '</dd></div></dl><p class="collab-numbers-source">Fuente: ' + escapeHtml(numeros.fuente) + ' · capturado el ' + escapeHtml(formatSessionDate(numeros.capturado)) + '</p>'
       : emptyState('Sin números verificados para esta sesión. Un número solo se publica con fuente y fecha de captura.');
     const tabs = [
       ['resumen', 'RESUMEN', sessionArt + '<h5 class="collab-panel-title">LO QUE PASÓ EN ' + escapeHtml(game.nombre.toUpperCase()) + '</h5>' +

@@ -155,8 +155,10 @@ def render_collab_session(game: dict, session: dict, names: dict[str, str]) -> s
         hours, remainder = divmod(seconds, 3600)
         minutes, seconds = divmod(remainder, 60)
         number_parts.append("Duración VOD: " + (f"{hours} h " if hours else "") + f"{minutes} min {seconds} s")
-    if numbers.get("vistas_vod") is not None:
-        number_parts.append("Vistas VOD: " + str(numbers["vistas_vod"]))
+    if numbers.get("promedio_espectadores") is not None:
+        number_parts.append("Promedio de espectadores: " + str(numbers["promedio_espectadores"]))
+    if numbers.get("maximo_espectadores") is not None:
+        number_parts.append("Máximo de espectadores: " + str(numbers["maximo_espectadores"]))
     if numbers.get("fuente"):
         number_parts.append("Fuente: " + str(numbers["fuente"]))
     if numbers.get("capturado"):
