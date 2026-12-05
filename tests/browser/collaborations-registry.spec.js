@@ -6,17 +6,17 @@ test.beforeEach(async({page})=>{
   await expect(page.locator('#collab-games-registry')).toHaveAttribute('data-collab-ready','true');
 });
 
-test('Capítulo 07 muestra las once sesiones desde el registro maestro',async({page})=>{
+test('Capítulo 07 muestra las trece sesiones desde el registro maestro',async({page})=>{
   const cards=page.locator('#collab-registry-grid [data-collab-session]');
-  await expect(cards).toHaveCount(11);
+  await expect(cards).toHaveCount(13);
   await expect(page.locator('#collab-registry-summary')).toContainText('11');
   await expect(page.locator('#collab-registry-summary')).toContainText('14');
   await expect(page.locator('#collab-registry-summary')).toContainText('6');
-  await expect(page.locator('#collab-registry-status')).toContainText('11 sesiones visibles');
+  await expect(page.locator('#collab-registry-status')).toContainText('13 sesiones visibles');
   await expect(cards.filter({hasText:'BIT-001'}).first()).toContainText('Escape the Backrooms');
-  await expect(cards.first()).toHaveAttribute('data-collab-session','BIT-006');
+  await expect(cards.first()).toHaveAttribute('data-collab-session','BIT-013');
   await expect(cards.last()).toHaveAttribute('data-collab-session','BIT-004');
-  await expect(page.locator('#collab-registry-grid a.collab-pov-link')).toHaveCount(14);
+  await expect(page.locator('#collab-registry-grid a.collab-pov-link')).toHaveCount(16);
 });
 
 test('Among Us distingue cuatro participantes de sus dos canales POV',async({page})=>{
@@ -72,7 +72,7 @@ test('filtros por texto, categoría y creador reducen los expedientes',async({pa
   await page.locator('#collab-search').fill('');
   await page.locator('#collab-category').selectOption('all');
   await page.locator('#collab-creator').selectOption('all');
-  await expect(cards).toHaveCount(11);
+  await expect(cards).toHaveCount(13);
 });
 
 test('las sesiones ya no repiten el juego en el catálogo',async({page})=>{
