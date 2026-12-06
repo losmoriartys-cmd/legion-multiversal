@@ -124,7 +124,7 @@ test('la ficha organiza resumen, jugaron, POV, clips y números en pestañas acc
   await expect(tabs.nth(3)).toHaveAttribute('aria-selected','true');
   await expect(card.locator('[role="tabpanel"]:not([hidden])')).toContainText('clips');
   await tabs.nth(4).click();
-  await expect(card.locator('[role="tabpanel"]:not([hidden])')).toContainText('Sin números verificados');
+  await expect(card.locator('[role="tabpanel"]:not([hidden])')).toContainText('PROMEDIO DE ESPECTADORES');
 });
 
 test('cada juego tiene su enlace propio que abre la ficha y titula la pestaña',async({page})=>{
