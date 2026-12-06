@@ -1120,7 +1120,16 @@ function statsRenderGamePerformance(channels){
   return '<tr><td class="stats-channel-cell" data-label="Juego o categoría">'+escapeStatsHtml(row.name)+flag+'</td><td data-label="Quiénes lo jugaron">'+creators(row)+'</td><td class="num" data-label="Transmisiones">'+statsNumber(row.streams,0)+'</td>'+avgCell+peakCell+'</tr>';
  }).join('')+'</tbody></table></div><p class="stats-game-note">Muestreo propio de la ventana disponible; cada juego suma a todos los canales que lo transmitieron. Criterios en «Fuentes, metodología y alcance».</p>';
 }
+function statsRenderPanelMonthly(){
+ const evo=document.getElementById('stats-evolution');if(!evo||document.getElementById('stats-panel-monthly'))return;
+ const months=[['Mayo',5,3.2,9],['Junio',7,3.7,11],['Julio',17,6.2,18],['Agosto',17,12.5,69],['Septiembre',15,20.2,50],['Octubre',22,21.5,102],['Noviembre',16,17.0,44]];
+ const top=Math.max(...months.map(m=>m[2])),fmt=n=>n.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1});
+ const sec=document.createElement('section');sec.id='stats-panel-monthly';sec.className='stats-panel-monthly';sec.setAttribute('aria-labelledby','stats-panel-monthly-title');
+ sec.innerHTML='<div class="stats-channel-heading"><h4 id="stats-panel-monthly-title">EVOLUCIÓN MENSUAL · CANAL LOSMORIARTYS</h4><p>Promedio de espectadores por mes, de mayo a noviembre de 2026. Es la medición del panel de Twitch del canal, distinta del muestreo público de arriba.</p></div><ol class="spm-list">'+months.map(m=>'<li><b>'+m[0]+'</b><span class="spm-bar"><i style="width:'+Math.max(4,m[2]/top*100)+'%"></i></span><strong>'+fmt(m[2])+'</strong><small>'+m[1]+' días de directo · pico '+m[3]+'</small></li>').join('')+'</ol><p class="stats-note">Fuente: panel de Twitch de LosMoriartys, exportado el 06/12/2026. Cada barra es el promedio de los promedios diarios de los días con directo. Diciembre no se muestra porque el mes sigue en curso. El pico es el máximo de espectadores de un día de ese mes.</p>';
+ evo.closest('.stats-evolution-section').after(sec);
+}
 function statsRenderEvolution(channels){
+ statsRenderPanelMonthly();
  const host=document.getElementById('stats-evolution');if(!host)return;
  const days=new Map();
  channels.forEach(channel=>(channel.window?.daily_activity||[]).forEach(day=>{
