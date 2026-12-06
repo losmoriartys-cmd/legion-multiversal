@@ -1159,15 +1159,17 @@ function statsRenderWeek(){
   const isNoSchedule=/sin directos|sin directos programados/i.test(schedule);
   const weekChannel=weekChannels[hero.id];
   const weekImage=weekChannel&&weekChannel.profile_image_url?'<img class="stats-week-avatar" src="'+escapeStatsHtml(weekChannel.profile_image_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':'';
+  const isOnDemand=isNoSchedule&&/youtube/i.test(schedule);
+  const ytMark=isOnDemand?'<span class="stats-week-yt" role="img" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 9l6 3-6 3z" fill="#fff"/></svg></span>':'';
   const weekNext=weekChannel&&window.LMSchedule?window.LMSchedule.next(weekChannel):null;
   const weekNextLine=weekNext&&weekNext.label?'<small>Próximo en Twitch · '+escapeStatsHtml(weekNext.label)+'</small>':'';
-  return '<div class="stats-week-name" data-creator-id="'+escapeStatsHtml(hero.id)+'">'+weekImage+'<span><b>'+escapeStatsHtml(hero.display_name||hero.name)+'</b>'+weekNextLine+'</span></div>'+days.map((day,index)=>{
+  return '<div class="stats-week-name" data-creator-id="'+escapeStatsHtml(hero.id)+'">'+(weekImage||ytMark)+'<span><b>'+escapeStatsHtml(hero.display_name||hero.name)+'</b>'+weekNextLine+'</span></div>'+(isOnDemand?'<div class="stats-week-cell is-ondemand">CONTENIDO ON-DEMAND · YOUTUBE</div>':days.map((day,index)=>{
    const value=map[index];
    if(value)return '<div class="stats-week-cell is-declared" data-creator-id="'+escapeStatsHtml(hero.id)+'">'+escapeStatsHtml(value)+'</div>';
    if(isVariable)return '<div class="stats-week-cell is-variable">Variable</div>';
    if(isNoSchedule)return '<div class="stats-week-cell is-none">—</div>';
    return '<div class="stats-week-cell is-none">—</div>';
-  }).join('')+(isVariable||isNoSchedule?'<div class="stats-week-note">'+escapeStatsHtml(schedule)+'</div>':'');
+  }).join(''))+(isVariable||isNoSchedule?'<div class="stats-week-note">'+escapeStatsHtml(schedule)+'</div>':'');
  }).join('');
  host.innerHTML='<div class="stats-week-table">'+header+rows+'</div><p class="stats-evolution-note">Los horarios son declaraciones del roster, no predicciones de disponibilidad ni registros de transmisiones realizadas.</p>';
 }

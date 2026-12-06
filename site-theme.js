@@ -294,7 +294,7 @@ body .lm-chapter-banner{min-height:clamp(300px,31vw,420px)!important;justify-con
 body .lm-chapter-banner:after{background:linear-gradient(90deg,rgba(5,5,6,.82) 0%,rgba(5,5,6,.55) 42%,rgba(5,5,6,.05) 80%)!important}
 body .lm-chapter-banner .lm-chapter-kicker{color:#FFD700!important;font:700 .8rem "Barlow Condensed","Roboto Condensed",Archivo,sans-serif!important;letter-spacing:.16em!important;display:flex!important;align-items:center;gap:12px}
 body .lm-chapter-banner .lm-chapter-kicker:before{content:"";width:48px;height:2px;background:#FFD700;flex:none}
-body .chapter-panel .lm-chapter-banner .lm-chapter-title,body .lm-chapter-banner h2.lm-chapter-title{font:400 clamp(2.6rem,7vw,5.2rem)/.98 Bangers,"Roboto Condensed",Impact,sans-serif!important;letter-spacing:.01em!important;max-width:14ch;transform:skew(-4deg)!important;margin:4px 0 6px!important}
+body .chapter-panel .lm-chapter-banner .lm-chapter-title,body .lm-chapter-banner h2.lm-chapter-title{font:400 clamp(2.6rem,7vw,5.2rem)/.98 Bangers,"Roboto Condensed",Impact,sans-serif!important;letter-spacing:.01em!important;max-width:9.5ch;transform:skew(-4deg)!important;margin:4px 0 6px!important}
 body .lm-chapter-banner p{max-width:46ch}
 /* menú de navegación con color */
 body header .nav-act-title,body header .primary-navigation [class*="act-label"]{color:#FFD700!important}
@@ -353,4 +353,8 @@ body .stats-week-cell:not(.is-declared){opacity:.45}
 body .stats-week-cell.is-declared{background:color-mix(in srgb,var(--creator-color,#7C8DA8) 24%,#0b0f17)!important;font-size:clamp(.78rem,1.5vw,1.05rem)!important;line-height:1.15;text-align:center;font-weight:800!important;letter-spacing:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--creator-color,#7C8DA8) 70%,transparent)}
 body .stats-week-name b{font:400 1.3rem/1 Bangers,"Roboto Condensed",sans-serif!important;letter-spacing:.04em}
 body .stats-week-day-head,body .stats-week-name-head{color:#FFD700!important;font:700 .8rem "Roboto Condensed",Archivo,sans-serif!important;letter-spacing:.14em}
+/* semana: creadores solo YouTube */
+body .stats-week-table .stats-week-cell.is-ondemand{color:#fff!important;opacity:1!important;grid-column:span 7;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(255,0,51,.16),rgba(255,0,51,.05))!important;border:1px solid rgba(255,0,51,.5)!important;color:#f4f5f8!important;font:400 1.15rem Bangers,"Roboto Condensed",sans-serif!important;letter-spacing:.08em;min-height:52px}
+body .stats-week-yt{display:inline-flex;width:34px;height:34px;flex:none}
+body .stats-week-yt svg{width:100%;height:100%}
 `;(document.head||document.documentElement).appendChild(s);})();
