@@ -14,22 +14,22 @@
     "ther0d3r1k"
   ],
   "collection": {
-    "started_at": "2026-12-06T08:06:53Z",
+    "started_at": "2026-12-06T08:07:17Z",
     "expected_channels": 7,
     "resolved_channels": 7,
-    "sampled_channels": [],
-    "skipped_channels": [
+    "sampled_channels": [
+      "losmoriartys",
+      "ther0d3r1k",
       "akumazoldyck",
       "ardipii",
       "daved0608",
       "habitos_atomicos",
-      "ladymoriarty01",
-      "losmoriartys",
-      "ther0d3r1k"
+      "ladymoriarty01"
     ],
-    "complete": false,
+    "skipped_channels": [],
+    "complete": true,
     "status_complete": true,
-    "sampling_complete": false,
+    "sampling_complete": true,
     "coverage_complete": true,
     "registry_source": "data/roster.json",
     "authentication": "Twitch app access token for public channel/stream data; public follower totals and published stream schedules read with the same app token (no user data, no follower list)",
@@ -42,7 +42,7 @@
     "elgabii090"
   ],
   "channel_registry_note": "Los canales archivados se conservan para consulta histórica y no se incluyen en los indicadores del roster activo.",
-  "updated_at": "2026-12-06T08:06:53Z",
+  "updated_at": "2026-12-06T08:07:17Z",
   "channels": {
     "ladymoriarty01": {
       "login": "ladymoriarty01",
@@ -52,7 +52,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ladymoriarty01",
       "followers_total": 217,
-      "followers_captured_at": "2026-12-06T08:06:53Z",
+      "followers_captured_at": "2026-12-06T08:07:17Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -124,13 +124,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T08:06:53Z",
+          "captured_at": "2026-12-06T08:07:17Z",
           "followers_total": 217
         }
       ],
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-06T08:06:53Z",
+        "captured_at": "2026-12-06T08:07:17Z",
         "segments": []
       },
       "live": false,
@@ -138,11 +138,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T08:06:53Z",
-      "last_snapshot_at": "2026-12-06T07:22:02Z",
-      "updated_at": "2026-12-06T08:06:53Z",
+      "last_status_at": "2026-12-06T08:07:17Z",
+      "last_snapshot_at": "2026-12-06T08:07:17Z",
+      "updated_at": "2026-12-06T08:07:17Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 17,
         "streams_observed": 9,
         "average_viewers_sampled": 7.5,
@@ -7060,6 +7060,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T08:07:17Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -7071,7 +7080,7 @@
       "broadcaster_type": "partner",
       "twitch_url": "https://twitch.tv/ther0d3r1k",
       "followers_total": 5241,
-      "followers_captured_at": "2026-12-06T08:06:53Z",
+      "followers_captured_at": "2026-12-06T08:07:17Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -7143,13 +7152,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T08:06:53Z",
+          "captured_at": "2026-12-06T08:07:17Z",
           "followers_total": 5241
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-06T08:06:53Z",
+        "captured_at": "2026-12-06T08:07:17Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -7187,11 +7196,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T08:06:53Z",
-      "last_snapshot_at": "2026-12-06T07:22:02Z",
-      "updated_at": "2026-12-06T08:06:53Z",
+      "last_status_at": "2026-12-06T08:07:17Z",
+      "last_snapshot_at": "2026-12-06T08:07:17Z",
+      "updated_at": "2026-12-06T08:07:17Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 75,
         "streams_observed": 20,
         "average_viewers_sampled": 25.0,
@@ -14214,6 +14223,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T08:07:17Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -14871,7 +14889,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ardipii",
       "followers_total": 458,
-      "followers_captured_at": "2026-12-06T08:06:53Z",
+      "followers_captured_at": "2026-12-06T08:07:17Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -14943,13 +14961,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T08:06:53Z",
+          "captured_at": "2026-12-06T08:07:17Z",
           "followers_total": 458
         }
       ],
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-06T08:06:53Z",
+        "captured_at": "2026-12-06T08:07:17Z",
         "segments": []
       },
       "live": false,
@@ -14957,11 +14975,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T08:06:53Z",
-      "last_snapshot_at": "2026-12-06T07:22:02Z",
-      "updated_at": "2026-12-06T08:06:53Z",
+      "last_status_at": "2026-12-06T08:07:17Z",
+      "last_snapshot_at": "2026-12-06T08:07:17Z",
+      "updated_at": "2026-12-06T08:07:17Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 7,
         "streams_observed": 5,
         "average_viewers_sampled": 10.9,
@@ -21802,6 +21820,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T08:07:17Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -21813,7 +21840,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/akumazoldyck",
       "followers_total": 251,
-      "followers_captured_at": "2026-12-06T08:06:53Z",
+      "followers_captured_at": "2026-12-06T08:07:17Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -21885,13 +21912,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T08:06:53Z",
+          "captured_at": "2026-12-06T08:07:17Z",
           "followers_total": 251
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-06T08:06:53Z",
+        "captured_at": "2026-12-06T08:07:17Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -21971,11 +21998,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T08:06:53Z",
-      "last_snapshot_at": "2026-12-06T07:22:02Z",
-      "updated_at": "2026-12-06T08:06:53Z",
+      "last_status_at": "2026-12-06T08:07:17Z",
+      "last_snapshot_at": "2026-12-06T08:07:17Z",
+      "updated_at": "2026-12-06T08:07:17Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 62,
         "streams_observed": 26,
         "average_viewers_sampled": 7.3,
@@ -29033,6 +29060,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T08:07:17Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -29044,7 +29080,7 @@
       "broadcaster_type": "",
       "twitch_url": "https://twitch.tv/daved0608",
       "followers_total": 49,
-      "followers_captured_at": "2026-12-06T08:06:53Z",
+      "followers_captured_at": "2026-12-06T08:07:17Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -29116,13 +29152,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T08:06:53Z",
+          "captured_at": "2026-12-06T08:07:17Z",
           "followers_total": 49
         }
       ],
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-06T08:06:53Z",
+        "captured_at": "2026-12-06T08:07:17Z",
         "segments": []
       },
       "live": false,
@@ -29130,11 +29166,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T08:06:53Z",
-      "last_snapshot_at": "2026-12-06T07:22:02Z",
-      "updated_at": "2026-12-06T08:06:53Z",
+      "last_status_at": "2026-12-06T08:07:17Z",
+      "last_snapshot_at": "2026-12-06T08:07:17Z",
+      "updated_at": "2026-12-06T08:07:17Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 9,
         "streams_observed": 7,
         "average_viewers_sampled": 2.3,
@@ -35996,6 +36032,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T08:07:17Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -36623,7 +36668,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/habitos_atomicos",
       "followers_total": 194,
-      "followers_captured_at": "2026-12-06T08:06:53Z",
+      "followers_captured_at": "2026-12-06T08:07:17Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -36695,13 +36740,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T08:06:53Z",
+          "captured_at": "2026-12-06T08:07:17Z",
           "followers_total": 194
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-06T08:06:53Z",
+        "captured_at": "2026-12-06T08:07:17Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -36725,11 +36770,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T08:06:53Z",
-      "last_snapshot_at": "2026-12-06T07:22:02Z",
-      "updated_at": "2026-12-06T08:06:53Z",
+      "last_status_at": "2026-12-06T08:07:17Z",
+      "last_snapshot_at": "2026-12-06T08:07:17Z",
+      "updated_at": "2026-12-06T08:07:17Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 122,
         "streams_observed": 28,
         "average_viewers_sampled": 3.4,
@@ -43724,6 +43769,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T08:07:17Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -43735,7 +43789,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/losmoriartys",
       "followers_total": 1193,
-      "followers_captured_at": "2026-12-06T08:06:53Z",
+      "followers_captured_at": "2026-12-06T08:07:17Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -43807,13 +43861,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T08:06:53Z",
+          "captured_at": "2026-12-06T08:07:17Z",
           "followers_total": 1193
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-06T08:06:53Z",
+        "captured_at": "2026-12-06T08:07:17Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -43865,11 +43919,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T08:06:53Z",
-      "last_snapshot_at": "2026-12-06T07:22:02Z",
-      "updated_at": "2026-12-06T08:06:53Z",
+      "last_status_at": "2026-12-06T08:07:17Z",
+      "last_snapshot_at": "2026-12-06T08:07:17Z",
+      "updated_at": "2026-12-06T08:07:17Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 33,
         "streams_observed": 15,
         "average_viewers_sampled": 14.1,
@@ -50879,6 +50933,15 @@
         },
         {
           "sampled_at": "2026-12-06T07:22:02Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T08:07:17Z",
           "is_live": false,
           "viewer_count": null,
           "game_name": null,
