@@ -14,22 +14,22 @@
     "ther0d3r1k"
   ],
   "collection": {
-    "started_at": "2026-12-06T05:06:13Z",
+    "started_at": "2026-12-06T05:06:40Z",
     "expected_channels": 7,
     "resolved_channels": 7,
-    "sampled_channels": [],
-    "skipped_channels": [
+    "sampled_channels": [
+      "ladymoriarty01",
+      "losmoriartys",
       "ther0d3r1k",
       "akumazoldyck",
       "ardipii",
       "daved0608",
-      "habitos_atomicos",
-      "ladymoriarty01",
-      "losmoriartys"
+      "habitos_atomicos"
     ],
-    "complete": false,
+    "skipped_channels": [],
+    "complete": true,
     "status_complete": true,
-    "sampling_complete": false,
+    "sampling_complete": true,
     "coverage_complete": true,
     "registry_source": "data/roster.json",
     "authentication": "Twitch app access token for public channel/stream data; public follower totals and published stream schedules read with the same app token (no user data, no follower list)",
@@ -42,7 +42,7 @@
     "elgabii090"
   ],
   "channel_registry_note": "Los canales archivados se conservan para consulta histórica y no se incluyen en los indicadores del roster activo.",
-  "updated_at": "2026-12-06T05:06:13Z",
+  "updated_at": "2026-12-06T05:06:40Z",
   "channels": {
     "ladymoriarty01": {
       "login": "ladymoriarty01",
@@ -52,7 +52,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ladymoriarty01",
       "followers_total": 217,
-      "followers_captured_at": "2026-12-06T05:06:13Z",
+      "followers_captured_at": "2026-12-06T05:06:40Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -124,13 +124,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T05:06:13Z",
+          "captured_at": "2026-12-06T05:06:40Z",
           "followers_total": 217
         }
       ],
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-06T05:06:13Z",
+        "captured_at": "2026-12-06T05:06:40Z",
         "segments": []
       },
       "live": false,
@@ -138,11 +138,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T05:06:13Z",
-      "last_snapshot_at": "2026-12-06T04:21:15Z",
-      "updated_at": "2026-12-06T05:06:13Z",
+      "last_status_at": "2026-12-06T05:06:40Z",
+      "last_snapshot_at": "2026-12-06T05:06:40Z",
+      "updated_at": "2026-12-06T05:06:40Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 17,
         "streams_observed": 9,
         "average_viewers_sampled": 7.5,
@@ -7024,6 +7024,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T05:06:40Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -7035,7 +7044,7 @@
       "broadcaster_type": "partner",
       "twitch_url": "https://twitch.tv/ther0d3r1k",
       "followers_total": 5241,
-      "followers_captured_at": "2026-12-06T05:06:13Z",
+      "followers_captured_at": "2026-12-06T05:06:40Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -7107,13 +7116,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T05:06:13Z",
+          "captured_at": "2026-12-06T05:06:40Z",
           "followers_total": 5241
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-06T05:06:13Z",
+        "captured_at": "2026-12-06T05:06:40Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -7151,17 +7160,17 @@
       "current_game": "Among Us",
       "current_title": "🎄☃️ MES NAVIDEÑO🎄☃️🎁⚜️CODIGO DE CREADOR EPIC: THER0D3R1K⚜️🎁DROPS NAVIDEÑOS DEL CANAL ZING!!  @akumazoldyck @losmoriartys",
       "stream_started_at": "2026-12-05T23:56:34Z",
-      "last_status_at": "2026-12-06T05:06:13Z",
-      "last_snapshot_at": "2026-12-06T04:21:15Z",
-      "updated_at": "2026-12-06T05:06:13Z",
+      "last_status_at": "2026-12-06T05:06:40Z",
+      "last_snapshot_at": "2026-12-06T05:06:40Z",
+      "updated_at": "2026-12-06T05:06:40Z",
       "window": {
-        "samples_total": 686,
-        "live_samples": 74,
+        "samples_total": 687,
+        "live_samples": 75,
         "streams_observed": 20,
-        "average_viewers_sampled": 25.1,
+        "average_viewers_sampled": 25.0,
         "peak_viewers_sampled": 73,
-        "observed_live_hours": 43.58,
-        "estimated_hours_watched": 1087.54,
+        "observed_live_hours": 44.34,
+        "estimated_hours_watched": 1098.89,
         "game_breakdown": [
           {
             "name": "Fortnite",
@@ -7186,9 +7195,9 @@
           },
           {
             "name": "Among Us",
-            "live_samples": 7,
+            "live_samples": 8,
             "streams_observed": 4,
-            "average_viewers_sampled": 22.0,
+            "average_viewers_sampled": 21.1,
             "peak_viewers_sampled": 38
           },
           {
@@ -7384,9 +7393,9 @@
           },
           {
             "date": "2026-12-06",
-            "live_samples": 6,
+            "live_samples": 7,
             "streams_observed": 1,
-            "average_viewers_sampled": 28.7,
+            "average_viewers_sampled": 26.7,
             "peak_viewers_sampled": 50
           }
         ],
@@ -14142,6 +14151,15 @@
           "title": "🎄☃️ MES NAVIDEÑO🎄☃️🎁⚜️CODIGO DE CREADOR EPIC: THER0D3R1K⚜️🎁DROPS NAVIDEÑOS DEL CANAL ZING!!  @akumazoldyck @losmoriartys",
           "stream_id": "319781231733",
           "started_at": "2026-12-05T23:56:34Z"
+        },
+        {
+          "sampled_at": "2026-12-06T05:06:40Z",
+          "is_live": true,
+          "viewer_count": 15,
+          "game_name": "Among Us",
+          "title": "🎄☃️ MES NAVIDEÑO🎄☃️🎁⚜️CODIGO DE CREADOR EPIC: THER0D3R1K⚜️🎁DROPS NAVIDEÑOS DEL CANAL ZING!!  @akumazoldyck @losmoriartys",
+          "stream_id": "319781231733",
+          "started_at": "2026-12-05T23:56:34Z"
         }
       ]
     },
@@ -14799,7 +14817,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ardipii",
       "followers_total": 458,
-      "followers_captured_at": "2026-12-06T05:06:13Z",
+      "followers_captured_at": "2026-12-06T05:06:40Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -14871,13 +14889,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T05:06:13Z",
+          "captured_at": "2026-12-06T05:06:40Z",
           "followers_total": 458
         }
       ],
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-06T05:06:13Z",
+        "captured_at": "2026-12-06T05:06:40Z",
         "segments": []
       },
       "live": false,
@@ -14885,11 +14903,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T05:06:13Z",
-      "last_snapshot_at": "2026-12-06T04:21:15Z",
-      "updated_at": "2026-12-06T05:06:13Z",
+      "last_status_at": "2026-12-06T05:06:40Z",
+      "last_snapshot_at": "2026-12-06T05:06:40Z",
+      "updated_at": "2026-12-06T05:06:40Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 7,
         "streams_observed": 5,
         "average_viewers_sampled": 10.9,
@@ -21694,6 +21712,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T05:06:40Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -21705,7 +21732,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/akumazoldyck",
       "followers_total": 251,
-      "followers_captured_at": "2026-12-06T05:06:13Z",
+      "followers_captured_at": "2026-12-06T05:06:40Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -21777,13 +21804,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T05:06:13Z",
+          "captured_at": "2026-12-06T05:06:40Z",
           "followers_total": 251
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-06T05:06:13Z",
+        "captured_at": "2026-12-06T05:06:40Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -21863,17 +21890,17 @@
       "current_game": "Among Us",
       "current_title": "NAVIDAD MAID!!!!!! evento especiaaaal con @ther0d3r1k @losmoriartys",
       "stream_started_at": "2026-12-06T00:00:26Z",
-      "last_status_at": "2026-12-06T05:06:13Z",
-      "last_snapshot_at": "2026-12-06T04:21:15Z",
-      "updated_at": "2026-12-06T05:06:13Z",
+      "last_status_at": "2026-12-06T05:06:40Z",
+      "last_snapshot_at": "2026-12-06T05:06:40Z",
+      "updated_at": "2026-12-06T05:06:40Z",
       "window": {
-        "samples_total": 686,
-        "live_samples": 61,
+        "samples_total": 687,
+        "live_samples": 62,
         "streams_observed": 26,
         "average_viewers_sampled": 7.3,
         "peak_viewers_sampled": 23,
-        "observed_live_hours": 28.85,
-        "estimated_hours_watched": 230.77,
+        "observed_live_hours": 29.61,
+        "estimated_hours_watched": 236.82,
         "game_breakdown": [
           {
             "name": "Fortnite",
@@ -21932,6 +21959,13 @@
             "peak_viewers_sampled": 6
           },
           {
+            "name": "Among Us",
+            "live_samples": 2,
+            "streams_observed": 1,
+            "average_viewers_sampled": 6.5,
+            "peak_viewers_sampled": 8
+          },
+          {
             "name": "The Unworthy",
             "live_samples": 1,
             "streams_observed": 1,
@@ -21958,13 +21992,6 @@
             "streams_observed": 1,
             "average_viewers_sampled": 8.0,
             "peak_viewers_sampled": 8
-          },
-          {
-            "name": "Among Us",
-            "live_samples": 1,
-            "streams_observed": 1,
-            "average_viewers_sampled": 5.0,
-            "peak_viewers_sampled": 5
           }
         ],
         "daily_activity": [
@@ -22131,9 +22158,9 @@
           },
           {
             "date": "2026-12-06",
-            "live_samples": 6,
+            "live_samples": 7,
             "streams_observed": 1,
-            "average_viewers_sampled": 10.3,
+            "average_viewers_sampled": 10.0,
             "peak_viewers_sampled": 18
           }
         ],
@@ -28889,6 +28916,15 @@
           "title": "NAVIDAD MAID!!!!!! evento especiaaaal con @ther0d3r1k @losmoriartys",
           "stream_id": "322578060633",
           "started_at": "2026-12-06T00:00:26Z"
+        },
+        {
+          "sampled_at": "2026-12-06T05:06:40Z",
+          "is_live": true,
+          "viewer_count": 8,
+          "game_name": "Among Us",
+          "title": "NAVIDAD MAID!!!!!! evento especiaaaal con @ther0d3r1k @losmoriartys",
+          "stream_id": "322578060633",
+          "started_at": "2026-12-06T00:00:26Z"
         }
       ]
     },
@@ -28900,7 +28936,7 @@
       "broadcaster_type": "",
       "twitch_url": "https://twitch.tv/daved0608",
       "followers_total": 49,
-      "followers_captured_at": "2026-12-06T05:06:13Z",
+      "followers_captured_at": "2026-12-06T05:06:40Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -28972,13 +29008,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T05:06:13Z",
+          "captured_at": "2026-12-06T05:06:40Z",
           "followers_total": 49
         }
       ],
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-06T05:06:13Z",
+        "captured_at": "2026-12-06T05:06:40Z",
         "segments": []
       },
       "live": false,
@@ -28986,11 +29022,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-06T05:06:13Z",
-      "last_snapshot_at": "2026-12-06T04:21:15Z",
-      "updated_at": "2026-12-06T05:06:13Z",
+      "last_status_at": "2026-12-06T05:06:40Z",
+      "last_snapshot_at": "2026-12-06T05:06:40Z",
+      "updated_at": "2026-12-06T05:06:40Z",
       "window": {
-        "samples_total": 686,
+        "samples_total": 687,
         "live_samples": 9,
         "streams_observed": 7,
         "average_viewers_sampled": 2.3,
@@ -35816,6 +35852,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-06T05:06:40Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -36443,7 +36488,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/habitos_atomicos",
       "followers_total": 194,
-      "followers_captured_at": "2026-12-06T05:06:13Z",
+      "followers_captured_at": "2026-12-06T05:06:40Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -36515,13 +36560,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T05:06:13Z",
+          "captured_at": "2026-12-06T05:06:40Z",
           "followers_total": 194
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-06T05:06:13Z",
+        "captured_at": "2026-12-06T05:06:40Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -36545,21 +36590,21 @@
       "current_game": "Just Chatting",
       "current_title": "es mi primer dia",
       "stream_started_at": "2026-12-06T03:12:46Z",
-      "last_status_at": "2026-12-06T05:06:13Z",
-      "last_snapshot_at": "2026-12-06T04:21:15Z",
-      "updated_at": "2026-12-06T05:06:13Z",
+      "last_status_at": "2026-12-06T05:06:40Z",
+      "last_snapshot_at": "2026-12-06T05:06:40Z",
+      "updated_at": "2026-12-06T05:06:40Z",
       "window": {
-        "samples_total": 686,
-        "live_samples": 121,
+        "samples_total": 687,
+        "live_samples": 122,
         "streams_observed": 28,
-        "average_viewers_sampled": 3.5,
+        "average_viewers_sampled": 3.4,
         "peak_viewers_sampled": 45,
-        "observed_live_hours": 77.13,
-        "estimated_hours_watched": 266.75,
+        "observed_live_hours": 77.89,
+        "estimated_hours_watched": 267.51,
         "game_breakdown": [
           {
             "name": "Just Chatting",
-            "live_samples": 65,
+            "live_samples": 66,
             "streams_observed": 19,
             "average_viewers_sampled": 3.2,
             "peak_viewers_sampled": 22
@@ -36750,9 +36795,9 @@
           },
           {
             "date": "2026-12-06",
-            "live_samples": 3,
+            "live_samples": 4,
             "streams_observed": 2,
-            "average_viewers_sampled": 2.0,
+            "average_viewers_sampled": 1.8,
             "peak_viewers_sampled": 3
           }
         ],
@@ -43508,6 +43553,15 @@
           "title": "es mi primer dia",
           "stream_id": "319690820470",
           "started_at": "2026-12-06T03:12:46Z"
+        },
+        {
+          "sampled_at": "2026-12-06T05:06:40Z",
+          "is_live": true,
+          "viewer_count": 1,
+          "game_name": "Just Chatting",
+          "title": "es mi primer dia",
+          "stream_id": "319690820470",
+          "started_at": "2026-12-06T03:12:46Z"
         }
       ]
     },
@@ -43519,7 +43573,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/losmoriartys",
       "followers_total": 1193,
-      "followers_captured_at": "2026-12-06T05:06:13Z",
+      "followers_captured_at": "2026-12-06T05:06:40Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -43591,13 +43645,13 @@
         },
         {
           "date": "2026-12-06",
-          "captured_at": "2026-12-06T05:06:13Z",
+          "captured_at": "2026-12-06T05:06:40Z",
           "followers_total": 1193
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-06T05:06:13Z",
+        "captured_at": "2026-12-06T05:06:40Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -43649,17 +43703,17 @@
       "current_game": "Among Us",
       "current_title": "[Evento de Navidad]   Sabado de Chupi53X Con @akumazoldyck @TheR0D3R1k @ladymoriarty01",
       "stream_started_at": "2026-12-06T01:01:58Z",
-      "last_status_at": "2026-12-06T05:06:13Z",
-      "last_snapshot_at": "2026-12-06T04:21:15Z",
-      "updated_at": "2026-12-06T05:06:13Z",
+      "last_status_at": "2026-12-06T05:06:40Z",
+      "last_snapshot_at": "2026-12-06T05:06:40Z",
+      "updated_at": "2026-12-06T05:06:40Z",
       "window": {
-        "samples_total": 686,
-        "live_samples": 32,
+        "samples_total": 687,
+        "live_samples": 33,
         "streams_observed": 15,
-        "average_viewers_sampled": 14.4,
+        "average_viewers_sampled": 14.1,
         "peak_viewers_sampled": 30,
-        "observed_live_hours": 13.86,
-        "estimated_hours_watched": 152.86,
+        "observed_live_hours": 14.62,
+        "estimated_hours_watched": 155.14,
         "game_breakdown": [
           {
             "name": "Fortnite",
@@ -43681,6 +43735,13 @@
             "streams_observed": 2,
             "average_viewers_sampled": 9.2,
             "peak_viewers_sampled": 19
+          },
+          {
+            "name": "Among Us",
+            "live_samples": 3,
+            "streams_observed": 1,
+            "average_viewers_sampled": 4.3,
+            "peak_viewers_sampled": 7
           },
           {
             "name": "Clive Barker's Hellraiser: Revival",
@@ -43709,13 +43770,6 @@
             "streams_observed": 1,
             "average_viewers_sampled": 23.5,
             "peak_viewers_sampled": 28
-          },
-          {
-            "name": "Among Us",
-            "live_samples": 2,
-            "streams_observed": 1,
-            "average_viewers_sampled": 5.0,
-            "peak_viewers_sampled": 7
           },
           {
             "name": "Categoría no informada",
@@ -43875,9 +43929,9 @@
           },
           {
             "date": "2026-12-06",
-            "live_samples": 5,
+            "live_samples": 6,
             "streams_observed": 1,
-            "average_viewers_sampled": 3.8,
+            "average_viewers_sampled": 3.7,
             "peak_viewers_sampled": 7
           }
         ],
@@ -50627,6 +50681,15 @@
         },
         {
           "sampled_at": "2026-12-06T04:21:15Z",
+          "is_live": true,
+          "viewer_count": 3,
+          "game_name": "Among Us",
+          "title": "[Evento de Navidad]   Sabado de Chupi53X Con @akumazoldyck @TheR0D3R1k @ladymoriarty01",
+          "stream_id": "319689499126",
+          "started_at": "2026-12-06T01:01:58Z"
+        },
+        {
+          "sampled_at": "2026-12-06T05:06:40Z",
           "is_live": true,
           "viewer_count": 3,
           "game_name": "Among Us",
