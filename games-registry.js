@@ -108,6 +108,7 @@
   archiveLegacyDossier();
 
   function formatDuration(seconds) {
+    if (seconds === null || seconds === undefined) return null;
     const total = Number(seconds);
     if (!Number.isFinite(total) || total < 0) return null;
     const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60);
