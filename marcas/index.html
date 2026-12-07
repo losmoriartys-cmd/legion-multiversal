@@ -71,8 +71,9 @@ a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .brand-footer a{color:var(--ink)}
 @media(max-width:760px){.brand-nav{align-items:flex-start;flex-direction:column;gap:8px;padding:11px 16px}.brand-nav-links{width:100%;overflow-x:auto;gap:18px;padding:3px 0 6px}.brand-nav-links a{flex-shrink:0}.brand-hero{min-height:580px;min-height:70svh;padding:76px 0 62px}.brand-hero-art img{object-position:58% center}.brand-hero:after{background:linear-gradient(90deg,rgba(5,5,6,.98),rgba(5,5,6,.72)),linear-gradient(0deg,var(--bg),transparent 34%)}.brand-shell{width:calc(100% - 32px)}.brand-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-metric{padding:20px 16px}.brand-metric:nth-child(2){border-right:0}.brand-metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.brand-services{grid-template-columns:1fr;gap:18px}.brand-contact{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.brand-print-only{display:none}
 @media print{
-@page{margin:14mm}
+@page{margin:14mm}.brand-print-only{display:block!important;margin-top:14px;font-size:.8rem}
 html,body{background:#fff!important;color:#111!important}
 .brand-hero-art,.brand-actions,nav,header,.brand-footer,.brand-contact .brand-button{display:none!important}
 .brand-hero{min-height:0!important;padding:0 0 8px!important;overflow:visible!important}
@@ -112,9 +113,9 @@ a{text-decoration:none}
 <p class="brand-section-lead">Indicadores documentales del roster y de los juegos registrados. Cada cifra conserva su fuente y la fecha de actualización del registro.</p>
 <div class="brand-metrics">
 <article class="brand-metric" data-indicator="profiles"><strong class="brand-metric-value">8</strong><span class="brand-metric-label">Perfiles en el Roster</span><small class="brand-metric-source">Fuente: data/roster.json · Actualizado: 17/11/2026</small></article>
-<article class="brand-metric" data-indicator="games"><strong class="brand-metric-value">18</strong><span class="brand-metric-label">Juegos catalogados</span><small class="brand-metric-source">Fuente: data/games.json · Último cambio del registro: 26/11/2026</small></article>
-<article class="brand-metric" data-indicator="sessions"><strong class="brand-metric-value">11</strong><span class="brand-metric-label">Sesiones documentadas</span><small class="brand-metric-source">Fuente: data/games.json · Último cambio del registro: 26/11/2026</small></article>
-<article class="brand-metric" data-indicator="pov"><strong class="brand-metric-value">14</strong><span class="brand-metric-label">POV vinculados</span><small class="brand-metric-source">Fuente: data/games.json · Último cambio del registro: 26/11/2026</small></article>
+<article class="brand-metric" data-indicator="games"><strong class="brand-metric-value">19</strong><span class="brand-metric-label">Juegos catalogados</span><small class="brand-metric-source">Fuente: data/games.json · Último cambio del registro: 06/12/2026</small></article>
+<article class="brand-metric" data-indicator="sessions"><strong class="brand-metric-value">13</strong><span class="brand-metric-label">Sesiones documentadas</span><small class="brand-metric-source">Fuente: data/games.json · Último cambio del registro: 06/12/2026</small></article>
+<article class="brand-metric" data-indicator="pov"><strong class="brand-metric-value">16</strong><span class="brand-metric-label">POV vinculados</span><small class="brand-metric-source">Fuente: data/games.json · Último cambio del registro: 06/12/2026</small></article>
 </div>
 </section>
 <section class="brand-section brand-shell" id="transparencia" aria-labelledby="brand-trust-title">
@@ -139,6 +140,7 @@ a{text-decoration:none}
 <div><p class="brand-section-kicker">CONTACTO COMERCIAL</p><h2 id="brand-contact-title">Contanos qué tenés en mente.</h2><p>Una idea inicial alcanza para empezar la conversación. Alcance, participación y entregables se acuerdan antes de confirmar una acción.</p><p><strong>Tiempo de respuesta:</strong> entre 48 y 72 horas desde que presentás la propuesta.</p></div>
 <a class="brand-button" href="../#brand-proposal">Armar propuesta</a>
 </section>
+<p class="brand-print-only">Legión Multiversal · Media kit · legion-multiversal.pages.dev/marcas/ · Cifras con fuente y fecha en cada sección.</p>
 </main>
 <footer class="brand-footer"><div class="brand-shell"><div class="brand-footer-links"><a href="../">Volver al sitio</a><a href="../#chapter-2">Conocer el Roster</a><a href="../#chapter-3">Estadísticas completas</a><a href="../metodologia/">Metodología</a></div><p>LEGIÓN MULTIVERSAL · DIFERENTES MUNDOS. UNA MISMA LEGIÓN.</p></div></footer>
 </body>
