@@ -2152,6 +2152,26 @@ function renderHeroProfileTabs(hero) {
 }
 function activateHeroProfileTab(button){const wrap=button.closest('.hero-profile-tabs-wrap');if(!wrap)return;if(button.dataset.profileTab==='bitacora')recordLegionProgress('bitacora');wrap.querySelectorAll('[data-profile-tab]').forEach(tab=>{const active=tab===button;tab.classList.toggle('is-active',active);tab.setAttribute('aria-selected',active?'true':'false');tab.tabIndex=active?0:-1;});wrap.querySelectorAll('.hero-profile-tab-panel').forEach(panel=>{const active=panel.id==='profile-tab-'+button.dataset.profileTab;panel.hidden=!active;panel.classList.toggle('is-active',active);});}
 
+function printHeroProfile(){
+ const page=document.getElementById('hero-profile-page');if(!page)return;
+ const panels=[...page.querySelectorAll('.hero-profile-tab-panel')],hiddenBefore=panels.map(p=>p.hidden);
+ panels.forEach(p=>{p.hidden=false;});
+ const details=[...page.querySelectorAll('details')],openBefore=details.map(d=>d.open);details.forEach(d=>{d.open=true;});
+ const stamp=document.createElement('p');stamp.className='lm-print-stamp';
+ stamp.textContent='Legión Multiversal · '+location.href+' · Impreso el '+new Date().toLocaleDateString('es-AR')+'. Cifras con fuente y fecha de captura en cada sección.';
+ page.appendChild(stamp);document.body.classList.add('lm-print-profile');
+ const restore=()=>{document.body.classList.remove('lm-print-profile');stamp.remove();panels.forEach((p,i)=>{p.hidden=hiddenBefore[i];});details.forEach((d,i)=>{d.open=openBefore[i];});window.removeEventListener('afterprint',restore);};
+ window.addEventListener('afterprint',restore);
+ setTimeout(()=>window.print(),50);
+}
+async function shareHeroProfile(button){
+ const hero=heroesData[window.currentHeroProfileIndex],name=hero?getHeroDisplayName(hero):'Perfil',url=location.href,label=button?button.textContent:'';
+ const flash=text=>{if(!button)return;button.textContent=text;setTimeout(()=>{button.textContent=label;},2200);};
+ try{
+  if(navigator.share){await navigator.share({title:name+' · Legión Multiversal',text:'Mirá el perfil de '+name+' en Legión Multiversal.',url});return;}
+  await navigator.clipboard.writeText(url);flash('¡LINK COPIADO!');
+ }catch(error){if(error&&error.name==='AbortError')return;flash('COPIÁ EL LINK DE LA BARRA');}
+}
 function openHeroProfile(index, triggerElement = document.activeElement, options = {}) {
     const hero = heroesData[index];
     if (!hero) return;
@@ -2189,6 +2209,7 @@ function openHeroProfile(index, triggerElement = document.activeElement, options
         '<section class="hero-profile-sidebar-quote comic-profile-quote"><small>' + escapeStatsHtml(getHeroDisplayName(hero)) + ' DICE:</small><blockquote>' + escapeStatsHtml(hero.voice || 'Frase personal pendiente de completar.') + '</blockquote><p>Frase de identidad del canal.</p></section>' +
         (hero.character_card ? '<section class="hero-profile-character-card-link"><small>CARTA DEL PERSONAJE</small><button type="button" onclick="openHeroModal(' + index + ')">VER CARTA COMPLETA ↗</button></section>' : '') +
         '<section class="hero-profile-socials comic-profile-socials"><small>ENLACES DEL CANAL</small><div>' + (socials || '<p>Redes sociales pendientes de vincular.</p>') + '</div></section>' +
+        '<section class="hero-profile-share-actions"><small>LLEVATE EL EXPEDIENTE</small><button type="button" class="hero-profile-print-btn" onclick="printHeroProfile()">IMPRIMIR / GUARDAR PDF</button><button type="button" class="hero-profile-share-btn" onclick="shareHeroProfile(this)">COMPARTIR PERFIL</button></section>' +
         '<button class="hero-profile-back comic-profile-back" type="button" onclick="closeHeroProfile()">← VOLVER AL ROSTER</button></aside>';
     page.innerHTML = '<div class="hero-profile-reference-layout comic-profile-layout">' + leftRail +
         '<main class="hero-profile-main comic-profile-main">' + topLine + renderHeroProfileTabs(hero) + '</main></div>';
