@@ -225,13 +225,13 @@ test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', 
 
     const metrics = page.locator('.brand-metric');
     await expect(metrics).toHaveCount(4);
-    await expect(metrics.locator('.brand-metric-value')).toHaveText(['8', '18', '11', '14']);
+    await expect(metrics.locator('.brand-metric-value')).toHaveText(['8', '19', '13', '16']);
     await expect(page.locator('.brand-metric-source')).toHaveCount(4);
     await expect(metrics.nth(0)).toContainText('data/roster.json');
     await expect(metrics.nth(0)).toContainText('17/11/2026');
     for (let index = 1; index < 4; index += 1) {
       await expect(metrics.nth(index)).toContainText('data/games.json');
-      await expect(metrics.nth(index)).toContainText('26/11/2026');
+      await expect(metrics.nth(index)).toContainText('06/12/2026');
     }
 
     await expect(page.locator('.brand-hero .brand-actions a[href="../#chapter-3"]')).toContainText('Ver estadísticas completas');
