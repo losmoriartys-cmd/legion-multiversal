@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "data.json",
-  "updated_at": "2026-12-08T02:00:54Z",
+  "updated_at": "2026-12-08T02:01:18Z",
   "sampling_interval_minutes": 55,
   "active_channels": [
     "akumazoldyck",
@@ -17,8 +17,7 @@
     "resolved_channels": 7,
     "status_complete": true,
     "coverage_complete": true,
-    "sampled_channels": [],
-    "skipped_channels": [
+    "sampled_channels": [
       "akumazoldyck",
       "ardipii",
       "daved0608",
@@ -26,7 +25,8 @@
       "ladymoriarty01",
       "losmoriartys",
       "ther0d3r1k"
-    ]
+    ],
+    "skipped_channels": []
   },
   "channels": {
     "akumazoldyck": {
@@ -36,23 +36,23 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/akumazoldyck",
       "followers_total": 252,
-      "followers_captured_at": "2026-12-08T02:00:54Z",
+      "followers_captured_at": "2026-12-08T02:01:18Z",
       "followers_status": "fresh",
       "live": true,
       "current_viewers": 8,
       "current_game": "Flick",
       "current_title": "probando la nueva temporada del fornacho",
       "stream_started_at": "2026-12-08T01:07:05Z",
-      "last_status_at": "2026-12-08T02:00:54Z",
-      "updated_at": "2026-12-08T02:00:54Z",
+      "last_status_at": "2026-12-08T02:01:18Z",
+      "updated_at": "2026-12-08T02:01:18Z",
       "window": {
-        "samples_total": 671,
-        "live_samples": 62,
+        "samples_total": 672,
+        "live_samples": 63,
         "streams_observed": 27,
         "average_viewers_sampled": 7.1,
         "peak_viewers_sampled": 23,
-        "observed_live_hours": 28.81,
-        "estimated_hours_watched": 234.43,
+        "observed_live_hours": 29.57,
+        "estimated_hours_watched": 240.46,
         "game_breakdown": [
           {
             "name": "Fortnite",
@@ -111,6 +111,13 @@
             "peak_viewers_sampled": 8
           },
           {
+            "name": "Flick",
+            "live_samples": 2,
+            "streams_observed": 1,
+            "average_viewers_sampled": 6.5,
+            "peak_viewers_sampled": 8
+          },
+          {
             "name": "The Unworthy",
             "live_samples": 1,
             "streams_observed": 1,
@@ -137,13 +144,6 @@
             "streams_observed": 1,
             "average_viewers_sampled": 8.0,
             "peak_viewers_sampled": 8
-          },
-          {
-            "name": "Flick",
-            "live_samples": 1,
-            "streams_observed": 1,
-            "average_viewers_sampled": 5.0,
-            "peak_viewers_sampled": 5
           }
         ],
         "daily_activity": [
@@ -310,17 +310,17 @@
           },
           {
             "date": "2026-12-08",
-            "live_samples": 2,
+            "live_samples": 3,
             "streams_observed": 2,
-            "average_viewers_sampled": 3.0,
-            "peak_viewers_sampled": 5
+            "average_viewers_sampled": 4.7,
+            "peak_viewers_sampled": 8
           }
         ],
         "method": "Muestreo propio con cadencia observada cercana a 55 minutos, variable por la programación de GitHub Actions; horas estimadas solo entre muestras consecutivas del mismo directo cuando el intervalo no supera 110 minutos. Categorías y evolución diaria se calculan sobre las muestras observadas."
       },
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-08T02:00:54Z",
+        "captured_at": "2026-12-08T02:01:18Z",
         "segments": [
           {
             "start_time": "2026-12-09T00:00:00Z",
@@ -353,17 +353,17 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ardipii",
       "followers_total": 458,
-      "followers_captured_at": "2026-12-08T02:00:54Z",
+      "followers_captured_at": "2026-12-08T02:01:18Z",
       "followers_status": "fresh",
       "live": false,
       "current_viewers": null,
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-08T02:00:54Z",
-      "updated_at": "2026-12-08T02:00:54Z",
+      "last_status_at": "2026-12-08T02:01:18Z",
+      "updated_at": "2026-12-08T02:01:18Z",
       "window": {
-        "samples_total": 671,
+        "samples_total": 672,
         "live_samples": 7,
         "streams_observed": 5,
         "average_viewers_sampled": 10.9,
@@ -420,7 +420,7 @@
       },
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-08T02:00:54Z",
+        "captured_at": "2026-12-08T02:01:18Z",
         "segments": []
       }
     },
@@ -431,17 +431,17 @@
       "broadcaster_type": "",
       "twitch_url": "https://twitch.tv/daved0608",
       "followers_total": 49,
-      "followers_captured_at": "2026-12-08T02:00:54Z",
+      "followers_captured_at": "2026-12-08T02:01:18Z",
       "followers_status": "fresh",
       "live": false,
       "current_viewers": null,
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-08T02:00:54Z",
-      "updated_at": "2026-12-08T02:00:54Z",
+      "last_status_at": "2026-12-08T02:01:18Z",
+      "updated_at": "2026-12-08T02:01:18Z",
       "window": {
-        "samples_total": 671,
+        "samples_total": 672,
         "live_samples": 9,
         "streams_observed": 7,
         "average_viewers_sampled": 2.3,
@@ -519,7 +519,7 @@
       },
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-08T02:00:54Z",
+        "captured_at": "2026-12-08T02:01:18Z",
         "segments": []
       }
     },
@@ -530,17 +530,17 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/habitos_atomicos",
       "followers_total": 194,
-      "followers_captured_at": "2026-12-08T02:00:54Z",
+      "followers_captured_at": "2026-12-08T02:01:18Z",
       "followers_status": "fresh",
       "live": false,
       "current_viewers": null,
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-08T02:00:54Z",
-      "updated_at": "2026-12-08T02:00:54Z",
+      "last_status_at": "2026-12-08T02:01:18Z",
+      "updated_at": "2026-12-08T02:01:18Z",
       "window": {
-        "samples_total": 671,
+        "samples_total": 672,
         "live_samples": 116,
         "streams_observed": 27,
         "average_viewers_sampled": 3.4,
@@ -744,7 +744,7 @@
       },
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-08T02:00:54Z",
+        "captured_at": "2026-12-08T02:01:18Z",
         "segments": [
           {
             "start_time": "2026-12-14T18:00:00Z",
@@ -770,17 +770,17 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ladymoriarty01",
       "followers_total": 219,
-      "followers_captured_at": "2026-12-08T02:00:54Z",
+      "followers_captured_at": "2026-12-08T02:01:18Z",
       "followers_status": "fresh",
       "live": false,
       "current_viewers": null,
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-08T02:00:54Z",
-      "updated_at": "2026-12-08T02:00:54Z",
+      "last_status_at": "2026-12-08T02:01:18Z",
+      "updated_at": "2026-12-08T02:01:18Z",
       "window": {
-        "samples_total": 671,
+        "samples_total": 672,
         "live_samples": 17,
         "streams_observed": 9,
         "average_viewers_sampled": 7.5,
@@ -914,7 +914,7 @@
       },
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-08T02:00:54Z",
+        "captured_at": "2026-12-08T02:01:18Z",
         "segments": []
       }
     },
@@ -925,17 +925,17 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/losmoriartys",
       "followers_total": 1194,
-      "followers_captured_at": "2026-12-08T02:00:54Z",
+      "followers_captured_at": "2026-12-08T02:01:18Z",
       "followers_status": "fresh",
       "live": false,
       "current_viewers": null,
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-08T02:00:54Z",
-      "updated_at": "2026-12-08T02:00:54Z",
+      "last_status_at": "2026-12-08T02:01:18Z",
+      "updated_at": "2026-12-08T02:01:18Z",
       "window": {
-        "samples_total": 671,
+        "samples_total": 672,
         "live_samples": 33,
         "streams_observed": 14,
         "average_viewers_sampled": 14.1,
@@ -1167,7 +1167,7 @@
       },
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-08T02:00:54Z",
+        "captured_at": "2026-12-08T02:01:18Z",
         "segments": [
           {
             "start_time": "2026-12-09T15:00:00Z",
@@ -1200,23 +1200,23 @@
       "broadcaster_type": "partner",
       "twitch_url": "https://twitch.tv/ther0d3r1k",
       "followers_total": 5241,
-      "followers_captured_at": "2026-12-08T02:00:54Z",
+      "followers_captured_at": "2026-12-08T02:01:18Z",
       "followers_status": "fresh",
       "live": true,
       "current_viewers": 18,
       "current_game": "Batman: Arkham Origins",
       "current_title": "🎄☃️ MES NAVIDEÑO🎄☃️🎁⚜️CODIGO DE CREADOR EPIC: THER0D3R1K⚜️🎁DROPS NAVIDEÑOS DEL CANAL",
       "stream_started_at": "2026-12-07T22:56:33Z",
-      "last_status_at": "2026-12-08T02:00:54Z",
-      "updated_at": "2026-12-08T02:00:54Z",
+      "last_status_at": "2026-12-08T02:01:18Z",
+      "updated_at": "2026-12-08T02:01:18Z",
       "window": {
-        "samples_total": 671,
-        "live_samples": 78,
+        "samples_total": 672,
+        "live_samples": 79,
         "streams_observed": 21,
-        "average_viewers_sampled": 25.6,
+        "average_viewers_sampled": 25.5,
         "peak_viewers_sampled": 73,
-        "observed_live_hours": 45.84,
-        "estimated_hours_watched": 1159.09,
+        "observed_live_hours": 46.6,
+        "estimated_hours_watched": 1172.67,
         "game_breakdown": [
           {
             "name": "Fortnite",
@@ -1262,9 +1262,9 @@
           },
           {
             "name": "Batman: Arkham Origins",
-            "live_samples": 3,
+            "live_samples": 4,
             "streams_observed": 1,
-            "average_viewers_sampled": 39.3,
+            "average_viewers_sampled": 34.0,
             "peak_viewers_sampled": 52
           },
           {
@@ -1460,9 +1460,9 @@
           },
           {
             "date": "2026-12-08",
-            "live_samples": 2,
+            "live_samples": 3,
             "streams_observed": 1,
-            "average_viewers_sampled": 40.0,
+            "average_viewers_sampled": 32.7,
             "peak_viewers_sampled": 52
           }
         ],
@@ -1470,7 +1470,7 @@
       },
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-08T02:00:54Z",
+        "captured_at": "2026-12-08T02:01:18Z",
         "segments": [
           {
             "start_time": "2026-12-08T22:00:00Z",
