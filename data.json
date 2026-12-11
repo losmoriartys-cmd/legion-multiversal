@@ -14,22 +14,22 @@
     "ther0d3r1k"
   ],
   "collection": {
-    "started_at": "2026-12-10T08:27:57Z",
+    "started_at": "2026-12-11T01:56:03Z",
     "expected_channels": 7,
     "resolved_channels": 7,
-    "sampled_channels": [],
-    "skipped_channels": [
+    "sampled_channels": [
+      "daved0608",
       "habitos_atomicos",
       "ladymoriarty01",
       "losmoriartys",
       "ther0d3r1k",
       "akumazoldyck",
-      "ardipii",
-      "daved0608"
+      "ardipii"
     ],
-    "complete": false,
+    "skipped_channels": [],
+    "complete": true,
     "status_complete": true,
-    "sampling_complete": false,
+    "sampling_complete": true,
     "coverage_complete": true,
     "registry_source": "data/roster.json",
     "authentication": "Twitch app access token for public channel/stream data; public follower totals and published stream schedules read with the same app token (no user data, no follower list)",
@@ -42,7 +42,7 @@
     "elgabii090"
   ],
   "channel_registry_note": "Los canales archivados se conservan para consulta histórica y no se incluyen en los indicadores del roster activo.",
-  "updated_at": "2026-12-10T08:27:57Z",
+  "updated_at": "2026-12-11T01:56:03Z",
   "channels": {
     "ladymoriarty01": {
       "login": "ladymoriarty01",
@@ -52,7 +52,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ladymoriarty01",
       "followers_total": 221,
-      "followers_captured_at": "2026-12-10T08:27:57Z",
+      "followers_captured_at": "2026-12-11T01:56:03Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -146,11 +146,16 @@
           "date": "2026-12-10",
           "captured_at": "2026-12-10T08:27:57Z",
           "followers_total": 221
+        },
+        {
+          "date": "2026-12-11",
+          "captured_at": "2026-12-11T01:56:03Z",
+          "followers_total": 221
         }
       ],
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-10T08:27:57Z",
+        "captured_at": "2026-12-11T01:56:03Z",
         "segments": []
       },
       "live": false,
@@ -158,17 +163,17 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-10T08:27:57Z",
-      "last_snapshot_at": "2026-12-10T08:23:45Z",
-      "updated_at": "2026-12-10T08:27:57Z",
+      "last_status_at": "2026-12-11T01:56:03Z",
+      "last_snapshot_at": "2026-12-11T01:56:03Z",
+      "updated_at": "2026-12-11T01:56:03Z",
       "window": {
-        "samples_total": 664,
-        "live_samples": 18,
-        "streams_observed": 10,
-        "average_viewers_sampled": 7.3,
+        "samples_total": 646,
+        "live_samples": 16,
+        "streams_observed": 9,
+        "average_viewers_sampled": 7.1,
         "peak_viewers_sampled": 16,
-        "observed_live_hours": 5.79,
-        "estimated_hours_watched": 33.51,
+        "observed_live_hours": 4.99,
+        "estimated_hours_watched": 31.1,
         "game_breakdown": [
           {
             "name": "Hogwarts Legacy",
@@ -183,13 +188,6 @@
             "streams_observed": 3,
             "average_viewers_sampled": 6.7,
             "peak_viewers_sampled": 13
-          },
-          {
-            "name": "Toto's Journey",
-            "live_samples": 2,
-            "streams_observed": 1,
-            "average_viewers_sampled": 9.0,
-            "peak_viewers_sampled": 15
           },
           {
             "name": "Once Human",
@@ -221,13 +219,6 @@
           }
         ],
         "daily_activity": [
-          {
-            "date": "2026-11-10",
-            "live_samples": 2,
-            "streams_observed": 1,
-            "average_viewers_sampled": 9.0,
-            "peak_viewers_sampled": 15
-          },
           {
             "date": "2026-11-13",
             "live_samples": 1,
@@ -7886,6 +7877,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-11T01:56:03Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -7896,8 +7896,8 @@
       "profile_image_url": "https://static-cdn.jtvnw.net/jtv_user_pictures/9319e3ff-bff2-4e5b-89d9-d4a3fd251950-profile_image-300x300.png",
       "broadcaster_type": "partner",
       "twitch_url": "https://twitch.tv/ther0d3r1k",
-      "followers_total": 5239,
-      "followers_captured_at": "2026-12-10T08:27:57Z",
+      "followers_total": 5241,
+      "followers_captured_at": "2026-12-11T01:56:03Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -7991,11 +7991,16 @@
           "date": "2026-12-10",
           "captured_at": "2026-12-10T08:27:57Z",
           "followers_total": 5239
+        },
+        {
+          "date": "2026-12-11",
+          "captured_at": "2026-12-11T01:56:03Z",
+          "followers_total": 5241
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-10T08:27:57Z",
+        "captured_at": "2026-12-11T01:56:03Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -8028,22 +8033,22 @@
           }
         ]
       },
-      "live": false,
-      "current_viewers": null,
-      "current_game": null,
-      "current_title": null,
-      "stream_started_at": null,
-      "last_status_at": "2026-12-10T08:27:57Z",
-      "last_snapshot_at": "2026-12-10T08:23:45Z",
-      "updated_at": "2026-12-10T08:27:57Z",
+      "live": true,
+      "current_viewers": 12,
+      "current_game": "The Game Awards",
+      "current_title": "🎄☃️ MES NAVIDEÑO🎄☃️🎁⚜️CODIGO DE CREADOR EPIC: THER0D3R1K⚜️🎁DROPS NAVIDEÑOS DEL CANAL",
+      "stream_started_at": "2026-12-10T22:55:02Z",
+      "last_status_at": "2026-12-11T01:56:03Z",
+      "last_snapshot_at": "2026-12-11T01:56:03Z",
+      "updated_at": "2026-12-11T01:56:03Z",
       "window": {
-        "samples_total": 664,
-        "live_samples": 74,
-        "streams_observed": 20,
-        "average_viewers_sampled": 25.1,
+        "samples_total": 646,
+        "live_samples": 72,
+        "streams_observed": 21,
+        "average_viewers_sampled": 24.8,
         "peak_viewers_sampled": 73,
-        "observed_live_hours": 43.46,
-        "estimated_hours_watched": 1076.59,
+        "observed_live_hours": 40.97,
+        "estimated_hours_watched": 1016.53,
         "game_breakdown": [
           {
             "name": "Fortnite",
@@ -8054,16 +8059,16 @@
           },
           {
             "name": "Apex Legends",
-            "live_samples": 17,
-            "streams_observed": 8,
-            "average_viewers_sampled": 24.7,
+            "live_samples": 16,
+            "streams_observed": 7,
+            "average_viewers_sampled": 24.2,
             "peak_viewers_sampled": 43
           },
           {
             "name": "Just Chatting",
-            "live_samples": 11,
-            "streams_observed": 9,
-            "average_viewers_sampled": 20.8,
+            "live_samples": 10,
+            "streams_observed": 8,
+            "average_viewers_sampled": 19.9,
             "peak_viewers_sampled": 50
           },
           {
@@ -8095,13 +8100,6 @@
             "peak_viewers_sampled": 52
           },
           {
-            "name": "Barfender",
-            "live_samples": 2,
-            "streams_observed": 1,
-            "average_viewers_sampled": 21.0,
-            "peak_viewers_sampled": 26
-          },
-          {
             "name": "DUST: Origins",
             "live_samples": 2,
             "streams_observed": 1,
@@ -8109,26 +8107,33 @@
             "peak_viewers_sampled": 51
           },
           {
+            "name": "Barfender",
+            "live_samples": 1,
+            "streams_observed": 1,
+            "average_viewers_sampled": 16.0,
+            "peak_viewers_sampled": 16
+          },
+          {
             "name": "ROB RUN",
             "live_samples": 1,
             "streams_observed": 1,
             "average_viewers_sampled": 50.0,
             "peak_viewers_sampled": 50
+          },
+          {
+            "name": "The Game Awards",
+            "live_samples": 1,
+            "streams_observed": 1,
+            "average_viewers_sampled": 12.0,
+            "peak_viewers_sampled": 12
           }
         ],
         "daily_activity": [
           {
-            "date": "2026-11-10",
-            "live_samples": 2,
-            "streams_observed": 1,
-            "average_viewers_sampled": 31.5,
-            "peak_viewers_sampled": 33
-          },
-          {
             "date": "2026-11-11",
-            "live_samples": 3,
+            "live_samples": 2,
             "streams_observed": 2,
-            "average_viewers_sampled": 28.3,
+            "average_viewers_sampled": 29.5,
             "peak_viewers_sampled": 43
           },
           {
@@ -8284,6 +8289,13 @@
             "streams_observed": 1,
             "average_viewers_sampled": 32.7,
             "peak_viewers_sampled": 52
+          },
+          {
+            "date": "2026-12-11",
+            "live_samples": 1,
+            "streams_observed": 1,
+            "average_viewers_sampled": 12.0,
+            "peak_viewers_sampled": 12
           }
         ],
         "method": "Muestreo propio con cadencia observada cercana a 55 minutos, variable por la programación de GitHub Actions; horas estimadas solo entre muestras consecutivas del mismo directo cuando el intervalo no supera 110 minutos. Categorías y evolución diaria se calculan sobre las muestras observadas."
@@ -15866,6 +15878,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-11T01:56:03Z",
+          "is_live": true,
+          "viewer_count": 12,
+          "game_name": "The Game Awards",
+          "title": "🎄☃️ MES NAVIDEÑO🎄☃️🎁⚜️CODIGO DE CREADOR EPIC: THER0D3R1K⚜️🎁DROPS NAVIDEÑOS DEL CANAL",
+          "stream_id": "319733241590",
+          "started_at": "2026-12-10T22:55:02Z"
         }
       ]
     },
@@ -16522,8 +16543,8 @@
       "profile_image_url": "https://static-cdn.jtvnw.net/jtv_user_pictures/7714bc29-07fc-4738-90f3-29cba205df91-profile_image-300x300.png",
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ardipii",
-      "followers_total": 458,
-      "followers_captured_at": "2026-12-10T08:27:57Z",
+      "followers_total": 459,
+      "followers_captured_at": "2026-12-11T01:56:03Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -16617,11 +16638,16 @@
           "date": "2026-12-10",
           "captured_at": "2026-12-10T08:27:57Z",
           "followers_total": 458
+        },
+        {
+          "date": "2026-12-11",
+          "captured_at": "2026-12-11T01:56:03Z",
+          "followers_total": 459
         }
       ],
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-10T08:27:57Z",
+        "captured_at": "2026-12-11T01:56:03Z",
         "segments": []
       },
       "live": false,
@@ -16629,11 +16655,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-10T08:27:57Z",
-      "last_snapshot_at": "2026-12-10T08:23:45Z",
-      "updated_at": "2026-12-10T08:27:57Z",
+      "last_status_at": "2026-12-11T01:56:03Z",
+      "last_snapshot_at": "2026-12-11T01:56:03Z",
+      "updated_at": "2026-12-11T01:56:03Z",
       "window": {
-        "samples_total": 664,
+        "samples_total": 646,
         "live_samples": 7,
         "streams_observed": 5,
         "average_viewers_sampled": 10.9,
@@ -24266,6 +24292,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-11T01:56:03Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -24277,7 +24312,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/akumazoldyck",
       "followers_total": 260,
-      "followers_captured_at": "2026-12-10T08:27:57Z",
+      "followers_captured_at": "2026-12-11T01:56:03Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -24371,11 +24406,16 @@
           "date": "2026-12-10",
           "captured_at": "2026-12-10T08:27:57Z",
           "followers_total": 260
+        },
+        {
+          "date": "2026-12-11",
+          "captured_at": "2026-12-11T01:56:03Z",
+          "followers_total": 260
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-10T08:27:57Z",
+        "captured_at": "2026-12-11T01:56:03Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -24447,25 +24487,32 @@
             "title": "",
             "category": null,
             "is_recurring": true
+          },
+          {
+            "start_time": "2026-12-25T00:00:00Z",
+            "end_time": "2026-12-25T02:00:00Z",
+            "title": "",
+            "category": null,
+            "is_recurring": true
           }
         ]
       },
-      "live": false,
-      "current_viewers": null,
-      "current_game": null,
-      "current_title": null,
-      "stream_started_at": null,
-      "last_status_at": "2026-12-10T08:27:57Z",
-      "last_snapshot_at": "2026-12-10T08:23:45Z",
-      "updated_at": "2026-12-10T08:27:57Z",
+      "live": true,
+      "current_viewers": 8,
+      "current_game": "Marvel Rivals",
+      "current_title": "se acerca la navidaaaa!!!",
+      "stream_started_at": "2026-12-11T00:12:21Z",
+      "last_status_at": "2026-12-11T01:56:03Z",
+      "last_snapshot_at": "2026-12-11T01:56:03Z",
+      "updated_at": "2026-12-11T01:56:03Z",
       "window": {
-        "samples_total": 664,
+        "samples_total": 646,
         "live_samples": 61,
-        "streams_observed": 27,
+        "streams_observed": 28,
         "average_viewers_sampled": 7.5,
         "peak_viewers_sampled": 23,
-        "observed_live_hours": 27.76,
-        "estimated_hours_watched": 238.66,
+        "observed_live_hours": 26.85,
+        "estimated_hours_watched": 223.99,
         "game_breakdown": [
           {
             "name": "Fortnite",
@@ -24489,25 +24536,18 @@
             "peak_viewers_sampled": 12
           },
           {
+            "name": "Marvel Rivals",
+            "live_samples": 5,
+            "streams_observed": 4,
+            "average_viewers_sampled": 4.6,
+            "peak_viewers_sampled": 8
+          },
+          {
             "name": "Call of Duty: Warzone",
             "live_samples": 5,
             "streams_observed": 1,
             "average_viewers_sampled": 11.4,
             "peak_viewers_sampled": 18
-          },
-          {
-            "name": "Marvel Rivals",
-            "live_samples": 4,
-            "streams_observed": 3,
-            "average_viewers_sampled": 3.8,
-            "peak_viewers_sampled": 5
-          },
-          {
-            "name": "Barfender",
-            "live_samples": 2,
-            "streams_observed": 1,
-            "average_viewers_sampled": 10.5,
-            "peak_viewers_sampled": 16
           },
           {
             "name": "The Transference",
@@ -24529,6 +24569,13 @@
             "streams_observed": 1,
             "average_viewers_sampled": 6.5,
             "peak_viewers_sampled": 8
+          },
+          {
+            "name": "Barfender",
+            "live_samples": 1,
+            "streams_observed": 1,
+            "average_viewers_sampled": 16.0,
+            "peak_viewers_sampled": 16
           },
           {
             "name": "Playable Archive",
@@ -24562,9 +24609,9 @@
         "daily_activity": [
           {
             "date": "2026-11-11",
-            "live_samples": 2,
+            "live_samples": 1,
             "streams_observed": 1,
-            "average_viewers_sampled": 10.5,
+            "average_viewers_sampled": 16.0,
             "peak_viewers_sampled": 16
           },
           {
@@ -24727,6 +24774,13 @@
             "streams_observed": 1,
             "average_viewers_sampled": 18.0,
             "peak_viewers_sampled": 18
+          },
+          {
+            "date": "2026-12-11",
+            "live_samples": 1,
+            "streams_observed": 1,
+            "average_viewers_sampled": 8.0,
+            "peak_viewers_sampled": 8
           }
         ],
         "method": "Muestreo propio con cadencia observada cercana a 55 minutos, variable por la programación de GitHub Actions; horas estimadas solo entre muestras consecutivas del mismo directo cuando el intervalo no supera 110 minutos. Categorías y evolución diaria se calculan sobre las muestras observadas."
@@ -32309,6 +32363,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-11T01:56:03Z",
+          "is_live": true,
+          "viewer_count": 8,
+          "game_name": "Marvel Rivals",
+          "title": "se acerca la navidaaaa!!!",
+          "stream_id": "321845502304",
+          "started_at": "2026-12-11T00:12:21Z"
         }
       ]
     },
@@ -32320,7 +32383,7 @@
       "broadcaster_type": "",
       "twitch_url": "https://twitch.tv/daved0608",
       "followers_total": 49,
-      "followers_captured_at": "2026-12-10T08:27:57Z",
+      "followers_captured_at": "2026-12-11T01:56:03Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -32414,11 +32477,16 @@
           "date": "2026-12-10",
           "captured_at": "2026-12-10T08:27:57Z",
           "followers_total": 49
+        },
+        {
+          "date": "2026-12-11",
+          "captured_at": "2026-12-11T01:56:03Z",
+          "followers_total": 49
         }
       ],
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-10T08:27:57Z",
+        "captured_at": "2026-12-11T01:56:03Z",
         "segments": []
       },
       "live": false,
@@ -32426,11 +32494,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-10T08:27:57Z",
-      "last_snapshot_at": "2026-12-10T08:23:45Z",
-      "updated_at": "2026-12-10T08:27:57Z",
+      "last_status_at": "2026-12-11T01:56:03Z",
+      "last_snapshot_at": "2026-12-11T01:56:03Z",
+      "updated_at": "2026-12-11T01:56:03Z",
       "window": {
-        "samples_total": 664,
+        "samples_total": 646,
         "live_samples": 5,
         "streams_observed": 4,
         "average_viewers_sampled": 1.6,
@@ -40056,6 +40124,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-11T01:56:03Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
         }
       ]
     },
@@ -40683,7 +40760,7 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/habitos_atomicos",
       "followers_total": 194,
-      "followers_captured_at": "2026-12-10T08:27:57Z",
+      "followers_captured_at": "2026-12-11T01:56:03Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -40777,11 +40854,16 @@
           "date": "2026-12-10",
           "captured_at": "2026-12-10T08:27:57Z",
           "followers_total": 194
+        },
+        {
+          "date": "2026-12-11",
+          "captured_at": "2026-12-11T01:56:03Z",
+          "followers_total": 194
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-10T08:27:57Z",
+        "captured_at": "2026-12-11T01:56:03Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -40800,22 +40882,22 @@
           }
         ]
       },
-      "live": false,
-      "current_viewers": null,
-      "current_game": null,
-      "current_title": null,
-      "stream_started_at": null,
-      "last_status_at": "2026-12-10T08:27:57Z",
-      "last_snapshot_at": "2026-12-10T08:23:45Z",
-      "updated_at": "2026-12-10T08:27:57Z",
+      "live": true,
+      "current_viewers": 1,
+      "current_game": "Just Chatting",
+      "current_title": "es mi primer dia",
+      "stream_started_at": "2026-12-10T20:25:17Z",
+      "last_status_at": "2026-12-11T01:56:03Z",
+      "last_snapshot_at": "2026-12-11T01:56:03Z",
+      "updated_at": "2026-12-11T01:56:03Z",
       "window": {
-        "samples_total": 664,
-        "live_samples": 99,
+        "samples_total": 646,
+        "live_samples": 97,
         "streams_observed": 24,
         "average_viewers_sampled": 2.1,
         "peak_viewers_sampled": 19,
-        "observed_live_hours": 61.74,
-        "estimated_hours_watched": 138.34,
+        "observed_live_hours": 60.28,
+        "estimated_hours_watched": 136.88,
         "game_breakdown": [
           {
             "name": "Just Chatting",
@@ -40833,9 +40915,9 @@
           },
           {
             "name": "Fortnite",
-            "live_samples": 6,
-            "streams_observed": 3,
-            "average_viewers_sampled": 3.2,
+            "live_samples": 4,
+            "streams_observed": 2,
+            "average_viewers_sampled": 4.2,
             "peak_viewers_sampled": 10
           },
           {
@@ -40861,13 +40943,6 @@
           }
         ],
         "daily_activity": [
-          {
-            "date": "2026-11-10",
-            "live_samples": 3,
-            "streams_observed": 1,
-            "average_viewers_sampled": 1.0,
-            "peak_viewers_sampled": 1
-          },
           {
             "date": "2026-11-11",
             "live_samples": 8,
@@ -40989,6 +41064,13 @@
           },
           {
             "date": "2026-12-07",
+            "live_samples": 1,
+            "streams_observed": 1,
+            "average_viewers_sampled": 1.0,
+            "peak_viewers_sampled": 1
+          },
+          {
+            "date": "2026-12-11",
             "live_samples": 1,
             "streams_observed": 1,
             "average_viewers_sampled": 1.0,
@@ -48575,6 +48657,15 @@
           "title": null,
           "stream_id": null,
           "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-11T01:56:03Z",
+          "is_live": true,
+          "viewer_count": 1,
+          "game_name": "Just Chatting",
+          "title": "es mi primer dia",
+          "stream_id": "319877985140",
+          "started_at": "2026-12-10T20:25:17Z"
         }
       ]
     },
@@ -48585,8 +48676,8 @@
       "profile_image_url": "https://static-cdn.jtvnw.net/jtv_user_pictures/ce75dbf8-4471-4884-890e-a4acb80b1838-profile_image-300x300.png",
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/losmoriartys",
-      "followers_total": 1196,
-      "followers_captured_at": "2026-12-10T08:27:57Z",
+      "followers_total": 1197,
+      "followers_captured_at": "2026-12-11T01:56:03Z",
       "followers_source": "Twitch Helix · total público",
       "followers_status": "fresh",
       "followers_note": "Total público consultado en Twitch Helix; no se solicitaron permisos de moderación ni se guardó la lista de seguidores.",
@@ -48680,11 +48771,16 @@
           "date": "2026-12-10",
           "captured_at": "2026-12-10T08:27:57Z",
           "followers_total": 1196
+        },
+        {
+          "date": "2026-12-11",
+          "captured_at": "2026-12-11T01:56:03Z",
+          "followers_total": 1197
         }
       ],
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-10T08:27:57Z",
+        "captured_at": "2026-12-11T01:56:03Z",
         "source": "Twitch Helix · Get Channel Stream Schedule",
         "segments": [
           {
@@ -48736,11 +48832,11 @@
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-10T08:27:57Z",
-      "last_snapshot_at": "2026-12-10T08:23:45Z",
-      "updated_at": "2026-12-10T08:27:57Z",
+      "last_status_at": "2026-12-11T01:56:03Z",
+      "last_snapshot_at": "2026-12-11T01:56:03Z",
+      "updated_at": "2026-12-11T01:56:03Z",
       "window": {
-        "samples_total": 664,
+        "samples_total": 646,
         "live_samples": 33,
         "streams_observed": 14,
         "average_viewers_sampled": 14.7,
@@ -56549,6 +56645,15 @@
         },
         {
           "sampled_at": "2026-12-10T08:23:45Z",
+          "is_live": false,
+          "viewer_count": null,
+          "game_name": null,
+          "title": null,
+          "stream_id": null,
+          "started_at": null
+        },
+        {
+          "sampled_at": "2026-12-11T01:56:03Z",
           "is_live": false,
           "viewer_count": null,
           "game_name": null,
