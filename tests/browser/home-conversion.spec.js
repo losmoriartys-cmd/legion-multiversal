@@ -120,6 +120,12 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
     await expect(page.locator('.lm-act-one')).toBeVisible();
     await expect(page.locator('.lm-act-two')).toBeVisible();
     await expect(page.locator('.lm-act-three')).toBeVisible();
+    // Los fondos de los actos II y III se cargan de forma diferida (site-theme.js): se piden al acercarse a la pantalla.
+    for (const banner of await page.locator('#chapter-0 .lm-act-banner').all()) {
+      await banner.scrollIntoViewIfNeeded();
+    }
+    await expect(page.locator('#chapter-0 .lm-act-two .lm-act-banner.lm-bg-ready')).toHaveCount(1);
+    await expect(page.locator('#chapter-0 .lm-act-three .lm-act-banner.lm-bg-ready')).toHaveCount(1);
     const actBannerCrops = await page.locator('#chapter-0 .lm-act-banner').evaluateAll(nodes =>
       nodes.map(node => {
         const style = getComputedStyle(node, '::before');
