@@ -62,6 +62,14 @@ body ::selection{background:var(--lm-accent);color:#050506}
 body header{display:block!important;padding:10px max(18px,calc((100% - 1180px)/2))!important}
 body header .primary-navigation{height:auto!important;min-height:0!important;overflow:visible!important;flex:none!important;margin-top:8px}
 body header .primary-navigation .nav-act{overflow:visible!important;border-left:1px solid var(--lm-rule)!important;padding-left:14px}
+/* Reserva de altura del menú (CLS): home-editorial.js reagrupa el menú en tres actos cuando se ejecutan los scripts defer, y el menú agrupado mide más que el plano (hasta +79 px en móvil), lo que empujaba todo el contenido hacia abajo. Hasta que existan los .nav-act se reserva la altura final según el ancho (medida del menú agrupado). Este CSS solo existe cuando hay JavaScript (lo inyecta este script), igual que el reagrupado. */
+body header .primary-navigation:not(:has(.nav-act)){min-height:124px!important}
+@media(min-width:391px){body header .primary-navigation:not(:has(.nav-act)){min-height:90px!important}}
+@media(min-width:481px){body header .primary-navigation:not(:has(.nav-act)){min-height:87px!important}}
+@media(min-width:654px){body header .primary-navigation:not(:has(.nav-act)){min-height:56px!important}}
+@media(min-width:901px){body header .primary-navigation:not(:has(.nav-act)){min-height:78px!important}}
+@media(min-width:1101px){body header .primary-navigation:not(:has(.nav-act)){min-height:88px!important}}
+@media(min-width:1180px){body header .primary-navigation:not(:has(.nav-act)){min-height:0!important}}
 body header .primary-navigation .nav-act:first-child{border-left:0!important;padding-left:0}
 body header .nav-act-label{font-size:.62rem!important}
 body header .nav-act.is-active-act .nav-act-label{color:var(--lm-ink)!important}
