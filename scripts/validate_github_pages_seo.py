@@ -14,7 +14,6 @@ PUBLIC = {
 SITEMAP_URLS = {
     BASE,
     BASE + "marcas/",
-    BASE + "recursos/",
     BASE + "metodologia/",
     BASE + "privacidad/",
     BASE + "comic-moriartys.html",
