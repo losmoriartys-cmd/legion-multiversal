@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { ROSTER_COUNT } = require('./roster-count');
 
 const CREATORS = [
   { id: 'moriartys', platform: 'twitch', handle: 'losmoriartys', login: 'losmoriartys', url: 'https://twitch.tv/losmoriartys' },
@@ -88,7 +89,7 @@ async function openRosterWithFixture(page) {
   }));
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
-  await expect(page.locator('.comic-roster-card')).toHaveCount(8);
+  await expect(page.locator('.comic-roster-card')).toHaveCount(ROSTER_COUNT);
   await page.waitForFunction(() => typeof getNormalizedCreatorMetric === 'function' &&
     creatorMetricsData && creatorMetricsData.schema_version === 2);
 }
@@ -102,7 +103,7 @@ async function openRosterWithRealMetrics(page) {
   // Do not intercept creator-metrics.json: exercise the artifact generated from source datasets.
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
-  await expect(page.locator('.comic-roster-card')).toHaveCount(8);
+  await expect(page.locator('.comic-roster-card')).toHaveCount(ROSTER_COUNT);
   await page.waitForFunction(() => typeof getNormalizedCreatorMetric === 'function' &&
     creatorMetricsData && creatorMetricsData.schema_version === 2 &&
     creatorMetricsData.generated_at && Object.keys(creatorMetricsData.creators || {}).length === 8);
@@ -130,14 +131,14 @@ test.describe('Auditoría de métricas normalizadas del Roster', () => {
       now: Date.now()
     });
 
-    expect(results).toHaveLength(8);
+    expect(results).toHaveLength(CREATORS.length);
     results.forEach((result, index) => {
       expect(result.id).toBe(CREATORS[index].id);
       expect(result.platform).toBe(CREATORS[index].platform);
       expect(result.accountHandle).toBe(CREATORS[index].handle);
       expect(result.state).toBe('available');
     });
-    expect(new Set(results.map(result => result.id)).size).toBe(8);
+    expect(new Set(results.map(result => result.id)).size).toBe(CREATORS.length);
   });
 
   test('distingue live, offline, vencido y nulo usando 120 minutos exactos', async ({ page }) => {
@@ -340,7 +341,7 @@ test.describe('Auditoría de métricas normalizadas del Roster', () => {
       };
     });
 
-    expect(result.creatorCount).toBe(8);
+    expect(result.creatorCount).toBe(ROSTER_COUNT);
     expect(result.metricCount).toBeGreaterThan(0);
     expect(result.errors).toEqual([]);
 

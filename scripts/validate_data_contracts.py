@@ -107,13 +107,14 @@ def semantic_diagnostics(documents: dict[str, Any]) -> list[str]:
             f"con los IDs del Roster; faltan={sorted(current_ids - color_ids)}, "
             f"sobran={sorted(color_ids - current_ids)}."
         )
-    if current_ids != EXPECTED_CREATOR_IDS:
-        missing = sorted(EXPECTED_CREATOR_IDS - current_ids)
-        extra = sorted(current_ids - EXPECTED_CREATOR_IDS)
+    # Nadie se borra: quien deja el proyecto se archiva y conserva su historial.
+    # Sumar integrantes está permitido; sacar uno de los protegidos no.
+    missing = sorted(EXPECTED_CREATOR_IDS - current_ids)
+    if missing:
         errors.append(
-            "data/roster.json: el conjunto protegido de ocho IDs cambió; "
-            f"faltan={missing}, nuevos={extra}. Una modificación de roster exige revisar "
-            "el contrato y la línea base en el mismo PR."
+            "data/roster.json: faltan integrantes protegidos "
+            f"{missing}. Quien sale del proyecto se archiva, no se borra "
+            "(conserva estadísticas e historial)."
         )
 
     summary = documents.get("data-resumen.json")
@@ -225,7 +226,7 @@ def main() -> int:
         return 1
 
     print("OK: contratos JSON Schema y referencias semánticas válidos.")
-    print("OK: 8 identidades; juegos/BIT/POV; expedientes; clips; Twitch; YouTube; métricas normalizadas.")
+    print(f"OK: {len(documents['data/roster.json']['heroes'])} identidades; juegos/BIT/POV; expedientes; clips; Twitch; YouTube; métricas normalizadas.")
     print("OK: horarios declarados separados de actividad medida; BarFender EXP-001 preservado.")
     return 0
 

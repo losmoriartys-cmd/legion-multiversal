@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { ROSTER_COUNT } = require('./roster-count');
 
 test('Estadísticas presenta siete canales Twitch y el expediente YouTube de Pato sin mezclar plataformas', async ({ page }) => {
   test.setTimeout(60000);
@@ -50,7 +51,7 @@ test('Estadísticas presenta siete canales Twitch y el expediente YouTube de Pat
   await expect(page.locator('#stats-twitch-comparison .stats-comparison-row')).toHaveCount(7);
   await expect(page.locator('#stats-twitch-comparison')).toContainText('Pico observado');
   await expect(page.locator('#stats-evolution .stats-evolution-day').first()).toBeVisible();
-  await expect(page.locator('#stats-week-grid .stats-week-name')).toHaveCount(8);
+  await expect(page.locator('#stats-week-grid .stats-week-name')).toHaveCount(ROSTER_COUNT);
   await expect(page.locator('#stats-table-body tr')).toHaveCount(7);
   expect(pageErrors).toEqual([]);
 });

@@ -42,7 +42,7 @@ class CanonicalDataContractTests(unittest.TestCase):
         docs = copy.deepcopy(self.documents)
         docs["data/roster.json"]["heroes"].pop()
         errors = contracts.semantic_diagnostics(docs)
-        self.assertTrue(any("conjunto protegido de ocho IDs cambió" in error for error in errors), errors)
+        self.assertTrue(any("faltan integrantes protegidos" in error for error in errors), errors)
 
     def test_game_ids_and_bit_ids_are_unique(self):
         games = copy.deepcopy(self.documents["data/games.json"])
