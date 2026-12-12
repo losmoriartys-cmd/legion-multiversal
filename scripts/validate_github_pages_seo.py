@@ -15,6 +15,7 @@ SITEMAP_URLS = {
     BASE,
     BASE + "marcas/",
     BASE + "metodologia/",
+    BASE + "privacidad/",
     BASE + "comic-moriartys.html",
     BASE + "roster-02-moriartys.html",
 }
