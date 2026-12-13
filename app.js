@@ -1,5 +1,8 @@
         // Fuente de verdad del roster: editar role para cambiar jerarquía; completar powers y log con datos confirmados.
         let heroesData = [];
+        // Quien sale del proyecto se archiva (public_status: 'archived'): conserva su historial pero no figura como integrante actual.
+        let allHeroesData = [];
+        const isPublicHero = hero => !hero || hero.public_status !== 'archived';
 let creatorNameRegistry = {};
 let epicCreatorPrograms = null;
 
@@ -34,7 +37,8 @@ async function loadRosterData() {
             if (/^#[0-9a-fA-F]{6}$/.test(color || '')) hero.accent_color = color;
         });
     } catch (error) { console.warn('Colores de integrantes no disponibles:', error); }
-    heroesData = payload.heroes;
+    allHeroesData = payload.heroes;
+    heroesData = payload.heroes.filter(isPublicHero);
     creatorNameRegistry = payload.name_registry || {};
     return payload;
 }
@@ -567,7 +571,7 @@ async function loadPlatformStatsData(){
 function renderStatsPlatformDirectory(){
  const host=document.getElementById('stats-platform-grid');
  if(!host)return;
- const creators=Object.entries(platformStatsData?.creators||{});
+ const creators=Object.entries(platformStatsData?.creators||{}).filter(([key])=>heroesData.some(hero=>hero.id===key));
  if(!creators.length){
   host.innerHTML='<p class="stats-note">Todavía no hay cuentas de otras plataformas registradas con datos verificables.</p>';
   return;
@@ -578,7 +582,7 @@ function renderStatsPlatformDirectory(){
    const verified=p.status==='verified';
    const label=platform==='youtube'?'YOUTUBE':platform==='kick'?'KICK':platform.toUpperCase();
    const status=verified?'FUENTE OFICIAL':p.status==='credentials_required'?'CONFIGURACIÓN PENDIENTE':p.status==='error'?'ERROR DE CONSULTA':'REFERENCIA';
-   const linkedHero=heroesData.find(hero=>hero.id===key)||null;
+   const linkedHero=allHeroesData.find(hero=>hero.id===key)||null;
    const thumbnail=p.thumbnail_url||'';
    const avatar=thumbnail?'<img class="stats-platform-avatar" src="'+escapeStatsHtml(thumbnail)+'" alt="Logo de '+escapeStatsHtml(creator.display_name||key)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">':'';
    out+='<article class="stats-platform-card"><div class="stats-platform-creator">'+avatar+'<div><h5>'+escapeStatsHtml(creator.display_name||key)+'</h5><p class="stats-platform-handle">'+escapeStatsHtml(p.handle||'Cuenta registrada')+'</p><small>'+escapeStatsHtml(linkedHero?.characterRole||linkedHero?.tagline||'Creador de contenido')+'</small></div></div><div class="stats-platform-card-top"><span>'+escapeStatsHtml(label)+'</span><span class="stats-status '+(verified?'verified':'pending')+'">'+status+'</span></div>';
