@@ -774,6 +774,33 @@
       "to_sha256": "3f9d08711a7c53175a8d1f404e324be5f43567f83ef51b24dac836dd9ef0de4c",
       "reason": "Agregar al esquema del roster los campos public_status (active|archived), archived_at (obligatorio si está archivado) y archived_note, para archivar integrantes sin borrarlos (PR #265).",
       "reference": "PR #265 · pedido de Demian 12/12/2026"
+    },
+    {
+      "id": "banner-legion-960-webp-20261213",
+      "path": "assets/banner-legion-960.webp",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "b9a12dcfc484becb03b252afb298084ac87ebbf84a9a9b5ec6d8e8f72b63ea88",
+      "reason": "Versión WebP más liviana del banner de la portada (misma ilustración, solo redimensionada) para servir según el tamaño de pantalla (960 px).",
+      "reference": "Mejora de LCP móvil · pedido de Demian 13/12/2026"
+    },
+    {
+      "id": "banner-legion-1440-webp-20261213",
+      "path": "assets/banner-legion-1440.webp",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "a818c4fd7d0a352da5ab80e4e84c7f7c3d4ef81bc36f576b4551cb22a680e0ed",
+      "reason": "Versión WebP más liviana del banner de la portada (misma ilustración, solo redimensionada) para servir según el tamaño de pantalla (1440 px).",
+      "reference": "Mejora de LCP móvil · pedido de Demian 13/12/2026"
+    },
+    {
+      "id": "index-hero-srcset-20261213",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "324015573f61b9935ca43f94ea414b0d91e300454519d45c875f839894821fb1",
+      "to_sha256": "34a6c1a2923d16619ff7eeb6210195245d3c2b10e370929d927f8ed099e1197e",
+      "reason": "Agregar srcset WebP 960/1440 al banner de la portada y a su precarga, para bajar el peso en celulares.",
+      "reference": "Mejora de LCP móvil · pedido de Demian 13/12/2026"
     }
   ]
 }
