@@ -48,7 +48,7 @@ function renderRosterLoadError(error) {
     if (!host) return;
     console.error('No se pudo inicializar el roster:', error);
     const selectorHost = document.getElementById('roster-selector');
-    if (selectorHost) selectorHost.innerHTML = '<section class="roster-selector-load-error" role="alert"><strong>NO SE PUDO CARGAR EL ROSTER</strong><p>Los ocho perfiles siguen en el archivo. Revisá la conexión e intentá cargar nuevamente.</p></section>';
+    if (selectorHost) selectorHost.innerHTML = '<section class="roster-selector-load-error" role="alert"><strong>NO SE PUDO CARGAR EL ROSTER</strong><p>Los perfiles siguen en el archivo. Revisá la conexión e intentá cargar nuevamente.</p></section>';
     host.setAttribute('aria-busy', 'false');
     host.innerHTML = '<section class="roster-load-error" role="alert" aria-live="assertive"><strong>EL ARCHIVO NO PUDO CARGARSE</strong><p>La información del Roster no está disponible en este momento. No significa que los expedientes se hayan perdido.</p><button class="roster-load-retry" type="button">REINTENTAR CARGA</button></section>';
     const retry = host.querySelector('.roster-load-retry');
@@ -1742,7 +1742,7 @@ function renderRosterSelector() {
         return { markup, isLive, index };
     });
     const cardsHtml = cards.slice().sort((a, b) => a.index - b.index).map(card => card.markup).join('');
-    host.innerHTML = '<div class="comic-roster-heading"><p>Elegí una carta para abrir su expediente.</p></div><div class="comic-roster-grid" role="list" aria-label="Los ocho integrantes de Legión Multiversal">' + cardsHtml + '</div>';
+    host.innerHTML = '<div class="comic-roster-heading"><p>Elegí una carta para abrir su expediente.</p></div><div class="comic-roster-grid" role="list" aria-label="Integrantes de Legión Multiversal">' + cardsHtml + '</div>';
     host.querySelectorAll('[data-roster-select]').forEach(button => {
         button.addEventListener('click', event => openHeroProfile(Number(button.dataset.rosterSelect), event.currentTarget));
     });

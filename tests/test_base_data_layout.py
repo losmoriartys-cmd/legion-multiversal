@@ -32,9 +32,9 @@ class CanonicalRosterLayoutTests(unittest.TestCase):
         roster = json.loads(ROSTER.read_text(encoding="utf-8"))
         heroes = roster.get("heroes")
         self.assertIsInstance(heroes, list)
-        self.assertEqual(len(heroes), 8)
-        self.assertEqual({hero.get("id") for hero in heroes}, EXPECTED_CREATOR_IDS)
-        self.assertEqual(len({hero.get("slug") for hero in heroes}), 8)
+        # Quien sale se archiva, no se borra: los protegidos siempre siguen; pueden sumarse más.
+        self.assertTrue(EXPECTED_CREATOR_IDS <= {hero.get("id") for hero in heroes})
+        self.assertEqual(len({hero.get("slug") for hero in heroes}), len(heroes))
 
     def test_shared_loader_uses_the_only_canonical_roster_path(self):
         loader = (ROOT / "creator-profile-core.js").read_text(encoding="utf-8")

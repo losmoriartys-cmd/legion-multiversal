@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { ROSTER_COUNT } = require('./roster-count');
 
 test('el modelo de marca clasifica actividad con cobertura, antigüedad y datos suficientes', async ({ page }) => {
   await page.goto('/');
@@ -38,7 +39,7 @@ test('el modelo de marca clasifica actividad con cobertura, antigüedad y datos 
 test('las ocho fichas publican solo enlaces sociales confirmados y válidos', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
-  await expect(page.locator('.comic-roster-card')).toHaveCount(8);
+  await expect(page.locator('.comic-roster-card')).toHaveCount(ROSTER_COUNT);
   const expected = {
     'moriartys': ['Twitch', 'YouTube', 'Instagram', 'TikTok'],
     'rod3r1k': ['Twitch', 'Todos mis enlaces'],
@@ -72,7 +73,7 @@ test('cada carnet muestra exactamente dos datos y ninguna etiqueta de espera', a
 test('los carnets son simples: sin enlaces internos ni rangos internos', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
-  await expect(page.locator('.comic-roster-card')).toHaveCount(8);
+  await expect(page.locator('.comic-roster-card')).toHaveCount(ROSTER_COUNT);
   for (const card of await page.locator('.comic-roster-card').all()) {
     await expect(card).not.toContainText('DIRECCIÓN');
     await expect(card.locator('a')).toHaveCount(0);
