@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { ROSTER_COUNT } = require('./roster-count');
 
 test.beforeEach(async ({ context }) => {
   await context.route('**/api/contact', route => route.fulfill({
@@ -14,7 +15,7 @@ test('Roster conserva los ocho expedientes en una sola grilla sin separar por gr
   await page.goto('/');
   await page.evaluate(() => switchChapter(2));
   await expect(page.locator('#chapter-2')).toHaveClass(/active/);
-  await expect(page.locator('.comic-roster-card')).toHaveCount(8);
+  await expect(page.locator('.comic-roster-card')).toHaveCount(ROSTER_COUNT);
   await expect(page.locator('.roster-v3-group')).toHaveCount(1);
   await expect(page.locator('.roster-v3-group h3')).toHaveCount(0);
   await expect(page.locator('#chapter-2')).not.toContainText(/FORMACIÓN|COLABORADORES/);
@@ -29,7 +30,7 @@ test('Roster conserva los ocho expedientes en una sola grilla sin separar por gr
   await expect(page.locator('.comic-roster-card:visible')).toHaveCount(1);
   await page.getByLabel('Filtrar por tema').selectOption('all');
   await page.getByLabel('Ordenar perfiles', { exact: true }).selectOption('days');
-  await expect(page.locator('.comic-roster-card')).toHaveCount(8);
+  await expect(page.locator('.comic-roster-card')).toHaveCount(ROSTER_COUNT);
   expect(errors).toEqual([]);
 });
 

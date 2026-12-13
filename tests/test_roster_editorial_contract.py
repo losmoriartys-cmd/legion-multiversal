@@ -17,8 +17,8 @@ class RosterEditorialContractTests(unittest.TestCase):
 
     def test_eight_profiles_have_commercially_grounded_editorial_contracts(self):
         heroes = self.roster["heroes"]
-        self.assertEqual(len(heroes), 8)
-        self.assertEqual(len({hero["id"] for hero in heroes}), 8)
+        self.assertGreaterEqual(len(heroes), 8)
+        self.assertEqual(len({hero["id"] for hero in heroes}), len(heroes))
         for hero in heroes:
             profile = hero.get("mediaProfile", {})
             self.assertTrue(profile.get("editorial"), hero["id"])
@@ -40,7 +40,7 @@ class RosterEditorialContractTests(unittest.TestCase):
 
     def test_only_dave_has_an_explicit_unconfirmed_schedule_note(self):
         # Horarios declarados por el titular para los ocho perfiles; solo Dave queda sin horario fijo confirmado.
-        self.assertEqual(len(self.roster["heroes"]), 8)
+        self.assertGreaterEqual(len(self.roster["heroes"]), 8)
         self.assertTrue(all(hero.get("schedule") for hero in self.roster["heroes"]))
         unconfirmed = [
             hero["id"]

@@ -19,9 +19,9 @@ class RosterComicCardsContractTests(unittest.TestCase):
 
     def test_all_eight_canonical_profiles_remain_the_source(self):
         heroes = self.roster["heroes"]
-        self.assertEqual(len(heroes), 8)
-        self.assertEqual(len({hero["id"] for hero in heroes}), 8)
-        self.assertEqual(len({hero["slug"] for hero in heroes}), 8)
+        self.assertGreaterEqual(len(heroes), 8)
+        self.assertEqual(len({hero["id"] for hero in heroes}), len(heroes))
+        self.assertEqual(len({hero["slug"] for hero in heroes}), len(heroes))
         self.assertIn("data/roster.json", self.app)
 
     def test_each_card_uses_approved_art_and_keeps_identity_portraits(self):
@@ -360,7 +360,7 @@ if __name__ == "__main__":
         import json
         roster = json.loads((ROOT / "data/roster.json").read_text(encoding="utf-8"))
         registry = roster["name_registry"]
-        self.assertEqual(len(registry), 8)
+        self.assertGreaterEqual(len(registry), 8)
         expected = {
             "rod3r1k": ("ROD3R1K", "TheR0D3R1K", "EL FUERTE", "ROD3RIK"),
             "lady-moriarty": ("LADY MORIARTY", "ladymoriarty01", "LA BRUJA", "LADYMORIARTY"),

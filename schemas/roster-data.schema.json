@@ -290,8 +290,45 @@
             "type": "string",
             "minLength": 1,
             "description": "Horario declarado por el creador. Es una referencia editorial; no representa actividad medida ni compromiso de disponibilidad."
+          },
+          "public_status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ],
+            "description": "Estado público del integrante. Si falta se entiende 'active'. 'archived' = salió del proyecto: no figura en grillas ni conteos actuales, pero conserva su historial y estadísticas (nadie se borra)."
+          },
+          "archived_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "Fecha (AAAA-MM-DD) en que se archivó."
+          },
+          "archived_note": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nota interna opcional sobre el archivado (no se publica)."
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "public_status"
+              ],
+              "properties": {
+                "public_status": {
+                  "const": "archived"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "archived_at"
+              ]
+            }
+          }
+        ]
       }
     },
     "name_registry": {

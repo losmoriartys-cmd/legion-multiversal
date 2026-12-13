@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { ROSTER_COUNT } = require('./roster-count');
 const { execFileSync } = require('node:child_process');
 const { existsSync, readFileSync } = require('node:fs');
 const nodePath = require('node:path');
@@ -55,7 +56,7 @@ test('el capítulo Roster presenta las ocho cartas juntas y cada una abre su Bit
   await page.locator('#chapter-transition').evaluate(el => el.classList.remove('play'));
   const cards = page.locator('.comic-roster-card');
   await expect(page.locator('#roster-container')).toHaveCount(0);
-  await expect(cards).toHaveCount(8);
+  await expect(cards).toHaveCount(ROSTER_COUNT);
   const profilePanel = page.locator('#hero-profile-page.roster-selector-panel');
   await expect(profilePanel).toHaveCount(1);
   await expect(profilePanel).toBeHidden();
@@ -246,7 +247,7 @@ test('las cartas se organizan en cuatro columnas de escritorio y dos en móvil',
   await expect(page.locator('#chapter-2')).toHaveClass(/active/);
   await page.locator('#chapter-transition').evaluate(el => el.classList.remove('play'));
   const cards = page.locator('.comic-roster-card');
-  await expect(cards).toHaveCount(8);
+  await expect(cards).toHaveCount(ROSTER_COUNT);
   await cards.locator('.comic-roster-photo img').evaluateAll(images => Promise.all(images.map(img => {
     img.loading = 'eager';
     return img.decode().catch(() => null);

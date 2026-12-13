@@ -214,7 +214,7 @@
     loadJson("./data-resumen.json"),
     loadJson("./data/creator-records.json").catch(() => ({ channels: {} }))
   ]).then(([rosterData, colorData, gamesData, metricData, activityData, recordsData]) => {
-    const heroes = list(rosterData.heroes);
+    const heroes = list(rosterData.heroes).filter((hero) => !hero || hero.public_status !== "archived");
     const games = list(gamesData.juegos);
     const sessions = games.flatMap((game) => list(game.sesiones).map((session) => ({ game, session })));
     const bits = new Set(sessions.map((entry) => entry.session.bit).filter(Boolean));

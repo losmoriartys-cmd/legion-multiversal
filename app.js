@@ -1,5 +1,8 @@
         // Fuente de verdad del roster: editar role para cambiar jerarquía; completar powers y log con datos confirmados.
         let heroesData = [];
+        // Quien sale del proyecto se archiva (public_status: 'archived'): conserva su historial pero no figura como integrante actual.
+        let allHeroesData = [];
+        const isPublicHero = hero => !hero || hero.public_status !== 'archived';
 let creatorNameRegistry = {};
 let epicCreatorPrograms = null;
 
@@ -34,7 +37,8 @@ async function loadRosterData() {
             if (/^#[0-9a-fA-F]{6}$/.test(color || '')) hero.accent_color = color;
         });
     } catch (error) { console.warn('Colores de integrantes no disponibles:', error); }
-    heroesData = payload.heroes;
+    allHeroesData = payload.heroes;
+    heroesData = payload.heroes.filter(isPublicHero);
     creatorNameRegistry = payload.name_registry || {};
     return payload;
 }
@@ -44,7 +48,7 @@ function renderRosterLoadError(error) {
     if (!host) return;
     console.error('No se pudo inicializar el roster:', error);
     const selectorHost = document.getElementById('roster-selector');
-    if (selectorHost) selectorHost.innerHTML = '<section class="roster-selector-load-error" role="alert"><strong>NO SE PUDO CARGAR EL ROSTER</strong><p>Los ocho perfiles siguen en el archivo. Revisá la conexión e intentá cargar nuevamente.</p></section>';
+    if (selectorHost) selectorHost.innerHTML = '<section class="roster-selector-load-error" role="alert"><strong>NO SE PUDO CARGAR EL ROSTER</strong><p>Los perfiles siguen en el archivo. Revisá la conexión e intentá cargar nuevamente.</p></section>';
     host.setAttribute('aria-busy', 'false');
     host.innerHTML = '<section class="roster-load-error" role="alert" aria-live="assertive"><strong>EL ARCHIVO NO PUDO CARGARSE</strong><p>La información del Roster no está disponible en este momento. No significa que los expedientes se hayan perdido.</p><button class="roster-load-retry" type="button">REINTENTAR CARGA</button></section>';
     const retry = host.querySelector('.roster-load-retry');
@@ -567,7 +571,7 @@ async function loadPlatformStatsData(){
 function renderStatsPlatformDirectory(){
  const host=document.getElementById('stats-platform-grid');
  if(!host)return;
- const creators=Object.entries(platformStatsData?.creators||{});
+ const creators=Object.entries(platformStatsData?.creators||{}).filter(([key])=>heroesData.some(hero=>hero.id===key));
  if(!creators.length){
   host.innerHTML='<p class="stats-note">Todavía no hay cuentas de otras plataformas registradas con datos verificables.</p>';
   return;
@@ -578,7 +582,7 @@ function renderStatsPlatformDirectory(){
    const verified=p.status==='verified';
    const label=platform==='youtube'?'YOUTUBE':platform==='kick'?'KICK':platform.toUpperCase();
    const status=verified?'FUENTE OFICIAL':p.status==='credentials_required'?'CONFIGURACIÓN PENDIENTE':p.status==='error'?'ERROR DE CONSULTA':'REFERENCIA';
-   const linkedHero=heroesData.find(hero=>hero.id===key)||null;
+   const linkedHero=allHeroesData.find(hero=>hero.id===key)||null;
    const thumbnail=p.thumbnail_url||'';
    const avatar=thumbnail?'<img class="stats-platform-avatar" src="'+escapeStatsHtml(thumbnail)+'" alt="Logo de '+escapeStatsHtml(creator.display_name||key)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">':'';
    out+='<article class="stats-platform-card"><div class="stats-platform-creator">'+avatar+'<div><h5>'+escapeStatsHtml(creator.display_name||key)+'</h5><p class="stats-platform-handle">'+escapeStatsHtml(p.handle||'Cuenta registrada')+'</p><small>'+escapeStatsHtml(linkedHero?.characterRole||linkedHero?.tagline||'Creador de contenido')+'</small></div></div><div class="stats-platform-card-top"><span>'+escapeStatsHtml(label)+'</span><span class="stats-status '+(verified?'verified':'pending')+'">'+status+'</span></div>';
@@ -1738,7 +1742,7 @@ function renderRosterSelector() {
         return { markup, isLive, index };
     });
     const cardsHtml = cards.slice().sort((a, b) => a.index - b.index).map(card => card.markup).join('');
-    host.innerHTML = '<div class="comic-roster-heading"><p>Elegí una carta para abrir su expediente.</p></div><div class="comic-roster-grid" role="list" aria-label="Los ocho integrantes de Legión Multiversal">' + cardsHtml + '</div>';
+    host.innerHTML = '<div class="comic-roster-heading"><p>Elegí una carta para abrir su expediente.</p></div><div class="comic-roster-grid" role="list" aria-label="Integrantes de Legión Multiversal">' + cardsHtml + '</div>';
     host.querySelectorAll('[data-roster-select]').forEach(button => {
         button.addEventListener('click', event => openHeroProfile(Number(button.dataset.rosterSelect), event.currentTarget));
     });
