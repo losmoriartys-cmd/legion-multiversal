@@ -765,6 +765,15 @@
       "to_sha256": "324015573f61b9935ca43f94ea414b0d91e300454519d45c875f839894821fb1",
       "reason": "Enlazar el aviso de privacidad desde el pie y desde las notas de los dos formularios, con la frase 'Al enviar aceptás este tratamiento' (PR #259).",
       "reference": "PR #259 · Ley 25.326"
+    },
+    {
+      "id": "roster-schema-public-status-20261213",
+      "path": "schemas/roster-data.schema.json",
+      "action": "update",
+      "from_sha256": "4560e19cef7bbe4f96b0c1074053f5885156f8c0f2d31013540541b43fd3a41b",
+      "to_sha256": "3f9d08711a7c53175a8d1f404e324be5f43567f83ef51b24dac836dd9ef0de4c",
+      "reason": "Agregar al esquema del roster los campos public_status (active|archived), archived_at (obligatorio si está archivado) y archived_note, para archivar integrantes sin borrarlos (PR #265).",
+      "reference": "PR #265 · pedido de Demian 12/12/2026"
     }
   ]
 }
