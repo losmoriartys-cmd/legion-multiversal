@@ -98,10 +98,10 @@
     '<p class="lm-indicator-update" data-indicator-updated role="status" aria-live="polite">Los indicadores se completan desde los registros canónicos del proyecto.</p></section>',
     '<section class="lm-act lm-act-one" aria-labelledby="lm-act-one-title"><div class="lm-act-banner">',
     '<span class="lm-act-kicker">ACTO I · IDENTIDAD</span><h3 id="lm-act-one-title">QUIÉNES SOMOS</h3>',
-    '<p>Una historia compartida, ocho identidades y una misma decisión: conservar lo que nos hace distintos mientras construimos algo en común.</p></div>',
+    '<p>Una historia compartida, muchas identidades y una misma decisión: conservar lo que nos hace distintos mientras construimos algo en común.</p></div>',
     '<div class="lm-act-links">',
     '<a class="lm-act-link" href="#origen" data-open-chapter="1"><span>01 · ORIGEN Y VALORES</span><strong>QUIÉNES SOMOS</strong><small>De las primeras partidas a la Legión: la historia y la forma de convivir que elegimos.</small></a>',
-    '<a class="lm-act-link" href="#roster" data-open-chapter="2"><span>02 · LAS PERSONAS</span><strong>ROSTER</strong><small>Ocho integrantes, su semana y su expediente individual.</small></a>',
+    '<a class="lm-act-link" href="#roster" data-open-chapter="2"><span>02 · LAS PERSONAS</span><strong>ROSTER</strong><small>Las personas de la Legión, su semana y su expediente individual.</small></a>',
     '<a class="lm-act-link" href="#estadisticas" data-open-chapter="3"><span>03 · DATOS Y CONTEXTO</span><strong>ESTADÍSTICAS</strong><small>Indicadores por canal, plataforma, fuente y período.</small></a>',
     '<a class="lm-act-link" href="#colaboraciones" data-open-chapter="12"><span>04 · JUEGOS Y SESIONES</span><strong>JUEGOS Y EXPERIENCIAS</strong><small>Una ficha por juego con sesiones, participantes y POV.</small></a></div>',
     '</section>',
@@ -372,7 +372,7 @@
   // Cada capítulo principal abre con un recorte propio de la ilustración compartida.
   var banners = [
     { id: 1, kicker: "CAPÍTULO 01 · IDENTIDAD", title: "QUIÉNES SOMOS", text: "Origen, valores y la forma de convivir que elegimos.", pos: "50% 62%", img: "image_20261107_184546.jpg" },
-    { id: 2, kicker: "CAPÍTULO 02 · IDENTIDAD", title: "ROSTER", text: "Ocho integrantes iguales, con su semana y su expediente.", pos: "50% 30%", img: "image_20261106_124855.jpg" },
+    { id: 2, kicker: "CAPÍTULO 02 · IDENTIDAD", title: "ROSTER", text: "Integrantes iguales, con su semana y su expediente.", pos: "50% 30%", img: "image_20261106_124855.jpg" },
     { id: 3, kicker: "CAPÍTULO 03 · IDENTIDAD", title: "ESTADÍSTICAS", text: "Cada cifra con su fuente y su fecha.", pos: "50% 40%", img: "Demi%26Rod.jpg" },
     { id: 12, kicker: "CAPÍTULO 04 · IDENTIDAD", title: "JUEGOS Y EXPERIENCIAS", text: "Sesiones, participantes y el punto de vista de cada canal.", pos: "50% 22%", img: "image_20261112_151833-volver-a-ropa-humana-con-guios-geek-8090-para-todo-ahora-con-estos-mismos-pers.jpg" },
     { id: 10, kicker: "CAPÍTULO 05 · EN ACCIÓN", title: "EN VIVO", text: "Quién transmite ahora y qué sigue.", pos: "50% 30%", img: "stream4.jpg" },
