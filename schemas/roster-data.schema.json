@@ -295,9 +295,10 @@
             "type": "string",
             "enum": [
               "active",
-              "archived"
+              "archived",
+              "draft"
             ],
-            "description": "Estado público del integrante. Si falta se entiende 'active'. 'archived' = salió del proyecto: no figura en grillas ni conteos actuales, pero conserva su historial y estadísticas (nadie se borra)."
+            "description": "Estado público del integrante. Si falta se entiende 'active'. 'archived' = salió del proyecto: no figura en grillas ni conteos actuales, pero conserva su historial y estadísticas (nadie se borra). 'draft' = alta en preparación: todavía no figura en el sitio y sus datos medidos pueden faltar o estar incompletos hasta que se active."
           },
           "archived_at": {
             "type": "string",
@@ -335,7 +336,7 @@
       "type": "object",
       "description": "Registro canónico de nombre visible, usuario de plataforma, alias de personaje y variantes históricas.",
       "minProperties": 8,
-      "maxProperties": 8,
+      "maxProperties": 16,
       "additionalProperties": {
         "type": "object",
         "required": [

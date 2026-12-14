@@ -51,6 +51,8 @@ def archive_member(roster: dict, member_id: str, date: str, note: str | None = N
     hero = find_hero(roster, member_id)
     if hero.get("public_status") == "archived":
         raise RosterError(f"{member_id} ya está archivado desde {hero.get('archived_at')}.")
+    if hero.get("public_status") == "draft":
+        raise RosterError(f"{member_id} es un alta en preparación: actívalo con 'activate' antes de archivarlo.")
     others = [item for item in roster["heroes"] if item is not hero and is_active(item)]
     if not others:
         raise RosterError("No se puede archivar al último integrante activo.")
@@ -67,6 +69,28 @@ def restore_member(roster: dict, member_id: str) -> None:
     hero["public_status"] = "active"
     hero.pop("archived_at", None)
     hero.pop("archived_note", None)
+
+
+def draft_member(roster: dict, member_id: str) -> None:
+    """Marca un alta como 'en preparación': no figura en el sitio y sus datos medidos pueden faltar."""
+    hero = find_hero(roster, member_id)
+    state = hero.get("public_status", "active")
+    if state == "archived":
+        raise RosterError(f"{member_id} está archivado; usa 'restore'.")
+    if state == "draft":
+        raise RosterError(f"{member_id} ya está en preparación.")
+    others = [item for item in roster["heroes"] if item is not hero and is_active(item)]
+    if not others:
+        raise RosterError("No se puede dejar sin integrantes activos al Roster.")
+    hero["public_status"] = "draft"
+
+
+def activate_member(roster: dict, member_id: str) -> None:
+    """Pasa un alta en preparación a integrante activo (figura en el sitio)."""
+    hero = find_hero(roster, member_id)
+    if hero.get("public_status") != "draft":
+        raise RosterError(f"{member_id} no está en preparación.")
+    hero["public_status"] = "active"
 
 
 def read_roster(path: Path = ROSTER) -> dict:
@@ -95,7 +119,11 @@ def main(argv: list[str] | None = None) -> int:
     archive.add_argument("--note", help="nota interna opcional (no se publica)")
     restore = sub.add_parser("restore", help="vuelve a activar a un integrante archivado")
     restore.add_argument("member_id")
-    for command in (archive, restore):
+    draft = sub.add_parser("draft", help="deja a un integrante como alta en preparación (oculto)")
+    draft.add_argument("member_id")
+    activate = sub.add_parser("activate", help="activa un alta en preparación: pasa a figurar en el sitio")
+    activate.add_argument("member_id")
+    for command in (archive, restore, draft, activate):
         command.add_argument("--dry-run", action="store_true", help="no escribe archivos")
     args = parser.parse_args(argv)
 
@@ -110,6 +138,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "archive":
             archive_member(roster, args.member_id, args.date, args.note)
             print(f"Archivado: {args.member_id} (desde {args.date}). Sus estadísticas e historial se conservan.")
+        elif args.command == "draft":
+            draft_member(roster, args.member_id)
+            print(f"En preparación: {args.member_id} no figura en el sitio hasta que lo actives.")
+        elif args.command == "activate":
+            activate_member(roster, args.member_id)
+            print(f"Activado: {args.member_id} figura como integrante activo.")
         else:
             restore_member(roster, args.member_id)
             print(f"Restaurado: {args.member_id} vuelve a figurar como integrante activo.")

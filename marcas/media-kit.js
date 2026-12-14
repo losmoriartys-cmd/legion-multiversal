@@ -26,7 +26,7 @@
   function renderRoster(roster, cm, col, res, rec) {
     var box = document.getElementById("mk-roster");
     if (!box) return;
-    var heroes = (roster.heroes || []).filter(function (h) { return h.public_status !== "archived"; });
+    var heroes = (roster.heroes || []).filter(function (h) { return h.public_status !== "archived" && h.public_status !== "draft"; });
     var labels = { "pato-oratoris": "PROGRAMACIÓN Y FILOSOFÍA" };
     box.innerHTML = heroes.map(function (h) {
       var acc = (h.accounts || []).filter(function (a) { return a.account_type === "creator_channel"; })[0] || (h.accounts || [])[0] || {};
@@ -61,7 +61,7 @@
   Promise.all([getJson("../creator-metrics.json"), soft("../data/creator-colors.json", {}), getJson("../data/roster.json"), soft("../data-resumen.json", {}), soft("../data/creator-records.json", {}), soft("../data/games.json", {})]).then(function (d) {
     var cm = d[0], col = d[1], roster = d[2];
     var archived = {};
-    (roster.heroes || []).forEach(function (h) { if (h.public_status === "archived") archived[h.id] = true; });
+    (roster.heroes || []).forEach(function (h) { if (h.public_status === "archived" || h.public_status === "draft") archived[h.id] = true; });
     rows = Object.keys(cm.creators || {}).filter(function (id) { return !archived[id]; }).map(function (id) {
       var c = cm.creators[id], w = (c.growth && c.growth.windows && c.growth.windows["30d"] && c.growth.windows["30d"].metrics) || {};
       var tw = metric(c, ":followers_total"), yt = metric(c, ":subscribers");
