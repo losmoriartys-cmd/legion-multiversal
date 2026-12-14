@@ -253,7 +253,7 @@
       fetch("../data/roster.json",{cache:"no-store"}).then((r) => { if(!r.ok) throw new Error("roster"); return r.json(); }),
       fetch("../data/games.json",{cache:"no-store"}).then((r) => { if(!r.ok) throw new Error("games"); return r.json(); })
     ]).then(([rosterData,gamesData]) => {
-      const heroes = (Array.isArray(rosterData.heroes) ? rosterData.heroes : []).filter((hero) => !hero || hero.public_status !== "archived");
+      const heroes = (Array.isArray(rosterData.heroes) ? rosterData.heroes : []).filter((hero) => !hero || hero.public_status !== "archived" && hero.public_status !== "draft");
       const accounts = heroes.flatMap((hero) => (hero.accounts || []).filter((account) =>
         account.account_type === "creator_channel" && account.status === "registered"));
       const twitch = new Set(accounts.filter((account) => account.platform === "twitch").map((account) => account.handle));

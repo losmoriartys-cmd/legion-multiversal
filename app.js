@@ -1,8 +1,8 @@
         // Fuente de verdad del roster: editar role para cambiar jerarquía; completar powers y log con datos confirmados.
         let heroesData = [];
-        // Quien sale del proyecto se archiva (public_status: 'archived'): conserva su historial pero no figura como integrante actual.
+        // Quien sale del proyecto se archiva (public_status: 'archived') y un alta en preparación es 'draft': ninguno figura como integrante actual, pero se conservan sus datos.
         let allHeroesData = [];
-        const isPublicHero = hero => !hero || hero.public_status !== 'archived';
+        const isPublicHero = hero => !hero || (hero.public_status !== 'archived' && hero.public_status !== 'draft');
 let creatorNameRegistry = {};
 let epicCreatorPrograms = null;
 

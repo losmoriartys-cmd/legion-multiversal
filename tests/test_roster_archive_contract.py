@@ -15,7 +15,7 @@ class RosterArchiveContractTests(unittest.TestCase):
     def test_schema_defines_archive_fields_and_requires_a_date(self):
         schema = json.loads((ROOT / "schemas/roster-data.schema.json").read_text(encoding="utf-8"))
         hero = schema["properties"]["heroes"]["items"]
-        self.assertEqual(hero["properties"]["public_status"]["enum"], ["active", "archived"])
+        self.assertEqual(hero["properties"]["public_status"]["enum"], ["active", "archived", "draft"])
         self.assertIn("archived_at", hero["properties"])
         self.assertIn("archived_at", json.dumps(hero["allOf"]))
 

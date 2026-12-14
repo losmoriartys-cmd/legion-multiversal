@@ -78,6 +78,34 @@ def _prefix(path: str, messages: list[str]) -> list[str]:
     return [message if message.startswith(path + ":") else f"{path}: {message}" for message in messages]
 
 
+def _without_drafts(roster: Any) -> Any:
+    """Roster sin los integrantes en preparación (public_status == 'draft')."""
+    if not isinstance(roster, dict) or not isinstance(roster.get("heroes"), list):
+        return roster
+    heroes = [h for h in roster["heroes"] if not (isinstance(h, dict) and h.get("public_status") == "draft")]
+    return {**roster, "heroes": heroes}
+
+
+def _validate_tolerating_drafts(validator, first, second, data_first: bool = False) -> list[str]:
+    """Valida un archivo de datos medidos contra el roster, tolerando altas en preparación.
+
+    Un integrante 'draft' puede estar todavía ausente de los archivos que genera el colector
+    (que solo corre desde main) o ya presente si el colector lo recogió. Se acepta cualquiera
+    de los dos estados completos; un estado intermedio sigue siendo error.
+    Los parámetros se pasan en el orden de cada validador: (roster, datos) o (datos, roster).
+    """
+    roster, data = (second, first) if data_first else (first, second)
+
+    def run(candidate_roster):
+        return validator(data, candidate_roster) if data_first else validator(candidate_roster, data)
+
+    with_drafts = run(roster)
+    if not with_drafts:
+        return with_drafts
+    without = run(_without_drafts(roster))
+    return [] if not without else with_drafts
+
+
 def semantic_diagnostics(documents: dict[str, Any]) -> list[str]:
     roster = documents["data/roster.json"]
     games = documents["data/games.json"]
@@ -128,12 +156,12 @@ def semantic_diagnostics(documents: dict[str, Any]) -> list[str]:
             errors.append(f"data-resumen.json: resumen inválido: {exc}")
 
     errors.extend(_prefix("data/roster.json", validate_roster_data.validate_roster(roster)))
-    errors.extend(_prefix("data.json", validate_roster_data.validate_activity(roster, activity)))
-    errors.extend(_prefix("platform-stats.json", validate_roster_data.validate_platform_stats(roster, platform_stats)))
+    errors.extend(_prefix("data.json", _validate_tolerating_drafts(validate_roster_data.validate_activity, roster, activity)))
+    errors.extend(_prefix("platform-stats.json", _validate_tolerating_drafts(validate_roster_data.validate_platform_stats, roster, platform_stats)))
     errors.extend(_prefix("data/games.json", validate_games_registry.validate_registry(games, roster)))
     errors.extend(_prefix("data/creator-records.json", validate_creator_records.validate(creator_records, roster)))
-    errors.extend(_prefix("clips-data.json", validate_clips_data.validate(clips, roster)))
-    errors.extend(_prefix("creator-metrics.json", validate_creator_metrics.validate(creator_metrics, roster)))
+    errors.extend(_prefix("clips-data.json", _validate_tolerating_drafts(validate_clips_data.validate, clips, roster, data_first=True)))
+    errors.extend(_prefix("creator-metrics.json", _validate_tolerating_drafts(validate_creator_metrics.validate, creator_metrics, roster, data_first=True)))
 
     # The Epic program record refers back to roster IDs, but its private/portal status is never inferred.
     for creator_key, record in (programs.get("creators") or {}).items():

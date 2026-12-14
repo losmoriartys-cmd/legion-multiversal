@@ -21,7 +21,7 @@
         var colorEntries = (results[1] && results[1].creators) || {};
         var heroes = (payload && Array.isArray(payload.heroes)) ? payload.heroes : [];
         heroes.forEach(function (hero) { var entry = colorEntries[hero.id || hero.slug]; if (entry && /^#[0-9a-fA-F]{6}$/.test(entry.color || '')) hero.accent_color = entry.color; });
-        var items = heroes.filter(function (hero) { return hero && hero.public_status !== 'archived' && (hero.display_name || hero.name) && hero.tagline; });
+        var items = heroes.filter(function (hero) { return hero && hero.public_status !== 'archived' && hero.public_status !== 'draft' && (hero.display_name || hero.name) && hero.tagline; });
         if (!items.length) return;
         var fragment = document.createDocumentFragment();
         items.forEach(function (hero) {
