@@ -1,0 +1,28 @@
+# Cabeceras de Cloudflare Pages para legion-multiversal.pages.dev
+# Documentación: https://developers.cloudflare.com/pages/configuration/headers/
+#
+# No se define una Content-Security-Policy completa a propósito: el sitio usa
+# scripts y estilos en línea, fuentes de Google, imágenes y reproductores de Twitch
+# y un endpoint propio para formularios. Una CSP estricta sin pruebas en navegador
+# podría romper la portada. Aquí van solo las protecciones que no cambian el
+# comportamiento visible.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+
+# Imágenes: un día en caché y revalidación en segundo plano durante una semana,
+# así un reemplazo con el mismo nombre se ve en un día como máximo.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
