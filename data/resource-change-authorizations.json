@@ -801,6 +801,24 @@
       "to_sha256": "34a6c1a2923d16619ff7eeb6210195245d3c2b10e370929d927f8ed099e1197e",
       "reason": "Agregar srcset WebP 960/1440 al banner de la portada y a su precarga, para bajar el peso en celulares.",
       "reference": "Mejora de LCP móvil · pedido de Demian 13/12/2026"
+    },
+    {
+      "id": "roster-schema-draft-20261214",
+      "path": "schemas/roster-data.schema.json",
+      "action": "update",
+      "from_sha256": "3f9d08711a7c53175a8d1f404e324be5f43567f83ef51b24dac836dd9ef0de4c",
+      "to_sha256": "0a020e9b6a7ec9b43d4536f5a2f6b7b22911fb83266a9640430058f21cd7fd26",
+      "reason": "Agregar public_status 'draft' (alta en preparación) y permitir hasta 16 entradas en name_registry (antes exactamente 8).",
+      "reference": "Altas del Roster en dos pasos (estado draft) · pedido de Demian 14/12/2026"
+    },
+    {
+      "id": "creator-records-schema-max16-20261214",
+      "path": "schemas/creator-records.schema.json",
+      "action": "update",
+      "from_sha256": "b92fbaf54bc61f7002404716fc5d03b1d82d76e327fa21040283327e8dd47d30",
+      "to_sha256": "f19e1cfcd0de070c1972174744936f7f6030ae41e3da98c000937aa663733d17",
+      "reason": "Permitir hasta 16 canales en creator-records (antes exactamente 8) para sumar integrantes nuevos.",
+      "reference": "Altas del Roster en dos pasos (estado draft) · pedido de Demian 14/12/2026"
     }
   ]
 }
