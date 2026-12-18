@@ -172,6 +172,12 @@
         const actBounds = activeAct.getBoundingClientRect();
         targetLeft = Math.max(0, primaryNavigation.scrollLeft + actBounds.left - navBounds.left);
       }
+      const activeButton = primaryNavigation.querySelector(".nav-btn.active");
+      if (activeButton && window.innerWidth <= 900) {
+        const navRect = primaryNavigation.getBoundingClientRect();
+        const buttonRect = activeButton.getBoundingClientRect();
+        targetLeft = Math.max(0, primaryNavigation.scrollLeft + buttonRect.left - navRect.left - 16);
+      }
       primaryNavigation.scrollLeft = targetLeft;
     };
     primaryNavigation.querySelectorAll(".nav-btn").forEach((button) => {

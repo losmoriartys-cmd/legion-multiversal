@@ -392,6 +392,41 @@ html body #chapter-0 .lm-act-banner:after{background:linear-gradient(0deg,#0b0d1
 html body .lm-chapter-banner{min-height:44vw!important}
 html body #chapter-0 .lm-act-banner{min-height:36vw!important}
 }
+
+/* Menú v2: escritorio = enlaces de texto + 2 botones (Para marcas, Sumate); móvil = una sola fila de pestañas que se desplaza. Solo CSS: la estructura en tres actos no cambia. */
+@media(min-width:901px){
+html body header .primary-navigation .nav-btn,html body header .primary-navigation .nav-act .nav-btn{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;box-shadow:none!important;border-radius:0!important;padding:6px 2px!important;color:#c9d3e3!important;font-size:.76rem!important;letter-spacing:.1em!important}
+html body header .primary-navigation .nav-btn:hover,html body header .primary-navigation .nav-btn:focus-visible,html body header .primary-navigation .nav-act .nav-btn:hover,html body header .primary-navigation .nav-act .nav-btn:focus-visible{background:transparent!important;color:#fff!important;border-bottom-color:#FFD700!important;box-shadow:none!important}
+html body header .primary-navigation .nav-btn.active,html body header .primary-navigation .nav-act .nav-btn.active{background:transparent!important;color:#fff!important;border-bottom-color:#FFD700!important;box-shadow:none!important}
+html body header .primary-navigation .nav-btn-live,html body header .primary-navigation .nav-act .nav-btn-live{background:transparent!important;border-color:transparent!important;border-bottom:2px solid transparent!important;color:#fff!important}
+html body header .primary-navigation .nav-btn-live.is-live{background:transparent!important;box-shadow:none!important}
+html body header .primary-navigation .nav-btn-live span{color:#ff5264!important}
+html body header .primary-navigation a.nav-btn[href*="marcas"],html body header .primary-navigation .nav-act a.nav-btn[href*="marcas"]{border:1px solid #FFD700!important;border-radius:0!important;padding:8px 14px!important;color:#FFD700!important;margin-left:auto!important}
+html body header .primary-navigation a.nav-btn[href*="marcas"]:hover,html body header .primary-navigation a.nav-btn[href*="marcas"]:focus-visible{background:#FFD700!important;color:#050506!important}
+html body header .primary-navigation .nav-btn[data-chapter="6"],html body header .primary-navigation .nav-act .nav-btn[data-chapter="6"]{background:#FFD700!important;border:1px solid #FFD700!important;color:#050506!important;padding:8px 14px!important;font-weight:800!important}
+html body header .primary-navigation .nav-btn[data-chapter="6"]:hover,html body header .primary-navigation .nav-btn[data-chapter="6"]:focus-visible{background:#fff!important;border-color:#fff!important;color:#050506!important}
+}
+@media(max-width:900px){
+html body header{padding:6px 12px 0!important}
+html body header .header-top{gap:8px!important}
+html body header .title-group h1{font-size:clamp(1.05rem,5.4vw,1.45rem)!important}
+html body header .title-group p{font-size:.5rem!important;letter-spacing:.06em!important;line-height:1.3!important}
+html body header .sound-toggle{font-size:0!important;width:38px;height:34px;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
+html body header .sound-toggle:before{content:"♫";font-size:1.05rem;color:#c9d3e3}
+html body header .sound-toggle[aria-pressed="true"]:before{color:#FFD700}
+html body header .primary-navigation.primary-navigation{display:flex!important;flex-wrap:nowrap!important;gap:2px!important;align-items:stretch;overflow-x:auto!important;overflow-y:hidden!important;height:46px!important;min-height:46px!important;max-height:46px!important;padding:0!important;margin:0 -12px!important;padding:0 12px!important;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(201,211,227,.18)}
+html body header .primary-navigation::-webkit-scrollbar{display:none}
+html body header .primary-navigation .nav-act,html body header .primary-navigation .nav-act-items{display:contents!important}
+html body header .primary-navigation .nav-act-label{display:none!important}
+html body header .primary-navigation .nav-btn,html body header .primary-navigation .nav-act .nav-btn{flex:0 0 auto!important;align-self:stretch;display:inline-flex!important;align-items:center;background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;padding:0 11px!important;min-height:44px!important;height:auto!important;font-size:.7rem!important;letter-spacing:.08em!important;color:#c9d3e3!important;scroll-snap-align:start}
+html body header .primary-navigation .nav-btn.active{color:#fff!important;border-bottom-color:#FFD700!important;background:transparent!important}
+html body header .primary-navigation .nav-btn-live,html body header .primary-navigation .nav-act .nav-btn-live{color:#fff!important;background:transparent!important}
+html body header .primary-navigation .nav-btn-live span{color:#ff5264!important;margin-left:5px}
+html body header .primary-navigation a.nav-btn[href*="marcas"]{color:#FFD700!important}
+html body header .primary-navigation .nav-btn[data-chapter="6"],html body header .primary-navigation .nav-act .nav-btn[data-chapter="6"]{background:#FFD700!important;color:#050506!important;margin:6px 0 6px 6px;min-height:32px!important;padding:0 12px!important;border-bottom:0!important;font-weight:800!important}
+}
+/* CLS: styles.css llega tarde y cambia los accesos del hero de grilla a columna; se fija el estado final desde el primer pintado. */
+@media(max-width:640px){html body #chapter-0 .executive-hero-actions{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:4px!important;margin-top:0!important}html body #chapter-0 .executive-hero-actions>*{min-height:38px}}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
