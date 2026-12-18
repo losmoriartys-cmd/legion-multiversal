@@ -1232,7 +1232,8 @@ async function loadHomeTwitchSummary() {
    const live=channels.filter(channel=>channel.live);
    const status=document.getElementById('home-live-status');
    const stamp=document.getElementById('home-live-updated');
-   if(status)status.textContent=!fresh?'Estado temporalmente demorado':live.length?'En directo: '+live.map(channel=>channel.display_name||channel.login).join(', '):'No se detectan canales en directo en la última captura.';
+   const nextLive=fresh&&!live.length&&window.LMSchedule?channels.map(channel=>{const slot=window.LMSchedule.next(channel);return slot&&slot.date&&slot.date.getTime()>Date.now()?{channel,slot}:null;}).filter(Boolean).sort((a,b)=>a.slot.date-b.slot.date)[0]:null;
+   if(status)status.textContent=!fresh?'Estado temporalmente demorado':live.length?'En directo: '+live.map(channel=>channel.display_name||channel.login).join(', '):nextLive?'Sin directos ahora · Próximo: '+(nextLive.channel.display_name||nextLive.channel.login)+' · '+window.LMSchedule.format(nextLive.slot.date)+' (hora local)':'No se detectan canales en directo en la última captura.';
    if(stamp)stamp.textContent='Última captura: '+(updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString('es-AR'):'fecha no disponible')+' · '+channels.length+' canales Twitch consultados · cadencia objetivo '+interval+' min. No es una conexión en tiempo real.';
    const follow=document.getElementById('home-follow-link');if(follow)follow.hidden=fresh&&live.length>0;
    const liveNav=document.querySelector('.nav-btn-live[data-chapter="10"]');

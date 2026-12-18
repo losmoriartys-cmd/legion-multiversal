@@ -427,6 +427,13 @@ html body header .primary-navigation .nav-btn[data-chapter="6"],html body header
 }
 /* CLS: styles.css llega tarde y cambia los accesos del hero de grilla a columna; se fija el estado final desde el primer pintado. */
 @media(max-width:640px){html body #chapter-0 .executive-hero-actions{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:4px!important;margin-top:0!important}html body #chapter-0 .executive-hero-actions>*{min-height:38px}}
+/* Franja de transmisiones: en vivo y sin directos comparten la misma jerarquía compacta (título chico, estado en una línea, aviso completo sin cortar). */
+body .home-live-strip.lm-live-on{border:1px solid #ff4d4d!important;border-left:4px solid #ff4d4d!important;padding:10px 14px!important}
+body .home-live-strip #home-live-title{flex:1 0 100%!important}
+body .home-live-strip.lm-live-on strong#home-live-title{font-size:.62rem!important;letter-spacing:.14em!important;color:#ff9a9a!important}
+body .home-live-strip #home-live-status{color:#fff!important;font-weight:800!important;font-size:clamp(.95rem,1.3vw,1.1rem)!important}
+body .home-live-copy small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important}
+@media(max-width:600px){body .home-live-strip.lm-live-on #home-live-title{display:block!important}body .home-live-copy small{display:block!important}body .home-live-strip #home-live-status{display:block!important}}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
