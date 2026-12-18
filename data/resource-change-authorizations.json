@@ -846,6 +846,15 @@
       "to_sha256": "53c18eb5ebde6dc7c5438f23ab56387deaa6924002be0e5a687119b52b0cea56",
       "reason": "Precargar las fuentes locales del hero (Archivo 900/400, Space Mono 700) para evitar el cambio de diseño al intercambiar la fuente de reemplazo.",
       "reference": "PageSpeed móvil 15/12: CLS 0.102 causado por .executive-hero"
+    },
+    {
+      "id": "index-franja-antes-hero-20261218",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "53c18eb5ebde6dc7c5438f23ab56387deaa6924002be0e5a687119b52b0cea56",
+      "to_sha256": "94bdea7124c7231ec3aceefdd2698d4117e3a877c81a8f5ac1850e028436ed04",
+      "reason": "Mover la franja de transmisiones antes del hero en el HTML para que el orden del código coincida con el visual y no cambie el diseño al cargar.",
+      "reference": "CLS de escritorio variable (0.02–0.10) por pintado intermedio del HTML"
     }
   ]
 }
