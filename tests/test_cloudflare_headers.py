@@ -42,9 +42,18 @@ class CloudflareHeadersTest(unittest.TestCase):
     def test_live_data_is_never_cached_by_rule(self):
         for pattern, h in self.rules.items():
             if "cache-control" in h:
-                self.assertRegex(pattern, r"\.(webp|jpg|png)$|^/assets/")
+                self.assertRegex(pattern, r"\.(webp|jpg|png)$|^/assets/|^/fonts/")
                 self.assertNotRegex(pattern, r"json|\.js|\.css|\.html")
                 self.assertTrue(re.search(r"max-age=\d+", h["cache-control"]))
+
+    def test_fonts_are_immutable_but_code_is_never_long_cached(self):
+        fonts = self.rules["/fonts/*"]["cache-control"]
+        self.assertIn("immutable", fonts)
+        self.assertIn("max-age=31536000", fonts)
+        # JS y CSS llevan ?v= manual: sin versión automática, una caché larga dejaría
+        # a los visitantes con scripts viejos y HTML nuevo.
+        for pattern in self.rules:
+            self.assertNotRegex(pattern, r"\*\.(js|css|html|json)$")
 
 
 if __name__ == "__main__":

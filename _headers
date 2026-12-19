@@ -26,3 +26,8 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /*.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Fuentes propias: los archivos nunca se reescriben con el mismo nombre (si cambia una
+# fuente se publica con otro nombre), así que se pueden guardar un año sin revalidar.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
