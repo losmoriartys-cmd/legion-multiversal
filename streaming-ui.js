@@ -6,6 +6,8 @@
     var strip = document.querySelector(".home-live-strip");
     var credentials = document.querySelector(".executive-credential-strip");
     if (!strip || !credentials || !credentials.parentNode) return;
+    // La franja ya viene en el HTML antes del hero (mismo orden que el visual): no se mueve, para no cambiar el diseño al cargar.
+    if (strip.nextElementSibling && strip.nextElementSibling.classList.contains("executive-hero")) return;
     if (strip.nextElementSibling === credentials) return;
     credentials.parentNode.insertBefore(strip, credentials);
   }

@@ -127,7 +127,7 @@
   const wrapper = document.createElement("div");
   wrapper.innerHTML = markup;
   const editorial = wrapper.firstElementChild;
-  const anchor = $(".home-live-strip", home) || $(".executive-hero", home) || home.firstElementChild;
+  const anchor = $(".executive-credential-strip", home) || $(".home-live-strip", home) || $(".executive-hero", home) || home.firstElementChild;
   anchor.insertAdjacentElement("afterend", editorial);
 
   [".executive-directory", ".executive-community", ".executive-offers"].forEach((selector) => {
