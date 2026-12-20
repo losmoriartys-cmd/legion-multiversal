@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "data.json",
-  "updated_at": "2026-12-20T00:15:34Z",
+  "updated_at": "2026-12-20T00:16:05Z",
   "sampling_interval_minutes": 55,
   "active_channels": [
     "akumazoldyck",
@@ -17,8 +17,7 @@
     "resolved_channels": 7,
     "status_complete": true,
     "coverage_complete": true,
-    "sampled_channels": [],
-    "skipped_channels": [
+    "sampled_channels": [
       "akumazoldyck",
       "ardipii",
       "daved0608",
@@ -26,7 +25,8 @@
       "ladymoriarty01",
       "losmoriartys",
       "ther0d3r1k"
-    ]
+    ],
+    "skipped_channels": []
   },
   "channels": {
     "akumazoldyck": {
@@ -36,19 +36,19 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/akumazoldyck",
       "followers_total": 270,
-      "followers_captured_at": "2026-12-20T00:15:34Z",
+      "followers_captured_at": "2026-12-20T00:16:05Z",
       "followers_status": "fresh",
       "live": true,
       "current_viewers": 4,
       "current_game": "Just Chatting",
       "current_title": "Lego la posada navideñaaaa!!!!! @ther0d3r1k",
       "stream_started_at": "2026-12-19T23:58:02Z",
-      "last_status_at": "2026-12-20T00:15:34Z",
-      "updated_at": "2026-12-20T00:15:34Z",
+      "last_status_at": "2026-12-20T00:16:05Z",
+      "updated_at": "2026-12-20T00:16:05Z",
       "window": {
-        "samples_total": 696,
-        "live_samples": 69,
-        "streams_observed": 27,
+        "samples_total": 697,
+        "live_samples": 70,
+        "streams_observed": 28,
         "average_viewers_sampled": 7.8,
         "peak_viewers_sampled": 23,
         "observed_live_hours": 32.83,
@@ -77,9 +77,9 @@
           },
           {
             "name": "Just Chatting",
-            "live_samples": 5,
-            "streams_observed": 4,
-            "average_viewers_sampled": 6.8,
+            "live_samples": 6,
+            "streams_observed": 5,
+            "average_viewers_sampled": 6.3,
             "peak_viewers_sampled": 12
           },
           {
@@ -321,13 +321,20 @@
             "streams_observed": 1,
             "average_viewers_sampled": 5.3,
             "peak_viewers_sampled": 8
+          },
+          {
+            "date": "2026-12-20",
+            "live_samples": 1,
+            "streams_observed": 1,
+            "average_viewers_sampled": 4.0,
+            "peak_viewers_sampled": 4
           }
         ],
         "method": "Muestreo propio con cadencia observada cercana a 55 minutos, variable por la programación de GitHub Actions; horas estimadas solo entre muestras consecutivas del mismo directo cuando el intervalo no supera 110 minutos. Categorías y evolución diaria se calculan sobre las muestras observadas."
       },
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-20T00:15:34Z",
+        "captured_at": "2026-12-20T00:16:05Z",
         "segments": [
           {
             "start_time": "2026-12-22T00:00:00Z",
@@ -360,17 +367,17 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ardipii",
       "followers_total": 456,
-      "followers_captured_at": "2026-12-20T00:15:34Z",
+      "followers_captured_at": "2026-12-20T00:16:05Z",
       "followers_status": "fresh",
       "live": false,
       "current_viewers": null,
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-20T00:15:34Z",
-      "updated_at": "2026-12-20T00:15:34Z",
+      "last_status_at": "2026-12-20T00:16:05Z",
+      "updated_at": "2026-12-20T00:16:05Z",
       "window": {
-        "samples_total": 696,
+        "samples_total": 697,
         "live_samples": 3,
         "streams_observed": 3,
         "average_viewers_sampled": 12.0,
@@ -406,7 +413,7 @@
       },
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-20T00:15:34Z",
+        "captured_at": "2026-12-20T00:16:05Z",
         "segments": []
       }
     },
@@ -417,17 +424,17 @@
       "broadcaster_type": "",
       "twitch_url": "https://twitch.tv/daved0608",
       "followers_total": 49,
-      "followers_captured_at": "2026-12-20T00:15:34Z",
+      "followers_captured_at": "2026-12-20T00:16:05Z",
       "followers_status": "fresh",
       "live": false,
       "current_viewers": null,
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-20T00:15:34Z",
-      "updated_at": "2026-12-20T00:15:34Z",
+      "last_status_at": "2026-12-20T00:16:05Z",
+      "updated_at": "2026-12-20T00:16:05Z",
       "window": {
-        "samples_total": 696,
+        "samples_total": 697,
         "live_samples": 1,
         "streams_observed": 1,
         "average_viewers_sampled": 2.0,
@@ -456,7 +463,7 @@
       },
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-20T00:15:34Z",
+        "captured_at": "2026-12-20T00:16:05Z",
         "segments": []
       }
     },
@@ -467,23 +474,23 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/habitos_atomicos",
       "followers_total": 198,
-      "followers_captured_at": "2026-12-20T00:15:34Z",
+      "followers_captured_at": "2026-12-20T00:16:05Z",
       "followers_status": "fresh",
       "live": true,
       "current_viewers": 3,
       "current_game": "EA Sports FC 26",
       "current_title": "es mi primer dia",
       "stream_started_at": "2026-12-19T16:16:03Z",
-      "last_status_at": "2026-12-20T00:15:34Z",
-      "updated_at": "2026-12-20T00:15:34Z",
+      "last_status_at": "2026-12-20T00:16:05Z",
+      "updated_at": "2026-12-20T00:16:05Z",
       "window": {
-        "samples_total": 696,
-        "live_samples": 92,
+        "samples_total": 697,
+        "live_samples": 93,
         "streams_observed": 20,
         "average_viewers_sampled": 1.6,
         "peak_viewers_sampled": 7,
-        "observed_live_hours": 56.43,
-        "estimated_hours_watched": 93.54,
+        "observed_live_hours": 57.19,
+        "estimated_hours_watched": 95.81,
         "game_breakdown": [
           {
             "name": "Just Chatting",
@@ -501,9 +508,9 @@
           },
           {
             "name": "EA Sports FC 26",
-            "live_samples": 13,
+            "live_samples": 14,
             "streams_observed": 2,
-            "average_viewers_sampled": 1.5,
+            "average_viewers_sampled": 1.6,
             "peak_viewers_sampled": 3
           },
           {
@@ -626,13 +633,20 @@
             "streams_observed": 1,
             "average_viewers_sampled": 1.6,
             "peak_viewers_sampled": 3
+          },
+          {
+            "date": "2026-12-20",
+            "live_samples": 1,
+            "streams_observed": 1,
+            "average_viewers_sampled": 3.0,
+            "peak_viewers_sampled": 3
           }
         ],
         "method": "Muestreo propio con cadencia observada cercana a 55 minutos, variable por la programación de GitHub Actions; horas estimadas solo entre muestras consecutivas del mismo directo cuando el intervalo no supera 110 minutos. Categorías y evolución diaria se calculan sobre las muestras observadas."
       },
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-20T00:15:34Z",
+        "captured_at": "2026-12-20T00:16:05Z",
         "segments": [
           {
             "start_time": "2026-12-21T18:00:00Z",
@@ -658,17 +672,17 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/ladymoriarty01",
       "followers_total": 225,
-      "followers_captured_at": "2026-12-20T00:15:34Z",
+      "followers_captured_at": "2026-12-20T00:16:05Z",
       "followers_status": "fresh",
       "live": false,
       "current_viewers": null,
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-20T00:15:34Z",
-      "updated_at": "2026-12-20T00:15:34Z",
+      "last_status_at": "2026-12-20T00:16:05Z",
+      "updated_at": "2026-12-20T00:16:05Z",
       "window": {
-        "samples_total": 696,
+        "samples_total": 697,
         "live_samples": 13,
         "streams_observed": 7,
         "average_viewers_sampled": 8.4,
@@ -774,7 +788,7 @@
       },
       "schedule": {
         "status": "not_published",
-        "captured_at": "2026-12-20T00:15:34Z",
+        "captured_at": "2026-12-20T00:16:05Z",
         "segments": []
       }
     },
@@ -785,17 +799,17 @@
       "broadcaster_type": "affiliate",
       "twitch_url": "https://twitch.tv/losmoriartys",
       "followers_total": 1314,
-      "followers_captured_at": "2026-12-20T00:15:34Z",
+      "followers_captured_at": "2026-12-20T00:16:05Z",
       "followers_status": "fresh",
       "live": false,
       "current_viewers": null,
       "current_game": null,
       "current_title": null,
       "stream_started_at": null,
-      "last_status_at": "2026-12-20T00:15:34Z",
-      "updated_at": "2026-12-20T00:15:34Z",
+      "last_status_at": "2026-12-20T00:16:05Z",
+      "updated_at": "2026-12-20T00:16:05Z",
       "window": {
-        "samples_total": 696,
+        "samples_total": 697,
         "live_samples": 29,
         "streams_observed": 12,
         "average_viewers_sampled": 16.3,
@@ -1013,7 +1027,7 @@
       },
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-20T00:15:34Z",
+        "captured_at": "2026-12-20T00:16:05Z",
         "segments": [
           {
             "start_time": "2026-12-21T23:00:00Z",
@@ -1046,19 +1060,19 @@
       "broadcaster_type": "partner",
       "twitch_url": "https://twitch.tv/ther0d3r1k",
       "followers_total": 5244,
-      "followers_captured_at": "2026-12-20T00:15:34Z",
+      "followers_captured_at": "2026-12-20T00:16:05Z",
       "followers_status": "fresh",
       "live": true,
       "current_viewers": 20,
       "current_game": "Just Chatting",
       "current_title": "🎄 MES NAVIDEÑO🎄🎁⚜️CODIGO DE CREADOR EPIC: THER0D3R1K⚜️🎁DROPS NAVIDEÑOS DEL CANAL",
       "stream_started_at": "2026-12-19T23:55:56Z",
-      "last_status_at": "2026-12-20T00:15:34Z",
-      "updated_at": "2026-12-20T00:15:34Z",
+      "last_status_at": "2026-12-20T00:16:05Z",
+      "updated_at": "2026-12-20T00:16:05Z",
       "window": {
-        "samples_total": 696,
-        "live_samples": 90,
-        "streams_observed": 22,
+        "samples_total": 697,
+        "live_samples": 91,
+        "streams_observed": 23,
         "average_viewers_sampled": 21.8,
         "peak_viewers_sampled": 73,
         "observed_live_hours": 52.95,
@@ -1080,9 +1094,9 @@
           },
           {
             "name": "Just Chatting",
-            "live_samples": 13,
-            "streams_observed": 11,
-            "average_viewers_sampled": 15.5,
+            "live_samples": 14,
+            "streams_observed": 12,
+            "average_viewers_sampled": 15.9,
             "peak_viewers_sampled": 50
           },
           {
@@ -1289,13 +1303,20 @@
             "streams_observed": 1,
             "average_viewers_sampled": 12.0,
             "peak_viewers_sampled": 12
+          },
+          {
+            "date": "2026-12-20",
+            "live_samples": 1,
+            "streams_observed": 1,
+            "average_viewers_sampled": 20.0,
+            "peak_viewers_sampled": 20
           }
         ],
         "method": "Muestreo propio con cadencia observada cercana a 55 minutos, variable por la programación de GitHub Actions; horas estimadas solo entre muestras consecutivas del mismo directo cuando el intervalo no supera 110 minutos. Categorías y evolución diaria se calculan sobre las muestras observadas."
       },
       "schedule": {
         "status": "published",
-        "captured_at": "2026-12-20T00:15:34Z",
+        "captured_at": "2026-12-20T00:16:05Z",
         "segments": [
           {
             "start_time": "2026-12-21T22:00:00Z",
