@@ -434,6 +434,41 @@ body .home-live-strip.lm-live-on strong#home-live-title{font-size:.62rem!importa
 body .home-live-strip #home-live-status{color:#fff!important;font-weight:800!important;font-size:clamp(.95rem,1.3vw,1.1rem)!important}
 body .home-live-copy small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important}
 @media(max-width:600px){body .home-live-strip.lm-live-on #home-live-title{display:block!important}body .home-live-copy small{display:block!important}body .home-live-strip #home-live-status{display:block!important}}
+/* Paleta unificada: una superficie (#0B0D12 con borde #2A303B), dorado solo para acciones, pizarra para estructura, rojo solo para "en vivo". Sin azul marino, cian ni violeta de estructura. */
+body #chapter-2.comic-page{background:#0B0D12!important;background-image:none!important;border:1px solid #2A303B!important}
+body .executive-contact{background:#0B0D12!important;background-image:none!important;border:1px solid #2A303B!important;border-top:3px solid #FFD700!important;box-shadow:none!important}
+body .executive-contact-link{background:#FFD700!important;color:#050506!important;border:1px solid #FFD700!important;box-shadow:none!important;font-family:"Space Mono",monospace!important;font-size:.82rem!important;font-weight:800!important;letter-spacing:.1em!important;text-transform:uppercase}
+body .executive-contact-link:hover,body .executive-contact-link:focus-visible{background:#fff!important;border-color:#fff!important}
+body .recruitment-path-card,body .recruitment-brand-path{background:#0B0D12!important;background-image:none!important;border:1px solid #2A303B!important;border-top:3px solid #7C8DA8!important;border-radius:0!important;box-shadow:none!important}
+body .recruitment-path-number,body .recruitment-brand-path .recruitment-path-number{color:#7C8DA8!important}
+body .recruitment-path-link{background:#FFD700!important;color:#050506!important;border:1px solid #FFD700!important;border-radius:0!important;filter:none!important}
+body .recruitment-brand-path .recruitment-path-link{background:transparent!important;color:#FFD700!important}
+body .recruitment-path-link:hover,body .recruitment-path-link:focus-visible{background:#fff!important;border-color:#fff!important;color:#050506!important;filter:none!important}
+body .campaign-case-index{color:#7C8DA8!important}
+/* Banners: el degradado cubre todo el ancho del texto (subtítulo incluido) y el rótulo se lee mejor. */
+body #chapter-0 .lm-act-banner:after{background:linear-gradient(90deg,rgba(5,5,6,.92) 0%,rgba(5,5,6,.78) 45%,rgba(5,5,6,.2) 80%)!important}
+body #chapter-0 .lm-act-banner p{max-width:46ch}
+body #chapter-0 .lm-act-kicker{font-size:.82rem!important;letter-spacing:.14em!important;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.95)}
+@media(min-width:901px){body .lm-chapter-banner:after{background:linear-gradient(0deg,rgba(5,5,6,.9) 0%,rgba(5,5,6,.5) 30%,rgba(5,5,6,0) 58%),linear-gradient(90deg,rgba(5,5,6,.86) 0%,rgba(5,5,6,.6) 42%,rgba(5,5,6,0) 80%)}}
+body .lm-chapter-banner>:not(.lm-chapter-kicker):not(.lm-chapter-title){max-width:46ch;text-shadow:0 1px 8px rgba(0,0,0,.95);color:#f4f5f8}
+
+/* Paleta unificada (restos): etiquetas y estructura en pizarra, bordes neutros, numeros en blanco */
+body .executive-hero-index,body .origin-editorial-stepno,body .manifesto-section-heading>span,body .manifesto-practice-heading>span,body .manifesto-practice-grid article>span,body .manifesto-history-line>li>span,body .manifesto-values-grid article>small strong,body .manifesto-offer article>span,body .manifesto-history-link,body .manifesto-faq-list a,body .manifesto-faq-list details[open] summary,body .arsenal-quick-picks>span,body .collab-timeline-list time,body .collab-bitacora-link,body .roster-bitacora-link,body .collab-category-chip,body .impact-kicker,body .impact-section-heading>span,body .impact-story-index,body .impact-proof-line,body .impact-highlight-copy>span,body .impact-game-list>span,body .belonging-kicker,body .belonging-index,body .belonging-path-card>span,body .belonging-community-archive span,body .alliance-code-meta b,body .collab-log-participants a span,body .executive-case-summary>span:first-child,body .home-follow-link,body .stats-channel-card>a,body .barfender-reading-body strong,body .alliance-info-link,body .multiverse-kicker,body .multiverse-section-heading>span,body .multiverse-node em,body .community-mission-top,body .community-achievement small,body .legion-news-card a{color:#7C8DA8!important}
+body .impact-kpi strong,body .stats-channel-viewers strong,body .barfender-summary-grid strong,body .stats-average-peak b,body .impact-hero .comic-title em,body .belonging-hero-copy h2 em,body .manifesto-hero h2 em,body .belonging-principles-heading h3 em,body .belonging-principles-grid article>span,body .manifesto-onboarding-grid article>b,body .recruitment-form-section b{color:#fff!important}
+body .impact-hero .comic-title em,body .belonging-hero-copy h2 em,body .manifesto-hero h2 em,body .belonging-principles-heading h3 em{color:#FFD700!important}
+body .manifesto-people-grid article,body .manifesto-faq-list details,body .manifesto-hero,body .impact-hero,body .belonging-hero,body .belonging-path-card,body .origin-editorial-founders,body .executive-credential-strip article,body .manifesto-history-line li,body .manifesto-promise,body .collab-log-metrics>div,body .impact-highlight-copy,body .impact-game-list{background-image:none!important;background-color:#0B0D12!important;border-color:#2A303B!important}
+body .manifesto-history-line li,body .manifesto-promise,body .collab-log-metrics>div,body .impact-highlight-copy,body .impact-game-list,body .manifesto-practice-footnote,body .contact-form-status{border-left-color:#7C8DA8!important}
+body .belonging-path-card.belonging-path-featured{border-color:#FFD700!important}
+body .manifesto-phase-tabs button[aria-selected="true"]{border-color:#FFD700!important;background:transparent!important;box-shadow:inset 0 -3px #FFD700!important}
+body .recruitment-tabs button,body .recruitment-form-section button{background:transparent!important;color:#f4f5f8!important;border:1px solid #3A404B!important}
+body .recruitment-tabs button[aria-selected="true"],body .recruitment-tabs button.active,body .recruitment-form-section button[aria-pressed="true"]{background:#FFD700!important;color:#050506!important;border-color:#FFD700!important}
+body .recruitment-form-section,body .recruitment-form-section *{border-color:#2A303B}
+body .recruitment-steps article,body .recruitment-form-section article{background:#0B0D12!important;background-image:none!important;border-color:#2A303B!important}
+body .recruitment-steps article b,body .recruitment-form-section article b{color:#7C8DA8!important}
+
+body .manifesto-clarity-is,body .manifesto-clarity-is *,body .collab-filter-search,body .collab-filter-search *,body .collab-filters label,body .collab-filters label *,body .stats-dossier-card span:not(.stats-channel-platform),body .stats-dossier-card strong,body .recruitment-form-section a,body .belonging-principles-grid article,body .belonging-bottom,body .belonging-bottom a,body .origin-editorial-stepno{border-color:#2A303B!important}
+body .manifesto-clarity-is span,body .collab-filter-search span,body .collab-filters label>span,body .stats-dossier-card span:not(.stats-channel-platform):not([class]),body .recruitment-form-section a,body .origin-editorial-stepno{color:#7C8DA8!important}
+body .stats-dossier-card strong:not([class]){color:#fff!important}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
