@@ -277,6 +277,7 @@
           12, "VER LA SESIÓN →"
         ));
       }
+      const noTz = (label) => String(label || "").replace(/\s*\(hora local\)/i, "");
       const channels = Object.values(activityData.channels || {});
       const slots = window.LMSchedule ? channels.map((channel) => {
         const slot = window.LMSchedule.next(channel);
@@ -284,8 +285,8 @@
       }).filter(Boolean).sort((a, b) => a.slot.date - b.slot.date).slice(0, 3) : [];
       strip.appendChild(tile(
         "PRÓXIMOS DIRECTOS",
-        slots.length ? slots[0].name + " · " + slots[0].slot.label : "Sin horarios publicados",
-        slots.length > 1 ? "Después: " + slots.slice(1).map((item) => item.name + " · " + item.slot.label).join(" · ") : "Los horarios son los publicados por cada canal en Twitch.",
+        slots.length ? slots[0].name + " · " + noTz(slots[0].slot.label) : "Sin horarios publicados",
+        slots.length > 1 ? "Después: " + slots.slice(1).map((item) => item.name + " · " + noTz(item.slot.label)).join(" · ") + " · hora local" : "Los horarios son los publicados por cada canal en Twitch.",
         2, "VER LA SEMANA DE LA LEGIÓN →"
       ));
       slot.insertAdjacentElement("afterend", strip);
