@@ -469,6 +469,18 @@ body .recruitment-steps article b,body .recruitment-form-section article b{color
 body .manifesto-clarity-is,body .manifesto-clarity-is *,body .collab-filter-search,body .collab-filter-search *,body .collab-filters label,body .collab-filters label *,body .stats-dossier-card span:not(.stats-channel-platform),body .stats-dossier-card strong,body .recruitment-form-section a,body .belonging-principles-grid article,body .belonging-bottom,body .belonging-bottom a,body .origin-editorial-stepno{border-color:#2A303B!important}
 body .manifesto-clarity-is span,body .collab-filter-search span,body .collab-filters label>span,body .stats-dossier-card span:not(.stats-channel-platform):not([class]),body .recruitment-form-section a,body .origin-editorial-stepno{color:#7C8DA8!important}
 body .stats-dossier-card strong:not([class]){color:#fff!important}
+
+/* Home: una entrada de intencion por Acto + links secundarios */
+body #chapter-0 .lm-act-links{display:flex!important;flex-direction:column;gap:10px;padding:clamp(12px,2vw,18px)}
+body #chapter-0 .lm-act-intent{min-height:0!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:16px!important;padding:16px 20px!important;border:1px solid #2A303B!important;border-left:4px solid #FFD700!important;background:#0B0D12!important}
+body #chapter-0 .lm-act-intent strong{flex:0 0 auto;font:1.5rem Bangers,cursive!important;color:#fff!important}
+body #chapter-0 .lm-act-intent small{flex:1 1 auto;color:#B9C2D0!important;font-size:.9rem!important}
+body #chapter-0 .lm-act-intent>span{flex:0 0 auto;color:#FFD700!important;font-size:1.4rem!important}
+body #chapter-0 .lm-act-intent:hover{border-color:#FFD700!important;background:#12151c!important}
+body #chapter-0 .lm-act-more{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font-size:.85rem;color:#8c97a8}
+body #chapter-0 .lm-act-more a{color:#7C8DA8;font-weight:800;text-decoration:underline;text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}
+body #chapter-0 .lm-act-more a:hover,body #chapter-0 .lm-act-more a:focus-visible{color:#FFD700}
+@media(max-width:640px){body #chapter-0 .lm-act-intent{flex-wrap:wrap}body #chapter-0 .lm-act-intent small{flex-basis:100%}}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
