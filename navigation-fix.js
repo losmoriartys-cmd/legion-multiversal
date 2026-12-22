@@ -62,7 +62,7 @@
 
       const dataNumber = button.getAttribute('data-chapter');
       const inline = button.getAttribute('onclick') || '';
-      const match = inline.match(/switchChapter\\s*\\(\\s*(\\d+)\\s*\\)/);
+      const match = inline.match(/switchChapter\s*\(\s*(\d+)\s*\)/);
       const chapterNumber = dataNumber || (match && match[1]);
       if (!chapterNumber) return;
 
@@ -85,7 +85,7 @@
     }, true);
 
     // Permite abrir directamente un capítulo mediante #chapter-N.
-    const hashMatch = (window.location.hash || '').match(/^#chapter-(\\d+)$/);
+    const hashMatch = (window.location.hash || '').match(/^#chapter-(\d+)$/);
     if (hashMatch) activateChapter(hashMatch[1]);
   }
 
