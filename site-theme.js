@@ -481,6 +481,11 @@ body #chapter-0 .lm-act-more{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;f
 body #chapter-0 .lm-act-more a{color:#7C8DA8;font-weight:800;text-decoration:underline;text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}
 body #chapter-0 .lm-act-more a:hover,body #chapter-0 .lm-act-more a:focus-visible{color:#FFD700}
 @media(max-width:640px){body #chapter-0 .lm-act-intent{flex-wrap:wrap}body #chapter-0 .lm-act-intent small{flex-basis:100%}}
+
+/* Tipografia: Bangers solo para marca, hero y titulos de banner/capitulo; Archivo para todo lo demas (datos, botones, etiquetas, texto) */
+html body :is(p,label,a,b,button,small,strong,td,th,li,.stats-week-cell,.stats-week-name,.lm-log-action,.lm-act-intent strong):not(h1 *):not(h2 *):not(.lm-chapter-title):not(.executive-case-summary *):not(.logo-container *):not([class*="stats-"] *):not([class*="roster-"] *){font-family:var(--lm-display)!important}
+html body .stats-average-peak b{letter-spacing:0;font-size:.9em}
+html body :is(.lm-act-intent strong,b,.lm-log-action){font-weight:900}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
