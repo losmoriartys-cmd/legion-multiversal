@@ -100,25 +100,23 @@
     '<span class="lm-act-kicker">ACTO I · IDENTIDAD</span><h3 id="lm-act-one-title">QUIÉNES SOMOS</h3>',
     '<p>Una historia compartida, muchas identidades y una misma decisión: conservar lo que nos hace distintos mientras construimos algo en común.</p></div>',
     '<div class="lm-act-links">',
-    '<a class="lm-act-link" href="#origen" data-open-chapter="1"><span>01 · ORIGEN Y VALORES</span><strong>QUIÉNES SOMOS</strong><small>De las primeras partidas a la Legión: la historia y la forma de convivir que elegimos.</small></a>',
-    '<a class="lm-act-link" href="#roster" data-open-chapter="2"><span>02 · LAS PERSONAS</span><strong>ROSTER</strong><small>Las personas de la Legión, su semana y su expediente individual.</small></a>',
-    '<a class="lm-act-link" href="#estadisticas" data-open-chapter="3"><span>03 · DATOS Y CONTEXTO</span><strong>ESTADÍSTICAS</strong><small>Indicadores por canal, plataforma, fuente y período.</small></a>',
-    '<a class="lm-act-link" href="#colaboraciones" data-open-chapter="12"><span>04 · JUEGOS Y SESIONES</span><strong>JUEGOS Y EXPERIENCIAS</strong><small>Una ficha por juego con sesiones, participantes y POV.</small></a></div>',
+    '<a class="lm-act-link lm-act-intent" href="#origen" data-open-chapter="1"><strong>CONOCER A LA LEGIÓN</strong><small>La historia, los valores y la forma de convivir que elegimos.</small><span aria-hidden="true">→</span></a>',
+    '<p class="lm-act-more"><span>También:</span><a href="#roster" data-open-chapter="2">Roster</a><a href="#estadisticas" data-open-chapter="3">Estadísticas</a><a href="#colaboraciones" data-open-chapter="12">Juegos y experiencias</a></p></div>',
     '</section>',
     '<section class="lm-act lm-act-two" aria-labelledby="lm-act-two-title"><div class="lm-act-banner">',
     '<span class="lm-act-kicker">ACTO II · EN ACCIÓN</span><h3 id="lm-act-two-title">LO QUE HACEMOS</h3>',
     '<p>La actividad toma forma en directos, partidas compartidas, registros audiovisuales y datos con fecha y fuente. El motivo gráfico es una cuadrícula neutra: no representa crecimiento ni ranking.</p>',
     actTwoSvg + '</div><div class="lm-act-links">',
-    '<a class="lm-act-link" href="#en-vivo" data-open-chapter="10"><span>05 · ENCUENTRO EN DIRECTO</span><strong>EN VIVO <b class="lm-act-live" data-act-live hidden role="status"></b></strong><small>Quién transmite ahora y cuándo vuelven, según el último registro.</small></a>',
-    '<a class="lm-act-link" href="#comunidad" data-open-chapter="9"><span>06 · PARTICIPAR Y CONECTAR</span><strong>COMUNIDAD Y ALIANZAS</strong><small>Actividades, encuentros, credenciales y vínculos confirmados.</small></a></div>',
+    '<a class="lm-act-link lm-act-intent" href="#en-vivo" data-open-chapter="10"><strong>VER QUÉ HACEMOS <b class="lm-act-live" data-act-live hidden role="status"></b></strong><small>Quién transmite ahora, cuándo vuelven y las últimas sesiones registradas.</small><span aria-hidden="true">→</span></a>',
+    '<p class="lm-act-more"><span>También:</span><a href="#comunidad" data-open-chapter="9">Comunidad y alianzas</a></p></div>',
     '<div class="lm-log-area"><div class="lm-subheading"><h4>ÚLTIMAS ENTRADAS DE BITÁCORA</h4><p>Sesiones registradas · enlaces originales por canal</p></div>',
     '<div class="lm-log-grid" id="lm-session-log">Consultando el registro maestro de sesiones…</div></div></section>',
     '<section class="lm-act lm-act-three" aria-labelledby="lm-act-three-title"><div class="lm-act-banner">',
     '<span class="lm-act-kicker">ACTO III · FUTURO Y COMUNIDAD</span><h3 id="lm-act-three-title">LO QUE PODEMOS CONSTRUIR</h3>',
     '<p>La Legión crece cuando aparecen nuevas ideas, vínculos y personas.</p></div>',
     '<div class="lm-act-links">',
-    '<a class="lm-act-link" href="./marcas/"><span>07 · COLABORAR</span><strong>PARA MARCAS</strong><small>Formatos, entregables y cifras con fuente para quienes quieren trabajar con nosotros.</small></a>',
-    '<a class="lm-act-link" href="#reclutamiento" data-open-chapter="6"><span>08 · SUMAR UNA VOZ</span><strong>SÚMATE</strong><small>Conocé el proceso y presentá una propuesta de incorporación.</small></a></div>',
+    '<a class="lm-act-link lm-act-intent" href="./marcas/"><strong>TRABAJAR CON NOSOTROS</strong><small>Formatos, entregables y cifras con fuente para marcas, estudios y agencias.</small><span aria-hidden="true">→</span></a>',
+    '<p class="lm-act-more"><span>Si sos creador:</span><a href="#reclutamiento" data-open-chapter="6">Sumate a la Legión</a></p></div>',
     '<div class="lm-recruitment-scene"><p class="lm-recruitment-note">No buscamos personajes intercambiables ni completar una cantidad fija. Cada incorporación se conversa desde la identidad, la afinidad y el aporte que puede hacer a la comunidad.</p>',
     '</div></section>',
     '</section>'
@@ -134,6 +132,11 @@
     const section = $(selector, home);
     if (section) section.hidden = true;
   });
+
+  const featuredKicker = $(".executive-featured-case .executive-kicker", home);
+  if (featuredKicker) featuredKicker.textContent = "EXPERIENCIA DOCUMENTADA · EXPEDIENTE 001";
+  const contactKicker = $(".executive-contact .executive-kicker", home);
+  if (contactKicker) contactKicker.textContent = "HABLEMOS";
 
   const primaryNavigation = $("header .primary-navigation");
   if (primaryNavigation && !primaryNavigation.querySelector(".nav-act")) {
