@@ -62,10 +62,22 @@
 
       const dataNumber = button.getAttribute('data-chapter');
       const inline = button.getAttribute('onclick') || '';
-      const match = inline.match(/switchChapter\s*\(\s*(\d+)\s*\)/);
+      const match = inline.match(/switchChapter\\s*\\(\\s*(\\d+)\\s*\\)/);
       const chapterNumber = dataNumber || (match && match[1]);
       if (!chapterNumber) return;
 
+      // Los onclick nativos pueden contener otras acciones además de cambiar
+      // el capítulo (por ejemplo, seleccionar el formulario de creadores).
+      // Dejamos que el handler completo se ejecute; interceptarlo en captura
+      // cancelaba setRecruitmentMode() y rompía los CTA compuestos.
+      if (match && typeof window.switchChapter === 'function') {
+        if (button.tagName === 'A') event.preventDefault();
+        const secondaryMenu = document.querySelector('.secondary-navigation[open]');
+        if (secondaryMenu) secondaryMenu.open = false;
+        return;
+      }
+
+      // Solo usamos el respaldo cuando no hay un handler nativo operativo.
       event.preventDefault();
       event.stopPropagation();
       if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
@@ -73,7 +85,7 @@
     }, true);
 
     // Permite abrir directamente un capítulo mediante #chapter-N.
-    const hashMatch = (window.location.hash || '').match(/^#chapter-(\d+)$/);
+    const hashMatch = (window.location.hash || '').match(/^#chapter-(\\d+)$/);
     if (hashMatch) activateChapter(hashMatch[1]);
   }
 
