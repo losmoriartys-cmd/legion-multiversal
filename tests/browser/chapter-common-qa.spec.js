@@ -44,3 +44,20 @@ test('QA común: índice y recorrido de capítulos',async({page})=>{
   await expect(panel).toBeVisible();
  }
 });
+
+
+test('los accesos de incorporación abren el formulario de creadores desde portada y Hablemos', async ({page})=>{
+  const assertCreatorMode=async()=>{
+    await expect(page.locator('#chapter-6')).toHaveClass(/active/);
+    await expect(page.locator('#creator-application')).toBeVisible();
+    await expect(page.locator('#brand-proposal')).toBeHidden();
+  };
+
+  await page.goto('/');
+  await page.getByRole('button',{name:/QUIERO SUMARME/i}).click();
+  await assertCreatorMode();
+
+  await page.goto('/');
+  await page.getByRole('button',{name:/UNIRME COMO CREADOR/i}).click();
+  await assertCreatorMode();
+});
