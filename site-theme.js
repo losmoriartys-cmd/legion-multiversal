@@ -486,6 +486,10 @@ body #chapter-0 .lm-act-more a:hover,body #chapter-0 .lm-act-more a:focus-visibl
 html body :is(p,label,a,b,button,small,strong,td,th,li,.stats-week-cell,.stats-week-name,.lm-log-action,.lm-act-intent strong):not(h1 *):not(h2 *):not(.lm-chapter-title):not(.executive-case-summary *):not(.logo-container *):not([class*="stats-"] *):not([class*="roster-"] *){font-family:var(--lm-display)!important}
 html body .stats-average-peak b{letter-spacing:0;font-size:.9em}
 html body :is(.lm-act-intent strong,b,.lm-log-action){font-weight:900}
+
+/* Chips de portada neutros + altura de banners uniforme en escritorio */
+body .executive-proofline span{color:#B9C2D0!important;border:1px solid #2A303B!important;background:transparent!important}
+@media(min-width:901px){body .lm-chapter-banner,body #chapter-0 .lm-act-banner{min-height:340px!important}}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
