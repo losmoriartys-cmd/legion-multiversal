@@ -34,7 +34,7 @@
     .then(async (config) => {
       if (!config.configured || !config.turnstileSiteKey) {
         forms.forEach((form) => {
-          setStatus(form, "El envío seguro todavía no está habilitado. Este formulario no enviará ni guardará datos hasta completar la configuración del servicio.", "warning");
+          setStatus(form, "El envío por formulario todavía no está habilitado. Mientras tanto escribinos por Discord (https://discord.gg/SJaYktjHnJ) o a losmoriartys@gmail.com. Este formulario no enviará ni guardará datos.", "warning");
           const button = submitFor(form);
           if (button) button.disabled = true;
         });
