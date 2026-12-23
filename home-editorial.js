@@ -53,6 +53,7 @@
     "#chapter-0 .lm-act-live{display:inline-block;margin-left:6px;padding:1px 7px;background:#fff;color:#0a111f;font:700 .6rem Roboto Condensed,Arial,sans-serif;letter-spacing:.08em;vertical-align:middle}#chapter-0 .lm-act-live[hidden]{display:none}",
     "#chapter-0 .lm-act-link span{color:#83cddc;font:.66rem Special Elite,cursive;letter-spacing:.1em}",
     "#chapter-0 .lm-act-link strong{color:#f3f5f9;font:1.2rem Bangers,cursive;letter-spacing:.03em}",
+    "@media(max-width:640px){#chapter-0 .lm-act-link strong{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;max-width:100%;overflow-wrap:anywhere}#chapter-0 .lm-act-live{margin-left:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}}",
     "#chapter-0 .lm-act-link small{color:#a8b8ca;font-size:.76rem;line-height:1.4}",
     "#chapter-0 .lm-act-two .lm-act-link{--act-color:#d9b879}#chapter-0 .lm-act-three .lm-act-link{--act-color:#a99bff}",
     "#chapter-0 .lm-portrait-area,#chapter-0 .lm-log-area{padding:0 clamp(12px,2vw,18px) 18px}",
@@ -277,6 +278,7 @@
           12, "VER LA SESIÓN →"
         ));
       }
+      const noTz = (label) => String(label || "").replace(/\s*\(hora local\)/i, "");
       const channels = Object.values(activityData.channels || {});
       const slots = window.LMSchedule ? channels.map((channel) => {
         const slot = window.LMSchedule.next(channel);
@@ -284,8 +286,8 @@
       }).filter(Boolean).sort((a, b) => a.slot.date - b.slot.date).slice(0, 3) : [];
       strip.appendChild(tile(
         "PRÓXIMOS DIRECTOS",
-        slots.length ? slots[0].name + " · " + slots[0].slot.label : "Sin horarios publicados",
-        slots.length > 1 ? "Después: " + slots.slice(1).map((item) => item.name + " · " + item.slot.label).join(" · ") : "Los horarios son los publicados por cada canal en Twitch.",
+        slots.length ? slots[0].name + " · " + noTz(slots[0].slot.label) : "Sin horarios publicados",
+        slots.length > 1 ? "Después: " + slots.slice(1).map((item) => item.name + " · " + noTz(item.slot.label)).join(" · ") + " · hora local" : "Los horarios son los publicados por cada canal en Twitch.",
         2, "VER LA SEMANA DE LA LEGIÓN →"
       ));
       slot.insertAdjacentElement("afterend", strip);

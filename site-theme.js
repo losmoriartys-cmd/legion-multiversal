@@ -490,6 +490,11 @@ html body :is(.lm-act-intent strong,b,.lm-log-action){font-weight:900}
 /* Chips de portada neutros + altura de banners uniforme en escritorio */
 body .executive-proofline span{color:#B9C2D0!important;border:1px solid #2A303B!important;background:transparent!important}
 @media(min-width:901px){body .lm-chapter-banner,body #chapter-0 .lm-act-banner{min-height:340px!important}}
+
+body .executive-contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+body .executive-contact-actions .executive-contact-link{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;cursor:pointer}
+body .executive-contact-link-alt{background:transparent!important;color:#FFD700!important}
+body .executive-contact-link-alt:hover,body .executive-contact-link-alt:focus-visible{background:#FFD700!important;color:#050506!important;border-color:#FFD700!important}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
