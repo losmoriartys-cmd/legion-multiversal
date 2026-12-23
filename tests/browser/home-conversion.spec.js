@@ -262,3 +262,37 @@ test('media kit 2.0: cuatro cifras con fuente, sin duplicaciones y responsive', 
   }
 });
 
+
+test('los accesos para sumarse abren el formulario de creadores, no el comercial', async ({ page }) => {
+  const assertCreatorMode = async () => {
+    await expect(page.locator('#chapter-6')).toHaveClass(/active/);
+    await expect(page.locator('#creator-application')).toBeVisible();
+    await expect(page.locator('#brand-proposal')).toBeHidden();
+  };
+
+  await page.goto('/');
+  await page.getByRole('button', { name: /QUIERO SUMARME/i }).click();
+  await assertCreatorMode();
+
+  await page.goto('/');
+  await page.getByRole('button', { name: /UNIRME COMO CREADOR/i }).click();
+  await assertCreatorMode();
+});
+
+
+test('la etiqueta de próximo directo se mantiene dentro de la portada en móvil estrecho', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  const badge = page.locator('#chapter-0 [data-act-live]');
+  if (await badge.isVisible()) {
+    const panel = await page.locator('#chapter-0').boundingBox();
+    const title = await badge.locator('xpath=..').boundingBox();
+    const label = await badge.boundingBox();
+    expect(title).not.toBeNull();
+    expect(label).not.toBeNull();
+    expect(title.x).toBeGreaterThanOrEqual(panel.x - 1);
+    expect(title.x + title.width).toBeLessThanOrEqual(panel.x + panel.width + 1);
+    expect(label.x).toBeGreaterThanOrEqual(panel.x - 1);
+    expect(label.x + label.width).toBeLessThanOrEqual(panel.x + panel.width + 1);
+  }
+});

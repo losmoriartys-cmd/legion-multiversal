@@ -66,6 +66,18 @@
       const chapterNumber = dataNumber || (match && match[1]);
       if (!chapterNumber) return;
 
+      // Los onclick nativos pueden contener otras acciones además de cambiar
+      // el capítulo (por ejemplo, seleccionar el formulario de creadores).
+      // Dejamos que el handler completo se ejecute; interceptarlo en captura
+      // cancelaba setRecruitmentMode() y rompía los CTA compuestos.
+      if (match && typeof window.switchChapter === 'function') {
+        if (button.tagName === 'A') event.preventDefault();
+        const secondaryMenu = document.querySelector('.secondary-navigation[open]');
+        if (secondaryMenu) secondaryMenu.open = false;
+        return;
+      }
+
+      // Solo usamos el respaldo cuando no hay un handler nativo operativo.
       event.preventDefault();
       event.stopPropagation();
       if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
