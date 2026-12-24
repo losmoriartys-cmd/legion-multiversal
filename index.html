@@ -6,7 +6,6 @@
     <title>LEGIÓN MULTIVERSAL | Diferentes mundos. Una misma Legión.</title>
     <meta name="description" content="Legión Multiversal: una comunidad de creadores que conecta mundos, videojuegos y comunidades. Conocé nuestro roster, valores, actividad y proyectos compartidos.">
     <meta name="theme-color" content="#0b0f19">
-    <link rel="preload" as="image" href="./assets/banner-legion.jpg" imagesrcset="assets/banner-legion-960.webp 960w, assets/banner-legion-1440.webp 1440w, assets/banner-legion.jpg 1920w" imagesizes="(max-width: 640px) calc(100vw - 64px), (max-width: 900px) calc(100vw - 80px), 1200px" fetchpriority="high">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="canonical" href="https://legion-multiversal.pages.dev/">
     <meta property="og:type" content="website">
@@ -453,9 +452,16 @@ header .primary-navigation .nav-btn[href] { display:inline-flex; align-items:cen
                 <button class="executive-button executive-button-primary" type="button" onclick="openLiveDrawer()">ABRIR CENTRAL EN VIVO →</button>
             </section>
             <div class="executive-hero">
-                <figure class="executive-hero-art executive-hero-banner">
-                    <img src="assets/banner-legion.jpg" alt="Ilustración de la sala retro con los ocho integrantes de Legión Multiversal reunidos" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" srcset="assets/banner-legion-960.webp 960w, assets/banner-legion-1440.webp 1440w, assets/banner-legion.jpg 1920w" sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 900px) calc(100vw - 80px), 1200px">
-                </figure>
+                <div class="lm-universos" role="group" aria-label="Elegí un creador de Legión Multiversal">
+                        <button class="lm-universo" type="button" data-hero-open="moriartys" style="--u:#2fc6e0" aria-label="Conocer a Los Moriartys"><img src="assets/portada/moriartys.webp" alt="" width="480" height="720" decoding="async" fetchpriority="high"><span aria-hidden="true">Los Moriartys</span></button>
+                        <button class="lm-universo" type="button" data-hero-open="rod3r1k" style="--u:#ff6a2b" aria-label="Conocer a ROD3R1K"><img src="assets/portada/rod3r1k.webp" alt="" width="480" height="720" decoding="async"><span aria-hidden="true">ROD3R1K</span></button>
+                        <button class="lm-universo" type="button" data-hero-open="lady-moriarty" style="--u:#ff6fb0" aria-label="Conocer a Lady Moriarty"><img src="assets/portada/lady-moriarty.webp" alt="" width="480" height="720" decoding="async"><span aria-hidden="true">Lady Moriarty</span></button>
+                        <button class="lm-universo" type="button" data-hero-open="ardipii" style="--u:#7f97ff" aria-label="Conocer a Ardipii"><img src="assets/portada/ardipii.webp" alt="" width="480" height="720" decoding="async"><span aria-hidden="true">Ardipii</span></button>
+                        <button class="lm-universo" type="button" data-hero-open="akuma" style="--u:#f4505c" aria-label="Conocer a Akuma"><img src="assets/portada/akuma.webp" alt="" width="480" height="720" decoding="async"><span aria-hidden="true">Akuma</span></button>
+                        <button class="lm-universo" type="button" data-hero-open="dave-nexus" style="--u:#c47bff" aria-label="Conocer a Dave Nexus"><img src="assets/portada/dave-nexus.webp" alt="" width="480" height="720" decoding="async"><span aria-hidden="true">Dave Nexus</span></button>
+                        <button class="lm-universo" type="button" data-hero-open="pato-oratoris" style="--u:#e0b04a" aria-label="Conocer a Pato Oratoris"><img src="assets/portada/pato-oratoris.webp" alt="" width="480" height="720" decoding="async"><span aria-hidden="true">Pato Oratoris</span></button>
+                        <button class="lm-universo" type="button" data-hero-open="habitos" style="--u:#ffd42e" aria-label="Conocer a Habitos"><img src="assets/portada/habitos.webp" alt="" width="480" height="720" decoding="async"><span aria-hidden="true">Habitos</span></button>
+                </div>
                 <div class="executive-hero-copy">
                     <p class="executive-kicker">CREADORES · GAMING · EXPERIENCIAS COMPARTIDAS</p>
                     <img class="executive-emblem" src="legion_logo_final_hybrid-256.webp" alt="Emblema oficial de Legión Multiversal" decoding="async" width="256" height="256" srcset="legion_logo_final_hybrid-256.webp 256w, legion_logo_final_hybrid-512.webp 512w, legion_logo_final_hybrid.webp 1600w" sizes="112px">

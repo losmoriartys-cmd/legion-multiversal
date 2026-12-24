@@ -495,6 +495,35 @@ body .executive-contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:
 body .executive-contact-actions .executive-contact-link{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;cursor:pointer}
 body .executive-contact-link-alt{background:transparent!important;color:#FFD700!important}
 body .executive-contact-link-alt:hover,body .executive-contact-link-alt:focus-visible{background:#FFD700!important;color:#050506!important;border-color:#FFD700!important}
+
+/* portada: ocho universos en viñetas */
+html body #chapter-0 .executive-hero{display:block!important;padding:0!important;overflow:hidden!important;border:0!important}
+html body #chapter-0 .executive-hero:before{display:none!important}
+html body #chapter-0 .lm-universos{display:flex;gap:6px;height:clamp(400px,calc(100svh - 370px),600px);overflow:hidden;background:#0B0B1A}
+html body #chapter-0 .lm-universo{--corte:40px;position:relative;flex:1;min-width:0;margin-inline:calc(var(--corte)/-2);padding:0;border:0;background:var(--u);cursor:pointer;overflow:hidden;clip-path:polygon(var(--corte) 0,100% 0,calc(100% - var(--corte)) 100%,0 100%);transition:flex .35s ease}
+html body #chapter-0 .lm-universo:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--corte)) 100%,0 100%)}
+html body #chapter-0 .lm-universo:last-child{margin-right:0;clip-path:polygon(var(--corte) 0,100% 0,100% 100%,0 100%)}
+html body #chapter-0 .lm-universo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+html body #chapter-0 .lm-universo:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,var(--u));opacity:.35;pointer-events:none}
+html body #chapter-0 .lm-universo span{position:absolute;z-index:1;top:14px;left:50%;transform:translateX(-50%);padding:3px 10px;background:var(--u);color:#0B0B1A;border:2px solid #000;font:400 1.15rem/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em;white-space:nowrap;opacity:0;transition:opacity .2s}
+html body #chapter-0 .lm-universo:focus-visible{outline:3px solid #FFD700;outline-offset:-6px}
+@media(hover:hover){html body #chapter-0 .lm-universo:hover{flex:1.7}html body #chapter-0 .lm-universo:hover span{opacity:1}}
+html body #chapter-0 .lm-universo:focus-visible{flex:1.7}
+html body #chapter-0 .lm-universo:focus-visible span{opacity:1}
+html body #chapter-0 .executive-hero-copy{position:absolute!important;left:0;right:0;bottom:0;z-index:2;max-width:none!important;width:auto!important;margin:0!important;padding:110px clamp(16px,5vw,64px) 16px!important;background:linear-gradient(transparent,rgba(11,11,26,.9) 48%,#0B0B1A)!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:32px;align-items:end}
+html body #chapter-0 .executive-hero-copy>*{grid-column:1}
+html body #chapter-0 .executive-hero-copy .executive-emblem{display:none!important}
+html body #chapter-0 .executive-hero-copy .executive-proofline,html body #chapter-0 .executive-hero-copy .executive-hero-actions{grid-column:2}
+html body #chapter-0 .executive-hero-copy .executive-kicker{grid-row:1}
+html body #chapter-0 .executive-hero-copy h2{grid-row:2}
+html body #chapter-0 .executive-hero-copy .executive-lead{grid-row:3;margin:0}
+html body #chapter-0 .executive-hero-copy .executive-proofline{grid-row:2/3;align-self:end}
+html body #chapter-0 .executive-hero-copy .executive-hero-actions{grid-row:3;margin:0}
+@media(min-width:901px){html body #chapter-0 .executive-hero-copy{pointer-events:none}html body #chapter-0 .executive-hero-copy .executive-hero-actions{pointer-events:auto}}
+@media(min-width:901px) and (max-width:1250px){html body #chapter-0 .executive-hero-copy{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);column-gap:20px}html body #chapter-0 .executive-hero-actions .executive-button{padding-inline:10px!important;letter-spacing:.04em!important;font-size:.7rem!important}html body #chapter-0 .executive-hero-copy .executive-proofline{display:none!important}}
+@media(min-width:901px){html body #chapter-0 .executive-hero .executive-hero-copy h2{font-size:clamp(1.9rem,3.3vw,3rem)!important;line-height:1!important;margin:0 0 8px!important}html body #chapter-0 .executive-hero-copy .executive-lead{font-size:.95rem!important;line-height:1.4!important}html body #chapter-0 .executive-hero-copy .executive-proofline{flex-wrap:nowrap}html body #chapter-0 .executive-hero-copy .executive-proofline span{white-space:nowrap}}
+@media(max-width:640px){html body #chapter-0 .executive-hero-copy .executive-lead{display:none!important}}
+@media(max-width:900px){html body #chapter-0 .lm-universos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,90px);height:184px;gap:4px}html body #chapter-0 .lm-universo,html body #chapter-0 .lm-universo:first-child,html body #chapter-0 .lm-universo:last-child{--corte:0px;margin:0;clip-path:none}html body #chapter-0 .executive-hero-copy{position:relative!important;display:block;padding:12px 14px!important;background:#0B0B1A!important}html body #chapter-0 .executive-hero-copy .executive-emblem,html body #chapter-0 .executive-hero-copy .executive-proofline,html body #chapter-0 .lm-universo span{display:none!important}}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
