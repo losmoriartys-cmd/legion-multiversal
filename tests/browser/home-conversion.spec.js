@@ -204,12 +204,12 @@ test('portada: actos, indicadores y ocho retratos oficiales funcionan en escrito
   await expect(page.locator('#chapter-2')).toHaveClass(/active/);
 });
 
-test('portada y media kit comparten el nuevo banner de sala retro', async ({ page }) => {
+test('portada con ocho carnets en viñetas y media kit con banner de sala retro', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  const homeBanner = page.locator('.executive-hero-banner img');
-  await expect(homeBanner).toHaveAttribute('src', 'assets/banner-legion.jpg');
-  await expect.poll(() => homeBanner.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+  const portada = page.locator('#chapter-0 .lm-universo');
+  await expect(portada).toHaveCount(8);
+  await expect.poll(() => portada.locator('img').evaluateAll(images => images.every(image => image.naturalWidth > 0))).toBe(true);
 
   await page.goto('/marcas/');
   const mediaKitBanner = page.locator('.brand-hero-art img');
@@ -295,4 +295,12 @@ test('la etiqueta de próximo directo se mantiene dentro de la portada en móvil
     expect(label.x).toBeGreaterThanOrEqual(panel.x - 1);
     expect(label.x + label.width).toBeLessThanOrEqual(panel.x + panel.width + 1);
   }
+});
+
+test('portada: cada viñeta abre la ficha de su creador', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Conocer a ROD3R1K' }).click();
+  await expect(page.locator('#chapter-2')).toHaveClass(/active/);
+  await expect(page).toHaveURL(/#roster\/rod3r1k/i);
 });

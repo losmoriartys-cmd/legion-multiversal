@@ -110,7 +110,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check Pillow
       - name: Auditar dimensiones intrínsecas de imágenes HTML
         run: python scripts/add_image_dimensions.py --check --measure-remotes index.html
-      - name: Verificar el banner de Inicio, dimensiones intrínsecas y preload
+      - name: Verificar la portada con los ocho carnets optimizados
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -118,18 +118,17 @@ jobs:
           import re
 
           html = Path("index.html").read_text(encoding="utf-8")
-          banner = Path("assets/banner-legion.jpg")
-          assert banner.is_file(), "Falta el banner de sala retro."
-          with Image.open(banner) as image:
-              image.load()
-              assert image.format == "JPEG", "El banner de sala retro no es JPEG."
-              assert image.size == (1920, 1080), "Las dimensiones del banner no coinciden con el archivo."
-          assert 'src="assets/banner-legion.jpg"' in html, "El Hero no usa el banner de sala retro."
-          assert 'width="1920" height="1080"' in html, "El Hero no declara las dimensiones intrínsecas reales."
-          assert 'srcset="assets/banner-legion-960.webp 960w, assets/banner-legion-1440.webp 1440w, assets/banner-legion.jpg 1920w"' in html, "El Hero no declara el candidato local disponible."
-          assert 'imagesrcset="assets/banner-legion-960.webp 960w, assets/banner-legion-1440.webp 1440w, assets/banner-legion.jpg 1920w"' in html, "El preload no coincide con el candidato del Hero."
-          assert 'imagesizes="(max-width: 640px) calc(100vw - 64px), (max-width: 900px) calc(100vw - 80px), 1200px"' in html, "El preload no conserva los tamaños útiles del Hero."
-          assert 'calc(100vw - 64px)' in html, "El sizes móvil no refleja el ancho útil del Hero."
+          ids = ("moriartys", "rod3r1k", "lady-moriarty", "ardipii", "akuma", "dave-nexus", "pato-oratoris", "habitos")
+          for hero_id in ids:
+              art = Path(f"assets/portada/{hero_id}.webp")
+              assert art.is_file(), f"Falta el carnet optimizado de {hero_id}."
+              assert art.stat().st_size < 90 * 1024, f"El carnet de {hero_id} pesa demasiado para la portada."
+              with Image.open(art) as image:
+                  image.load()
+                  assert image.format == "WEBP" and image.size == (480, 720), f"El carnet de {hero_id} no mide 480x720 WebP."
+              assert f'src="assets/portada/{hero_id}.webp" alt="" width="480" height="720"' in html, f"La portada no usa el carnet de {hero_id} con sus dimensiones."
+              assert f'data-hero-open="{hero_id}"' in html, f"El panel de {hero_id} no abre su ficha."
+          assert 'class="executive-hero-art executive-hero-banner"' not in html, "Quedó el banner anterior en la portada."
           assert 'fetchpriority="high"' in html, "El Hero perdió fetchpriority high."
           assert '<style id="critical-home-styles">' in html, "Falta CSS crítico inline para la primera pantalla."
           assert '<style id="conversion-overhaul-inline">' in html and '<style id="conversion-phase2-inline">' in html, "Faltan los estilos de conversión inline."

@@ -413,6 +413,17 @@
       panel.insertBefore(header, panel.firstChild);
     });
   }
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest && event.target.closest("[data-hero-open]");
+    if (!btn) return;
+    var slug = btn.getAttribute("data-hero-open");
+    var tries = 0;
+    (function open() {
+      if (typeof window.openHeroFromRoute === "function" && window.openHeroFromRoute(slug, true)) return;
+      if (tries === 0 && typeof window.switchChapter === "function") window.switchChapter(2);
+      if (++tries < 25) setTimeout(open, 150);
+    })();
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install);
   else install();
 })();
