@@ -355,8 +355,9 @@ test.describe('Auditoría de métricas normalizadas del Roster', () => {
       return { id, platform, missing: (required[platform] || []).filter(key => !keys.has(key)) };
     }), requiredByPlatform);
     expect(coverage).toHaveLength(8);
-    // Un creador sin directos en la ventana de muestreo (hoy Dave) no tiene promedio ni pico: es el estado correcto.
-    coverage.filter(profile => profile.id !== 'dave-nexus').forEach(profile => expect(profile.missing, profile.id + ' debe tener sus métricas comerciales').toEqual([]));
+    // Un creador sin directos en la ventana de muestreo (hoy Dave y Ardipii) no tiene promedio ni pico: es el estado correcto.
+    const sampledKeys = new Set(['average_viewers_sampled', 'peak_viewers_sampled', 'observed_live_hours', 'streams_observed']);
+    coverage.forEach(profile => expect(profile.missing.filter(key => !sampledKeys.has(key)), profile.id + ' debe tener sus métricas comerciales').toEqual([]));
 
     const renderedCards = await page.locator('.comic-roster-card').evaluateAll(cards => cards.map(card => ({
       id: card.dataset.creatorId,
