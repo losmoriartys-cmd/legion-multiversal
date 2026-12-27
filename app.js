@@ -2245,9 +2245,10 @@ function openHeroProfile(index, triggerElement = document.activeElement, options
     rootScroller.style.scrollBehavior = 'auto';
     const alignProfileHead = () => {
         const currentHeader = document.querySelector('body > header');
-        const currentHead = page.querySelector('.comic-profile-head');
+        const currentHead = page.querySelector('.comic-profile-layout') || page.querySelector('.comic-profile-head');
         if (!currentHeader || !currentHead) return;
-        const headerBottom = currentHeader.getBoundingClientRect().bottom;
+        // Si el encabezado no es fijo se va con el scroll: no hay nada que esquivar.
+        const headerBottom = ['sticky', 'fixed'].includes(getComputedStyle(currentHeader).position) ? currentHeader.getBoundingClientRect().bottom : 0;
         const headTop = currentHead.getBoundingClientRect().top;
         const correction = headTop - headerBottom - 12;
         if (Math.abs(correction) > 0.5) {

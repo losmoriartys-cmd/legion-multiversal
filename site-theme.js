@@ -524,6 +524,25 @@ html body #chapter-0 .executive-hero-copy .executive-hero-actions{grid-row:3;mar
 @media(min-width:901px){html body #chapter-0 .executive-hero .executive-hero-copy h2{font-size:clamp(1.9rem,3.3vw,3rem)!important;line-height:1!important;margin:0 0 8px!important}html body #chapter-0 .executive-hero-copy .executive-lead{font-size:.95rem!important;line-height:1.4!important}html body #chapter-0 .executive-hero-copy .executive-proofline{flex-wrap:nowrap}html body #chapter-0 .executive-hero-copy .executive-proofline span{white-space:nowrap}}
 @media(max-width:640px){html body #chapter-0 .executive-hero-copy .executive-lead{display:none!important}}
 @media(max-width:900px){html body #chapter-0 .lm-universos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,90px);height:184px;gap:4px}html body #chapter-0 .lm-universo,html body #chapter-0 .lm-universo:first-child,html body #chapter-0 .lm-universo:last-child{--corte:0px;margin:0;clip-path:none}html body #chapter-0 .executive-hero-copy{position:relative!important;display:block;padding:12px 14px!important;background:#0B0B1A!important}html body #chapter-0 .executive-hero-copy .executive-emblem,html body #chapter-0 .executive-hero-copy .executive-proofline,html body #chapter-0 .lm-universo span{display:none!important}}
+
+/* ficha de creador: tema oscuro con el color de cada creador */
+html body #hero-profile-page{--ac:var(--hero-accent,#A78BFA);color:var(--lm-ink)}
+html body #hero-profile-page .hero-profile-reference-layout{background:#17172E!important;border:2px solid var(--ac)!important;border-top:6px solid var(--ac)!important;box-shadow:none!important;color:var(--lm-ink)!important}
+html body #hero-profile-page :is(.hero-profile-sidebar,.hero-profile-main,.hero-profile-tab-panel,.hero-profile-character-card-link){background:transparent!important;box-shadow:none!important;color:var(--lm-ink)!important}
+html body #hero-profile-page :is(.hero-profile-sidebar-quote,.hero-profile-integrated-games,.hero-profile-tab,.hero-bitacora-subtab,.hero-timeline-card,.hero-growth-stamp,.hero-growth-window-tab,.hero-growth-card,.hero-growth-comparison,.hero-growth-comparison-pending,.hero-growth-content-card,.hero-growth-case,.hero-growth-audience,.hero-growth-method,.hero-profile-game-grid article,.hero-profile-brand,.hero-profile-clip,.soc){background:#1E1E3A!important;color:var(--lm-ink)!important;border:1px solid #2D2D52!important;box-shadow:none!important}
+html body #hero-profile-page .hero-profile-bio{background:#1E1E3A!important;color:var(--lm-ink)!important;border:1px solid #2D2D52!important;border-left:4px solid var(--ac)!important;box-shadow:none!important;padding:14px 16px}
+html body #hero-profile-page :is(h3,h4,h5,strong,b,p,li,dt,dd,small,span,td,th,blockquote,summary,label):not(.hero-profile-live *):not(.hero-profile-tab.is-active *):not(.comic-profile-channel-cta *):not(.hero-profile-id-image *){color:inherit}
+html body #hero-profile-page .hero-profile-integrated-games h4{color:var(--ac)!important;opacity:1!important}
+html body #hero-profile-page :is(.hero-profile-sidebar-quote small,.hero-profile-character-card-link small,.comic-profile-breadcrumb){color:var(--ac)!important}
+html body #hero-profile-page .hero-profile-tab.is-active,html body #hero-profile-page .hero-profile-tab[aria-selected="true"]{background:var(--ac)!important;color:#0B0B1A!important;border-color:var(--ac)!important}
+html body #hero-profile-page :is(.hero-profile-tabs,.hero-profile-reference-head){border-color:#2D2D52!important}
+html body #hero-profile-page .hero-profile-live:not(.is-live){background:#1E1E3A!important;color:var(--lm-ink)!important;border:1px solid #2D2D52!important}
+html body #hero-profile-page .hero-profile-id-image .hero-profile-live:not(.is-live){background:#0B0B1A!important}
+html body #hero-profile-page .hero-profile-sidebar-quote blockquote{background:#17172E!important;color:var(--lm-ink)!important;border:1px solid var(--ac)!important;box-shadow:none!important}
+html body #hero-profile-page :is(em,i,cite){color:var(--lm-muted)!important}
+html body #hero-profile-page .hero-profile-id-image img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+html body #hero-profile-page .hero-profile-id-name{background:linear-gradient(transparent,rgba(11,11,26,.88) 45%,#0B0B1A)!important;padding-top:34px!important}
+html body #hero-profile-page .hero-profile-id-card{width:100%;align-self:stretch;border:2px solid var(--ac)!important;box-shadow:none!important}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;

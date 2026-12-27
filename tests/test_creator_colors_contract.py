@@ -52,7 +52,7 @@ class CreatorColorsRulesTests(unittest.TestCase):
         self.assertTrue(any("repetido" in e for e in errors))
 
     def test_rejects_near_identical_colors(self):
-        errors = self.mutated("akuma", "#f0555b")
+        errors = self.mutated("akuma", "#ff6b2c")
         self.assertTrue(any("parecidos" in e for e in errors))
 
     def test_rejects_creator_missing_from_colors_or_unknown_to_roster(self):

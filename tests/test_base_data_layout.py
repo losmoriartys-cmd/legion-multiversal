@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ROSTER = ROOT / "data" / "roster.json"
-ORIGINAL_GIT_BLOB_SHA = "1228911b33d594473ef6e99d43f4b2934eb195a5"
+ORIGINAL_GIT_BLOB_SHA = "946b9388c93dcb772f712561be5b1600182f7161"
 EXPECTED_CREATOR_IDS = {
     "moriartys", "rod3r1k", "lady-moriarty", "ardipii",
     "akuma", "dave-nexus", "pato-oratoris", "habitos",
