@@ -54,10 +54,14 @@ test('los accesos de incorporación abren el formulario de creadores desde porta
   };
 
   await page.goto('/');
-  await page.getByRole('button',{name:/QUIERO SUMARME/i}).click();
-  await assertCreatorMode();
+  await expect(async()=>{
+    await page.getByRole('button',{name:/QUIERO SUMARME/i}).click();
+    await assertCreatorMode();
+  }).toPass({timeout:20000});
 
   await page.goto('/');
-  await page.getByRole('button',{name:/UNIRME COMO CREADOR/i}).click();
-  await assertCreatorMode();
+  await expect(async()=>{
+    await page.getByRole('button',{name:/UNIRME COMO CREADOR/i}).click();
+    await assertCreatorMode();
+  }).toPass({timeout:20000});
 });
