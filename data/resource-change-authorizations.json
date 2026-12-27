@@ -990,6 +990,33 @@
       "to_sha256": "90f39c1a6548ff554dbe0a80ad6eed0ed26b751b313f092c97bb6d6bcd42993b",
       "reason": "Paleta de la maqueta del colaborador en el media kit (fondo noche, acento dorado); sin cambios de contenido.",
       "reference": "Etapa 5 del rediseño: /marcas/"
+    },
+    {
+      "id": "404-html-add-20261227",
+      "path": "404.html",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "778b8809bf3fdc1ede464d41dce0e9eaa873ff0acc25ff5424568747aaafd74d",
+      "reason": "Página 404 con la estética del sitio y enlaces a la portada y a /marcas/.",
+      "reference": "Pulido previo a la salida pública"
+    },
+    {
+      "id": "og-portada-legion-add-20261227",
+      "path": "og-portada-legion.jpg",
+      "action": "add",
+      "from_sha256": null,
+      "to_sha256": "c4ee8ece4e982c88383d0a7b19ba7297affaefb7130bf5c2eeb36ba8027af35d",
+      "reason": "Imagen de vista previa para redes (1200x630) hecha con los ocho carnets de la portada y el lema; reemplaza a la anterior en las metaetiquetas.",
+      "reference": "Pulido previo a la salida pública"
+    },
+    {
+      "id": "index-html-og-aria-20261227",
+      "path": "index.html",
+      "action": "update",
+      "from_sha256": "27d7df59f4abeb64c57ce8764eab3eadd22bb13bf1eba7a4c2e6f0e27fd1bb43",
+      "to_sha256": "2a8de61c3ffc3ec655653916ea87c1904cf0dacc4c24fbfc7cdfe0a612f3cd28",
+      "reason": "Metaetiquetas Open Graph hacia la nueva imagen y retiro de roles ARIA no compatibles (article con role=listitem).",
+      "reference": "Pulido previo a la salida pública"
     }
   ]
 }
