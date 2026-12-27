@@ -421,8 +421,8 @@ test('la Bitácora móvil conserva el contenido de main y aplica el acento de id
         borderLeftColor: frameStyle['border-left-color']
       }).toEqual({
         borderTopWidth: '6px',
-        borderTopColor: 'rgb(255, 122, 184)',
-        borderLeftColor: 'rgb(255, 122, 184)'
+        borderTopColor: 'rgb(255, 111, 176)',
+        borderLeftColor: 'rgb(255, 111, 176)'
       });
       expect(baselineFrameStyle).not.toBeNull();
       await profile.evaluate((element, baseline) => {
