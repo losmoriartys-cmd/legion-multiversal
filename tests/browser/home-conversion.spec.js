@@ -304,3 +304,14 @@ test('portada: cada viñeta abre la ficha de su creador', async ({ page }) => {
   await expect(page.locator('#chapter-2')).toHaveClass(/active/);
   await expect(page).toHaveURL(/#roster\/rod3r1k/i);
 });
+
+test('colaboración: "Cuando los universos se cruzan" muestra sesiones reales con carnets', async ({page})=>{
+  await page.goto('/');
+  await page.evaluate(()=>window.switchChapter(12));
+  const items=page.locator('#collab-crossings .collab-crossing');
+  await expect(items.first()).toBeVisible({timeout:15000});
+  expect(await items.count()).toBeGreaterThanOrEqual(1);
+  expect(await page.locator('#collab-crossings .collab-crossing-card').count()).toBeGreaterThanOrEqual(3);
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
