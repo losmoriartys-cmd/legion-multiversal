@@ -391,6 +391,10 @@
     { id: 6, kicker: "CAPÍTULO 07 · FUTURO Y COMUNIDAD", title: "SÚMATE", text: "Cómo es el proceso de incorporación.", pos: "50% 55%", img: "BarFenderLos4.jpg" }
   ];
   function install() {
+    var homeTitle = document.getElementById("home-title");
+    if (homeTitle) homeTitle.innerHTML = "DIFERENTES MUNDOS.<br><span>UNA MISMA LEGIÓN.</span>";
+    var homeLead = document.querySelector("#chapter-0 .executive-hero-copy .executive-lead");
+    if (homeLead) homeLead.textContent = "Creadores que juegan, charlan y se cruzan de universo en universo. Elegí uno y entrá.";
     banners.forEach(function (item) {
       var panel = document.getElementById("chapter-" + item.id);
       if (!panel || panel.querySelector(":scope > .lm-chapter-banner")) return;
