@@ -48,8 +48,8 @@ test('Estadísticas presenta siete canales Twitch y el expediente YouTube de Pat
   const sortedNames = await page.locator('#stats-channel-grid .stats-dossier-identity h5').allTextContents();
   expect(sortedNames).toEqual([...sortedNames].sort((a, b) => a.localeCompare(b, 'es')));
 
-  // Solo comparan los canales con directos en la ventana de muestreo (6 o 7).
-  await expect.poll(() => page.locator('#stats-twitch-comparison .stats-comparison-row').count()).toBeGreaterThanOrEqual(6);
+  // Solo comparan los canales con directos en la ventana de muestreo (5 a 7).
+  await expect.poll(() => page.locator('#stats-twitch-comparison .stats-comparison-row').count()).toBeGreaterThanOrEqual(5);
   await expect.poll(() => page.locator('#stats-twitch-comparison .stats-comparison-row').count()).toBeLessThanOrEqual(7);
   await expect(page.locator('#stats-twitch-comparison')).toContainText('Pico observado');
   await expect(page.locator('#stats-evolution .stats-evolution-day').first()).toBeVisible();

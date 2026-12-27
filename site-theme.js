@@ -565,6 +565,24 @@ html body #chapter-0 .executive-hero-actions .executive-button:nth-child(2){back
 html body #chapter-0 .executive-hero-actions .executive-button:nth-child(n+3){background:rgba(11,11,26,.55)!important;color:#F5F2E8!important;border:1px solid rgba(245,242,232,.6)!important}
 }
 @media(min-width:1100px){html body>header .sound-toggle{order:3;flex:0 0 auto;font-size:0!important;width:36px;height:34px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}html body>header .sound-toggle:before{content:"♫";font-size:1.05rem;color:#c9d3e3}html body>header .sound-toggle[aria-pressed="true"]:before{color:#FFD700}}
+/* ficha de creador: tema oscuro con el color de cada creador */
+html body #hero-profile-page{--ac:var(--hero-accent,#A78BFA);color:var(--lm-ink)}
+html body #hero-profile-page .hero-profile-reference-layout{background:#17172E!important;border:2px solid var(--ac)!important;border-top:6px solid var(--ac)!important;box-shadow:none!important;color:var(--lm-ink)!important}
+html body #hero-profile-page :is(.hero-profile-sidebar,.hero-profile-main,.hero-profile-tab-panel,.hero-profile-character-card-link){background:transparent!important;box-shadow:none!important;color:var(--lm-ink)!important}
+html body #hero-profile-page :is(.hero-profile-sidebar-quote,.hero-profile-integrated-games,.hero-profile-tab,.hero-bitacora-subtab,.hero-timeline-card,.hero-growth-stamp,.hero-growth-window-tab,.hero-growth-card,.hero-growth-comparison,.hero-growth-comparison-pending,.hero-growth-content-card,.hero-growth-case,.hero-growth-audience,.hero-growth-method,.hero-profile-game-grid article,.hero-profile-brand,.hero-profile-clip,.soc){background:#1E1E3A!important;color:var(--lm-ink)!important;border:1px solid #2D2D52!important;box-shadow:none!important}
+html body #hero-profile-page .hero-profile-bio{background:#1E1E3A!important;color:var(--lm-ink)!important;border:1px solid #2D2D52!important;border-left:4px solid var(--ac)!important;box-shadow:none!important;padding:14px 16px}
+html body #hero-profile-page :is(h3,h4,h5,strong,b,p,li,dt,dd,small,span,td,th,blockquote,summary,label):not(.hero-profile-live *):not(.hero-profile-tab.is-active *):not(.comic-profile-channel-cta *):not(.hero-profile-id-image *){color:inherit}
+html body #hero-profile-page .hero-profile-integrated-games h4{color:var(--ac)!important;opacity:1!important}
+html body #hero-profile-page :is(.hero-profile-sidebar-quote small,.hero-profile-character-card-link small,.comic-profile-breadcrumb){color:var(--ac)!important}
+html body #hero-profile-page .hero-profile-tab.is-active,html body #hero-profile-page .hero-profile-tab[aria-selected="true"]{background:var(--ac)!important;color:#0B0B1A!important;border-color:var(--ac)!important}
+html body #hero-profile-page :is(.hero-profile-tabs,.hero-profile-reference-head){border-color:#2D2D52!important}
+html body #hero-profile-page .hero-profile-live:not(.is-live){background:#1E1E3A!important;color:var(--lm-ink)!important;border:1px solid #2D2D52!important}
+html body #hero-profile-page .hero-profile-id-image .hero-profile-live:not(.is-live){background:#0B0B1A!important}
+html body #hero-profile-page .hero-profile-sidebar-quote blockquote{background:#17172E!important;color:var(--lm-ink)!important;border:1px solid var(--ac)!important;box-shadow:none!important}
+html body #hero-profile-page :is(em,i,cite){color:var(--lm-muted)!important}
+html body #hero-profile-page .hero-profile-id-image img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+html body #hero-profile-page .hero-profile-id-name{background:linear-gradient(transparent,rgba(11,11,26,.88) 45%,#0B0B1A)!important;padding-top:34px!important}
+html body #hero-profile-page .hero-profile-id-card{width:100%;align-self:stretch;border:2px solid var(--ac)!important;box-shadow:none!important}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
