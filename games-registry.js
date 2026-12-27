@@ -254,6 +254,35 @@
     });
     return groups;
   }
+  const CARNET_IDS = ['moriartys', 'rod3r1k', 'lady-moriarty', 'ardipii', 'akuma', 'dave-nexus', 'pato-oratoris', 'habitos'];
+  function formatCrossingDate(value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+    return match ? match[3] + '/' + match[2] : '';
+  }
+  // Sesiones reales del registro con 3 o más creadores: el cruce de universos, con carnets y enlace al VOD.
+  function renderCrossings() {
+    let host = document.getElementById('collab-crossings');
+    const picks = sessions.filter(function (entry) {
+      return entry.session.fecha && (entry.session.participantes || []).length >= 3;
+    }).slice(0, 4);
+    if (!picks.length) { if (host) host.remove(); return; }
+    if (!host) {
+      host = document.createElement('section');
+      host.id = 'collab-crossings';
+      host.className = 'collab-crossings';
+      host.setAttribute('aria-labelledby', 'collab-crossings-title');
+      section.parentNode.insertBefore(host, section);
+    }
+    host.innerHTML = '<h4 id="collab-crossings-title" class="collab-crossings-title">CUANDO LOS UNIVERSOS SE CRUZAN</h4><ul class="collab-crossings-list">' + picks.map(function (entry) {
+      const povUrl = safeHttps(((entry.session.pov || [])[0] || {}).url, 'twitch.tv');
+      const cards = (entry.session.participantes || []).map(function (id) {
+        const img = CARNET_IDS.indexOf(id) >= 0 ? '<img src="assets/portada/' + escapeHtml(id) + '.webp" alt="" width="480" height="720" loading="lazy" decoding="async">' : '';
+        return '<li class="collab-crossing-card" style="--cc:' + creatorColor(id) + '">' + img + '<span>' + escapeHtml(creatorName(id)) + '</span></li>';
+      }).join('');
+      const link = povUrl ? '<a href="' + escapeHtml(povUrl) + '" target="_blank" rel="noopener noreferrer">VER EL DIRECTO →</a>' : '';
+      return '<li class="collab-crossing"><div class="collab-crossing-head"><strong>' + escapeHtml(entry.game.nombre) + '</strong><span>' + escapeHtml(formatCrossingDate(entry.session.fecha)) + ' · ' + escapeHtml(entry.session.bit) + '</span></div><ul class="collab-crossing-cards">' + cards + '</ul>' + link + '</li>';
+    }).join('') + '</ul>';
+  }
   function renderTimeline() {
     const target = document.getElementById('collab-timeline');
     if (!target) return;
@@ -366,6 +395,7 @@
       populateFilters();
       renderSummary();
       renderTimeline();
+      renderCrossings();
       render();
       section.dataset.collabReady = 'true';
       section.setAttribute('aria-busy', 'false');

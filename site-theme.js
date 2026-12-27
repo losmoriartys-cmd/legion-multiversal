@@ -543,6 +543,21 @@ html body #hero-profile-page :is(em,i,cite){color:var(--lm-muted)!important}
 html body #hero-profile-page .hero-profile-id-image img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 html body #hero-profile-page .hero-profile-id-name{background:linear-gradient(transparent,rgba(11,11,26,.88) 45%,#0B0B1A)!important;padding-top:34px!important}
 html body #hero-profile-page .hero-profile-id-card{width:100%;align-self:stretch;border:2px solid var(--ac)!important;box-shadow:none!important}
+/* cuando los universos se cruzan */
+html body .collab-crossings{margin:28px 0}
+html body .collab-crossings-title{font:400 clamp(1.6rem,3.4vw,2.4rem)/1 var(--lm-display);color:#FFD700;letter-spacing:.02em;margin:0 0 14px}
+html body .collab-crossings-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+html body .collab-crossing{background:#17172E;border:1px solid #2D2D52;padding:14px;display:flex;flex-direction:column;gap:12px}
+html body .collab-crossing .collab-crossing-head{background:none;border:0;padding:0;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+html body .collab-crossing .collab-crossing-head strong{font:400 1.35rem/1.1 var(--lm-display);color:#F5F2E8}
+html body .collab-crossing .collab-crossing-head span{font:600 .72rem/1 var(--lm-mono);color:var(--lm-muted)}
+html body .collab-crossing-cards{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+html body .collab-crossing-card{flex:1 1 0;min-width:0;position:relative;aspect-ratio:2/3;overflow:hidden;border-bottom:3px solid var(--cc,#91a9bf);background:#0B0B1A}
+html body .collab-crossing-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html body .collab-crossing-card span{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;background:linear-gradient(transparent,rgba(11,11,26,.92));font:700 .6rem/1.1 var(--lm-mono);color:#F5F2E8;text-align:center;overflow-wrap:normal}
+@media(max-width:640px){html body .collab-crossing-card span{font-size:.5rem;letter-spacing:-.02em}}
+html body .collab-crossing>a{align-self:flex-start;color:#FFD700;font:800 .8rem/1 var(--lm-display);text-decoration:none;letter-spacing:.04em}
+html body .collab-crossing>a:hover,html body .collab-crossing>a:focus-visible{text-decoration:underline}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;
