@@ -7,7 +7,7 @@ test('Quiénes somos presenta historia, valores, prácticas y recorrido de incor
   await page.evaluate(() => switchChapter(11));
   const chapter = page.locator('#chapter-11');
   await expect(page.locator('#chapter-1')).toHaveClass(/active/);
-  await expect(chapter.locator('.manifesto-values-grid [role="listitem"]')).toHaveCount(6);
+  await expect(chapter.locator('.manifesto-values-grid > article')).toHaveCount(6);
   await expect(chapter.locator('.manifesto-people, .manifesto-offer, .manifesto-onboarding')).toHaveCount(0);
   await expect(page.locator('#chapter-6 .manifesto-onboarding-grid article')).toHaveCount(3);
   const tabs = chapter.getByRole('tab');
