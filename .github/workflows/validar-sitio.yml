@@ -126,7 +126,8 @@ jobs:
               with Image.open(art) as image:
                   image.load()
                   assert image.format == "WEBP" and image.size == (480, 720), f"El carnet de {hero_id} no mide 480x720 WebP."
-              assert f'src="assets/portada/{hero_id}.webp" alt="" width="480" height="720"' in html, f"La portada no usa el carnet de {hero_id} con sus dimensiones."
+              assert re.search(rf'src="assets/portada/{hero_id}\.webp"[^>]*alt="" width="480" height="720"', html), f"La portada no usa el carnet de {hero_id} con sus dimensiones."
+              assert f'assets/portada/{hero_id}-240.webp 240w' in html, f"La portada no ofrece la versión chica del carnet de {hero_id}."
               assert f'data-hero-open="{hero_id}"' in html, f"El panel de {hero_id} no abre su ficha."
           assert 'class="executive-hero-art executive-hero-banner"' not in html, "Quedó el banner anterior en la portada."
           assert 'fetchpriority="high"' in html, "El Hero perdió fetchpriority high."
