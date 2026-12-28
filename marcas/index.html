@@ -46,7 +46,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .brand-lead{max-width:650px;margin:0 0 26px;color:#d4d7dd;font-size:clamp(1rem,1.5vw,1.2rem)}
 .brand-actions{display:flex;flex-wrap:wrap;gap:12px}
 .brand-button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:12px 18px;border:1px solid #FFD700;background:#FFD700;color:#0b0b1a;font-family:"Space Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
-.brand-button.secondary{background:transparent;color:var(--ink);border-color:#596273}
+button.brand-button{cursor:pointer}.brand-button.secondary{background:transparent;color:var(--ink);border-color:#596273}
 .brand-section{padding:52px 0;border-bottom:1px solid var(--line)}
 .brand-section h2{margin:0 0 12px;padding-bottom:10px;border-bottom:3px solid #ffd700;display:inline-block;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1;text-transform:uppercase}
 .brand-section-lead{max-width:780px;margin:0 0 24px;color:var(--muted)}
@@ -104,7 +104,7 @@ a{text-decoration:none}
 <p class="brand-kicker">MEDIA KIT · LEGIÓN MULTIVERSAL</p>
 <h1 id="brand-title">Diferentes mundos.<br>Una misma Legión.</h1>
 <p class="brand-lead">Somos creadores con identidades y comunidades propias. Compartimos videojuegos, entretenimiento y cultura pop en experiencias individuales y colaborativas, con objetivos, participantes y entregables acordados antes de cada propuesta.</p>
-<div class="brand-actions"><a class="brand-button" href="#contacto">Conversar una propuesta</a><a class="brand-button secondary" href="../#chapter-3">Ver estadísticas completas</a></div>
+<div class="brand-actions"><a class="brand-button" href="#contacto">Conversar una propuesta</a><a class="brand-button secondary" href="../#chapter-3">Ver estadísticas completas</a><button type="button" class="brand-button secondary" onclick="window.print()">Descargar media kit (PDF)</button></div>
 </div>
 </section>
 <section class="brand-section brand-shell" id="cifras" aria-labelledby="brand-metrics-title">
