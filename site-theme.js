@@ -598,6 +598,12 @@ html body .collab-crossing-card span{position:absolute;left:0;right:0;bottom:0;p
 @media(max-width:640px){html body .collab-crossing-card span{font-size:.5rem;letter-spacing:-.02em}}
 html body .collab-crossing>a{align-self:flex-start;color:#FFD700;font:800 .8rem/1 var(--lm-display);text-decoration:none;letter-spacing:.04em}
 html body .collab-crossing>a:hover,html body .collab-crossing>a:focus-visible{text-decoration:underline}
+/* accesibilidad: objetivos táctiles de al menos 24 px (WCAG 2.2) */
+html body .chapter-pager-button,html body .chapter-pager-index,html body .modal-tab-btn,html body .close-modal-btn,html body .twitch-link-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+html body .close-modal-btn{min-width:44px}
+html body .twitch-link-btn{padding-block:10px}
+html body #modal-print-btn,html body .hero-profile-print-btn{min-height:44px}
+html body .site-technical-footer a{display:inline-block;padding-block:12px}
 `;(document.head||document.documentElement).appendChild(s);})();
 /* Activa la carga diferida de fondos pesados (ver reglas lm-lazy-bg / lm-bg-ready en el tema). Sin IntersectionObserver no se hace nada y los fondos cargan como siempre. */
 (function(){"use strict";if(!("IntersectionObserver" in window)||!("MutationObserver" in window))return;

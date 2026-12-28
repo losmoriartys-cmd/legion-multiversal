@@ -431,3 +431,31 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install);
   else install();
 })();
+
+// Accesibilidad: los enlaces con el mismo texto y distinto destino ("Abrir POV", "Ficha oficial")
+// reciben una etiqueta con el nombre del juego o creador más cercano.
+(function () {
+  let timer = 0;
+  function label() {
+    const groups = new Map();
+    document.querySelectorAll('a[href]:not([aria-label])').forEach(function (a) {
+      const text = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!text || text.length > 40) return;
+      const key = text.toLowerCase();
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(a);
+    });
+    groups.forEach(function (links, key) {
+      if (new Set(links.map(function (a) { return a.getAttribute('href'); })).size < 2) return;
+      links.forEach(function (a) {
+        const box = a.closest('article,li,section,[class*="card"]');
+        const head = box && box.querySelector('h2,h3,h4,strong,b');
+        const ctx = head && head !== a && !a.contains(head) ? head.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (ctx && ctx.toLowerCase() !== key && ctx.length < 70) a.setAttribute('aria-label', a.textContent.replace(/\s+/g, ' ').trim() + ' — ' + ctx);
+      });
+    });
+  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(label, 400); }
+  if (window.MutationObserver) new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
+})();
